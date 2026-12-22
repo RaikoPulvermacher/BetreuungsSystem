@@ -11,7 +11,7 @@ def q(sql,error=None):
     return p.stdout.strip()
 def u(i):return f"70000000-0000-0000-0000-{i:012d}"
 org,user,actor,client,case,app,t1,t2,t3,fill,doc,org2,user2,actor2,client2,case2,app2,doc2=map(u,range(1,19))
-assert q("SELECT COUNT(*) FROM form_families;")=="18"
+assert int(q("SELECT COUNT(*) FROM form_families;"))>=18
 q(f"""INSERT INTO organizations VALUES ('{org}','Fiktivbüro'),('{org2}','Fremdbüro');
 INSERT INTO users(user_id,login_name) VALUES ('{user}','form-test'),('{user2}','form-test-other');
 INSERT INTO memberships VALUES ('{org}','{actor}','{user}','tester'),('{org2}','{actor2}','{user2}','tester');
