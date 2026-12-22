@@ -64,6 +64,7 @@ CREATE TABLE form_template_versions (
  template_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
  form_code VARCHAR(60) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
  version_label VARCHAR(120) NOT NULL,
+ mapping_revision INT UNSIGNED NOT NULL DEFAULT 1,
  issuer_authority_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin,
  region_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin,
  source_pdf_url VARCHAR(1000) NOT NULL,
@@ -74,9 +75,9 @@ CREATE TABLE form_template_versions (
  effective_until DATE,
  page_count INT UNSIGNED NOT NULL,
  render_mode ENUM('acroform','overlay','unsupported') NOT NULL,
- UNIQUE KEY uq_form_pdf (form_code,pdf_sha256),
+ UNIQUE KEY uq_form_pdf_mapping (form_code,pdf_sha256,mapping_revision),
  UNIQUE KEY uq_template_mode (template_id,render_mode),
- CHECK (page_count>0 AND CHAR_LENGTH(TRIM(version_label))>0 AND CHAR_LENGTH(TRIM(source_pdf_url))>0 AND CHAR_LENGTH(TRIM(pdf_storage_ref))>0),
+ CHECK (mapping_revision>0 AND page_count>0 AND CHAR_LENGTH(TRIM(version_label))>0 AND CHAR_LENGTH(TRIM(source_pdf_url))>0 AND CHAR_LENGTH(TRIM(pdf_storage_ref))>0),
  CHECK (effective_until IS NULL OR effective_from IS NULL OR effective_until>=effective_from),
  FOREIGN KEY (form_code) REFERENCES form_families(form_code),
  FOREIGN KEY (issuer_authority_id) REFERENCES authorities(authority_id),
@@ -187,6 +188,33 @@ BEGIN
  DECLARE approved INT DEFAULT 0;
  SELECT COUNT(*) INTO approved FROM form_template_approvals WHERE organization_id=NEW.organization_id AND template_id=NEW.template_id AND withdrawn_at IS NULL FOR UPDATE;
  IF approved<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_NOT_APPROVED'; END IF;
+ IF EXISTS(SELECT 1 FROM JSON_TABLE(JSON_KEYS(NEW.field_values), '$[*]' COLUMNS (key_name VARCHAR(1024) PATH '
+CREATE TRIGGER form_output_approved BEFORE INSERT ON form_outputs FOR EACH ROW
+BEGIN
+ DECLARE t CHAR(36);
+ DECLARE a INT DEFAULT 0;
+ SELECT template_id INTO t FROM form_fill_revisions WHERE organization_id=NEW.organization_id AND case_id=NEW.case_id AND application_id=NEW.application_id AND fill_id=NEW.fill_id AND revision=NEW.revision;
+ SELECT COUNT(*) INTO a FROM form_template_approvals WHERE organization_id=NEW.organization_id AND template_id=t AND withdrawn_at IS NULL FOR UPDATE;
+ IF a<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_NOT_APPROVED'; END IF;
+END//
+CREATE TRIGGER form_version_no_update BEFORE UPDATE ON form_template_versions FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_version_no_delete BEFORE DELETE ON form_template_versions FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_mapping_no_update BEFORE UPDATE ON form_template_fields FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_mapping_no_delete BEFORE DELETE ON form_template_fields FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_fill_no_update BEFORE UPDATE ON form_fill_revisions FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_fill_no_delete BEFORE DELETE ON form_fill_revisions FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_output_no_update BEFORE UPDATE ON form_outputs FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+CREATE TRIGGER form_output_no_delete BEFORE DELETE ON form_outputs FOR EACH ROW
+BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
+DELIMITER ;
+ ERROR ON ERROR)) AS k LEFT JOIN form_template_fields f ON f.template_id=NEW.template_id AND BINARY f.field_code=BINARY k.key_name WHERE f.field_code IS NULL OR f.field_owner<>'applicant' OR JSON_TYPE(JSON_EXTRACT(NEW.field_values,CONCAT('$.',JSON_QUOTE(k.key_name))))<>CASE f.data_type WHEN 'integer' THEN 'INTEGER' WHEN 'boolean' THEN 'BOOLEAN' ELSE 'STRING' END) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_FIELD_INVALID'; END IF;
 END//
 CREATE TRIGGER form_output_approved BEFORE INSERT ON form_outputs FOR EACH ROW
 BEGIN
