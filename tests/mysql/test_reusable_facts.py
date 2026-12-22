@@ -42,6 +42,12 @@ append(series,0,"2026-01-01",'"Falsch"',sourceapp=app1,sourcefill=fill,sourcerev
 assert append(series,0,"2026-01-01",'"Muster"',sourceapp=app1,sourcefill=fill,sourcerev=1,sourcefield="given")=="1"
 assert '"Muster"' in read(series,"2026-03-01",app=app2)
 read(series,"2026-03-01",who=otheractor,error="FACT_SOURCE_FORBIDDEN")
+read(series,"2026-03-01",app=app1,error="FACT_FORBIDDEN")
+create(u(30),"person.birth_date",who=otheractor,source=case2,error="FACT_FORBIDDEN")
+create(u(30),"person.birth_date")
+append(u(30),0,"2026-01-01",'"kein Datum"',error="FACT_INVALID_DATE")
+append(u(30),0,"2026-01-01",'"1990-01-01"')
+assert '"1990-01-01"' in read(u(30),"2026-03-01")
 read(series,"2026-03-01",case=case3,person=other_client,error="FACT_CONTEXT_MISMATCH")
 read(series,"2026-03-01",case=case3,error="FACT_FORBIDDEN")
 append(series,0,"2026-02-01",'"Neu"',error="FACT_REVISION_CONFLICT")
