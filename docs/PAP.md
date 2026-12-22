@@ -111,3 +111,23 @@ flowchart TD
 ```
 
 Gerichtlicher Beschluss und Unterstützungsvereinbarung getrennt erfassen; Modulschalter ändert keines von beiden. / Record court decisions and practical support separately; module toggles change neither.
+
+## F8 – Amtliche PDF-Formulare / Official PDF workflow (Zielentwurf / Target design)
+
+```mermaid
+flowchart TD
+  A[Fall und Antrag / Case and application] --> B{Fallrechte und Module / Case rights and modules?}
+  B -- Nein / No --> X[Kein Zugriff / Deny]
+  B -- Ja / Yes --> C[Zuständige aktuelle geprüfte Vorlage / Applicable approved template]
+  C --> D[Erlaubte Werte laden / Load authorized values]
+  D --> E[Angaben ergänzen / Complete inputs]
+  E --> F{Pflichtfelder und Format gültig / Required fields and format valid?}
+  F -- Nein / No --> E
+  F -- Ja / Yes --> G[Revision speichern / Store revision]
+  G --> H[PDF-Kopie rendern / Render PDF copy]
+  H --> I{Visuelle Prüfung / Visual review?}
+  I -- Nein / No --> E
+  I -- Ja / Yes --> J[Dokument bereitstellen / Release document]
+```
+
+Keine Veränderung der Originalvorlage; keine automatische Unterschrift oder Übermittlung. / Preserve original template; no automatic signature or submission.
