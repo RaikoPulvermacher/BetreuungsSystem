@@ -15,6 +15,15 @@ Grundsatz: Schritte getrennt umsetzen, testen und erst danach zum nächsten Schr
 | 8 | Vollständige Browser-, Sicherheits- und Wiederherstellungstests | Testprotokoll und dokumentierte offene Risiken |
 | 9 | Freigabe und Pilotbetrieb entscheiden | Fachliche und organisatorische Freigaben geklärt |
 
+## Optionale Features / Optional features
+
+| Feature | Aufgabe / Task | Abnahmekriterium / Acceptance criterion |
+| --- | --- | --- |
+| F1 | Installierbare PWA nach Phase 7 / Installable PWA after phase 7 | Android- und iOS-Browsertests, sichere Anmeldung, fallbezogene Zugriffsprüfung / Android and iOS browser tests, secure sign-in, case-specific authorization |
+| F2 | Eigenständige Android-/iOS-App bei Bedarf / Dedicated Android/iOS app if needed | Dieselbe abgesicherte API und separate mobile Sicherheitstests / Same secured API and separate mobile security tests |
+
+Die Funktionen sind optional und setzen eine abgesicherte Serverbereitstellung voraus. / Features are optional and require secure server deployment.
+
 ## Nächster Schritt: Datenmodell
 
 Vor der Programmierung des Datenbankschemas werden gemeinsam die Entitäten, ihre Beziehungen, die Gültigkeitsregeln und die Verantwortlichkeiten festgelegt. Insbesondere unterscheiden wir Antrag, Fall, Dokument und Änderung sowie alte und aktuelle Datenstände.
