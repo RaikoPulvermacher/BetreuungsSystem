@@ -15,6 +15,7 @@ Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand
 
 - Bestehende Antragslogik und Offline-Funktionalität als Ausgangspunkt nutzen, soweit die Freigabe vorliegt.
 - Frontend (HTML, CSS, JavaScript), Backend (Python/FastAPI) und MySQL-Datenhaltung trennen.
+- Geschlossener Benutzerkreis: ausschließlich durch das Betreuungsbüro geprüfte, eingeladene Konten; jede Falloperation autorisieren, nur notwendige öffentliche Netzwerkports.
 - Benutzer, Berechtigungen und Fälle eindeutig zuordnen.
 - Kontaktwege, Wohnregionen und ausdrücklich bestätigte Zuständigkeiten lokaler Jobcenter, Sozialämter und weiterer Stellen verwalten.
 - Daten historisch erhalten; Gültigkeit unabhängig von der Importreihenfolge bestimmen.
@@ -61,3 +62,7 @@ The proposed architecture separates HTML/CSS/JavaScript, a Python/FastAPI backen
 Finanzdatenbank implementiert; API-Vertrag ist ein Entwurf, noch kein laufender Endpunkt. / Financial database implemented; API contract is a draft, not a running endpoint.
 
 - [Kontakte, Regionen und Behörden / Contacts, regions and authorities](database/CONTACTS_REGIONS.md)
+
+## Sicherheit / Security
+
+[Verbindliche Sicherheitsarchitektur / Mandatory security architecture](docs/SICHERHEIT.md). Keine öffentliche Selbstregistrierung; intern betriebene Datenbank; Zugriff nur für geprüfte berechtigte Konten; Sicherheitsabnahme vor Pilotbetrieb. / No public self-registration; private database; access only for verified authorized accounts; security acceptance before pilot. Deployment/authentication are not yet implemented.
