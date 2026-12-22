@@ -40,9 +40,11 @@ jobs:
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/003_financial_requests.sql
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/004_contacts_regions_authorities.sql
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/005_configurable_institutions.sql
+          mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/006_guardianship_modules.sql
       - name: Test consistency / Konsistenz prüfen
         run: |
           python3 tests/mysql/test_history.py
           python3 tests/mysql/test_finance.py
           python3 tests/mysql/test_contacts_regions.py
           python3 tests/mysql/test_institutions.py
+          python3 tests/mysql/test_guardianship_modules.py
