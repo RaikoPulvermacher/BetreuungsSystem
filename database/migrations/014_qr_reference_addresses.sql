@@ -165,9 +165,8 @@ main: BEGIN
   IF fact_has_permission(p_org,p_case,p_actor,'profile.read') THEN RETURN 0; END IF;
  ELSEIF k='application' THEN
   IF NOT fact_has_permission(p_org,p_case,p_actor,'application.read') THEN RETURN NULL; END IF;
-  IF mode_value='pinned' THEN RETURN pin; END IF;
   SELECT v.revision INTO rev FROM application_versions v JOIN changes c ON c.organization_id=v.organization_id AND c.case_id=v.case_id AND c.application_id=v.application_id AND c.change_id=v.change_id
-  WHERE v.organization_id=p_org AND v.case_id=p_case AND v.application_id=app AND c.effective_from<=UTC_DATE() ORDER BY c.effective_from DESC,v.revision DESC LIMIT 1;
+  WHERE v.organization_id=p_org AND v.case_id=p_case AND v.application_id=app AND c.effective_from<=UTC_DATE() AND (mode_value='current' OR v.revision=pin) ORDER BY c.effective_from DESC,v.revision DESC LIMIT 1;
   RETURN rev;
  ELSEIF k='fact' THEN
   IF NOT fact_has_permission(p_org,p_case,p_actor,'facts.read') OR NOT EXISTS(SELECT 1 FROM client_fact_series s JOIN form_reuse_policies p ON p.data_key=s.data_key AND p.active=1 WHERE s.organization_id=p_org AND s.client_id=p_client AND s.series_id=fact AND (s.reuse_scope='client' OR s.case_id=p_case)) THEN RETURN NULL; END IF;
