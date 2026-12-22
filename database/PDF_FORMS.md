@@ -64,3 +64,7 @@ DE: Migration 007 liefert die Datenbankbasis. Keine echten PDFs heruntergeladen,
 EN: Migration 007 establishes schema only. No official PDFs downloaded, verified or uploaded, no guessed PDF field names. Tests simulate hashes and mappings using fictional data. No production download, renderer, authorization, review workflow, automatic update or dispatch. Database approval checks do not replace server-side RBAC; no direct table grants in production. Check redistribution rights before publishing templates; public repo contains only original metadata and source links. Detailed checks of form types, validity, jurisdiction, option values, conditional requirements and visual output remain necessary.
 
 [MySQL 8.4: alle sieben Migrationen und sechs Testgruppen bestanden / all seven migrations and six test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061403900).
+
+## Erweiterter Katalog F9 / Extended catalog F9
+
+Migration 008 erweitert den Startkatalog auf 86 Formulargruppen, einschließlich allgemeiner Verwaltungsverfahren, Versicherungen und jahresbezogener Einkommensteuerformulare. / Migration 008 expands the initial catalog to 86 form families, including general administrative procedures, insurance and annual income tax forms. [Details](ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388).
