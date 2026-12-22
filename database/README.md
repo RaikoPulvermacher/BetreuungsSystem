@@ -53,6 +53,7 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/009_ba_form_f
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/010_reusable_client_facts.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/011_client_profile_operations.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/012_guardianship_intake.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/013_privacy_and_transfer_consistency.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
@@ -167,3 +168,14 @@ Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare 
 
 
 [MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
+
+
+## Datenschutz und geprüfte Übernahme / Privacy and checked transfer (Migration 013)
+
+Fünf zusätzliche Tabellen (81 insgesamt). Getrennte Datenschutzhinweise, fallbezogene Einwilligungs-/Schweigepflichtprüfung, Versicherungsvertragsidentität und transaktionale Feldübernahme mit Konfliktbegründung und Ausgabesperre. / Five additional tables (81 total): notice evidence, disclosure review, policy identity and transactional field copy, conflict rationale and output guard. 29 Wiederverwendungsregeln, 27 aktiv; Policen-/Schadennummern generisch deaktiviert, bis der konkrete Vertrags-/Schadenkontext geprüft werden kann. / 29 reuse rules, 27 active; unsafe generic policy/claim keys disabled.
+
+[Zweisprachige Spezifikation, PDF-Anlage und PAP / Bilingual specification, PDF annex and flow](PRIVACY_TRANSFER_CONSISTENCY.md).
+
+- [ ] Rechtlich geprüfte Datenschutzhinweise und separate freiwillige Einwilligungs-/Schweigepflichtentbindung als dynamische PDF-Anlage, Nachweiserfassung und aktuelle Widerrufs-/Geltungsprüfung vor jeder Weitergabe. / Reviewed privacy information, separate optional consent/release PDF annex, evidence and per-disclosure validity/revocation checks.
+- [ ] Zielkontext für Versicherungsvertrag, versichertes Objekt, Schadenfall, Behörden und Zeiträume eindeutig binden; Abweichungen anzeigen, Pflichtbegründung erfassen und freigeben, offene Konflikte nicht exportieren. / Bind exact insurance contract, insured object, claim, authority and period; show differences, require rationale, approve and block unresolved output.
+- [ ] Vollständige Feld-/Format-/Pflichtfeldprüfungen, UI, Berechtigungs- und Regressionstests mit fiktiven Daten. / Full mapping, format and required field checks, UI, permissions and regression tests with fictional data.
