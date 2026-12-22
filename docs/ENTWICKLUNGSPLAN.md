@@ -8,11 +8,11 @@ Grundsatz: Schritte getrennt umsetzen, testen und erst danach zum nächsten Schr
 | 1 | Fachliches Datenmodell und Datenfluss verbindlich definieren | Fall-ID, Antrags-ID, Version, Gültigkeit und Importregeln sind eindeutig |
 | 2 | MySQL-Schema und Migrationen mit fiktiven Datensätzen entwickeln | Fremdschlüssel, Eindeutigkeit, Konflikte und Historie automatisiert getestet |
 | 3 | Python/FastAPI-Backend implementieren | Fallbezogene API mit serverseitiger Validierung und Transaktionen |
-| 4 | Authentifizierung und Rollenmodell umsetzen | Betreute können nur ihre freigegebenen Fälle sehen; Zugriffstests bestanden |
+| 4 | Geschlossene Benutzerregistrierung, Einladung, Authentifizierung, MFA und Rollenmodell / Closed enrollment, invitation, authentication, MFA and roles | Nur vom Büro geprüfte aktive Konten; Fallzugriff und Widerruf geprüft / Office-verified active accounts only; case access and revocation tested |
 | 5 | Bestehendes HTML in Module überführen, nach Freigabe | Funktionsumfang und Offline-Betrieb nachweislich erhalten |
 | 6 | VÄM/WBA-Import und PDF-Erstellung integrieren | Fehler B-001 bis B-003 durch Regressionstests abgedeckt |
 | 7 | Betreutenportal und Statusverfolgung umsetzen | Fachlich korrekter, nachvollziehbarer Bearbeitungsstand |
-| 8 | Vollständige Browser-, Sicherheits- und Wiederherstellungstests | Testprotokoll und dokumentierte offene Risiken |
+| 8 | Browser-, Sicherheits-, Netzwerk- und Wiederherstellungstests / Browser, security, network and recovery tests | SEC-01 bis SEC-09 auf Zielsystem geprüft / SEC-01 through SEC-09 checked on target deployment |
 | 9 | Freigabe und Pilotbetrieb entscheiden | Fachliche und organisatorische Freigaben geklärt |
 
 ## Optionale Features / Optional features
@@ -45,3 +45,5 @@ Adrians Original-Testpaket wird erst nach seiner Freigabe aufgenommen; die Origi
 Kontaktwege, Wohnort/Region, lokales Behördenverzeichnis und bestätigte Fall-/Antragszuständigkeit; Schema Phase 2, API und Rechte Phase 3/4, Portal Phase 7. / Contact channels, residence/region, local authority directory and confirmed case/application jurisdiction; schema phase 2, API and access phase 3/4, portal phase 7.
 
 [Dokumentation / Documentation](../database/CONTACTS_REGIONS.md).
+
+Verbindliches Sicherheitskonzept / Mandatory security architecture: [SICHERHEIT.md](SICHERHEIT.md).
