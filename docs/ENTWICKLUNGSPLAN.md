@@ -39,3 +39,9 @@ Details zu F3: [Roadmap – Finanzübersicht und Geldanfrage / Financial overvie
 Vor der Programmierung des Datenbankschemas werden gemeinsam die Entitäten, ihre Beziehungen, die Gültigkeitsregeln und die Verantwortlichkeiten festgelegt. Insbesondere unterscheiden wir Antrag, Fall, Dokument und Änderung sowie alte und aktuelle Datenstände.
 
 Adrians Original-Testpaket wird erst nach seiner Freigabe aufgenommen; die Originaldateien bleiben unverändert und werden klar von eigenen Entwicklungen getrennt.
+
+## Kernfeature F5 / Core feature F5
+
+Kontaktwege, Wohnort/Region, lokales Behördenverzeichnis und bestätigte Fall-/Antragszuständigkeit; Schema Phase 2, API und Rechte Phase 3/4, Portal Phase 7. / Contact channels, residence/region, local authority directory and confirmed case/application jurisdiction; schema phase 2, API and access phase 3/4, portal phase 7.
+
+[Dokumentation / Documentation](../database/CONTACTS_REGIONS.md).
