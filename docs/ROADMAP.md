@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2 in Prüfung / Phase 1 approved for implementation; Phase 2 under review.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: MySQL-Integrationstest bestanden, Abnahme offen / Phase 1 approved for implementation; Phase 2 integration test passed, review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -12,7 +12,7 @@ flowchart TD
     P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – freigegeben / approved"]
     P1 --> Q1{"Fall-ID, Antrags-ID, Gültigkeit und Versionen eindeutig?"}
     Q1 -- Nein --> P1
-    Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen – Test ausstehend / test pending"]
+    Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen – Test bestanden / test passed"]
     P2 --> Q2{"Integrität, Historie und Importkonflikte getestet?"}
     Q2 -- Nein --> P2
     Q2 -- Ja --> P3["3 · Python/FastAPI-Backend"]
@@ -56,7 +56,7 @@ flowchart TD
 
 ## Phase 2 – in Prüfung / Under review
 
-[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. Die Umsetzung wurde freigegeben. Die [Datenbankdokumentation / database documentation](../database/README.md) liegt vor; der MySQL-Integrationstest steht aus.
+[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. Die Umsetzung wurde freigegeben. Die [Datenbankdokumentation / database documentation](../database/README.md) liegt vor; der [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) wurde bestanden. Fachliche Abnahme offen. / Integration test passed; review pending.
 
 ### Aufgaben
 
