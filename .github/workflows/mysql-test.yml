@@ -48,6 +48,7 @@ jobs:
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/011_client_profile_operations.sql
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/012_guardianship_intake.sql
           mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/013_privacy_and_transfer_consistency.sql
+          mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/014_qr_reference_addresses.sql
       - name: Test consistency / Konsistenz prüfen
         run: |
           python3 tests/mysql/test_history.py
@@ -61,3 +62,4 @@ jobs:
           python3 tests/mysql/test_reusable_facts.py
           python3 tests/mysql/test_profile_intake.py
           python3 tests/mysql/test_privacy_transfer.py
+          python3 tests/mysql/test_qr_references.py
