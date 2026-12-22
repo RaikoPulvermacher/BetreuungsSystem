@@ -24,6 +24,8 @@ Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand
 
 - [Bestandsanalyse](docs/BESTANDSANALYSE.md)
 - [Architektur und Datenmodell](docs/ARCHITEKTUR.md)
+- [Phase 1 – Fachliches Datenmodell](docs/DATENMODELL.md)
+- [Phase 1 – Modellprüfung](docs/PHASE1_TESTFAELLE.md)
 - [Schrittweiser Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md)
 - [Roadmap – grafischer Entwicklungsablauf](docs/ROADMAP.md)
 - [Programmablaufplan (PAP) – Antrags- und Änderungsverarbeitung](docs/PAP.md)
