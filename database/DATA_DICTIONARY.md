@@ -1,0 +1,80 @@
+# Datenwörterbuch / Data dictionary
+
+Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
+Technical names are stable English identifiers. German and English display labels are separate from business values.
+
+## Tabellen / Tables
+
+| SQL | Deutsch | English |
+|---|---|---|
+| organizations | Betreuungsbüros | Care organizations |
+| users | Benutzerkonten | User accounts |
+| memberships | Organisationszuordnungen | Organization memberships |
+| clients | Betreute Personen | Clients |
+| cases | Betreuungsfälle | Cases |
+| case_permissions | Fallberechtigungen | Case permissions |
+| case_references | Behördliche Aktenzeichen | Authority references |
+| applications | Anträge | Applications |
+| changes | Bestätigte Änderungsereignisse | Confirmed change events |
+| application_versions | Antragsversionen | Application versions |
+| imports | Importvorgänge | Import operations |
+| import_items | Importpositionen | Import items |
+| status_events | Statusereignisse | Status events |
+| documents | Dokumente | Documents |
+| messages | Nachrichten | Messages |
+| audit_log | Prüfprotokoll | Audit log |
+| labels | Sprachbezeichnungen | Language labels |
+
+## Zentrale Felder / Core fields
+
+| SQL | Deutsch | English |
+|---|---|---|
+| organization_id | Organisationskennung | Organization ID |
+| user_id | Benutzerkennung | User ID |
+| membership_id | Mitgliedschaftskennung | Membership ID |
+| preferred_locale | Bevorzugte Sprache | Preferred language |
+| client_id | Personenkennung | Client ID |
+| case_id | Fallkennung | Case ID |
+| reference_id | Referenzkennung | Reference ID |
+| file_reference | Aktenzeichen | File reference |
+| application_id | Antragskennung | Application ID |
+| application_type | Antragsart | Application type |
+| schema_version | Schemaversion | Schema version |
+| change_id | Änderungskennung | Change ID |
+| predecessor_id | Vorgängerkennung | Predecessor ID |
+| effective_from | Fachlich gültig ab | Effective from |
+| recorded_at | Erfasst am (UTC) | Recorded at (UTC) |
+| imported_at | Importiert am (UTC) | Imported at (UTC) |
+| snapshot | Vollständiger Datenstand | Full data snapshot |
+| snapshot_hash | Interne Prüfsumme | Internal snapshot hash |
+| revision | Revisionsnummer | Revision number |
+| outcome | Importergebnis | Import outcome |
+| reason_code | Begründungscode | Reason code |
+| permission_code | Berechtigungscode | Permission code |
+| status_code | Bearbeitungsstatus | Processing status |
+| storage_ref | Geschützte Ablagereferenz | Protected storage reference |
+| visibility | Sichtbarkeit | Visibility |
+| locale | Sprache | Locale |
+| label | Anzeigename | Display label |
+
+## Fehlercodes der Prozedur / Procedure error codes
+
+| Code | Deutsch | English |
+|---|---|---|
+| UNKNOWN_APPLICATION | Antrag unbekannt oder falscher Fall | Unknown application or incorrect case |
+| FORBIDDEN | Schreibrecht fehlt | Write permission missing |
+| REFERENCE_CONFLICT | Aktenzeichen-/Referenzkonflikt | Authority reference conflict |
+| INVALID_INPUT | Ungültige Eingabe | Invalid input |
+| EVENT_ID_CONFLICT | Änderungs-ID mit abweichenden Daten | Event ID with different data |
+| ROOT_CONFLICT | Ausgangsstand bereits vorhanden oder widersprüchlich | Existing or conflicting initial state |
+| PENDING_PREDECESSOR | Vorgänger fehlt, Änderung wartet | Missing predecessor, change pending |
+| PREDECESSOR_CONTENT_CONFLICT | Abweichender Vorgängerstand | Predecessor content conflict |
+| CHRONOLOGY_OR_BRANCH_CONFLICT | Zeitlicher Konflikt oder Verzweigung | Chronology or branch conflict |
+| IMMUTABLE_HISTORY | Bestätigte Historie unveränderlich | Confirmed history is immutable |
+| IMMUTABLE_VERSION | Bestätigte Version unveränderlich | Confirmed version is immutable |
+
+## Abgrenzung / Boundary
+
+Deutsch: Das Backend lokalisiert die Ausgabe anhand des Sprachcodes; SQL-Bezeichner und fachliche Werte bleiben unverändert. Erweiterungen der unterstützten Sprachen erfolgen über kontrollierte Migrationen. Dieses Wörterbuch ist eine Dokumentation, keine vollständige Übersetzung sämtlicher späterer Formulare.
+
+English: The backend localizes output using the locale code; SQL identifiers and business values remain unchanged. Supported languages are extended through controlled migrations. This dictionary documents the current model, not a complete translation of all future forms.
