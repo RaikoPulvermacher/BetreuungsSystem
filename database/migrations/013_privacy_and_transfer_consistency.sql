@@ -134,7 +134,7 @@ CREATE TABLE form_transfer_events (
  recorded_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
  PRIMARY KEY (organization_id,case_id,client_id,event_id),
  CHECK (outcome NOT IN ('kept_target','used_source') OR (reason IS NOT NULL AND CHAR_LENGTH(TRIM(reason))>0)),
- CHECK ((outcome IN ('copied','used_source') AND result_revision=target_revision+1) OR (outcome NOT IN ('copied','used_source') AND result_revision IS NULL)),
+ CHECK ((outcome IN ('copied','used_source') AND result_revision IS NOT NULL AND result_revision=target_revision+1) OR (outcome NOT IN ('copied','used_source') AND result_revision IS NULL)),
  FOREIGN KEY (organization_id,case_id,client_id) REFERENCES cases(organization_id,case_id,client_id),
  FOREIGN KEY (organization_id,recorded_by) REFERENCES memberships(organization_id,membership_id),
  FOREIGN KEY (organization_id,case_id,application_id,fill_id,target_revision) REFERENCES form_fill_revisions(organization_id,case_id,application_id,fill_id,revision),
@@ -186,6 +186,14 @@ BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_REVIEW_HISTORY'; END//
 -- Trusted backend actor binding required; no direct raw table INSERT grants to service clients.
 -- Only context-free confirmed facts are auto-copied; authority, period and contract contexts
 -- need separately verified target bindings (not guessed by field label).
+CREATE TRIGGER form_output_transfer_conflicts BEFORE INSERT ON form_outputs FOR EACH ROW
+BEGIN
+ IF EXISTS (
+ SELECT 1 FROM form_transfer_events e
+ WHERE e.organization_id=NEW.organization_id AND e.case_id=NEW.case_id AND e.application_id=NEW.application_id AND e.fill_id=NEW.fill_id AND e.target_revision<=NEW.revision AND e.outcome='conflict_pending'
+ AND NOT EXISTS (SELECT 1 FROM form_transfer_events n WHERE n.organization_id=e.organization_id AND n.case_id=e.case_id AND n.client_id=e.client_id AND n.application_id=e.application_id AND n.fill_id=e.fill_id AND n.source_series_id=e.source_series_id AND BINARY n.field_code=BINARY e.field_code AND n.target_revision<=NEW.revision AND n.outcome<>'conflict_pending' AND (n.recorded_at>e.recorded_at OR (n.recorded_at=e.recorded_at AND n.event_id>e.event_id)))
+ ) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_TRANSFER_CONFLICT_OPEN'; END IF;
+END//
 CREATE PROCEDURE transfer_verified_form_field(
  IN p_org CHAR(36), IN p_case CHAR(36), IN p_client CHAR(36), IN p_app CHAR(36), IN p_fill CHAR(36), IN p_target_rev BIGINT UNSIGNED,
  IN p_series CHAR(36), IN p_source_rev BIGINT UNSIGNED, IN p_field VARCHAR(100), IN p_as_of DATE,
