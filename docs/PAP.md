@@ -71,3 +71,22 @@ flowchart TD
 ```
 
 Der vollständige fachliche Entscheidungsbaum wird gemeinsam ausgearbeitet; dieser PAP setzt eine erste, überprüfbare Struktur.
+
+## F6 – Konfigurierbare Formulare / Configurable forms (Zielentwurf / Target design)
+
+```mermaid
+flowchart TD
+  A([Anmeldung / Sign-in]) --> B{Fallrecht / Case permission?}
+  B -- Nein / No --> X[Kein Zugriff / Deny]
+  B -- Ja / Yes --> C[Institution und Zuordnung / Institution and assignment]
+  C --> D[Versionierte Felddefinitionen laden / Load versioned metadata]
+  D --> E[Formular generieren / Render form]
+  E --> F{Eingaben und Rechte gültig / Valid inputs and grants?}
+  F -- Nein / No --> E
+  F -- Ja / Yes --> G[Transaktion und Versionsprüfung / Transaction and revision check]
+  G --> H{Erfolgreich / Success?}
+  H -- Nein / No --> I[Rollback und Konflikt / Rollback and conflict]
+  H -- Ja / Yes --> J[Neuen Wert und Audit speichern / Append value and audit]
+```
+
+[Metadaten und Erweiterungspunkte / Metadata and extension points](../database/INSTITUTIONS.md). Datenbankbasis implementiert; Ausführung im Backend und UI ausstehend. / Database base implemented; backend and UI runtime pending.
