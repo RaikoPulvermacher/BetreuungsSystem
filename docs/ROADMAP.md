@@ -132,3 +132,12 @@ Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene 
 6. Datenmodell gemeinsam überprüfen und anschließend in Phase 2 umsetzen.
 
 Der eigentliche [Programmablaufplan für die Datenverarbeitung](PAP.md) konkretisiert die gewünschte Laufzeitlogik. Details der Abnahmekriterien stehen im [Entwicklungsplan](ENTWICKLUNGSPLAN.md).
+
+## Kernfeature F6 – Konfigurierbare Institutionen und modulare Erweiterung / Configurable institutions and modular extension
+
+- Phase 2: Migration 005, Typenkatalog, versionierte Felddefinitionen/Auswahlwerte und fall-/antragsgebundene Zusatzwerte. / Type catalog, versioned field definitions/options and case/application-bound values.
+- Phase 3: Metadaten-API, autorisierter Konfigurationsdienst, transaktionale Schreiboperationen und kontrollierte Modul-/Adapter-Schnittstellen. / Metadata API, authorized configuration service, transactional writes and controlled module/adapter interfaces.
+- Phase 7: Web/App-Formulare aus Metadaten rendern; neue Typen und unterstützte Felder ohne Codeänderung; neue Module über definierte Schnittstellen. / Render Web/app forms from metadata; add supported types/fields without code changes; new modules via defined interfaces.
+- Sicherheitsabnahme: keine frei ausführbare Konfiguration; Rechte- und Versionsprüfung, Audit, vertrauliche Daten getrennt von Metadaten. / Security gate: no executable configuration; permission/version validation and audit; confidential values separate from metadata.
+
+[Details / Details](../database/INSTITUTIONS.md).
