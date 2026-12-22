@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 14 Migrationen, 86 Tabellen, neue Tests in Prüfung; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 14 migrations, 86 tables, new tests pending; review pending.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 14 Migrationen, 86 Tabellen, 12 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 14 migrations, 86 tables, 12 MySQL test groups passed; review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -55,7 +55,7 @@ flowchart TD
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen (14 Migrationen; neue Testgruppen in Prüfung; fachliche Abnahme offen / review pending)
+- [ ] 2 – MySQL-Schema und Migrationen (14 Migrationen und 12 Testgruppen bestanden; fachliche Abnahme offen / review pending)
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – HTML-Modularisierung nach Freigabe
@@ -261,3 +261,6 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 - [ ] QR-Symbol nach Standard ISO/IEC 18004 lokal/serverseitig generieren, E-Mail-Link und Kamera/PWA/App anbinden; nur zufällige Referenzen ohne personenbezogene Daten. / Render standard QR locally/server-side, email link and camera/PWA/app integration; opaque random references only.
 - [ ] Authentifizierte API-Auflösung, MFA, Rechteprüfung bei jedem Zugriff, Widerruf/Ablauf, Rate-Limit, kein Token-Logging, Updateformular und Konsistenzprüfung. / Authenticated API redemption, MFA, per-request rights, expiry/revocation, rate limits, no token logging, update form and consistency check.
 - [ ] Erweiterbare Fachziele, historische Vergleichsansicht, rechtlich geprüfte Aufbewahrungs-/Archiv-/Löschregeln, Backup/Restore, Sicherheitstest. / Extensible domain targets, historical comparison, reviewed retention/archive/deletion rules, backup/recovery, security acceptance.
+
+
+[MySQL 8.4 – 14 Migrationen und 12 Testgruppen erfolgreich / 14 migrations and 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) (22.12.2026). Fiktive Testdaten; noch keine produktive API/App oder Sicherheitsabnahme. / Fictional test data only; no production API/app or security acceptance yet.
