@@ -18,6 +18,7 @@ Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand
 - Benutzer, Berechtigungen und Fälle eindeutig zuordnen.
 - Daten historisch erhalten; Gültigkeit unabhängig von der Importreihenfolge bestimmen.
 - Bearbeitungsstände für betreute Personen zugänglich machen.
+- Optional: installierbare PWA und später Android-/iOS-App über dieselbe abgesicherte Server-API.
 - Reproduzierbare Tests ausschließlich mit erfundenen Daten durchführen.
 
 ## Dokumentation
@@ -47,4 +48,4 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 BetreuungsSystem is a modular application concept for legal care management: applications, cases, documents, status tracking and communication. The existing Sozialhilfe-Assistent 2.0 by Adrian Beer is the technical starting point; publication of his original test package has not been authorized, so it is not included. Raiko Pulvermacher initiates and develops the new project. New project materials use the unchanged PORL 1.0; third-party material is not relicensed.
 
-The proposed architecture separates HTML/CSS/JavaScript, a Python/FastAPI backend and MySQL. Phase 1 defined case identity, historical validity and private access. Phase 2 contains MySQL migrations, a transactional history procedure, tests and German/English system labels. No real personal or production data may enter the public repository. Existing German planning documents remain the source of the detailed roadmap; the database documentation is bilingual. The first [MySQL integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) passed; Phase 2 awaits review.
+The proposed architecture separates HTML/CSS/JavaScript, a Python/FastAPI backend and MySQL. Phase 1 defined case identity, historical validity and private access. Phase 2 contains MySQL migrations, a transactional history procedure, tests and German/English system labels. No real personal or production data may enter the public repository. Existing German planning documents remain the source of the detailed roadmap; the database documentation is bilingual. The first [MySQL integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) passed; Phase 2 awaits review. Optional mobile features are planned: an installable PWA first, followed by dedicated Android/iOS apps if needed, using the same secured API.
