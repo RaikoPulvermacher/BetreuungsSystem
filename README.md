@@ -66,3 +66,7 @@ Finanzdatenbank implementiert; API-Vertrag ist ein Entwurf, noch kein laufender 
 ## Sicherheit / Security
 
 [Verbindliche Sicherheitsarchitektur / Mandatory security architecture](docs/SICHERHEIT.md). Keine öffentliche Selbstregistrierung; intern betriebene Datenbank; Zugriff nur für geprüfte berechtigte Konten; Sicherheitsabnahme vor Pilotbetrieb. / No public self-registration; private database; access only for verified authorized accounts; security acceptance before pilot. Deployment/authentication are not yet implemented.
+
+## Erweiterbare Institutionen / Extensible institutions
+
+[Konfigurierbare Typen, Zusatzfelder und Erweiterungspunkte / Configurable types, custom fields and extension points](database/INSTITUTIONS.md). Migration 005 erweitert das Schema auf 31 Tabellen und 28 initiale Institutionentypen. Neue Kategorien und unterstützte Eingabefelder sollen nach Umsetzung der generischen API/Formulare ohne Codeänderung konfigurierbar sein. / Migration 005 expands the schema to 31 tables and 28 initial institution types. New categories and supported fields can be configured without code changes once the generic API/forms are implemented.
