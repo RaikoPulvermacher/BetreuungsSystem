@@ -87,4 +87,4 @@ Siehe / See [FINANCE.md](FINANCE.md). Der erweiterte [MySQL-Integrationstest](ht
 
 Migration 004 ergänzt sieben Tabellen für Kontakte, Wohnsitzhistorie, Regionen und Behördenzuordnung. Damit 27 Tabellen insgesamt; alle 16 Bundesländer sind eingetragen. Keine realen lokalen Behördenadressen importiert. / Migration 004 adds seven tables for contacts, residence history, regions and authorities. 27 tables in total; all 16 federal states seeded. No real local authority addresses imported.
 
-[Dokumentation / Documentation](CONTACTS_REGIONS.md). Integrationstest / integration test pending.
+[Dokumentation / Documentation](CONTACTS_REGIONS.md). [Erweiterter Integrationstest / Extended integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51055970244) bestanden / passed.
