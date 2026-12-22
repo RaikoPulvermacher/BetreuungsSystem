@@ -1048,6 +1048,116 @@
           }
         }
       }
+    },
+    "/v1/form-domains": {
+      "get": {
+        "operationId": "listFormDomains",
+        "summary": "Fachbereichskatalog / Form domains",
+        "description": "Authorized metadata discovery, not legal eligibility. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FormCatalogTag"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          }
+        }
+      }
+    },
+    "/v1/form-legal-bases": {
+      "get": {
+        "operationId": "listFormLegalBases",
+        "summary": "Rechtsgrundlagen-Tags / Legal reference tags",
+        "description": "Authorized metadata discovery, not legal advice. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FormCatalogTag"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          }
+        }
+      }
+    },
+    "/v1/form-catalog": {
+      "get": {
+        "operationId": "listFormCatalog",
+        "summary": "Formulargruppen / Form families",
+        "description": "Authorized catalog metadata only; no verified file or direct submission implied. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FormFamilyCatalogItem"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          }
+        },
+        "parameters": [
+          {
+            "name": "institution_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "domain_code",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "law_code",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 60
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -2027,6 +2137,14 @@
             "items": {
               "$ref": "#/components/schemas/OfficialFormField"
             }
+          },
+          "reporting_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2200
           }
         },
         "required": [
@@ -2037,7 +2155,8 @@
           "version_label",
           "mapping_revision",
           "pdf_sha256",
-          "fields"
+          "fields",
+          "reporting_year"
         ],
         "additionalProperties": false
       },
@@ -2129,6 +2248,86 @@
           "fill_id",
           "revision",
           "pdf_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "FormCatalogTag": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "label_de": {
+            "type": "string"
+          },
+          "label_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "label_de",
+          "label_en"
+        ],
+        "additionalProperties": false
+      },
+      "FormFamilyCatalogItem": {
+        "type": "object",
+        "properties": {
+          "form_code": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "label_de": {
+            "type": "string"
+          },
+          "label_en": {
+            "type": "string"
+          },
+          "period_policy": {
+            "type": "string",
+            "enum": [
+              "none",
+              "calendar_year"
+            ]
+          },
+          "institution_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "legal_basis_tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 60
+            }
+          },
+          "source_catalog_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "form_code",
+          "label_de",
+          "label_en",
+          "period_policy",
+          "institution_types",
+          "domains",
+          "legal_basis_tags"
         ],
         "additionalProperties": false
       }
