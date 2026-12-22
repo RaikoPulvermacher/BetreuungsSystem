@@ -70,3 +70,6 @@ Insurance is keyed to the actual contract revision, with classification, insured
 ## Noch offen / Pending
 
 Actual bilingual PDF generation, legally reviewed privacy text per office, authenticated signature evidence, current disclosure-review resolver and expiry/revocation notification, secure transmission, full context binding for insured objects/policy/claim and other repeatable facts, field mapping, full-form validation, audit/permissions and security acceptance. Test with fictitious data only; no real client or insurance data in this public project.
+
+
+[MySQL 8.4 – 13 Migrationen und 11 Testgruppen erfolgreich / 13 migrations and 11 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51071248690) (22.12.2026). Fiktive Testdaten; kein produktiver Betrieb und keine rechtliche/Datenschutzabnahme. / Fictional test data only; no production or legal/privacy acceptance.
