@@ -78,3 +78,26 @@ Technical names are stable English identifiers. German and English display label
 Deutsch: Das Backend lokalisiert die Ausgabe anhand des Sprachcodes; SQL-Bezeichner und fachliche Werte bleiben unverändert. Erweiterungen der unterstützten Sprachen erfolgen über kontrollierte Migrationen. Dieses Wörterbuch ist eine Dokumentation, keine vollständige Übersetzung sämtlicher späterer Formulare.
 
 English: The backend localizes output using the locale code; SQL identifiers and business values remain unchanged. Supported languages are extended through controlled migrations. This dictionary documents the current model, not a complete translation of all future forms.
+
+## Finanzmodul / Financial module (F3)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| financial_snapshots | Freigegebene Finanzübersichten | Released financial snapshots |
+| funds_requests | Geldanfragen | Funds requests |
+| funds_request_events | Bearbeitungsverlauf der Geldanfragen | Funds request history |
+| balance_minor | Kontostand in Cent (EUR) | Balance in cents (EUR) |
+| available_minor | Verfügbarer Betrag in Cent (EUR) | Available amount in cents (EUR) |
+| amount_minor | Angefragter Betrag in Cent (EUR) | Requested amount in cents (EUR) |
+| as_of | Stand der Information | As-of timestamp |
+| source_label | Informationsquelle | Information source |
+| released_at | Freigegeben am | Released at |
+| reason | Begründung | Reason |
+| requested_for | Gewünschtes Datum | Requested date |
+| sequence_no | Statusfolgenummer | Status sequence number |
+| note | Rückmeldung / Entscheidungsnotiz | Response / decision note |
+| finance.request | Geldanfrage stellen / zurückziehen | Submit / withdraw own request |
+| finance.decide | Bearbeitungsstatus entscheiden | Decide request status |
+| finance.read | Freigegebene Finanzdaten lesen (API-Recht geplant) | Read released financial data (planned API permission) |
+
+Die sieben Statuswerte sind in `labels` auf Deutsch und Englisch hinterlegt. / All seven status values are in `labels` in German and English.
