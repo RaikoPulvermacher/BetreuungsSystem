@@ -188,33 +188,7 @@ BEGIN
  DECLARE approved INT DEFAULT 0;
  SELECT COUNT(*) INTO approved FROM form_template_approvals WHERE organization_id=NEW.organization_id AND template_id=NEW.template_id AND withdrawn_at IS NULL FOR UPDATE;
  IF approved<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_NOT_APPROVED'; END IF;
- IF EXISTS(SELECT 1 FROM JSON_TABLE(JSON_KEYS(NEW.field_values), '$[*]' COLUMNS (key_name VARCHAR(1024) PATH '
-CREATE TRIGGER form_output_approved BEFORE INSERT ON form_outputs FOR EACH ROW
-BEGIN
- DECLARE t CHAR(36);
- DECLARE a INT DEFAULT 0;
- SELECT template_id INTO t FROM form_fill_revisions WHERE organization_id=NEW.organization_id AND case_id=NEW.case_id AND application_id=NEW.application_id AND fill_id=NEW.fill_id AND revision=NEW.revision;
- SELECT COUNT(*) INTO a FROM form_template_approvals WHERE organization_id=NEW.organization_id AND template_id=t AND withdrawn_at IS NULL FOR UPDATE;
- IF a<>1 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_NOT_APPROVED'; END IF;
-END//
-CREATE TRIGGER form_version_no_update BEFORE UPDATE ON form_template_versions FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_version_no_delete BEFORE DELETE ON form_template_versions FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_mapping_no_update BEFORE UPDATE ON form_template_fields FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_mapping_no_delete BEFORE DELETE ON form_template_fields FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_fill_no_update BEFORE UPDATE ON form_fill_revisions FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_fill_no_delete BEFORE DELETE ON form_fill_revisions FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_output_no_update BEFORE UPDATE ON form_outputs FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-CREATE TRIGGER form_output_no_delete BEFORE DELETE ON form_outputs FOR EACH ROW
-BEGIN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='IMMUTABLE_FORM_HISTORY'; END//
-DELIMITER ;
- ERROR ON ERROR)) AS k LEFT JOIN form_template_fields f ON f.template_id=NEW.template_id AND BINARY f.field_code=BINARY k.key_name WHERE f.field_code IS NULL OR f.field_owner<>'applicant' OR JSON_TYPE(JSON_EXTRACT(NEW.field_values,CONCAT('$.',JSON_QUOTE(k.key_name))))<>CASE f.data_type WHEN 'integer' THEN 'INTEGER' WHEN 'boolean' THEN 'BOOLEAN' ELSE 'STRING' END) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_FIELD_INVALID'; END IF;
+ IF EXISTS(SELECT 1 FROM JSON_TABLE(JSON_KEYS(NEW.field_values), '$[*]' COLUMNS (key_name VARCHAR(1024) PATH '$' ERROR ON ERROR)) AS k LEFT JOIN form_template_fields f ON f.template_id=NEW.template_id AND BINARY f.field_code=BINARY k.key_name WHERE f.field_code IS NULL OR f.field_owner<>'applicant' OR JSON_TYPE(JSON_EXTRACT(NEW.field_values,CONCAT('$.',JSON_QUOTE(k.key_name))))<>CASE f.data_type WHEN 'integer' THEN 'INTEGER' WHEN 'boolean' THEN 'BOOLEAN' ELSE 'STRING' END) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FORM_FIELD_INVALID'; END IF;
 END//
 CREATE TRIGGER form_output_approved BEFORE INSERT ON form_outputs FOR EACH ROW
 BEGIN
