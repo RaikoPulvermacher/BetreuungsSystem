@@ -40,3 +40,5 @@ Payment confirmation is a recorded office decision, not a bank transaction. Auto
 ## Installation / Tests
 
 Apply / anwenden: `database/migrations/003_financial_requests.sql` after 001 and 002. Integration test / Integrationstest: `tests/mysql/test_finance.py`, fresh test DB / frische Test-DB. No real data / keine Echtdaten.
+
+**Testergebnis / Test result:** [GitHub MySQL-Integration 51054896932](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51054896932) erfolgreich / passed. Migration 003 und Finanztests ausgeführt / Migration 003 and financial tests executed.
