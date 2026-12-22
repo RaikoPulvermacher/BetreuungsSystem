@@ -95,7 +95,7 @@ Clients with limited or no independent access to their bank account can view an 
 
 **Abnahme / Acceptance:** Fiktive Anfragen werden nur an die zuständige Stelle geleitet; nicht berechtigte Nutzer bleiben ausgeschlossen; Statusänderungen und tatsächliche Auszahlungsbestätigungen werden eindeutig unterschieden. / Fictional requests are routed only to the assigned office; unauthorized users are excluded; status changes and actual disbursement confirmations are distinct.
 
-F3 ist jetzt Bestandteil des Hauptprojekts; Zugriff bleibt fallbezogen freischaltbar. Die [Datenbankmigration und Dokumentation / database migration and documentation](../database/FINANCE.md) sind angelegt; Integrationstest läuft. / F3 is now a core project feature; access remains case-specific. Database migration and documentation are in place; integration test pending.
+F3 ist jetzt Bestandteil des Hauptprojekts; Zugriff bleibt fallbezogen freischaltbar. Die [Datenbankmigration und Dokumentation / database migration and documentation](../database/FINANCE.md) sind angelegt; der [Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51054896932) wurde bestanden. / F3 is now a core project feature; access remains case-specific. Database migration and documentation are in place; integration test passed.
 
 ## Feature F4 – KI-Auskunft / LLM status assistant
 
