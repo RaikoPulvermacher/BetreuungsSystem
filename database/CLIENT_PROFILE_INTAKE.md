@@ -65,3 +65,6 @@ The individual intake PDF/portal form is a planned renderer, not a finished PDF.
 - Catalog-driven recipient suggestions, restricted-certificate verification, approval and dispatch adapter with revalidation, secure notification, change/expiry review. / Empfängervorschläge, Nachweisprüfung, Freigabe und Versandadapter mit erneuter Prüfung, Benachrichtigung und Änderungsprüfung.
 - Role-separated DB service account, encryption, key management, backup/recovery, retention and deletion; no raw table grants to end users. / Getrenntes DB-Dienstkonto, Verschlüsselung, Schlüsselverwaltung, Backup/Wiederherstellung, Löschung und Aufbewahrung.
 - Additional channels and providers stay configurable; no hard-coded real institution or person. / Erweiterbare Kanäle und Anbieter; keine fest codierten echten Stellen oder Personen.
+
+
+[MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
