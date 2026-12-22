@@ -54,3 +54,5 @@ No real local authority addresses have been imported; the directory must later b
 ## Migration / Tests
 
 `database/migrations/004_contacts_regions_authorities.sql` nach / after 001–003; `tests/mysql/test_contacts_regions.py` mit / with fictional data only. / Nur fiktive Daten.
+
+**Testergebnis / Test result:** [GitHub MySQL-Integration 51055970244](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51055970244) bestanden / passed. Migration 004, Kontakte, 16 Bundesländer, Zuordnung und Falltrennung erfolgreich geprüft / migration 004, contacts, 16 states, assignment and tenant isolation tested successfully.
