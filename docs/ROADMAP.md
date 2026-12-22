@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 12 Migrationen, 76 Tabellen, 10 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 12 migrations, 76 tables, 10 MySQL test groups passed; review pending.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 13 Migrationen, 81 Tabellen, neue Tests in Prüfung; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 13 migrations, 81 tables, new tests pending; review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -55,7 +55,7 @@ flowchart TD
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen (12 Migrationen und 10 Testgruppen bestanden; fachliche Abnahme offen / review pending)
+- [ ] 2 – MySQL-Schema und Migrationen (13 Migrationen; neue Testgruppen in Prüfung; fachliche Abnahme offen / review pending)
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – HTML-Modularisierung nach Freigabe
@@ -236,3 +236,14 @@ Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare 
 
 
 [MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
+
+
+## Datenschutz und geprüfte Übernahme / Privacy and checked transfer (Migration 013)
+
+Fünf zusätzliche Tabellen (81 insgesamt). Getrennte Datenschutzhinweise, fallbezogene Einwilligungs-/Schweigepflichtprüfung, Versicherungsvertragsidentität und transaktionale Feldübernahme mit Konfliktbegründung und Ausgabesperre. / Five additional tables (81 total): notice evidence, disclosure review, policy identity and transactional field copy, conflict rationale and output guard. 29 Wiederverwendungsregeln, 27 aktiv; Policen-/Schadennummern generisch deaktiviert, bis der konkrete Vertrags-/Schadenkontext geprüft werden kann. / 29 reuse rules, 27 active; unsafe generic policy/claim keys disabled.
+
+[Zweisprachige Spezifikation, PDF-Anlage und PAP / Bilingual specification, PDF annex and flow](../database/PRIVACY_TRANSFER_CONSISTENCY.md).
+
+- [ ] Rechtlich geprüfte Datenschutzhinweise und separate freiwillige Einwilligungs-/Schweigepflichtentbindung als dynamische PDF-Anlage, Nachweiserfassung und aktuelle Widerrufs-/Geltungsprüfung vor jeder Weitergabe. / Reviewed privacy information, separate optional consent/release PDF annex, evidence and per-disclosure validity/revocation checks.
+- [ ] Zielkontext für Versicherungsvertrag, versichertes Objekt, Schadenfall, Behörden und Zeiträume eindeutig binden; Abweichungen anzeigen, Pflichtbegründung erfassen und freigeben, offene Konflikte nicht exportieren. / Bind exact insurance contract, insured object, claim, authority and period; show differences, require rationale, approve and block unresolved output.
+- [ ] Vollständige Feld-/Format-/Pflichtfeldprüfungen, UI, Berechtigungs- und Regressionstests mit fiktiven Daten. / Full mapping, format and required field checks, UI, permissions and regression tests with fictional data.
