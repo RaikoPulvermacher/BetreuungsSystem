@@ -78,4 +78,6 @@ Die dokumentierten Prüfpunkte sind keine bestätigten Laufzeitangriffe und kein
 
 ## Dokumentationspflege / Documentation maintenance
 
+Die beiden gleichwertigen Startdokumentationen im Repository-Hauptverzeichnis sind [Deutsch](../README.md) und [English](../README.en.md). Beide eigenständigen Markdown-Dateien bei jeder neuen Funktion, Migration oder relevanten Statusänderung gemeinsam im selben Commit aktualisieren; Kennzahlen, Implementierungsstatus, Testbelege, Gliederung und Links abgleichen. / The two equivalent root entry documents are German and English. Update both standalone Markdown files together in the same commit for each new feature, migration or relevant status change; reconcile counts, implementation status, test evidence, structure and links.
+
 Bei jeder neuen Migration oder Funktion im selben Commit Status, betroffene Fachbeschreibung, Datenwörterbuch, Roadmap, PAP und Testnachweis aktualisieren, soweit betroffen. Historische Meilensteine bleiben ausdrücklich als solche gekennzeichnet. / For each new migration or feature, update affected status, domain docs, dictionary, roadmap, flow and test evidence in the same commit. Historical milestones remain explicitly labeled.

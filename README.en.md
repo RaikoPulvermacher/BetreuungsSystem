@@ -1,0 +1,170 @@
+# BetreuungsSystem
+
+[Deutsch](README.md) · **English**
+
+Modular, database-driven software supporting legal guardianship in Germany. The project combines case management with transparency and participation for people under guardianship.
+
+**Developer:** Destiny Rai-Ko Pulvermacher  
+**License:** [Pulvermacher Open Research License (PORL 1.0)](LICENSE)  
+**Development methodology:** Bottom-up  
+**Status:** 22 December 2026 – phase 2A implemented and integration-tested; phase 2B and domain acceptance pending. Not a production application.
+
+[Project status](docs/PROJEKTSTATUS.md) · [Roadmap](docs/ROADMAP.md) · [Requirements matrix](docs/ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+
+## 1. Background and goal
+
+The starting point was a beta-test request from Adrian Beer, developer of Sozialhilfe-Assistent 2.0. BetreuungsSystem is an independent development; Adrian's separately supplied fictional test package and its original source code are not part of this public repository. Publication requires his explicit permission and is not a prerequisite for independent development.
+
+The developer combines IT training with personal experience from the perspective of a person under guardianship. The goal is a canonical data foundation for guardianship offices and individualized authorized client access: application status, financial overview, documents, appointments, communication and controlled amendment requests.
+
+## 2. Architecture and development methodology
+
+Development proceeds bottom-up: identities and relationships, data integrity, history, authorization structure and extensibility form the foundation. Backend, authentication, application functions and user interfaces follow.
+
+A person has a unique identity within an organization. User account, guardianship case, application, contract and external file references are separate objects. New modules use the canonical data store instead of creating parallel personal master records. The business validity of information is not determined solely by its import time.
+
+```mermaid
+flowchart TD
+    G["Guardian / guardianship office"] --> W
+    C["Client / enrolled device"] --> W
+    M["PWA / smartphone app (planned)"] --> W
+    W["Web server / HTTPS 443"] --> A["Python / FastAPI (planned)"]
+    A --> R["Identity, case rights, module rights, domain services"]
+    R --> F["Private network / firewall"]
+    F --> D[("Separate MySQL server")]
+    R --> S["Protected document store"]
+    R -. optional .-> KI["Read-only LLM status assistant"]
+```
+
+Physical server separation, production authentication, API, protected document storage and apps are target architecture, not a verified deployment. The MySQL foundation is implemented.
+
+[Architecture](docs/ARCHITEKTUR.md) · [Domain data model](docs/DATENMODELL.md) · [Security architecture](docs/SICHERHEIT.md)
+
+## 3. Current development status
+
+| Metric | Current inventory |
+| --- | ---: |
+| SQL migrations | 14 |
+| Database tables | 86 |
+| Triggers | 119 |
+| Stored procedures | 11 |
+| SQL functions | 2 |
+| Institution types | 43 |
+| Court duty categories | 17 |
+| Catalog modules | 25 |
+| Form families | 93 |
+| Semantic reuse policies | 29 (27 active) |
+| Original BA PDFs inspected locally | 15 |
+| PDF fields recorded | 1,341 |
+| Initial mapping candidates | 64 |
+| OpenAPI paths / operations (draft) | 24 / 26 |
+| Successful MySQL test groups | 12 |
+
+All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
+
+## 4. Implemented database domains
+
+Counts in this table describe cumulative schema increments, not separate databases.
+
+| Migration | Scope | Total tables |
+| --- | --- | ---: |
+| 001–002 | Organizations, users, permissions, persons, cases, applications, confirmed history, import, status, documents, communication and audit | 17 |
+| 003 | Financial snapshots, funds requests and status history; no automatic disbursement | 20 |
+| 004 | Contacts, residence history, regions, authorities and jurisdiction assignments | 27 |
+| 005 | Configurable institution types and versioned custom fields | 31 |
+| 006 | Court duties, consent reservations, support and separate module activation | 38 |
+| 007–009 | Official form families, template/field/release model, administration, insurance and tax catalogs, BA manifest | 51 |
+| 010 | Typed, versioned, confirmed facts with provenance, business validity and reuse policies | 54 |
+| 011–012 | Profile, physicians/care network, employment, benefits, health, disability/care grade, household, tasks, correspondence, contracts, bank accounts, ledger and court intake | 76 |
+| 013 | Privacy/disclosure review, insurance contract identity, checked transfer with conflict rationale and output guard | 81 |
+| 014 | Logical case addresses, typed current or historical QR data targets, recipient-bound random references, hash storage, expiry, revocation and redemption log | 86 |
+
+Court duties, practical support, module activation and technical permissions remain separate. Configurable institutions and form fields can be extended once the generic API/UI is implemented; new domain functionality may still require dedicated logic. Application history uses a confirmed predecessor chain; reusable facts have their own effective-date history. Unreviewed retroactive or competing corrections are not automatically merged.
+
+## 5. PDF and application integration
+
+Fifteen official Jobcenter PDFs (October 2026 version) were downloaded unmodified and technically examined locally. 1,341 fields and 64 initial mapping candidates were documented. HA and WBA were tested with eight fictional inputs each; SV was blocked because of an embedded attachment. Original PDF binaries are not part of the public repository.
+
+Complete field mapping, required-field/context validation, protected template approval, rendering and authorized submission remain pending. Tax calculation, ELSTER submission and external bank access are not implemented.
+
+[PDF forms](database/PDF_FORMS.md) · [BA form analysis and import](forms/README.md) · [Administration and tax catalogs](database/ADMINISTRATION_TAX.md) · [Reusable facts](database/REUSABLE_FACTS.md)
+
+## 6. Planned and partially implemented features
+
+| Feature | Function | Status |
+| --- | --- | --- |
+| F1–F2 | Installable PWA; dedicated Android/iOS apps if needed | Planned |
+| F3 | Financial overview and funds request with reason and status | SQL foundation present; portal/API pending |
+| F4 | Optional LLM status assistant through a controlled, minimized read interface | Draft; disabled by default |
+| F5–F10 | Institutions, individual modules, form management, administration/tax and reuse | SQL foundation present; application pending |
+| F11 | Extended profile and court intake | SQL foundation present |
+| F12 | Privacy and consistency checking | SQL foundation present |
+| F13 | Targeted QR data sharing | SQL foundation present; more target adapters and display pending |
+| F14 | Device-bound, cross-device QR sign-in | Planned, separate from QR data references |
+| F15 | Client amendment requests | Planned; seven-day review window, expiry rule TBD, no automatic approval |
+| F16 | Cryptographic hardware key for guardian authentication | Planned; standard and step-up intervals TBD |
+| F17 | Dynamic multilingual support | DE/EN present; extensible locale model pending |
+| F18 | Physically separate servers and deployment architecture | Planned |
+| F19 | Transparency, participation and office administration | SQL foundation present; application pending |
+| F20 | Archiving, privacy and operational continuity | Partial SQL foundation present; operational policy pending |
+
+Clients must not receive direct MySQL access. QR data sharing should disclose only specifically authorized information, without personal plaintext in the QR code. QR sign-in, enrollment and device loss require separate authentication and recovery workflows. Machine keys should remain language-independent and additional languages should be possible without duplicating personal records.
+
+[Requirements matrix covering all 28 substantive sections](docs/ANFORDERUNGEN.md)
+
+## 7. Roadmap
+
+| Phase | Task | Status |
+| --- | --- | --- |
+| 0 | Project, license and baseline analysis | Complete |
+| 1 | Domain data model | Approved for implementation |
+| 2A | SQL foundation 001–014 | Implemented, integration test passed |
+| 2B | Further database foundations and domain acceptance | Pending; next development stage |
+| 3 | Python/FastAPI, central authorization and data resolver | Planned |
+| 4 | Closed enrollment, devices, QR sign-in, hardware MFA, sessions | Planned |
+| 5 | Independent HTML/CSS/JavaScript modules | Planned |
+| 6 | Complete PDF mapping, import, consistency, rendering and release | Planned |
+| 7 | Office and client portals, finances, participation, languages | Planned |
+| 8 | Separate servers, networking, backup, privacy and system tests | Planned |
+| 9 | Controlled pilot and release decision | Planned |
+
+Phase 2B contains nine work packages (DB-01 through DB-09): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks. These are planned work packages, not already implemented new migrations.
+
+[Roadmap and work packages](docs/ROADMAP.md) · [Development plan](docs/ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](docs/PAP.md)
+
+## 8. Security and privacy architecture
+
+The goal is closed enrollment by authorized guardianship offices, verified account/person/device association and case-specific authorization for every operation. Public access only through required application services; no public MySQL or root-manager interface. Hardware keys, session revocation and recovery are planned. Domain administration is not system root access.
+
+Retention and deletion are defined by purpose; encrypted backups, recovery, minimized API responses, logs/caches and controlled exports require testing before production. No security assurance without verified implementation and acceptance.
+
+[Security architecture](docs/SICHERHEIT.md) · [Privacy and consistency](database/PRIVACY_TRANSFER_CONSISTENCY.md) · [QR data references](database/QR_REFERENCE_ADDRESSES.md)
+
+## 9. Technical documentation
+
+| Project planning | Database and domain modules |
+| --- | --- |
+| [Current project status](docs/PROJEKTSTATUS.md) | [Database documentation](database/README.md) |
+| [Architecture](docs/ARCHITEKTUR.md) | [Data dictionary – complete table index](database/DATA_DICTIONARY.md) |
+| [Requirements matrix](docs/ANFORDERUNGEN.md) | [SQL migrations](database/migrations) |
+| [Roadmap](docs/ROADMAP.md) | [MySQL tests](tests/mysql) |
+| [Development plan](docs/ENTWICKLUNGSPLAN.md) | [Finance module](database/FINANCE.md) |
+| [Program flowcharts](docs/PAP.md) | [Contacts, regions and authorities](database/CONTACTS_REGIONS.md) |
+| [Domain data model](docs/DATENMODELL.md) | [Configurable institutions](database/INSTITUTIONS.md) |
+| [Historical baseline analysis](docs/BESTANDSANALYSE.md) | [Court duties and modules](database/GUARDIANSHIP_MODULES.md) |
+| [Historical model tests](docs/PHASE1_TESTFAELLE.md) | [Official PDF forms](database/PDF_FORMS.md) |
+| [Security architecture](docs/SICHERHEIT.md) | [Administration and tax](database/ADMINISTRATION_TAX.md) |
+| [LLM API draft](docs/KI_API.md) | [Reusable facts](database/REUSABLE_FACTS.md) |
+| [OpenAPI contract – draft](api/openapi.json) | [Profile and intake](database/CLIENT_PROFILE_INTAKE.md) |
+| [BA PDF analysis](forms/README.md) | [Privacy and consistency](database/PRIVACY_TRANSFER_CONSISTENCY.md) |
+| [GitHub test run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) | [QR data references](database/QR_REFERENCE_ADDRESSES.md) |
+
+Domain detail files are predominantly bilingual or contain English summaries. The OpenAPI contract is a specification, not an existing running FastAPI service.
+
+## 10. Documentation maintenance and license
+
+The two independent Markdown entry documents [README.md](README.md) (German) and [README.en.md](README.en.md) (English) have equivalent content and must be maintained together in the same commit for every new feature, migration or relevant status change. Inventory counts, implementation status, test evidence and links must agree. Update affected detailed documents, roadmap, flowcharts and data dictionary as part of the same work package. No PDF is required for these entry documents.
+
+Original project materials use the unchanged [PORL 1.0](LICENSE) from the [PORL repository](https://github.com/RaikoPulvermacher/PORL). Third-party materials are not relicensed. PORL was originally designed for research materials; its explicit software licensing scope will be clarified before a later release.
+
+**Do not publish real personal data, credentials, production logs, backups or database files. Development and testing use exclusively fictional data.**
