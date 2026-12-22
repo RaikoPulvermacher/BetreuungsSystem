@@ -46,11 +46,13 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/002_confirmed
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/003_financial_requests.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/004_contacts_regions_authorities.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/005_configurable_institutions.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/006_guardianship_modules.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_contacts_regions.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_institutions.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_guardianship_modules.py
 ```
 Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
 
@@ -107,3 +109,9 @@ python3 tests/mysql/test_institutions.py
 [Institutionen und Erweiterungspunkte / Institutions and extension points](INSTITUTIONS.md). Backend und generischer Renderer ausstehend / Backend and generic renderer pending.
 
 [MySQL 8.4: alle fünf Migrationen und vier Testgruppen bestanden / all five migrations and four test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51058167531).
+
+## Erweiterung F7 / F7 extension
+
+Migration 006 ergänzt sieben Tabellen (38 insgesamt): Aufgabenkreis-Katalog, Modulkatalog, Beschlussrevisionen, Beschlussaufgaben, Verifikation, Unterstützung und Modulereignisse. / Migration 006 adds seven tables (38 total): scope catalog, module catalog, order revisions, scopes, verification, support profiles and module events.
+
+[Dokumentation / Documentation](GUARDIANSHIP_MODULES.md). [Alle sechs Migrationen und fünf Testgruppen / All six migrations and five test groups](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed. Runtime/API and UI pending / Laufzeit-API und Oberfläche ausstehend.
