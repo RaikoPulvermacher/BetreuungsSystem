@@ -200,3 +200,19 @@ Die Einstellungen sind keine automatische Vertretungsbefugnis oder Änderung der
 | reporting_year | Berichts-/Veranlagungsjahr | Reporting/assessment year |
 | tax_preparation | Steuerunterlagen vorbereiten | Tax record preparation |
 | FORM_REPORTING_YEAR_MISMATCH | Abweichendes Veranlagungsjahr | Assessment year mismatch |
+
+## Wiederverwendbare Daten / Reusable facts (F10)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| form_reuse_policies | Wiederverwendungsregeln | Reuse policies |
+| client_fact_series | Person-/Kontext-Datenreihe | Client/context fact series |
+| client_fact_revisions | Historisierte bestätigte Werte | Versioned confirmed facts |
+| reuse_scope | Personen-, Fall- oder Antragskontext | Client, case or application scope |
+| context_kind | Ohne Zusatzkontext, Zeitraum oder Institution | None, period or institution |
+| facts.confirm | Wert bestätigen | Confirm value |
+| facts.share | Personenweite Freigabe bestätigen | Confirm client-level sharing |
+| facts.read | Wert lesen (Quelle und Ziel) | Read value (source and destination) |
+| FACT_CONTEXT_MISMATCH | Unpassender Kontext | Context mismatch |
+| FACT_REVISION_CONFLICT | Versionskonflikt | Revision conflict |
+| NO_CURRENT_VALUE | Kein gültiger Wert | No current value |
