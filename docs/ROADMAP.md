@@ -152,3 +152,14 @@ Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Mo
 - Phase 3/4: authentifizierte, fallbezogene Konfigurations- und Freigabe-API, Berechtigungsmatrix, Audit, strikte Modulprüfung auch für LLM/App / Authenticated case-scoped configuration API, action permission matrix, audit, strict module enforcement including LLM/apps.
 - Phase 7: individuell konfigurierbare Modulansicht mit getrennten Schaltern und Aufgabenkreis-/Unterstützungsformularen / Individual module view with independent switches and scope/support forms.
 - Phase 8: Modul aus = kein Zugriff über API, UI, App oder KI; Ausnahme gesetzlich erforderliche Auskunftswege separat; keine automatische rechtliche Beschränkung / Off = no module access via API, UI, app or AI; independent legally required access channels; no automatic legal restriction.
+
+## Kernfeature F8 – Amtliche PDF-Formulare / Official PDF forms
+
+Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 17 semantische Datenschlüssel. Versionierte PDF-Vorlagen, exakte Dateihashes, Feldmapping, Freigabe/Widerruf je Büro, fallbezogene Eingabeversionen und erzeugte Dokumente. / Seven tables (45 total), 18 initial form families and 17 semantic data keys; versioned templates, exact hashes, field mapping, office-level approval/withdrawal, case-bound input revisions and generated documents.
+
+[Dokumentation / Documentation](../database/PDF_FORMS.md). Keine realen PDF-Dateien importiert, noch keine Feldzuordnungen für Behörden-PDFs verifiziert. / No actual PDFs imported or real PDF mappings verified yet.
+
+- Phase 2: Katalog, Felddefinitionen, Versions- und Freigabemodell / Catalog, mappings, version and approval model.
+- Phase 3/6: kontrollierter Import offizieller PDFs, isolierte Format-/Integritätsprüfung, Mapping-Editor, Stammdatenresolver und typisierte/bedingte Validierung, AcroForm-/Overlay-Renderer, visuelle Regressionstests / Controlled official PDF import, isolated integrity and format checks, mapping editor, data resolver and typed conditional validation, rendering and visual regression tests.
+- Phase 7: berechtigte Eingabe und Vorschau; keine automatische Unterschrift/Übermittlung / Authorized input and preview; no automatic signature or dispatch.
+- Phase 8: Versionswechsel, Zuständigkeit, unberechtigte Eingaben, Überläufe, fehlende Pflichtfelder, Widerruf, Dokumentrechte und sichere Speicherung testen / Test version changes, jurisdiction, unauthorized inputs, overflows, required fields, withdrawal, document rights and storage.
