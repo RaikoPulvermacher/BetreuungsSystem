@@ -172,7 +172,67 @@ main: BEGIN
  (p_status='withdrawn' AND (p_value IS NOT NULL OR p_effective_until IS NOT NULL)) OR
  (p_status='confirmed' AND (p_value IS NULL OR JSON_TYPE(p_value)<>CASE v_type WHEN 'integer' THEN 'INTEGER' WHEN 'boolean' THEN 'BOOLEAN' ELSE 'STRING' END))
  THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_INVALID_VALUE'; END IF;
- IF p_status='confirmed' AND v_type='date' AND NOT (JSON_UNQUOTE(p_value) REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND DATE_FORMAT(STR_TO_DATE(JSON_UNQUOTE(p_value),'%Y-%m-%d'),'%Y-%m-%d')=JSON_UNQUOTE(p_value)) THEN
+ IF p_status='confirmed' AND v_type='date' AND NOT COALESCE((JSON_UNQUOTE(p_value) REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2} THEN
+ SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_INVALID_DATE'; END IF;
+ SET v_kind='manual';
+ IF p_source_app IS NOT NULL OR p_source_fill IS NOT NULL OR p_source_revision IS NOT NULL OR p_source_field IS NOT NULL THEN
+ SET v_kind='form';
+ IF p_status<>'confirmed' OR p_source_app IS NULL OR p_source_fill IS NULL OR p_source_revision IS NULL OR p_source_field IS NULL OR (v_scope='application' AND NOT (p_source_app<=>v_app)) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_SOURCE_INVALID'; END IF;
+ SELECT JSON_EXTRACT(r.field_values,CONCAT('$.',JSON_QUOTE(p_source_field))) INTO v_source_value
+ FROM form_fill_revisions r JOIN form_template_fields f ON f.template_id=r.template_id AND f.field_code=p_source_field AND f.data_key=v_key AND f.field_owner='applicant'
+ JOIN form_template_approvals a ON a.organization_id=r.organization_id AND a.template_id=r.template_id AND a.withdrawn_at IS NULL
+ WHERE r.organization_id=p_org AND r.case_id=p_source_case AND r.application_id=p_source_app AND r.fill_id=p_source_fill AND r.revision=p_source_revision;
+ IF v_source_value IS NULL OR NOT (CAST(v_source_value AS CHAR) COLLATE utf8mb4_bin <=> CAST(p_value AS CHAR) COLLATE utf8mb4_bin) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_SOURCE_INVALID'; END IF;
+ END IF;
+ INSERT INTO client_fact_revisions(organization_id,client_id,series_id,revision,effective_from,effective_until,fact_status,value_json,source_kind,source_case_id,source_application_id,source_fill_id,source_fill_revision,source_field_code,verified_by)
+ VALUES(p_org,p_client,p_series,v_rev+1,p_effective_from,p_effective_until,p_status,p_value,v_kind,p_source_case,p_source_app,p_source_fill,p_source_revision,p_source_field,p_actor);
+ INSERT INTO audit_log(organization_id,case_id,actor_membership_id,action_code,result_code) VALUES(p_org,p_source_case,p_actor,'facts.append','accepted');
+ COMMIT;
+ SELECT v_rev+1 AS revision;
+END//
+
+-- Rank by business validity first, not entry time. Expiry/withdrawal does not resurrect older values.
+CREATE PROCEDURE get_client_fact_as_of(
+ IN p_org CHAR(36), IN p_client CHAR(36), IN p_series CHAR(36), IN p_actor CHAR(36),
+ IN p_target_case CHAR(36), IN p_target_app CHAR(36), IN p_authority CHAR(36),
+ IN p_period_from DATE, IN p_period_until DATE, IN p_as_of DATE
+)
+SQL SECURITY DEFINER
+main: BEGIN
+ DECLARE v_scope VARCHAR(20);
+ DECLARE v_case CHAR(36);
+ DECLARE v_app CHAR(36);
+ DECLARE v_authority CHAR(36);
+ DECLARE v_from DATE;
+ DECLARE v_until DATE;
+ DECLARE v_rev BIGINT UNSIGNED;
+ DECLARE v_source_case CHAR(36);
+ DECLARE v_status VARCHAR(20);
+ DECLARE v_expiry DATE;
+ IF p_as_of IS NULL OR NOT EXISTS(SELECT 1 FROM cases WHERE organization_id=p_org AND case_id=p_target_case AND client_id=p_client)
+ OR NOT fact_has_permission(p_org,p_target_case,p_actor,'facts.read')
+ OR (p_target_app IS NOT NULL AND NOT EXISTS(SELECT 1 FROM applications WHERE organization_id=p_org AND case_id=p_target_case AND application_id=p_target_app))
+ THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_FORBIDDEN'; END IF;
+ SELECT s.reuse_scope,s.case_id,s.application_id,s.authority_id,s.period_from,s.period_until
+ INTO v_scope,v_case,v_app,v_authority,v_from,v_until
+ FROM client_fact_series s JOIN form_reuse_policies p ON p.data_key=s.data_key AND p.active=1
+ WHERE s.organization_id=p_org AND s.client_id=p_client AND s.series_id=p_series;
+ IF v_scope IS NULL OR (v_scope<>'client' AND NOT (v_case<=>p_target_case)) OR (v_scope='application' AND NOT (v_app<=>p_target_app))
+ OR NOT (v_authority<=>p_authority) OR NOT (v_from<=>p_period_from) OR NOT (v_until<=>p_period_until)
+ THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_CONTEXT_MISMATCH'; END IF;
+ SELECT revision,source_case_id,fact_status,effective_until INTO v_rev,v_source_case,v_status,v_expiry
+ FROM client_fact_revisions WHERE organization_id=p_org AND client_id=p_client AND series_id=p_series AND effective_from<=p_as_of
+ ORDER BY effective_from DESC,revision DESC LIMIT 1;
+ IF v_rev IS NULL OR v_status<>'confirmed' OR (v_expiry IS NOT NULL AND v_expiry<p_as_of) THEN
+ SELECT 'NO_CURRENT_VALUE' AS outcome;
+ LEAVE main;
+ END IF;
+ IF NOT fact_has_permission(p_org,v_source_case,p_actor,'facts.read') THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_SOURCE_FORBIDDEN'; END IF;
+ SELECT 'CANDIDATE' AS outcome,r.revision,r.value_json,r.effective_from,r.effective_until,r.source_kind,r.source_case_id
+ FROM client_fact_revisions r WHERE r.organization_id=p_org AND r.client_id=p_client AND r.series_id=p_series AND r.revision=v_rev;
+END//
+DELIMITER ;
+ AND DATE_FORMAT(STR_TO_DATE(JSON_UNQUOTE(p_value),'%Y-%m-%d'),'%Y-%m-%d')=JSON_UNQUOTE(p_value)),FALSE) THEN
  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='FACT_INVALID_DATE'; END IF;
  SET v_kind='manual';
  IF p_source_app IS NOT NULL OR p_source_fill IS NOT NULL OR p_source_revision IS NOT NULL OR p_source_field IS NOT NULL THEN
