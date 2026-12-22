@@ -649,6 +649,203 @@
           }
         }
       }
+    },
+    "/v1/cases/{case_id}/modules": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listClientModules",
+        "summary": "Modulkonfiguration / Module configuration",
+        "description": "Büro: berechtigte Konfiguration; Portal: nur freigegebene, ausführbare und autorisierte Module. / Office: authorized configuration; portal: only enabled, available, authorized modules. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClientModule"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Versionskonflikt / Revision conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/modules/{module_code}/activations": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "module_code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        }
+      ],
+      "post": {
+        "operationId": "appendModuleActivation",
+        "summary": "Modulfreigabe ändern / Change module activation",
+        "description": "Requires module.configure; authenticated actor derived from session. No automatic permission grants. Revision-aware transactional write and audit required. Draft / Entwurf.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModuleActivation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientModule"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Versionskonflikt / Revision conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/guardianship/orders": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listVerifiedCourtOrders",
+        "summary": "Verifizierte Gerichtsbeschlüsse / Verified court orders",
+        "description": "Separate explicit read authorization and document release; no inferred capacity, no legal advice. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerifiedCourtOrder"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Versionskonflikt / Revision conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/guardianship/support": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listSupportArrangements",
+        "summary": "Unterstützungsvereinbarungen / Support arrangements",
+        "description": "Explicit separate read authorization; practical arrangements not legal capacity. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupportArrangement"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Nicht berechtigt / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Versionskonflikt / Revision conflict"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1317,6 +1514,235 @@
           "sensitive_flag",
           "display_order",
           "options"
+        ],
+        "additionalProperties": false
+      },
+      "ClientModule": {
+        "type": "object",
+        "properties": {
+          "module_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "label_de": {
+            "type": "string"
+          },
+          "label_en": {
+            "type": "string"
+          },
+          "portal_eligible": {
+            "type": "boolean"
+          },
+          "office_enabled": {
+            "type": "boolean"
+          },
+          "portal_enabled": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "runtime_available": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "module_code",
+          "label_de",
+          "label_en",
+          "portal_eligible",
+          "office_enabled",
+          "portal_enabled",
+          "revision",
+          "runtime_available"
+        ],
+        "additionalProperties": false
+      },
+      "ModuleActivation": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "office_enabled": {
+            "type": "boolean"
+          },
+          "portal_enabled": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "expected_revision",
+          "office_enabled",
+          "portal_enabled",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CourtScope": {
+        "type": "object",
+        "properties": {
+          "scope_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "ordered_wording": {
+            "type": "string"
+          },
+          "consent_reservation": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "not_ordered",
+              "ordered"
+            ]
+          },
+          "reservation_wording": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "scope_code",
+          "ordered_wording",
+          "consent_reservation",
+          "reservation_wording"
+        ],
+        "additionalProperties": false
+      },
+      "VerifiedCourtOrder": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "guardian_membership_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "court_authority_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "court_reference": {
+            "type": "string"
+          },
+          "decision_kind": {
+            "type": "string",
+            "enum": [
+              "appointment",
+              "amendment",
+              "termination"
+            ]
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "review_due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CourtScope"
+            }
+          }
+        },
+        "required": [
+          "order_id",
+          "revision",
+          "guardian_membership_id",
+          "court_authority_id",
+          "court_reference",
+          "decision_kind",
+          "effective_from",
+          "effective_until",
+          "review_due",
+          "scopes"
+        ],
+        "additionalProperties": false
+      },
+      "SupportArrangement": {
+        "type": "object",
+        "properties": {
+          "scope_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "support_mode": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "self_managed",
+              "assisted",
+              "guardian_handles_tasks"
+            ]
+          },
+          "client_wishes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "agreed_arrangement": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "scope_code",
+          "revision",
+          "support_mode",
+          "client_wishes",
+          "agreed_arrangement",
+          "effective_from",
+          "review_due"
         ],
         "additionalProperties": false
       }
