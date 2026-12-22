@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 in Prüfung: Datenmodell und Testvektoren liegen vor.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2 in Prüfung / Phase 1 approved for implementation; Phase 2 under review.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -9,10 +9,10 @@ Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfb
 ```mermaid
 flowchart TD
     Start([Projektstart]) --> P0["0 · Projektgrundlage und Lizenz – abgeschlossen"]
-    P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – in Prüfung"]
+    P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – freigegeben / approved"]
     P1 --> Q1{"Fall-ID, Antrags-ID, Gültigkeit und Versionen eindeutig?"}
     Q1 -- Nein --> P1
-    Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen"]
+    Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen – Test ausstehend / test pending"]
     P2 --> Q2{"Integrität, Historie und Importkonflikte getestet?"}
     Q2 -- Nein --> P2
     Q2 -- Ja --> P3["3 · Python/FastAPI-Backend"]
@@ -44,7 +44,7 @@ flowchart TD
 ## Fortschrittsübersicht
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
-- [ ] 1 – Fachliches Datenmodell und Datenfluss
+- [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
 - [ ] 2 – MySQL-Schema und Migrationen
 - [ ] 3 – Python/FastAPI-Backend
 - [ ] 4 – Authentifizierung und Rollenmodell
@@ -54,9 +54,9 @@ flowchart TD
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
 
-## Phase 1 – in Prüfung
+## Phase 2 – in Prüfung / Under review
 
-[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. MySQL-Implementierung folgt nach der Prüfung.
+[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. Die Umsetzung wurde freigegeben. Die [Datenbankdokumentation / database documentation](../database/README.md) liegt vor; der MySQL-Integrationstest steht aus.
 
 ### Aufgaben
 
