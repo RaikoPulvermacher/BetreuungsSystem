@@ -101,3 +101,28 @@ English: The backend localizes output using the locale code; SQL identifiers and
 | finance.read | Freigegebene Finanzdaten lesen (API-Recht geplant) | Read released financial data (planned API permission) |
 
 Die sieben Statuswerte sind in `labels` auf Deutsch und Englisch hinterlegt. / All seven status values are in `labels` in German and English.
+
+## Kontakte, Regionen und Behörden / Contacts, regions and authorities (F5)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| regions | Regionen | Regions |
+| parent_region_id | Übergeordnete Region | Parent region |
+| region_code | Regionskennung | Region code |
+| name_de / name_en | Bezeichnung Deutsch / Englisch | German / English name |
+| client_contacts | Kontaktwege | Client contacts |
+| contact_value | Kontaktangabe | Contact value |
+| channel | Kontaktart | Contact channel |
+| preferred | Bevorzugt | Preferred |
+| verified_at | Verifiziert am | Verified at |
+| client_addresses | Wohnsitzhistorie | Residence history |
+| postal_code | Postleitzahl | Postal code |
+| authorities | Behördenverzeichnis | Authority directory |
+| authority_type | Behördenart | Authority type |
+| official_name | Offizieller Name | Official name |
+| source_url | Quellen-URL | Source URL |
+| checked_at | Geprüft am | Checked at |
+| authority_regions | Regionale Zuständigkeiten | Authority regions |
+| case_authorities | Bestätigte Fallzuständigkeiten | Confirmed case authority assignments |
+| application_authorities | Antragsbezogene Behörden | Application authority links |
+| confirmed_by | Bestätigt durch | Confirmed by |
