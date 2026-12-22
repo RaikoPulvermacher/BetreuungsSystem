@@ -8,58 +8,58 @@ Frühere Zahlen bei einzelnen Features sind historische Meilensteine, nicht der 
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
-## Entwicklungsablauf
+## Anforderungsübersicht / Requirements overview
+
+[Anforderungsmatrix / Requirements traceability](ANFORDERUNGEN.md) ordnet alle 28 Sachabschnitte der ausführlichen Projektbeschreibung dem erreichten Stand, den offenen Arbeiten und den Entwicklungsphasen zu. / Maps all 28 substantive sections of the extended project description to delivered work, remaining work and development phases.
+
+Statuskonvention / Status convention: **[x]** bezeichnet nachweislich erledigte Arbeit im genannten Umfang; **[ ]** bezeichnet eine offene Implementierung oder Abnahme. Eine vorhandene SQL-Grundlage ist keine fertige Web-/App-Funktion. / Checked items mean completed for the stated scope; unchecked items mean pending implementation or acceptance. A SQL foundation is not a finished web/app feature.
+
+## Entwicklungsablauf / Development flow
 
 ```mermaid
 flowchart TD
-    Start([Projektstart]) --> P0["0 · Projektgrundlage und Lizenz – abgeschlossen"]
-    P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – freigegeben / approved"]
-    P1 --> Q1{"Fall-ID, Antrags-ID, Gültigkeit und Versionen eindeutig?"}
-    Q1 -- Nein --> P1
-    Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen – Test bestanden / test passed"]
-    P2 --> Q2{"Integrität, Historie und Importkonflikte getestet?"}
-    Q2 -- Nein --> P2
-    Q2 -- Ja --> P3["3 · Python/FastAPI-Backend"]
-    P3 --> Q3{"API, zentraler Datenresolver und Transaktionen getestet?"}
-    Q3 -- Nein --> P3
-    Q3 -- Ja --> P4["4 · Geschlossener Benutzerkreis, MFA und Fallberechtigungen / Closed enrollment, MFA and case permissions"]
-    P4 --> Q4{"Zugriffstrennung nachgewiesen?"}
-    Q4 -- Nein --> P4
-    Q4 -- Ja --> G{"Adrians Freigabe zur Übernahme vorhanden?"}
-    G -- Nein --> W["Freigabe abwarten; unabhängige Entwicklung möglich"]
-    W --> P5["5 · Eigenständige HTML-Module / Independent HTML modules"]
-    G -- Ja --> P5
-    P5 --> P6["6 · Vollständiges PDF-Mapping, Import und Renderer"]
-    P6 --> Q6{"PDF-Feldzuordnung, Wiederverwendung und Regressionstests bestanden?"}
-    Q6 -- Nein --> P6
-    Q6 -- Ja --> P7["7 · Weboberfläche, dynamische Formulare und Betreutenportal"]
-    P7 -. Optionales Feature / Optional feature .-> M1["F1 · Installierbare PWA / Installable PWA"]
-    M1 --> M2{"Native App erforderlich? / Native app needed?"}
-    M2 -- Ja / Yes --> M3["F2 · Android / iOS App"]
-    M2 -- Nein / No --> M4["Mobile Sicherheits- und Funktionstests / Mobile security and functional tests"]
-    M3 --> M4
-    P7 --> F3["F3 · Finanzübersicht und Geldanfrage / Financial overview and funds request"]
-    F3 --> F3T["Fachliche und Zugriffstests / Domain and access tests"]
-    F3T --> P8
-    P3 -. Geplante Schnittstelle / Planned interface .-> F4["F4 · KI-Auskunft / LLM status assistant"]
-    F4 --> F4T["Read-only API, Fallback und Sicherheitstests / fallback and security tests"]
-    F3T --> P8["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
-    P8 --> Q8{"Abnahmekriterien erfüllt?"}
-    Q8 -- Nein --> Fix["Fehler beheben und betroffene Phase erneut testen"]
+    Start([Projektstart / Project start]) --> P0["0 · Grundlage und Lizenz / Foundation and license"]
+    P0 --> P1["1 · Fachmodell freigegeben / Domain model approved"]
+    P1 --> P2A["2A · SQL 001–014: implementiert und getestet / implemented and tested"]
+    P2A --> P2B["2B · Datenbank vervollständigen und fachlich abnehmen / Complete and review database"]
+    P2B --> Q2{"Integrität, Rechte, Kontext, Historie geprüft? / Integrity, rights, context, history reviewed?"}
+    Q2 -- Nein / No --> P2B
+    Q2 -- Ja / Yes --> P3["3 · FastAPI, Datenresolver, Modul- und QR-Dienste / Backend and services"]
+    P3 --> Q3{"Verträge, Transaktionen und Autorisierung geprüft? / Contracts, transactions and authorization tested?"}
+    Q3 -- Nein / No --> P3
+    Q3 -- Ja / Yes --> P4["4 · Geschlossene Aufnahme, QR-Login, Hardware-MFA, Sitzungen / Enrollment and auth"]
+    P4 --> Q4{"Identität, Fallgrenzen und Widerruf geprüft? / Identity, case boundaries and revocation tested?"}
+    Q4 -- Nein / No --> P4
+    Q4 -- Ja / Yes --> P5["5 · Eigenständige HTML-Module / Independent HTML modules"]
+    P5 --> P6["6 · Amtliche Vorlagen, Mapping, Import, PDF-Ausgabe / Forms and renderer"]
+    P6 --> Q6{"Zuordnung, Konflikte und Ausgabe geprüft? / Mapping, conflicts and output tested?"}
+    Q6 -- Nein / No --> P6
+    Q6 -- Ja / Yes --> P7["7 · Webportal, Büroverwaltung, F3/F15/F17/F19 / Web and client portal"]
+    P7 --> P8["8 · Getrennte Server, Netz, Backup, Datenschutz, Systemtests / Deployment and acceptance"]
+    P8 --> Q8{"Abnahme erfüllt? / Acceptance passed?"}
+    Q8 -- Nein / No --> Fix["Betroffene Phase korrigieren / Fix affected phase"]
     Fix --> P8
-    Q8 -- Ja --> P9["9 · Freigabe und Pilotbetrieb entscheiden"]
-    P9 --> End([Pilotbetrieb nach Freigabe])
+    Q8 -- Ja / Yes --> P9["9 · Kontrollierte Pilotfreigabe / Controlled pilot"]
+    P9 --> End([Betrieb und Weiterentwicklung / Operation and evolution])
+    P7 -. optional .-> M1["F1 · PWA"] --> M2["F2 · Native App bei Bedarf / if needed"]
+    M1 --> MT["Mobile Freigabe und Tests / Mobile release and tests"]
+    M2 --> MT
+    P3 -. optional adapter .-> F4["F4 · KI-Auskunft / Read-only LLM"]
+    F4 --> FT["Eigene Datenschutz- und Sicherheitstests / Separate privacy and security gate"]
     classDef done fill:#d1fae5,stroke:#15803d,color:#14532d
     classDef next fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    class P0 done
-    class P1 next
+    class P0,P1,P2A done
+    class P2B next
 ```
+
+Adrians nicht freigegebene Originaldateien bleiben außerhalb des Projekts. Ihre Freigabe ist kein Blocker für die eigenständige Entwicklung. Optionale KI- und App-Freigaben setzen ihre eigenen Abnahmen sowie eine sichere Basis voraus und blockieren nicht den Kernpilot. / Adrian's unreleased files stay outside the project. Permission is not a blocker for independent development. Optional AI and mobile releases have separate acceptance gates and require a secure foundation, but do not block the core pilot.
 
 ## Fortschrittsübersicht
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen (14 Migrationen und 12 Testgruppen bestanden; fachliche Abnahme offen / review pending)
+- [x] 2A – Bestehende MySQL-Migrationen 001–014 implementiert, 86 Tabellen und 12 Testgruppen bestanden / Implemented and tested existing database baseline
+- [ ] 2B – Bottom-up-Erweiterungen, Überprüfung und fachliche Abnahme / Bottom-up extensions, database review and domain acceptance
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – Eigenständige HTML-Module; Adrians Material nur nach Freigabe / Independent HTML modules; Adrian’s materials only with authorization
@@ -68,7 +68,7 @@ flowchart TD
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
 
-English phase sequence: 0 project foundation (complete), 1 domain model (approved), 2 MySQL implementation (tested, acceptance pending), 3 backend and data resolver, 4 authentication/authorization, 5 independent HTML modules, 6 complete PDF mapping/rendering, 7 web portal, 8 security/system/restore tests, 9 release and pilot decision. No fixed release dates. Independent development is not blocked by third-party publication consent.
+English phase sequence: 0 project foundation (complete), 1 domain model (approved), 2A MySQL baseline implemented and tested, 2B database extensions and acceptance pending, 3 backend and data resolver, 4 authentication/authorization, 5 independent HTML modules, 6 complete PDF mapping/rendering, 7 web portal, 8 security/system/restore tests, 9 release and pilot decision. No fixed release dates. Independent development is not blocked by third-party publication consent.
 
 ## Optionale Erweiterung: Mobile App / Optional extension: Mobile app
 
@@ -125,20 +125,49 @@ Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene 
 
 [Verbindliches Sicherheitskonzept und SEC-01–SEC-09 / Mandatory security architecture and acceptance tests](SICHERHEIT.md).
 
-## Phase 2 – in Prüfung / Under review
+## Phase 2A – Erreichte Datenbankbasis / Delivered database baseline
 
-[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. Die Umsetzung wurde freigegeben. Die [Datenbankdokumentation / database documentation](../database/README.md) liegt vor; der [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) wurde bestanden. Fachliche Abnahme offen. / Integration test passed; review pending.
+- [x] 001–002: Organisations-, Personen-, Nutzer-, Fall- und Antragsidentitäten, bestätigte Historie, Import- und Statusstrukturen, Dokumente, Kommunikation und Audit. / Identity, confirmed history, import and status structures, documents, communication and audit.
+- [x] 003–004: Finanzübersichten, Geldanfragen, Kontaktwege, Regionen und Behördenzuordnung. / Financial snapshots, funds requests, contacts, regions and authority assignments.
+- [x] 005–006: Konfigurierbare Institutionen, Zusatzfelder, gerichtliche Aufgabenbereiche und individuelle Modulfunktionen. / Configurable institutions, fields, court duties and module activation.
+- [x] 007–009: Formularfamilien, Vorlagen-/Feld-/Freigabestand, Verwaltungs- und Steuerkataloge, BA-Manifest und lokale technische PDF-Prüfung. / Form families, template/field/release model, administration/tax catalogs, BA manifest and local PDF inspection.
+- [x] 010: Typisierte und zeitlich gültige wiederverwendbare Fakten. / Typed effective-date reusable facts.
+- [x] 011–012: Profil, Hilfenetz, Leistungen, Gesundheit, Verträge, Konten, Aufgaben und gerichtliche Neuaufnahme. / Extended profile, care network, benefits, health, contracts, accounts, tasks and intake.
+- [x] 013: Datenschutz-/Schweigepflichtprüfung, Versicherungsvertragskontext und protokollierte Formularübernahme. / Privacy/disclosure review, insurance context, logged checked transfers.
+- [x] 014: Logische Falladressen, typisierte QR-Datenziele und empfängergebundene Einlösung mit Widerruf. / Logical case addresses, typed QR data targets, recipient-bound redemption and revocation.
+- [x] 12 MySQL-Testgruppen auf MySQL 8.4 erfolgreich; ausschließlich fiktive Daten. / 12 groups passed with fictional data only. [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049).
 
-### Aufgaben
+## Phase 2B – Nächste Bottom-up-Arbeitspakete / Next bottom-up work packages
 
-1. Entitäten und Beziehungen definieren: Benutzer, Betreute, Fälle, Anträge, Änderungsereignisse, Dokumente, Status.
-2. Fallidentität von behördlichen Aktenzeichen trennen.
-3. Erfassungs-, Import- und Gültigkeitszeitpunkt getrennt modellieren.
-4. Historische Datenstände, Duplikate, Rückdatierungen und Konflikte definieren.
-5. Beispieldatensätze mit fiktiven Daten durchspielen.
-6. Datenmodell gemeinsam überprüfen und anschließend in Phase 2 umsetzen.
+Keine neue Migrationsnummer vor Detailentwurf und Abnahme der jeweiligen Aufgabe vergeben. / Do not assign new migration numbers before detailed design and review.
 
-Der eigentliche [Programmablaufplan für die Datenverarbeitung](PAP.md) konkretisiert die gewünschte Laufzeitlogik. Details der Abnahmekriterien stehen im [Entwicklungsplan](ENTWICKLUNGSPLAN.md).
+| Paket / Package | Aufgabe / Task | Abnahmekriterium / Acceptance criterion |
+| --- | --- | --- |
+| DB-01 | Konto-Person-, Organisations- und Gerätebindung; getrennte Dienstrollen/Akteurbindung / Account-client, organization and device association; service roles and actor binding | Fremde Konten/Fälle abgelehnt; Rechte nicht aus Clientparametern abgeleitet / Reject foreign accounts/cases; no actor identity from caller parameters |
+| DB-02 | Fachliche Zeit, konkurrierende und rückwirkende Korrekturen, Importwiederholung / Business time, concurrent and retroactive corrections, import retry | Kein Überschreiben des aktuell gültigen Stands; Konflikte nachvollziehbar und keine ungeprüfte Zusammenführung / Preserve effective value, explicit conflicts, no unreviewed merges |
+| DB-03 | Kontextbezogene Fakten und Dokumentzuordnung für mehrere Konten, Verträge, Versicherer, Leistungszeiträume / Contextual facts for multiple accounts, contracts, insurers and periods | Keine Vermischung unterschiedlicher Objekte; sensible Lese-/Transferrechte und alte Versionen separat prüfen / No mixed object identity; check sensitive/history rights |
+| DB-04 | F15: getrennte Änderungsanträge mit Ausgangsrevision, Zuständigkeit, Frist, Entscheidung und Begründung / Separate amendment requests with base revision, assignee, deadline, decision and rationale | Vorschlag ändert nie direkt Stammdaten; Genehmigung erzeugt neue Revision; sieben Tage, Ablaufregel noch entscheiden / Proposal never directly mutates canonical facts; approval creates revision; seven days, expiry TBD |
+| DB-05 | F17: erweiterbare Sprachdefinitionen und Fallbacks / Extensible locale definitions and fallbacks | Gleicher technischer Schlüssel und gleiche personenbezogene Daten in mehreren Sprachen; DE/EN erhalten / Same machine key and personal record across languages; preserve DE/EN |
+| DB-06 | F14/F16: Authentifizierungsmetadaten, Challenge-/Sitzungslebenszyklus, Geräte- und Hardware-Widerruf (keine privaten Schlüssel) / Authentication metadata, challenge/session lifecycle and device/hardware revocation (no private keys) | Testbare Status- und Widerrufsübergänge; produktive Authentifizierung separat in Phase 4 / Testable transitions; real authentication in phase 4 |
+| DB-07 | F20: Audit, Archiv-/Lösch- und Wiederherstellungsvorbereitung, Export- und Freigabeereignisse / Audit, archive/deletion and recovery preparation, export and release events | Protokoll und Historie kontrolliert; Aufbewahrungsregeln fachlich festlegen; keine Produktivdaten / Controlled audit and history; decide retention; no production data |
+| DB-08 | F13/F19: weitere typisierte QR-Ziele, Benachrichtigungs-/Statusereignisse und Zugriffsgrenzen nach Bedarf / Additional typed QR targets and notification/status events as needed | Nur freigegebener Ausschnitt, richtige Person/Fall/Objekt/Version; keine generischen ungeprüften Zugriffe / Exact authorized subset and correct person/case/object/version |
+| DB-09 | Vollständige Konsistenz-/Berechtigungsprüfung der SQL-Schicht inkl. Parallelität, neue Regressionstests und fachliche Freigabe / Full SQL integrity/authorization checks, concurrency, new regressions and domain acceptance | Alle bestehenden und ergänzten Tests bestehen mit fiktiven Daten; offene Entscheidungen dokumentiert / Existing and additional tests pass with fictional data; decisions recorded |
+
+DB-01 bis DB-09 sind geplante Arbeitspakete, keine bereits implementierten Migrationen. Abhängigkeiten prüfen, dann jeweils Entwurf → Migration falls nötig → Tests → Dokumentation → Abnahme. / These are planned work packages, not implemented migrations. Review dependencies, then design → migration if necessary → tests → documentation → acceptance.
+
+## Phasen 3–9 – Konkreter Aufbau / Concrete development sequence
+
+| Phase | Arbeitspakete / Deliverables | Abschluss / Exit gate |
+| --- | --- | --- |
+| 3 | FastAPI, zentrale Authentifizierungs-/Autorisierungsgrenze, Metadaten-/Faktenresolver, Finanz-/Fall-/Modul-/Intake-/QR-/Änderungsdienste, minimierte Antworten; OpenAPI anhand realer Implementierung ergänzen / FastAPI, central authorization boundary, metadata/fact resolver, finance/case/module/intake/QR/amendment services, minimized responses, reconcile OpenAPI | API-Verträge, falsche Fallgrenzen, Transaktionen, Konflikte und Fehlerpfade getestet / Test contracts, case boundaries, transactions, errors |
+| 4 | Geschlossene Kontoanlage, geprüfte Gerätebindung, Passkey/QR-Anmeldung, Hardware-Schlüssel, Sitzungen, Wiederherstellung und Widerruf / Closed enrollment, device binding, passkey/QR login, hardware key, sessions, recovery, revocation | Kein Fremdlogin durch Selbstregistrierung; Geräteverlust, Replay und Rollen-/Fallgrenzen geprüft / Test no self-registration, loss, replay, role/case boundaries |
+| 5 | Eigenständige HTML/CSS/JS-Module, gemeinsame UI-Bausteine, API-Anbindung, barrierearme Interaktion / Independent HTML/CSS/JS modules, reusable UI, API access, accessible interaction | Keine direkte DB-Verbindung; nachvollziehbare Interaktion mit Testdaten / No direct DB access, tested interaction |
+| 6 | Amtliche Quellen/Vorlagen, vollständige Mapping-Klassifizierung, Import, PDF-Renderer, Konsistenz-/Pflichtfelder, Vorschau und explizite Freigabe / Official sources/templates, classification, import, rendering, consistency/required fields, preview and explicit approval | Zuordnung und sichtbare Ausgabe geprüft; B-001–B-003 als Regressionen; kein erfundener Versand / Mapping/output tested, regressions, no fictitious claims of submission |
+| 7 | Büro- und Betreutenportal, Finanzen/Geldanfragen, Fallstatus, Termine, Dokumente, Nachrichten, Änderungsanträge, QR-Freigaben, individuelle Modul- und Sprachwahl, Benachrichtigungen / Office and client portals, money requests, status, appointments, documents, messages, amendments, QR sharing, module/locale selection, notifications | Arbeitsabläufe als Betreuer und betreute Person mit fiktiven Fällen prüfen / Verify office and client journeys |
+| 8 | Physisch getrennte Server, interne API/DB-Kommunikation, Firewall, gesicherte Schlüssel, Backup-/Restore, Aufbewahrung, Last-, Zugänglichkeits-, Datenschutz- und Sicherheitsprüfungen / Physically separate hosts, internal communication, firewall, keys, restore, retention, load, accessibility, privacy/security testing | Sicherheits- und Betriebsabnahme tatsächlich nachgewiesen; kritische Befunde behoben / Evidence of security/operational acceptance; critical findings resolved |
+| 9 | Kontrollierter Pilot und Freigabeentscheidung; Support, Wartung und Rückfallplan; optionale App/KI separat freigeben / Controlled pilot and release decision, support, maintenance, rollback; separate mobile/AI release | Fachliche, organisatorische, technische und Datenschutzfreigabe / Domain, organizational, technical and privacy acceptance |
+
+[Programmablaufplan / Program flowcharts](PAP.md) · [Entwicklungsplan / Development plan](ENTWICKLUNGSPLAN.md).
 
 ## Kernfeature F6 – Konfigurierbare Institutionen und modulare Erweiterung / Configurable institutions and modular extension
 
@@ -230,7 +259,7 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 **Abhängigkeit / Dependency:** Phase 9 (Pilotbetrieb) erst nach erfolgreicher Abnahme dieses Meilensteins für den festgelegten Pilot-Formularumfang. Erweiterung des Formularbestands erfolgt anschließend mit derselben Prüfung je neuer Version. / Pilot release requires this milestone for the agreed pilot scope; future forms require the same review per version.
 
 
-## Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
+## F11 – Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
 
 Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare Aufnahmefragekategorien. Ärzte, Hilfenetz, Einrichtungen, Beschäftigung, Sozialleistungen, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge und Buchungen sowie gerichtliche Neuaufnahme und notwendige Empfängerprüfung. / 22 additional tables (76 total): profile, care network, employment, benefits, disability and care grade, household, office workflows, contracts, ledger and court appointment intake.
 
@@ -244,7 +273,7 @@ Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare 
 [MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
 
 
-## Datenschutz und geprüfte Übernahme / Privacy and checked transfer (Migration 013)
+## F12 – Datenschutz und geprüfte Übernahme / Privacy and checked transfer (Migration 013)
 
 Fünf zusätzliche Tabellen (81 insgesamt). Getrennte Datenschutzhinweise, fallbezogene Einwilligungs-/Schweigepflichtprüfung, Versicherungsvertragsidentität und transaktionale Feldübernahme mit Konfliktbegründung und Ausgabesperre. / Five additional tables (81 total): notice evidence, disclosure review, policy identity and transactional field copy, conflict rationale and output guard. 29 Wiederverwendungsregeln, 27 aktiv; Policen-/Schadennummern generisch deaktiviert, bis der konkrete Vertrags-/Schadenkontext geprüft werden kann. / 29 reuse rules, 27 active; unsafe generic policy/claim keys disabled.
 
@@ -258,7 +287,7 @@ Fünf zusätzliche Tabellen (81 insgesamt). Getrennte Datenschutzhinweise, fallb
 [MySQL 8.4 – 13 Migrationen und 11 Testgruppen erfolgreich / 13 migrations and 11 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51071248690) (22.12.2026). Fiktive Testdaten; kein produktiver Betrieb und keine rechtliche/Datenschutzabnahme. / Fictional test data only; no production or legal/privacy acceptance.
 
 
-## Logische Datenadressen und QR-Referenzen / Logical data addresses and QR references (Migration 014)
+## F13 – Logische Datenadressen und QR-Referenzen / Logical data addresses and QR references (Migration 014)
 
 Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte aktuelle oder historische Ziele, empfängergebundene Zufallsreferenzen (nur Hash gespeichert), Widerruf und Einlösungsprotokoll. / Five additional tables (86 total): logical case aliases, typed current/pinned targets, recipient-bound random references (hash only), revocation and redemption history.
 
@@ -311,3 +340,20 @@ Status: Planung, keine Authentifizierungsimplementierung in dieser Änderung; 14
 ## F17 – Dynamische Mehrsprachigkeit / Dynamic multilingual support
 
 **Geplant / Planned.** Bestehende DE/EN-Kataloge und feste Locale-Werte schrittweise um ein erweiterbares Übersetzungsmodell ergänzen. Technische Schlüssel und fachliche Daten bleiben sprachunabhängig. Neue Sprachen (z. B. Bulgarisch, Türkisch, Arabisch, Ukrainisch und Französisch) benötigen geprüfte Übersetzungen, Fallbacks, Layout- und Eingabetests; kein paralleler personenbezogener Datenbestand. / Extend existing DE/EN catalogs and fixed locale values with an extensible translation model. Machine keys and business records remain language-independent. Additional languages require reviewed translations, fallbacks and layout/input tests; no duplicate personal data stores.
+
+
+## F18 – Getrennte Server und Betriebsarchitektur / Separate hosts and operational architecture
+
+**Geplant / Planned.** Physisch separater MySQL-Server ohne öffentliche Datenbank-, Web- oder Root-Manager-Schnittstelle; Webserver austauschbar ohne Kopie der Stammdaten. API-Platzierung noch offen. Öffentlicher Anwendungseinstieg HTTPS 443; Datenbank/API intern, SSH nicht öffentlich; notwendige Dienste, Firewall IPv4/IPv6, interne verschlüsselte authentifizierte Kommunikation und private Administration anhand Zielinstallation prüfen. / Physically separate MySQL host, no public DB/web/root-manager interface; replaceable web host without master-data copy. API placement TBD. Public application entry HTTPS 443; DB/API private, SSH not public. Verify required services, IPv4/IPv6 firewall, encrypted authenticated internal links and private administration on target deployment. [Sicherheit / Security](SICHERHEIT.md).
+
+## F19 – Transparenz, Beteiligung und Büroverwaltung / Transparency, participation and office administration
+
+**Teilweise SQL-Basis vorhanden / Partial SQL foundation.** Freigegebener Antragsstatus, Finanzstände mit Quelle/Aktualität, Geldanfragen ohne automatische Auszahlung, Aufgaben/Termine, Nachrichten, Behördenkontakte und Dokumente. Büro legt Konten an, registriert Geräte, prüft gerichtliche Aufgabenbereiche, aktiviert Module und entscheidet über Änderungs-/Freigabeanträge. Gezielte QR-Informationsfreigabe um ausdrücklich definierte Finanz-, Dokument-, Termin- und weitere Objektziele ergänzen. Benachrichtigungen ohne vertraulichen Inhalt, zugängliche Ansichten und alternative Kommunikationswege. / Released statuses, financial balance with freshness/source, funds requests without automatic payout, tasks/appointments, messages, authority contacts and documents. Office provisions accounts, enrolls devices, records reviewed duties, activates modules and decides on amendments/releases. Extend QR sharing with explicitly defined financial, document, appointment and other targets. Notifications without confidential payloads, accessible views and alternative channels. Keine produktive UI vorhanden / No production UI yet.
+
+## F20 – Archivierung, Datenschutz und Betriebskontinuität / Archiving, privacy and operational continuity
+
+**Teilweise SQL-Basis vorhanden / Partial SQL foundation.** Versionshistorie, QR-Widerruf, Auditstrukturen und Datenschutzprüfungen vorhanden; ein vollständiges produktives Aufbewahrungs-, Lösch- und Backupkonzept fehlt. Fachlich begründete Fristen je Datentyp und Zweck, Zugriff auf historische Versionen, kontrollierte Exporte, minimale Protokolle/Cache-Inhalte, verschlüsselte Sicherungen und getrennte Schlüsselverwaltung, Wiederherstellungstest und dokumentierte Verantwortlichkeiten. Historische Vorjahresdaten vergleichbar machen, soweit zulässig; zwei bis fünf Jahre nicht pauschal als Aufbewahrungspflicht festlegen. / Version history, QR revocation, audit structures and privacy reviews exist; complete production retention, deletion and backup policy is pending. Purpose/type-specific periods, historical access, controlled exports, minimal logs/caches, encrypted backups and separate keys, restore tests and documented responsibilities. Enable authorized year-to-year comparisons where permitted; do not make two to five years a universal retention obligation.
+
+## Erweiterungsregel / Extension rule
+
+Neue Institutionen, Formularfamilien, Module, Sprachen und Adapter möglichst über kontrollierte Kataloge und versionierte Definitionen einführen. Neue fachliche Logik bekommt bei Bedarf eine eigene geprüfte Migration oder einen Adapter; keine Zusage beliebiger Funktionen ohne Programmänderung. / Introduce new institutions, form families, modules, locales and adapters through controlled catalogs and versioned definitions where feasible. New domain logic may require a tested migration or adapter; arbitrary future features cannot be guaranteed without code changes.

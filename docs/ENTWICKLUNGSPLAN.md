@@ -112,3 +112,12 @@ F14 QR-Anmeldung, F15 betreutenseitige Änderungsanträge (7 Tage, keine automat
 7. Deliver accessible portal, status tracking, dynamic forms, review and amendment workflows.
 8. Test browser, backend, database rights, network, security and restore at the actual target deployment.
 9. Decide pilot/production release only after domain, technical, operational and privacy acceptance.
+
+
+## Verbindlicher nächster Arbeitsabschnitt / Next work stage
+
+Die bisherige Datenbankbasis wird als Phase 2A geführt (001–014, 86 Tabellen, 12 erfolgreiche Testgruppen). Phase 2B enthält DB-01–DB-09 mit noch offenen Datenbankerweiterungen und fachlicher Abnahme. Diese Unterteilung konkretisiert die bisherige Phase 2; sie ändert weder SQL noch bestehende Phasennummern. / Existing database baseline is phase 2A. Phase 2B contains open database extensions and domain acceptance in DB-01–DB-09. This subdivision clarifies phase 2 without changing SQL or existing phase numbers.
+
+Reihenfolge / Order: DB-01–DB-09 nach Abhängigkeiten einzeln bearbeiten → Phase 3 API/Resolver → Phase 4 geschlossener Zugang → Phase 5 UI-Bausteine → Phase 6 PDF → Phase 7 Portal → Phase 8 getrennte Server/Sicherheit/Abnahme → Phase 9 Pilot. / Work through database packages by dependency, then API/resolver, access, UI components, PDF, portal, deployment/acceptance, pilot.
+
+Neue Featurebezeichnungen / New or clarified feature IDs: F11 profile/intake (SQL 011–012), F12 privacy/checked transfer (SQL 013), F13 QR references (SQL 014), F14 QR sign-in, F15 amendment requests, F16 hardware authentication, F17 multilingual support, F18 deployment, F19 transparency/office workflows, F20 archive and operational continuity. See [requirements matrix](ANFORDERUNGEN.md) and [roadmap](ROADMAP.md). Keine neue Funktion gilt durch Dokumentation als implementiert. / Documentation alone does not implement a feature.

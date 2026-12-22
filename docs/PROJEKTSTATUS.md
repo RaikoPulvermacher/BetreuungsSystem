@@ -60,6 +60,12 @@ Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysq
 | Weitere Sprachen / Additional languages | Technische Schlüssel und DE/EN vorhanden; dynamische Erweiterung noch ausstehend / Machine keys and DE/EN present; dynamic expansion pending |
 | Sicherheits-, Datenschutz-, Betriebs- und fachliche Abnahme / Security, privacy, operational and domain acceptance | Offen; keine Produktivfreigabe / Pending; no production release |
 
+## Erledigt und nächste Datenbankphase / Delivered and next database phase
+
+**2A erledigt im dokumentierten Umfang / 2A delivered within documented scope:** SQL 001–014, 86 Tabellen und 12 erfolgreiche Testgruppen. **2B offen / 2B pending:** Datenbankergänzungen und fachliche Abnahme der Arbeitspakete DB-01–DB-09; insbesondere Konto-/Gerätebindung, Kontext, Korrekturen, Änderungsanträge, Sprachmodell, Authentifizierungsmetadaten, Audit/Archiv und weitere QR-/Benachrichtigungsziele. / Database extensions and domain acceptance: account/device binding, context, corrections, amendment proposals, locales, authentication metadata, audit/archive, additional QR/notification targets.
+
+[Anforderungsmatrix / Requirements traceability](ANFORDERUNGEN.md) · [Roadmap mit Arbeitspaketen / Roadmap with work packages](ROADMAP.md). F11–F13 bezeichnen bestehende SQL-Erweiterungen; F14–F20 trennen geplante/teilweise vorhandene Endfunktionen. / F11–F13 are existing SQL increments; F14–F20 distinguish planned or partial end-user functionality.
+
 ## Nächste Prüfpunkte / Next review gates
 
 1. **Datenbank / Database:** Akteurbindung, Dienstrollen und objektbezogene Lese-/Schreibrechte präzisieren; Historisierung, konkurrierende und rückwirkende Änderungen, Vertrags-/Kontokontext, vollständige Formularvalidierung sowie Audit und Aufbewahrung prüfen. / Verify actor binding, service roles, object-level authorization, history and concurrent/retroactive corrections, contract/account context, form validation, audit and retention.

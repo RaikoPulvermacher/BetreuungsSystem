@@ -152,7 +152,7 @@ flowchart TD
 [Details / Details](../database/REUSABLE_FACTS.md).
 
 
-## F13 – Geprüfte Datenübernahme / Checked field transfer
+## F12 – Geprüfte Datenübernahme / Checked field transfer
 
 SQL-Teil implementiert (Migration 013); vollständiger Resolver und UI offen. / SQL subflow implemented; complete resolver and UI pending.
 
@@ -173,7 +173,7 @@ flowchart TD
 
 [Details](../database/PRIVACY_TRANSFER_CONSISTENCY.md). Keine generische automatische Übernahme kontextgebundener Policen-, Konto- oder sonstiger Fachdaten ohne geprüfte Zuordnung. / No generic automatic reuse of contextual data without validated mapping.
 
-## QR-Datenreferenzen / QR data references (014)
+## F13 – QR-Datenreferenzen / QR data references (014)
 
 ```mermaid
 flowchart TD
@@ -218,3 +218,23 @@ flowchart TD
 ```
 
 English summary of the original flow: authenticate, authorize each requested case/action, validate input, check event identity and predecessor, perform atomic write, handle duplicates and conflicts without changing confirmed data, render only reviewed PDFs. External search must not include personal data. Only fictional test data are used. F6–F10 and the additional flows distinguish SQL implementation from pending application behavior.
+
+
+## PAP – Entwicklung je Erweiterung / Development flow for each extension
+
+```mermaid
+flowchart TD
+  A[Anforderung und Ziel / Requirement and goal] --> B[Bestehende Tabellen und Rechte prüfen / Review existing schema and grants]
+  B --> C{Schemaerweiterung nötig? / Schema change needed?}
+  C -- Ja / Yes --> D[Versionierte SQL-Migration und fiktive Tests / SQL migration and fictional tests]
+  C -- Nein / No --> E[Bestehende Datenbasis nutzen / Reuse current schema]
+  D --> F{Tests und fachliche Prüfung bestanden? / Tests and domain review passed?}
+  E --> F
+  F -- Nein / No --> B
+  F -- Ja / Yes --> G[Status, Datenwörterbuch und Roadmap aktualisieren / Update status, dictionary and roadmap]
+  G --> H[Abnahme des Arbeitspakets / Package acceptance]
+  H --> I[Nach Abhängigkeit API und Oberfläche entwickeln / Build API and UI by dependency]
+  I --> J[System- und Sicherheitsprüfung / System and security testing]
+```
+
+Dieser Entwicklungs-PAP ist von Laufzeit-PAPs getrennt. Die Matrix [ANFORDERUNGEN.md](ANFORDERUNGEN.md) und die [Roadmap](ROADMAP.md) weisen jede Anforderung einem nachprüfbaren Stand und den nächsten Arbeitspaketen zu. / This development flow is separate from application runtime flows. The matrix and roadmap tie requirements to evidence and next work packages.
