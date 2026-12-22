@@ -34,6 +34,8 @@ flowchart TD
     M2 -- Ja / Yes --> M3["F2 · Android / iOS App"]
     M2 -- Nein / No --> M4["Mobile Sicherheits- und Funktionstests / Mobile security and functional tests"]
     M3 --> M4
+    P7 -. Optionales Feature / Optional feature .-> F3["F3 · Finanzübersicht und Geldanfrage / Financial overview and funds request"]
+    F3 --> F3T["Fachliche und Zugriffstests / Domain and access tests"]
     P7 --> P8["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
     P8 --> Q8{"Abnahmekriterien erfüllt?"}
     Q8 -- Nein --> Fix["Fehler beheben und betroffene Phase erneut testen"]
@@ -72,6 +74,24 @@ flowchart TD
 Webportal und mobile Clients nutzen dieselbe API. Kein direkter Zugriff der App auf MySQL; keine vertraulichen Inhalte in Push-Nachrichten oder standardmäßig im Offline-Cache. Mobile Funktionen werden vor ihrer eigenen Freigabe gesondert geprüft. / The web portal and mobile clients share the same API. No direct app access to MySQL; no confidential content in push notifications or default offline cache. Mobile features require separate acceptance testing before release.
 
 Die Erweiterung blockiert nicht den Pilotbetrieb der Webanwendung. / This extension does not block the web application pilot.
+
+## Feature F3 – Finanzübersicht und Geldanfrage / Financial overview and funds request
+
+Betreute mit eingeschränktem oder fehlendem selbstständigem Zugriff auf ihr Konto können über das Portal (später auch über die App) eine für ihren Fall freigegebene Finanzübersicht einsehen und eine Geldanfrage direkt an das zuständige Betreuungsbüro senden. Die Funktion ist auch für andere betreute Personen optional verfügbar, soweit die jeweilige Berechtigung vorliegt.
+
+Clients with limited or no independent access to their bank account can view an authorized financial overview in the portal (and later in the app) and submit a funds request directly to their assigned care office. The feature may also be enabled for other clients where permitted.
+
+- Freigegebener Kontostand bzw. verfügbares Budget mit Zeitpunkt, Quelle und Hinweis auf Aktualität / Authorized balance or available budget with timestamp, source and freshness indicator.
+- Anfrage mit Betrag, Währung, Begründung und optional gewünschtem Datum / Request with amount, currency, reason and optional requested date.
+- Fallbezogene Weiterleitung an das zuständige Büro / Case-specific routing to the assigned office.
+- Statusverlauf: eingereicht, in Prüfung, Rückfrage, genehmigt, abgelehnt, Auszahlung bestätigt oder zurückgezogen / Status history: submitted, under review, inquiry, approved, rejected, payment confirmed or withdrawn.
+- Rückmeldung des Büros und optional Benachrichtigung ohne vertraulichen Inhalt / Office response and optional notification without sensitive contents.
+- Genehmigung und tatsächliche Auszahlung strikt trennen; keine automatische Überweisung und kein Bankzugriff im ersten Inkrement / Keep approval and actual disbursement strictly separate; no automatic transfer or bank access in the first increment.
+- Fallbezogene Lese-/Schreibrechte, keine Einsicht in fremde Konten; Änderungs- und Entscheidungshistorie revisionsfähig protokollieren / Case-specific read/write access, no access to other accounts; traceable change and decision history.
+
+**Voraussetzungen / Dependencies:** Phase 3 (API), Phase 4 (Berechtigungen / authorization), Phase 7 (Portal), ergänzendes Finanzdatenmodell und fachliche Abnahme / extended financial data model and domain review.
+
+**Abnahme / Acceptance:** Fiktive Anfragen werden nur an die zuständige Stelle geleitet; nicht berechtigte Nutzer bleiben ausgeschlossen; Statusänderungen und tatsächliche Auszahlungsbestätigungen werden eindeutig unterschieden. / Fictional requests are routed only to the assigned office; unauthorized users are excluded; status changes and actual disbursement confirmations are distinct.
 
 ## Phase 2 – in Prüfung / Under review
 
