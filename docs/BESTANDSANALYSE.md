@@ -29,3 +29,8 @@ B-001 und B-002 waren bereits gemeldet; B-003 wurde in der unabhängigen Prüfun
 Die Funktionstests liefen mit dem unveränderten JavaScript in einer isolierten Node.js-Umgebung mit nachgebildeten Browserfunktionen. Der vollständige praktische Browsertest aller 15 Fälle ist noch offen. Keine Originaldateien wurden geändert, kein externer Suchlink geöffnet und keine echten Daten verwendet.
 
 Die veröffentlichte Analyse beschreibt die Befunde, nicht Adrians Quellcode. Die Übernahme seines Testpakets erfolgt erst nach seiner ausdrücklichen Veröffentlichungsfreigabe.
+
+
+## English – historical source analysis
+
+Adrian Beer's separate Sozialhilfe-Assistent 2.0 was examined from an unpublished fictional beta package. It consisted of a local HTML/CSS/JavaScript application with embedded JSON, local PDF and encrypted application-file functionality, without SQL/backend or user accounts. Eight fictional prior applications were imported in an isolated Node.js environment. Findings: B-001 older effective information may overwrite newer values; B-002 generated external search links may include entered file references; B-003 differing authority references were not checked during matching by name and birth date. No external link was opened and no original files were modified or published. A complete browser test of all 15 scenarios was not performed. These findings concern the predecessor application, not confirmed vulnerabilities in the independent BetreuungsSystem. See [current project status](PROJEKTSTATUS.md) for the separate SQL implementation.

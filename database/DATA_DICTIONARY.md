@@ -1,5 +1,7 @@
 # Datenwörterbuch / Data dictionary
 
+Stand / Snapshot: 22.12.2026 · 86 Tabellen / tables, 14 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
+
 Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
 Technical names are stable English identifiers. German and English display labels are separate from business values.
 
@@ -249,3 +251,97 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 - [ ] QR-Symbol nach Standard ISO/IEC 18004 lokal/serverseitig generieren, E-Mail-Link und Kamera/PWA/App anbinden; nur zufällige Referenzen ohne personenbezogene Daten. / Render standard QR locally/server-side, email link and camera/PWA/app integration; opaque random references only.
 - [ ] Authentifizierte API-Auflösung, MFA, Rechteprüfung bei jedem Zugriff, Widerruf/Ablauf, Rate-Limit, kein Token-Logging, Updateformular und Konsistenzprüfung. / Authenticated API redemption, MFA, per-request rights, expiry/revocation, rate limits, no token logging, update form and consistency check.
 - [ ] Erweiterbare Fachziele, historische Vergleichsansicht, rechtlich geprüfte Aufbewahrungs-/Archiv-/Löschregeln, Backup/Restore, Sicherheitstest. / Extensible domain targets, historical comparison, reviewed retention/archive/deletion rules, backup/recovery, security acceptance.
+
+
+## Vollständiger Tabellenindex / Complete table index
+
+Alle 86 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Abschnitte erklären die jeweiligen Begriffe; das SQL ist für Spalten, Typen und Constraints maßgeblich. / All 86 CREATE TABLE definitions by migration. SQL is authoritative for columns, types and constraints.
+
+| Tabelle / Table | Migration |
+| --- | --- |
+| `organizations` | [001](migrations/001_initial_schema.sql) |
+| `users` | [001](migrations/001_initial_schema.sql) |
+| `memberships` | [001](migrations/001_initial_schema.sql) |
+| `clients` | [001](migrations/001_initial_schema.sql) |
+| `cases` | [001](migrations/001_initial_schema.sql) |
+| `case_permissions` | [001](migrations/001_initial_schema.sql) |
+| `case_references` | [001](migrations/001_initial_schema.sql) |
+| `applications` | [001](migrations/001_initial_schema.sql) |
+| `changes` | [001](migrations/001_initial_schema.sql) |
+| `application_versions` | [001](migrations/001_initial_schema.sql) |
+| `imports` | [001](migrations/001_initial_schema.sql) |
+| `import_items` | [001](migrations/001_initial_schema.sql) |
+| `status_events` | [001](migrations/001_initial_schema.sql) |
+| `documents` | [001](migrations/001_initial_schema.sql) |
+| `messages` | [001](migrations/001_initial_schema.sql) |
+| `audit_log` | [001](migrations/001_initial_schema.sql) |
+| `labels` | [001](migrations/001_initial_schema.sql) |
+| `financial_snapshots` | [003](migrations/003_financial_requests.sql) |
+| `funds_requests` | [003](migrations/003_financial_requests.sql) |
+| `funds_request_events` | [003](migrations/003_financial_requests.sql) |
+| `regions` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `client_contacts` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `client_addresses` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `authorities` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `authority_regions` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `case_authorities` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `application_authorities` | [004](migrations/004_contacts_regions_authorities.sql) |
+| `institution_types` | [005](migrations/005_configurable_institutions.sql) |
+| `institution_field_definitions` | [005](migrations/005_configurable_institutions.sql) |
+| `institution_field_options` | [005](migrations/005_configurable_institutions.sql) |
+| `institution_field_values` | [005](migrations/005_configurable_institutions.sql) |
+| `guardianship_scope_types` | [006](migrations/006_guardianship_modules.sql) |
+| `module_catalog` | [006](migrations/006_guardianship_modules.sql) |
+| `court_order_revisions` | [006](migrations/006_guardianship_modules.sql) |
+| `court_order_scopes` | [006](migrations/006_guardianship_modules.sql) |
+| `court_order_verifications` | [006](migrations/006_guardianship_modules.sql) |
+| `client_support_profiles` | [006](migrations/006_guardianship_modules.sql) |
+| `client_module_events` | [006](migrations/006_guardianship_modules.sql) |
+| `form_families` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_data_fields` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_template_versions` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_template_fields` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_template_approvals` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_fill_revisions` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_outputs` | [007](migrations/007_official_pdf_forms.sql) |
+| `form_domains` | [008](migrations/008_open_administration_tax.sql) |
+| `legal_basis_catalog` | [008](migrations/008_open_administration_tax.sql) |
+| `form_family_domains` | [008](migrations/008_open_administration_tax.sql) |
+| `form_family_legal_bases` | [008](migrations/008_open_administration_tax.sql) |
+| `form_family_institution_types` | [008](migrations/008_open_administration_tax.sql) |
+| `form_catalog_sources` | [008](migrations/008_open_administration_tax.sql) |
+| `form_reuse_policies` | [010](migrations/010_reusable_client_facts.sql) |
+| `client_fact_series` | [010](migrations/010_reusable_client_facts.sql) |
+| `client_fact_revisions` | [010](migrations/010_reusable_client_facts.sql) |
+| `client_network_role_types` | [011](migrations/011_client_profile_operations.sql) |
+| `employment_status_types` | [011](migrations/011_client_profile_operations.sql) |
+| `benefit_programs` | [011](migrations/011_client_profile_operations.sql) |
+| `disability_mark_types` | [011](migrations/011_client_profile_operations.sql) |
+| `client_network_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_employment_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_benefit_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_health_condition_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_disability_decision_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_disability_decision_marks` | [011](migrations/011_client_profile_operations.sql) |
+| `client_care_grade_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_household_member_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `case_work_item_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `case_correspondence_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_contract_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `client_financial_accounts` | [011](migrations/011_client_profile_operations.sql) |
+| `client_ledger_entries` | [011](migrations/011_client_profile_operations.sql) |
+| `client_financial_position_versions` | [011](migrations/011_client_profile_operations.sql) |
+| `intake_question_catalog` | [012](migrations/012_guardianship_intake.sql) |
+| `court_extraction_candidates` | [012](migrations/012_guardianship_intake.sql) |
+| `case_intake_question_versions` | [012](migrations/012_guardianship_intake.sql) |
+| `case_guardian_notice_versions` | [012](migrations/012_guardianship_intake.sql) |
+| `privacy_notice_records` | [013](migrations/013_privacy_and_transfer_consistency.sql) |
+| `disclosure_review_versions` | [013](migrations/013_privacy_and_transfer_consistency.sql) |
+| `insurance_type_catalog` | [013](migrations/013_privacy_and_transfer_consistency.sql) |
+| `insurance_contract_details` | [013](migrations/013_privacy_and_transfer_consistency.sql) |
+| `form_transfer_events` | [013](migrations/013_privacy_and_transfer_consistency.sql) |
+| `case_logical_addresses` | [014](migrations/014_qr_reference_addresses.sql) |
+| `qr_data_targets` | [014](migrations/014_qr_reference_addresses.sql) |
+| `qr_access_links` | [014](migrations/014_qr_reference_addresses.sql) |
+| `qr_link_revocations` | [014](migrations/014_qr_reference_addresses.sql) |
+| `qr_access_events` | [014](migrations/014_qr_reference_addresses.sql) |

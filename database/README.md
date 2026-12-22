@@ -1,6 +1,10 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 22.12.2026 · MySQL-Integrationstest bestanden, nicht produktionsreif / MySQL integration test passed, not production-ready.
+**Stand / Status:** 22.12.2026 · 14 Migrationen, 86 Tabellen, 12 MySQL-Testgruppen bestanden; nicht produktionsreif / 14 migrations, 86 tables, 12 MySQL test groups passed; not production-ready.
+
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI-Nachweis / CI evidence](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+
+Die Abschnitte zu einzelnen Migrationen beschreiben historische Ausbaustufen. / Sections about individual migrations describe historical increments.
 
 ## Deutsch
 
@@ -9,7 +13,7 @@
 - Zielsystem: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), Zeitstempel in UTC.
 - Migration 001 erstellt 17 Tabellen für Organisationen, Benutzer, Berechtigungen, Fälle, Anträge, unveränderliche Historie, Import, Status, Dokumente, Kommunikation, Audit und Übersetzungen.
 - Migration 002 erstellt eine transaktionale Schreibprozedur, unveränderliche Historie/Versionen per Trigger und dokumentiert die stichtagsbezogene Abfrage.
-- Stabile technische Bezeichner in Englisch. Alle übersetzbaren Systembegriffe in der Tabelle `labels` auf Deutsch und Englisch. Benutzer wählen `preferred_locale`. Personen-, Dokument- und Antragsinhalte werden nicht künstlich verdoppelt oder automatisch übersetzt.
+- Stabile technische Bezeichner in Englisch. Die Tabelle `labels` enthält DE/EN-Systembegriffe; weitere Kataloge verwenden zweisprachige Felder. Zusätzliche Sprachen benötigen noch eine Erweiterung. Benutzer wählen `preferred_locale`. Personen-, Dokument- und Antragsinhalte werden nicht künstlich verdoppelt oder automatisch übersetzt.
 - Zusammengesetzte Schlüssel und Fremdschlüssel binden jede fachliche Referenz an Organisation, Fall und Antrag. Einzigartige Vorgängerschlüssel verhindern zweite Wurzeln und Verzweigungen in der bestätigten Historie.
 - Vollständige JSON-Snapshots sind die gewählte erste Darstellung der bestätigten Antragsstände. Geldbeträge in den Testbeispielen sind Ganzzahlen in Cent. Das konkrete Fachschema für alle Antragsfelder folgt später.
 
@@ -65,12 +69,15 @@ MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_pdf_forms.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_administration_tax.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_ba_manifest.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_reusable_facts.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_profile_intake.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_privacy_transfer.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_qr_references.py
 ```
 Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
 
 ### Abnahmegrenzen
 
-In der verfügbaren Ausführungsumgebung ist kein MySQL-Server installiert. Der erste [GitHub-Actions-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) hat beide Migrationen und die Integrationstests erfolgreich ausgeführt. Phase 2 wartet noch auf die fachliche Abnahme. Kein produktiver Einsatz. Datenbankrollen, echte Authentifizierung, Geheimnisverwaltung, Zugriffskontrolle für Leseoperationen und Aufbewahrungs-/Löschkonzept sind noch offen. Trigger schützen vor gewöhnlichen Änderungen/Löschungen, nicht vor Administratoren oder DDL. Anwendungskonten dürfen später keine unbeschränkten Schreibrechte auf die Historie erhalten. Gleichzeitige Feldänderungen und rückwirkende Korrekturen sind bewusst nicht automatisch umgesetzt.
+Der erste Integrationslauf betraf Migrationen 001–002. Der letzte dokumentierte [GitHub-Actions-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) hat alle 14 Migrationen und zwölf Testgruppen auf MySQL 8.4 erfolgreich ausgeführt. Phase 2 wartet noch auf die fachliche Abnahme. Kein produktiver Einsatz. Datenbankrollen, echte Authentifizierung, Geheimnisverwaltung, Zugriffskontrolle für Leseoperationen und Aufbewahrungs-/Löschkonzept sind noch offen. Trigger schützen vor gewöhnlichen Änderungen/Löschungen, nicht vor Administratoren oder DDL. Anwendungskonten dürfen später keine unbeschränkten Schreibrechte auf die Historie erhalten. Gleichzeitige Feldänderungen und rückwirkende Korrekturen sind bewusst nicht automatisch umgesetzt.
 
 ## English
 
@@ -79,7 +86,7 @@ In der verfügbaren Ausführungsumgebung ist kein MySQL-Server installiert. Der 
 - Target: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), UTC timestamps.
 - Migration 001 creates 17 tables for organizations, users, permissions, cases, applications, immutable history, imports, status, documents, communication, audit and translations.
 - Migration 002 creates a transactional write procedure, immutable-history/version triggers, and documents the as-of-date query.
-- Stable English machine identifiers; all translatable system terms in `labels` have German and English entries. Users select `preferred_locale`. Personal, document and application contents are not duplicated or automatically translated.
+- Stable English machine identifiers; `labels` contains DE/EN system terms; additional catalogs use bilingual columns. Further languages still require extensions. Users select `preferred_locale`. Personal, document and application contents are not duplicated or automatically translated.
 - Composite keys and foreign keys bind each business reference to its organization, case and application. Unique predecessor keys prevent multiple roots and branches in confirmed history.
 - Full JSON snapshots are the initial representation of confirmed application states. Money in the test fixtures is represented as integer cents. The complete application field schema will be defined later.
 
@@ -95,7 +102,7 @@ Use the commands in the German section above with MySQL 8.4 and a fresh, empty t
 
 ### Acceptance limitations
 
-No MySQL server is installed in the available local execution environment. The first [GitHub Actions integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) successfully executed both migrations and the integration tests. Phase 2 awaits review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
+The initial run covered migrations 001–002. The last documented [GitHub Actions integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) successfully applied all 14 migrations and ran twelve test groups on MySQL 8.4. Phase 2 awaits review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
 
 ## Erweiterung F3 / F3 extension
 

@@ -1,5 +1,7 @@
 # QR-Referenzen und logische Falladressen / QR references and logical case addresses
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Deutsch
 
 Migration 014 ergänzt fünf Tabellen (86 insgesamt, 14 Migrationen). Das QR-Symbol nutzt ISO/IEC 18004; unser Projekt definiert die fachliche Adressierung und den abgesicherten Auflösungsprozess, kein neues QR-Format.

@@ -1,5 +1,7 @@
 # F10 – Zentraler, wiederverwendbarer Datenbestand / Canonical reusable client facts
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Prinzip / Principle
 
 DE: Angaben werden unabhängig von einem PDF einmal erfasst, bestätigt, historisiert und anschließend für neue Anträge vorgeschlagen. Ein Formular ist eine Ausgabe bzw. Momentaufnahme, nicht die führende Stammdatenquelle. Vorhandene ausgefüllte Formulare können nach Prüfung einzelne Werte in den zentralen Bestand übernehmen; weder ein PDF-Druck noch eine Formularerstellung ist zur Erfassung erforderlich.

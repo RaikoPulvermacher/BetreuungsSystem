@@ -1,0 +1,75 @@
+# Projektstatus / Project status
+
+Stand / Snapshot: 22.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+
+**Deutsch:** Eigenständiges Bottom-up-Projekt für rechtliche Betreuung. Ziel ist eine zentrale, organisationsbezogene Datenhaltung mit individuellen Fallrechten und verständlicher Beteiligung betreuter Personen. Die Datenbank ist bereits implementiert und integriert getestet; die Anwendung als Ganzes ist noch nicht betriebsfähig. Adrians Original-Testpaket ist nicht Bestandteil dieses Repositorys.
+
+**English:** Independent bottom-up project for legal guardianship. The goal is a canonical, organization-scoped data store with individual case permissions and accessible client participation. The database is implemented and integration-tested; the complete application is not operational yet. Adrian's original test package is not part of this repository.
+
+## Bestandszahlen / Inventory
+
+| Kennzahl / Metric | Stand / Current snapshot |
+| --- | ---: |
+| SQL-Migrationen / SQL migrations | 14 |
+| Tabellen / Tables | 86 |
+| Trigger / Triggers | 119 |
+| Gespeicherte Prozeduren / Stored procedures | 11 |
+| SQL-Funktionen / SQL functions | 2 |
+| Institutionstypen / Institution types | 43 |
+| Gerichtliche Aufgabenkategorien / Court duty categories | 17 |
+| Module im Katalog / Catalog modules | 25 |
+| Formularfamilien / Form families | 93 |
+| Semantische Schlüssel mit Wiederverwendungsregeln / Semantic keys with reuse policies | 29 |
+| Aktive Wiederverwendungsregeln / Active reuse policies | 27 |
+| Lokal untersuchte BA-PDFs / BA PDFs inspected locally | 15 |
+| Erfasste PDF-Felder / PDF fields recorded | 1,341 |
+| Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
+| OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
+| OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
+| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 12 |
+
+Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Die Kennzahlen beziehen sich auf das Schema bis 014, nicht auf einen produktiven Datenbestand. / Counts describe the schema through 014, not a production deployment.
+
+## Implementierte Datenbankbereiche / Implemented database domains
+
+| Migration | Bereich / Domain | Tabellen kumulativ / Tables cumulative | Dokumentation / Documentation |
+| --- | --- | ---: | --- |
+| 001–002 | Organisationen, Nutzer, Fälle und Anträge; bestätigte Historie / Organizations, users, cases, applications, confirmed history | 17 | [Database](../database/README.md) |
+| 003 | Finanzübersicht und Geldanfragen / Financial snapshots and funds requests | 20 | [Finance](../database/FINANCE.md) |
+| 004 | Kontakte, Wohnregionen, Behörden / Contacts, regions, authorities | 27 | [Contacts](../database/CONTACTS_REGIONS.md) |
+| 005 | Konfigurierbare Typen und Felder / Configurable institution types and fields | 31 | [Institutions](../database/INSTITUTIONS.md) |
+| 006 | Gerichtliche Aufgabenbereiche, Unterstützung, Module / Court duties, support, modules | 38 | [Modules](../database/GUARDIANSHIP_MODULES.md) |
+| 007–009 | PDF- und Verwaltungskataloge, BA-Formularfamilien / PDF and administration catalogs, BA families | 51 | [Forms](../database/PDF_FORMS.md), [Administration](../database/ADMINISTRATION_TAX.md), [BA](../forms/README.md) |
+| 010 | Typisierte Fakten und fachliche Gültigkeit / Typed facts and business validity | 54 | [Facts](../database/REUSABLE_FACTS.md) |
+| 011–012 | Profil, Hilfenetz, Verträge, Finanzdaten, Neuaufnahme / Profile, care network, contracts, finances, onboarding | 76 | [Profile and intake](../database/CLIENT_PROFILE_INTAKE.md) |
+| 013 | Datenschutzprüfungen, Versicherungsverträge, geprüfte Übernahme / Privacy reviews, insurance contracts, checked transfers | 81 | [Privacy and consistency](../database/PRIVACY_TRANSFER_CONSISTENCY.md) |
+| 014 | Logische Falladressen und QR-Referenzen / Logical case addresses and QR references | 86 | [QR references](../database/QR_REFERENCE_ADDRESSES.md) |
+
+## Umsetzung und Abnahme / Implementation and acceptance
+
+| Bereich / Area | Status |
+| --- | --- |
+| SQL-Schema und Datenbankroutinen / SQL schema and routines | Implementiert; letzte dokumentierte CI erfolgreich / Implemented; last documented CI passed |
+| PDF-Analyse / PDF analysis | Lokal durchgeführt; HA/WBA mit je acht fiktiven Eingaben geprüft, SV blockiert; keine Original-PDFs öffentlich / Performed locally; HA/WBA checked with eight fictional inputs each, SV blocked; no original PDF binaries public |
+| OpenAPI | Schnittstellenentwurf; keine laufende Implementierung / Contract draft; no running implementation |
+| FastAPI, vollständiger Datenresolver, PDF-Renderer, vollständiges Mapping / FastAPI, complete resolver, PDF renderer and mapping | Offen / Pending |
+| Webportal, PWA, native App, KI-Auskunft / Portal, PWA, native app, LLM assistant | Geplant / Planned |
+| Geschlossene Registrierung, Gerätebindung, QR-Login, Hardware-Schlüssel und Sitzungen / Closed enrollment, device binding, QR sign-in, hardware keys and sessions | Zielarchitektur; nicht produktiv implementiert / Target architecture; not implemented for production |
+| Physisch getrennter Datenbankserver, internes Netz, Firewall / Physically separate DB server, private network, firewall | Zielarchitektur; keine geprüfte Installation / Target architecture; no verified deployment |
+| Änderungsanträge betreuter Personen / Client amendment requests | Geplant; sieben Tage als Bearbeitungsfenster, Ablaufregel offen / Planned; seven-day review window, expiry rule unresolved |
+| Weitere Sprachen / Additional languages | Technische Schlüssel und DE/EN vorhanden; dynamische Erweiterung noch ausstehend / Machine keys and DE/EN present; dynamic expansion pending |
+| Sicherheits-, Datenschutz-, Betriebs- und fachliche Abnahme / Security, privacy, operational and domain acceptance | Offen; keine Produktivfreigabe / Pending; no production release |
+
+## Nächste Prüfpunkte / Next review gates
+
+1. **Datenbank / Database:** Akteurbindung, Dienstrollen und objektbezogene Lese-/Schreibrechte präzisieren; Historisierung, konkurrierende und rückwirkende Änderungen, Vertrags-/Kontokontext, vollständige Formularvalidierung sowie Audit und Aufbewahrung prüfen. / Verify actor binding, service roles, object-level authorization, history and concurrent/retroactive corrections, contract/account context, form validation, audit and retention.
+2. **Backend / Backend:** realen API-Dienst, zentrale Autorisierung, Resolver und protokollierte Freigaben umsetzen; eindeutige Client-Konto-Zuordnung. / Implement the API service, central authorization, resolver, audited releases and verified client-account binding.
+3. **Zugang / Access:** geschlossene Aufnahme, Passkeys und Hardware-Schlüssel, Sitzungs- und Gerätewiderruf, zugängliche Wiederherstellung; QR-Datenfreigabe getrennt vom QR-Login. / Closed enrollment, passkeys and hardware keys, session and device revocation, accessible recovery; separate QR data sharing from QR sign-in.
+4. **Anwendung / Application:** vollständiges PDF-Mapping, dynamische barrierearme Weboberfläche, Änderungsanträge, anschließend mobile Erweiterungen und optionale KI. / Complete PDF mapping, accessible dynamic web UI, amendment requests, then mobile extensions and optional AI.
+5. **Abnahme / Acceptance:** isolierte Integrationstests, Sicherheitsprüfung am Zielsystem, Wiederherstellung, Datenschutz und fachliche Freigabe mit fiktiven Daten. / Isolated integration tests, target-system security, restore, privacy and domain acceptance using fictional data.
+
+Die dokumentierten Prüfpunkte sind keine bestätigten Laufzeitangriffe und kein Nachweis vollständiger Sicherheit. Erst der nachweisbare Testabschluss der jeweiligen Implementierung ändert ihren Status. / Review gates are neither confirmed runtime exploits nor evidence of complete security. Only demonstrated testing of the actual implementation changes its status.
+
+## Dokumentationspflege / Documentation maintenance
+
+Bei jeder neuen Migration oder Funktion im selben Commit Status, betroffene Fachbeschreibung, Datenwörterbuch, Roadmap, PAP und Testnachweis aktualisieren, soweit betroffen. Historische Meilensteine bleiben ausdrücklich als solche gekennzeichnet. / For each new migration or feature, update affected status, domain docs, dictionary, roadmap, flow and test evidence in the same commit. Historical milestones remain explicitly labeled.

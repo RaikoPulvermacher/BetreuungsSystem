@@ -1,5 +1,7 @@
 # KI-API / LLM API — Auskunftsassistent / Status assistant
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 **Status:** Architektur und Schnittstellenentwurf für Phase 3 / Architecture and interface proposal for phase 3. Noch keine LLM-Anbindung, keine externen Datentransfers / No LLM integration or external data transfers yet.
 
 ## Deutsch

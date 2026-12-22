@@ -1,4 +1,8 @@
-# Entwicklungsplan
+# Entwicklungsplan / Development plan
+
+Stand / Snapshot: 22.12.2026 · Phase 2 implemented and tested; fachliche Abnahme / domain acceptance pending.
+
+[Aktueller Stand / Current status](PROJEKTSTATUS.md). Die früheren Featurezahlen sind historische Ausbaustufen. / Earlier feature counts are historical milestones.
 
 Grundsatz: Schritte getrennt umsetzen, testen und erst danach zum nächsten Schritt übergehen. Keine automatische Komplettumstellung der vorhandenen Anwendung.
 
@@ -9,7 +13,7 @@ Grundsatz: Schritte getrennt umsetzen, testen und erst danach zum nächsten Schr
 | 2 | MySQL-Schema und Migrationen mit fiktiven Datensätzen entwickeln | Fremdschlüssel, Eindeutigkeit, Konflikte und Historie automatisiert getestet |
 | 3 | Python/FastAPI-Backend implementieren | Fallbezogene API mit serverseitiger Validierung und Transaktionen |
 | 4 | Geschlossene Benutzerregistrierung, Einladung, Authentifizierung, MFA und Rollenmodell / Closed enrollment, invitation, authentication, MFA and roles | Nur vom Büro geprüfte aktive Konten; Fallzugriff und Widerruf geprüft / Office-verified active accounts only; case access and revocation tested |
-| 5 | Bestehendes HTML in Module überführen, nach Freigabe | Funktionsumfang und Offline-Betrieb nachweislich erhalten |
+| 5 | Eigenständige HTML-Module; fremde Dateien nur nach Freigabe / Independent HTML modules; third-party files only with authorization | Eigene Funktionen nachvollziehbar und getestet / Own functionality traceable and tested |
 | 6 | VÄM/WBA-Import und PDF-Erstellung integrieren | Fehler B-001 bis B-003 durch Regressionstests abgedeckt |
 | 7 | Betreutenportal und Statusverfolgung umsetzen | Fachlich korrekter, nachvollziehbarer Bearbeitungsstand |
 | 8 | Browser-, Sicherheits-, Netzwerk- und Wiederherstellungstests / Browser, security, network and recovery tests | SEC-01 bis SEC-09 auf Zielsystem geprüft / SEC-01 through SEC-09 checked on target deployment |
@@ -34,11 +38,11 @@ Details zu F3: [Roadmap – Finanzübersicht und Geldanfrage / Financial overvie
 
 [KI-API / LLM API](KI_API.md) und [OpenAPI-Vertrag / OpenAPI contract](../api/openapi.json) für Phase 3.
 
-## Nächster Schritt: Datenmodell
+## Nächster Schritt / Next step
 
-Vor der Programmierung des Datenbankschemas werden gemeinsam die Entitäten, ihre Beziehungen, die Gültigkeitsregeln und die Verantwortlichkeiten festgelegt. Insbesondere unterscheiden wir Antrag, Fall, Dokument und Änderung sowie alte und aktuelle Datenstände.
+Phase 1 ist abgeschlossen; Phase 2 umfasst 14 Migrationen, 86 Tabellen und 12 erfolgreiche MySQL-Testgruppen. Vor der produktiven Anwendung stehen fachliche Prüfung der DB-Regeln, zentrale API-Autorisierung, explizite Kontobindung, Dienstberechtigungen und vollständige Daten-/PDF-Resolver an. / Phase 1 is complete; phase 2 includes 14 migrations, 86 tables and 12 successful MySQL test groups. Before production, review database rules and implement central API authorization, explicit account binding, service grants and complete data/PDF resolvers.
 
-Adrians Original-Testpaket wird erst nach seiner Freigabe aufgenommen; die Originaldateien bleiben unverändert und werden klar von eigenen Entwicklungen getrennt.
+Adrians Original-Testpaket bleibt getrennt; die unabhängige Entwicklung hängt nicht von seiner Freigabe ab. / Adrian's original test package remains separate; independent development does not depend on its release.
 
 ## Kernfeature F5 / Core feature F5
 
@@ -64,7 +68,7 @@ Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Mo
 
 Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 17 semantische Datenschlüssel. Versionierte PDF-Vorlagen, exakte Dateihashes, Feldmapping, Freigabe/Widerruf je Büro, fallbezogene Eingabeversionen und erzeugte Dokumente. / Seven tables (45 total), 18 initial form families and 17 semantic data keys; versioned templates, exact hashes, field mapping, office-level approval/withdrawal, case-bound input revisions and generated documents.
 
-[Dokumentation / Documentation](../database/PDF_FORMS.md). Keine realen PDF-Dateien importiert, noch keine Feldzuordnungen für Behörden-PDFs verifiziert. / No actual PDFs imported or real PDF mappings verified yet.
+[Dokumentation / Documentation](../database/PDF_FORMS.md). Historischer Stand 007. Seit 009 wurden 15 offizielle BA-PDFs lokal untersucht; 64 Zuordnungskandidaten, keine vollständige produktive Feldfreigabe. / Historical status 007. Since 009, 15 official BA PDFs have been examined locally; 64 mapping candidates, no complete production mapping.
 
 Abnahme in Phase 6: zunächst echte HA/WBA-Dateien aus offizieller Quelle mit ausschließlich fiktiven Daten prüfen, danach VÄM/Anlagen sowie lokale SGB-XII- und andere Formulare. Neues kompatibles Formular durch geprüfte Konfiguration statt Codeänderung. / Phase 6 acceptance: verify actual official HA/WBA files with fictional inputs only, then VÄM, annexes, local SGB XII and other forms; compatible new forms via verified configuration rather than code changes.
 
@@ -72,7 +76,7 @@ Abnahme in Phase 6: zunächst echte HA/WBA-Dateien aus offizieller Quelle mit au
 
 Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen, 86 Formulargruppen, 12 Fachbereiche, 27 rechtliche Referenztags, 29 semantische Datenschlüssel und 25 Module. Neue Arten, Rechtsgrundlagen, Formulare und Quellen werden konfiguriert; Rechts-Tags sind keine automatische Anspruchsprüfung. Jahresbezogene Steuerformulare müssen zum Antragsjahr passen. / Six additional tables (51 total), 43 institution types, 86 form families, 12 domains, 27 legal tags, 29 semantic keys and 25 modules. Configure additional types, laws, forms and sources; legal tags do not establish eligibility. Annual tax forms must match the application year.
 
-[Dokumentation / Documentation](../database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Keine echten amtlichen PDFs, Steuerberechnung, ELSTER-Übermittlung oder externe Kontozugriffe implementiert. / No actual PDFs imported, tax calculation, ELSTER transmission or external account access implemented.
+[Dokumentation / Documentation](../database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Historischer Stand 008; BA-PDF-Analyse folgte mit 009. Keine Steuerberechnung, ELSTER-Übermittlung oder externe Kontozugriffe. / Historical status 008; BA PDF analysis followed with 009. No tax calculation, ELSTER transmission or external account access.
 
 Abnahme: neue Behördenart und Formular per Konfiguration ohne Schemaänderung; mehrere Institutionstypen, Fachbereiche und Rechtsgrundlagen frei zuordenbar; Steuerjahrkonflikt abgelehnt. Neue elektronische Funktionen erst nach Implementierung und Sicherheitsabnahme freigeben. / Acceptance: add a new category and form by configuration; flexible many-to-many tags; reject tax year mismatches. Enable new electronic functions only after implementation and review.
 
@@ -81,3 +85,30 @@ Abnahme: neue Behördenart und Formular per Konfiguration ohne Schemaänderung; 
 Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankroutinen. 29 semantische Datenschlüssel mit expliziter Wiederverwendungsregel, typisierten und versionierten Werten, Herkunft und fachlicher Gültigkeit. Ein Wert kann manuell ohne PDF bestätigt oder aus einer genau zugeordneten Formularrevision übernommen werden. / Three tables (54 total) and guarded routines. 29 semantic keys with explicit reuse policies, typed versioned values, provenance and business validity. Confirm manually without a PDF or transfer from an exact mapped form revision.
 
 [Dokumentation / Documentation](../database/REUSABLE_FACTS.md). Abnahme: gleicher Klient, nur passende Berechtigung und Kontext; verspätete ältere Daten verdrängen keinen aktuelleren gültigen Stand; unveränderte historische Formulare. / Acceptance: same client, matching rights and context; late older input cannot displace a newer effective value; historical forms unchanged. Backend/GUI und vollständiger Formular-Resolver ausstehend; keine automatische Übernahme, keine neuen Berechtigungen durch einen Formularwert. / Backend/UI and complete form resolver pending; no automatic reuse or grants from a form value.
+
+
+## Erweiterungen 011–014 / Extensions 011–014
+
+- 011–012: Profil, Hilfenetz, Leistungen, Gesundheit, Verträge, Konten, Aufgaben und gerichtliche Neuaufnahme; 76 Tabellen. / Profile, care network, benefits, health, contracts, accounts, tasks and intake; 76 tables. [Details](../database/CLIENT_PROFILE_INTAKE.md).
+- 013: Datenschutz-/Schweigepflichtprüfungen, Vertragsidentität, geprüfte Formularübernahme und Konfliktbegründung; 81 Tabellen. / Privacy and disclosure reviews, contract identity, checked form transfer and conflict rationale; 81 tables. [Details](../database/PRIVACY_TRANSFER_CONSISTENCY.md).
+- 014: Logische Falladressen, typisierte QR-Ziele, empfängergebundene Token-Hashes, Widerruf und Ereignisse; 86 Tabellen. / Logical case addresses, typed QR targets, recipient-bound token hashes, revocation and events; 86 tables. [Details](../database/QR_REFERENCE_ADDRESSES.md).
+
+[MySQL 8.4: 14 migrations, 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Keine produktive API oder Sicherheitsabnahme / No production API or security acceptance.
+
+## Geplante Folgeschritte / Planned follow-up
+
+F14 QR-Anmeldung, F15 betreutenseitige Änderungsanträge (7 Tage, keine automatische Übernahme), F16 Hardware-Schlüssel und F17 dynamische Sprachverwaltung: siehe [Roadmap](ROADMAP.md). Physisch separater Datenbankserver, geschlossene Registrierung, Geräte-/Sitzungsverwaltung, Weboberfläche und mobile App bleiben Zielarchitektur. / Cross-device sign-in, client amendment requests (seven days, no auto-approval), hardware keys and dynamic locales: see roadmap. Separate physical database host, closed enrollment, device/session management, web UI and mobile app remain target architecture.
+
+
+## English phase overview
+
+0. Establish project, license, origin and baseline analysis (complete).
+1. Define logical identity, relationships, time validity and import rules (approved for implementation).
+2. Implement and test MySQL migrations with fictional records (14 migrations and 12 test groups passed; domain acceptance pending).
+3. Implement FastAPI, transactional services and canonical data resolver.
+4. Implement office-controlled enrollment, account/client association, authentication, sessions, MFA and per-case rights.
+5. Implement independent HTML modules; third-party source only after explicit release.
+6. Complete import, field mapping, PDF generation, validation and regression coverage for B-001–B-003.
+7. Deliver accessible portal, status tracking, dynamic forms, review and amendment workflows.
+8. Test browser, backend, database rights, network, security and restore at the actual target deployment.
+9. Decide pilot/production release only after domain, technical, operational and privacy acceptance.

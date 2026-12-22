@@ -1,5 +1,7 @@
 # Datenschutz, Schweigepflicht und Konsistenz / Privacy, confidentiality and consistency
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Deutsch
 
 Migration 013 fügt fünf Tabellen und eine transaktionale Übernahmeroutine hinzu. Der Bestand zählt damit 81 Tabellen und 13 Migrationen. Alle Beispiele sind fiktiv.

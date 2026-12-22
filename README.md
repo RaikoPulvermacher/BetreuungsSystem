@@ -2,18 +2,20 @@
 
 Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung: Antragsverwaltung, Fallverwaltung, Dokumente, Bearbeitungsstände und Kommunikation zwischen Betreuern und betreuten Personen.
 
-**Status:** Konzept- und Entwicklungsphase. Keine produktive Nutzung mit echten Betreuungsdaten.
+**Status / Status (22.12.2026):** Phase 2 – MySQL-Datenbank implementiert, 14 Migrationen, 86 Tabellen und 12 erfolgreiche Testgruppen; fachliche Abnahme offen. Backend, Portal und produktive Sicherheit ausstehend. / Phase 2 – MySQL database implemented, 14 migrations, 86 tables and 12 successful test groups; domain acceptance pending. Backend, portal and production security pending.
+
+[Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md) · [MySQL 8.4 CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
 ## Ausgangspunkt und Beteiligte
 
-- Raiko Pulvermacher – Initiator dieses Repositorys, technische Konzeption und Weiterentwicklung.
+- Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.
 - Adrian Beer – Entwickler des bestehenden Sozialhilfe-Assistenten 2.0 und fachlicher Ausgangspunkt des Projekts. Eine mögliche gemeinsame Weiterentwicklung ist besprochen; Veröffentlichungsgenehmigung für sein Original-Testpaket steht noch aus.
 
 Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand eines separat bereitgestellten, fiktiven Testpakets untersucht. Seine Originaldateien sind nicht Bestandteil dieses öffentlichen Repositorys. Es wird keine Mitautorenschaft an seinem bisherigen Quellcode beansprucht.
 
 ## Ziele
 
-- Bestehende Antragslogik und Offline-Funktionalität als Ausgangspunkt nutzen, soweit die Freigabe vorliegt.
+- Eigenständige Bottom-up-Entwicklung: zentrale organisationsbezogene Personenidentität, Fallbeziehungen, Datenintegrität, Historie und modulare Erweiterbarkeit zuerst; fremde Originaldateien nur nach ausdrücklicher Freigabe separat berücksichtigen.
 - Frontend (HTML, CSS, JavaScript), Backend (Python/FastAPI) und MySQL-Datenhaltung trennen.
 - Geschlossener Benutzerkreis: ausschließlich durch das Betreuungsbüro geprüfte, eingeladene Konten; jede Falloperation autorisieren, nur notwendige öffentliche Netzwerkports.
 - Benutzer, Berechtigungen und Fälle eindeutig zuordnen.
@@ -24,7 +26,15 @@ Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand
 - Kernfunktion: freigegebene Finanzübersicht und nachvollziehbare Geldanfragen direkt an das zuständige Betreuungsbüro, ohne automatische Auszahlung.
 - Reproduzierbare Tests ausschließlich mit erfundenen Daten durchführen.
 
-## Dokumentation
+## Aktueller Funktionsumfang und Zielbild / Current scope and target
+
+Die SQL-Basis umfasst inzwischen auch Gesundheits-/Hilfenetzdaten, Beschäftigung, Sozialleistungen, Verträge, Konten, gerichtliche Neuaufnahme, kontrollierte Formularübernahmen und logische QR-Datenreferenzen. Die geplante Gesamtanwendung trennt physisch Web- und Datenbankserver; der Zugriff erfolgt ausschließlich über die autorisierte API. Geschlossene Kontenanlage, gerätegebundener QR-Login, kryptografische Hardware-Schlüssel für Betreuer, Änderungsanträge mit siebentägigem Bearbeitungsfenster, dynamische Sprachen und mobile Apps sind noch nicht produktiv implementiert.
+
+The SQL foundation also covers health/care networks, employment, benefits, contracts, bank accounts, court intake, checked form transfers and logical QR data references. The target application separates web and database hosts physically and uses an authorized API for access. Closed enrollment, device-bound QR login, cryptographic staff hardware keys, amendment requests with a seven-day review window, dynamic languages and mobile apps are not yet production implementations.
+
+## Dokumentation / Documentation
+
+- [Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md)
 
 - [Bestandsanalyse](docs/BESTANDSANALYSE.md)
 - [Architektur und Datenmodell](docs/ARCHITEKTUR.md)
@@ -49,9 +59,11 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 ## English project overview
 
-BetreuungsSystem is a modular application concept for legal care management: applications, cases, documents, status tracking and communication. The existing Sozialhilfe-Assistent 2.0 by Adrian Beer is the technical starting point; publication of his original test package has not been authorized, so it is not included. Raiko Pulvermacher initiates and develops the new project. New project materials use the unchanged PORL 1.0; third-party material is not relicensed.
+BetreuungsSystem is an independent, bottom-up legal guardianship application developed by Destiny Rai-Ko Pulvermacher under PORL 1.0. Adrian Beer's Sozialhilfe-Assistent 2.0 inspired the project; his original test package is neither published nor incorporated. The goal is to support care-office administration and increase transparency for clients themselves.
 
-The proposed architecture separates HTML/CSS/JavaScript, a Python/FastAPI backend and MySQL. Phase 1 defined case identity, historical validity and private access. Phase 2 contains MySQL migrations, a transactional history procedure, tests and German/English system labels. No real personal or production data may enter the public repository. Existing German planning documents remain the source of the detailed roadmap; the database documentation is bilingual. The first [MySQL integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) passed; Phase 2 awaits review. Optional mobile features are planned: an installable PWA first, followed by dedicated Android/iOS apps if needed, using the same secured API. The model includes optional client contacts, all 16 German states, residence history and explicit case/application-specific authority assignments. A core financial overview and funds-request workflow will allow authorized clients to request funds from their assigned care office, with traceable status and no automatic disbursement.
+The central MySQL data model separates organization, person, user account, case, application and external references. It includes versioned facts, financial snapshots and funds requests, contacts and regions, configurable institutions, court duties, individually activated modules, official form catalogs, care profiles, intake, checked data transfers and recipient-bound QR references. The current schema contains 86 tables in 14 migrations; the latest documented MySQL 8.4 run passed 12 test groups. There are 93 form families, 43 institution types, 25 modules and 29 semantic reuse policies (27 active). The BA PDF manifest records 15 locally examined original forms and 1,341 fields; 64 are initial mapping candidates, not approved full mappings. Original PDF binaries are not public.
+
+Planned architecture: Python/FastAPI, HTML/CSS/JavaScript, a physically separate private MySQL host and restricted API access. Closed enrollment, hardware-backed staff authentication, separately planned cross-device QR sign-in, client amendment requests, responsive multilingual portal, PWA/native app and optional read-only LLM assistant remain planned, not operational. No production data. See the [current status](docs/PROJEKTSTATUS.md), [architecture](docs/ARCHITEKTUR.md), [roadmap](docs/ROADMAP.md) and [security requirements](docs/SICHERHEIT.md).
 
 ## Finanzmodul und KI-API / Financial module and LLM API
 
@@ -87,7 +99,7 @@ Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 1
 
 Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen, 86 Formulargruppen, 12 Fachbereiche, 27 rechtliche Referenztags, 29 semantische Datenschlüssel und 25 Module. Neue Arten, Rechtsgrundlagen, Formulare und Quellen werden konfiguriert; Rechts-Tags sind keine automatische Anspruchsprüfung. Jahresbezogene Steuerformulare müssen zum Antragsjahr passen. / Six additional tables (51 total), 43 institution types, 86 form families, 12 domains, 27 legal tags, 29 semantic keys and 25 modules. Configure additional types, laws, forms and sources; legal tags do not establish eligibility. Annual tax forms must match the application year.
 
-[Dokumentation / Documentation](database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Keine echten amtlichen PDFs, Steuerberechnung, ELSTER-Übermittlung oder externe Kontozugriffe implementiert. / No actual PDFs imported, tax calculation, ELSTER transmission or external account access implemented.
+[Dokumentation / Documentation](database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Historischer Stand von Migration 008; lokale BA-PDF-Analyse folgte mit 009. Steuerberechnung, ELSTER-Übermittlung und externe Kontozugriffe bleiben offen. / Historical migration 008 snapshot; local BA PDF inspection followed with 009. Tax calculation, ELSTER transmission and external account access remain pending.
 
 ## Erste echte PDF-Integration / First actual PDF integration (22.12.2026)
 

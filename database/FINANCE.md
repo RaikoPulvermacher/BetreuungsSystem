@@ -1,5 +1,7 @@
 # Finanzmodul / Financial module
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 **Status:** Datenbankgrundlage – Phase 2, nicht produktiv / Database foundation – Phase 2, not production-ready.
 
 ## Deutsch

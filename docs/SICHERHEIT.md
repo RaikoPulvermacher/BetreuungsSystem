@@ -2,6 +2,8 @@
 
 Stand / Status: 22.12.2026 · Sicherheitsanforderungen und Abnahmekriterien, noch nicht vollständig implementiert / Security requirements and acceptance criteria, not fully implemented.
 
+[Aktueller Entwicklungsstand / Current development status](PROJEKTSTATUS.md). Datenbanktests sind keine Prüfung der Netzwerkinstallation oder produktiven Authentifizierung. / Database tests do not verify networking or production authentication.
+
 ## Deutsch
 
 ### 1. Geschlossener Benutzerkreis
@@ -91,3 +93,22 @@ Implement and verify SEC-01–SEC-09 in the German test matrix above. Phase 3: c
 - OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 - OWASP Authentication Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 - Docker packet filtering and firewalls: https://docs.docker.com/engine/network/packet-filtering-firewalls/
+
+
+## Ergänzungen zum Zielbetrieb / Target deployment additions
+
+- **Physische Trennung / Physical separation:** MySQL auf separatem Server; keine öffentliche Datenbank- oder Root-Manager-Schnittstelle. Detaillierte API-Host-Platzierung bleibt offen. Fachliche Verwaltungsrechte des Betreuers sind keine OS-/DB-Root-Rechte. / Separate MySQL host; no public database or root-manager interface. API host placement TBD; domain administration is not OS/DB root access.
+- **Gerätebindung / Device binding:** Geschlossene Identitätsprüfung und Provisionierung; WebAuthn-Cross-Device-Login mit kurzlebiger zweck- und sitzungsgebundener Challenge. QR-Code allein ist keine Anmeldung; Telefonnummer allein kein Identitätsnachweis. / Closed identity verification and provisioning; WebAuthn cross-device sign-in using a short-lived purpose- and session-bound challenge. QR alone is not login, phone number alone is not identity proof.
+- **Betreuer / Staff:** kryptografische Hardware-Schlüssel mit kontrollierter Registrierung, erneuter Verifikation sensibler Aktionen und widerrufbaren Sitzungen; Ersatz bei Verlust über geprüftes Wiederherstellungsverfahren. Intervalle und Standards noch festzulegen. / Cryptographic hardware keys, controlled enrollment, step-up verification for sensitive actions and revocable sessions; verified recovery on loss. Intervals and standards TBD.
+- **QR-Datenreferenz / QR data reference:** 014 implementiert DB-seitige Hashreferenzen, Empfänger- und Rechteprüfung, Ablauf, Nutzungslimits, Widerruf und Einlösungsprotokoll. Kein Produktiv-QR-Login oder Daten-Download implementiert. / Migration 014 implements DB-side hashed references, recipient and permission checks, expiry, usage limits, revocation and redemption logs. No production QR login or data downloads.
+- **Offene Prüfungen / Pending checks:** explizite Konto-Client-Zuordnung, Bindung des SQL-Akteurs an authentifizierte Sitzung, minimale DB-Dienstrechte, konsistente Feld-/Historienrechte, Audit-Schutz, Sitzungs- und Gerätewiderruf, vollständige Datenminimierung, Aufbewahrung/Löschung, Wiederherstellung und Systemtests. / Explicit account-client mapping, SQL actor binding to authenticated sessions, least-privilege DB grants, consistent field/history authorization, audit protection, session/device revocation, complete data minimization, retention/deletion, recovery and system tests.
+
+| Geplante zusätzliche Abnahme / Additional planned acceptance | Erwartung / Expected outcome |
+| --- | --- |
+| SEC-10 | QR-Login: Ablauf, Wiederholung, falsche Identität und parallele Einlösung abgelehnt / Reject expired, replayed, wrong-identity and concurrent sign-in challenges |
+| SEC-11 | Hardwareverlust, Geräteersatz, widerrufene Anmeldedaten und aktive Sitzungen geprüft / Test key loss, device replacement, revoked credentials and active sessions |
+| SEC-12 | QR-Datenreferenzen gegen falsche Empfänger, abgelaufene Rechte und fremde Fall-/Objektkontexte geprüft / Test unauthorized recipients, expired grants and foreign case/object contexts |
+| SEC-13 | Objekt-/Feld-/Historienrechte über API, DB-Rollen und alternative Schreibwege konsistent / Consistent object, field and historical rights across API, DB roles and alternative write paths |
+| SEC-14 | Protokollierung ohne Geheimnisse, Verlust- und Wiederherstellungsszenarien, sichere Endgeräte-/Cache- und Exportgrenzen / No secrets in logs; loss/recovery, safe endpoint/cache and export boundaries |
+
+Diese zusätzlichen Abnahmetests sind Anforderungen, keine bestandenen Produktivtests. / These additional acceptance tests are requirements, not passed production tests.

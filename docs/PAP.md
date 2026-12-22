@@ -1,6 +1,6 @@
-# PAP – Programmablaufplan für Antrags- und Änderungsdaten
+# PAP – Programmablaufplan / Program flowcharts
 
-Stand: 22.12.2026. Zielentwurf, nicht implementiert. Die Entscheidung über Details erfolgt in Phase 1 der [Roadmap](ROADMAP.md).
+Stand / Snapshot: 22.12.2026. Die Abläufe zeigen den Zielzustand der Gesamtanwendung; SQL-Teilabläufe sind bis 014 implementiert, API/UI noch offen. / The diagrams describe target application flows; SQL subflows are implemented through 014, API/UI remain pending. [Status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md).
 
 ## Hauptablauf
 
@@ -70,7 +70,7 @@ flowchart TD
     K --> E
 ```
 
-Der vollständige fachliche Entscheidungsbaum wird gemeinsam ausgearbeitet; dieser PAP setzt eine erste, überprüfbare Struktur.
+Der Beispielablauf beschreibt den Zielzustand. Die bestätigte Antragskette erlaubt keine automatische rückwirkende Einfügung; wiederverwendbare Fakten haben eine separate fachlich datierte Historie. / This example describes the intended outcome. The confirmed application chain does not auto-insert retroactive events; reusable facts have independent effective-date history.
 
 ## F6 – Konfigurierbare Formulare / Configurable forms (Zielentwurf / Target design)
 
@@ -150,3 +150,71 @@ flowchart TD
 ```
 
 [Details / Details](../database/REUSABLE_FACTS.md).
+
+
+## F13 – Geprüfte Datenübernahme / Checked field transfer
+
+SQL-Teil implementiert (Migration 013); vollständiger Resolver und UI offen. / SQL subflow implemented; complete resolver and UI pending.
+
+```mermaid
+flowchart TD
+  A[Fall, Formular und Quellfakt / Case, form and source fact] --> B{Rechte, Mapping und Kontext geprüft? / Authorization, mapping and context checked?}
+  B -- Nein / No --> X[Ablehnen oder manuell prüfen / Deny or review manually]
+  B -- Ja / Yes --> C{Zielwert gleich oder leer? / Target equal or empty?}
+  C -- Ja / Yes --> D[Geprüfte Übernahme / Checked transfer]
+  C -- Nein / No --> E[Abweichung protokollieren / Record conflict]
+  E --> F{Entscheidung und Pflichtbegründung / Decision and required rationale?}
+  F -- Nein / No --> Y[Ausgabe bleibt gesperrt / Output stays blocked]
+  F -- Ja / Yes --> G[Entscheidung protokollieren / Record decision]
+  D --> H[Revision und Übernahmeprotokoll / Revision and transfer log]
+  G --> H
+  H --> I[Weitere Pflichtfeld-, Ausgabe- und Freigabeprüfung / Further validation and release review]
+```
+
+[Details](../database/PRIVACY_TRANSFER_CONSISTENCY.md). Keine generische automatische Übernahme kontextgebundener Policen-, Konto- oder sonstiger Fachdaten ohne geprüfte Zuordnung. / No generic automatic reuse of contextual data without validated mapping.
+
+## QR-Datenreferenzen / QR data references (014)
+
+```mermaid
+flowchart TD
+  A[Autorisierte Freigabe / Authorized release] --> B[Typisiertes aktuelles oder festes Ziel / Typed current or pinned target]
+  B --> C[Zufallsreferenz erzeugen, Hash speichern / Issue random reference, store hash]
+  C --> D[Empfänger öffnet / Recipient opens]
+  D --> E{Identität, Rechte, Ablauf, Widerruf, Nutzung gültig? / Identity, grants, expiry, revocation, use valid?}
+  E -- Nein / No --> X[Ablehnen / Deny]
+  E -- Ja / Yes --> F[Einlösung transaktional protokollieren / Log redemption transactionally]
+  F --> G[Geplante autorisierte Ausgabe / Planned authorized display]
+```
+
+Datenbankroutinen implementiert; QR-Darstellung, API und tatsächliche Ausgabe ausstehend. / DB routines implemented; QR rendering, API and actual disclosure pending. [Details](../database/QR_REFERENCE_ADDRESSES.md).
+
+## F14 – QR-Anmeldung / QR sign-in (planned)
+
+```mermaid
+flowchart TD
+  A[Browser startet Anmeldung / Browser begins sign-in] --> B[WebAuthn Challenge und Plattform-QR / Challenge and platform QR]
+  B --> C[Registriertes Gerät: lokale Verifikation / Enrolled device: local verification]
+  C --> D{Server prüft Assertion und Konto / Server verifies assertion and account?}
+  D -- Nein / No --> X[Ablehnen / Deny]
+  D -- Ja / Yes --> E[Zeitlich begrenzte Sitzung / Bounded session]
+  E --> F[Fall- und Aktionsrechte je Anfrage / Case and action rights per request]
+```
+
+QR-Login ist nicht QR-Datenfreigabe. / QR sign-in is not QR data sharing.
+
+## F15 – Änderungsantrag / Client amendment request (planned)
+
+```mermaid
+flowchart TD
+  A[Autorisierte Person meldet Änderung / Authorized client proposes change] --> B[Vorschlag mit Bezugsrevision speichern / Save proposal with base revision]
+  B --> C[Büro informieren / Notify office]
+  C --> D{Prüfung und Entscheidung binnen 7 Tagen? / Review and decision within 7 days?}
+  D -- Offen / Pending --> X[Ablaufregel noch offen; keine automatische Übernahme / Expiry TBD; no automatic approval]
+  D -- Abgelehnt / Rejected --> Y[Begründung protokollieren / Log rationale]
+  D -- Genehmigt / Approved --> E[Konflikt und aktuelle Revision prüfen / Check conflict and current revision]
+  E --> F{Konsistent / Consistent?}
+  F -- Nein / No --> C
+  F -- Ja / Yes --> G[Neue bestätigte Revision und Audit / New confirmed revision and audit]
+```
+
+English summary of the original flow: authenticate, authorize each requested case/action, validate input, check event identity and predecessor, perform atomic write, handle duplicates and conflicts without changing confirmed data, render only reviewed PDFs. External search must not include personal data. Only fictional test data are used. F6–F10 and the additional flows distinguish SQL implementation from pending application behavior.

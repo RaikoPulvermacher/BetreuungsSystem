@@ -1,5 +1,7 @@
 # Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Deutsch
 
 Migration 011 erweitert das fallbezogene Profil um 18 Tabellen:

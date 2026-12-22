@@ -1,5 +1,7 @@
 # F8 – Erste echte PDF-Integration / First actual PDF integration
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 Stand / as of 22.12.2026.
 
 **15 unveränderte amtliche Jobcenter-PDF-Originale** von der Bundesagentur für Arbeit heruntergeladen: HA, WBA, EK, VM, WEP, KI, KDU, HG, EKS, UH1, UH2, UH3, BB, SV und VE. Formularstand 10/2026. 66 PDF-Seiten, 1.341 tatsächliche AcroForm-Felder. 64 erste überprüfte Zuordnungskandidaten (Vorname, Nachname, Geburtsdatum, BG-Nummer, Adresse und Telefon wo zutreffend). SV enthält eine eingebettete Datei und bleibt gesperrt. / 15 unchanged official PDFs downloaded, form version October 2026, 66 pages, 1,341 actual fields, 64 initial verified mapping candidates. SV blocked due to embedded attachment.

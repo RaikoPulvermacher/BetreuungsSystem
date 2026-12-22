@@ -1,5 +1,7 @@
 # Institutionen und Erweiterungspunkte / Institutions and extension points
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Deutsch
 
 Migration 005 ersetzt die feste Behördenart durch den konfigurierbaren Typenkatalog `institution_types`. Bestehende IDs und Zuordnungen bleiben bestehen. Die 28 Startkategorien umfassen Ämter, Gerichte, Krankenkassen, Pflegekassen, Rentenversicherung, medizinische Einrichtungen, Banken, Vermieter, Versicherungen und Beratungsstellen. Neue Kategorien werden als Datensätze ergänzt, nicht als SQL-ENUM. Die fünf alten Typen bleiben gültig; `institution_types` ist ab Migration 005 die führende Übersetzungsquelle für Institutionentypen.

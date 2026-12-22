@@ -1,5 +1,7 @@
 # F7 – Gerichtliche Aufgabenbereiche und modulare Freigaben / Court duties and modular activation
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 ## Rechtliche und fachliche Trennung / Legal and functional separation
 
 DE: Aufgabenkreise bilden den konkreten gerichtlichen Beschluss ab (§§ 1815, 1823 BGB). Einwilligungsvorbehalte (§ 1825 BGB) werden gesondert dokumentiert; sie dürfen nicht per Softwarehaken oder aus einer allgemeinen Vermögenssorge abgeleitet werden. Die Unterstützung selbstständiger Entscheidungen und die Wünsche der betreuten Person werden separat dokumentiert (§ 1821 BGB). Es gibt kein allgemeines Feld „geschäftsunfähig“ und keine automatisierte rechtliche Bewertung. Die Zuständigkeit des Betreuers ist keine automatische Einschränkung der betreuten Person.

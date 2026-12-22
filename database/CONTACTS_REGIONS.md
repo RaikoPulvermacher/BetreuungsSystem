@@ -1,5 +1,7 @@
 # Kontakt- und Behördenmodul / Contacts and authority module
 
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
+
 **Status:** Phase 2, Schema-Erweiterung / Phase 2 schema extension. Keine Produktivdaten / No production data. Integrationstest separat / Separate integration test.
 
 ## Deutsch

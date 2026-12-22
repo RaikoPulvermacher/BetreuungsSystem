@@ -1,58 +1,80 @@
-# Architektur und Datenmodell – Entwurf
+# Architektur und Datenmodell / Architecture and data model
 
-## Zielarchitektur
+Stand / Snapshot: 22.12.2026. [Aktueller Stand / Current status](PROJEKTSTATUS.md) · [Datenbank / Database](../database/README.md) · [Sicherheit / Security](SICHERHEIT.md).
+
+## Entwicklungsmethodik / Development methodology
+
+**Deutsch:** Bottom-up: Identität, Datenstrukturen, Relationen, Integrität, Historie, Berechtigungen und Erweiterbarkeit bilden das Fundament. Danach folgen API, Anwendung und Oberfläche. Eine Person besitzt innerhalb einer Organisation eine stabile Identität; Fall, Benutzerkonto, Antrag, Vertrag und externe Aktenzeichen sind getrennte Objekte. Neue Module beziehen Daten über kontrollierte Relationen statt unabhängige Stammdatenkopien zu erzeugen. Die Datenbank ist der verbindliche operative Bestand, nicht ein öffentliches Dateisystem. Die Entwicklung erfolgt eigenständig, ohne Adrians nicht freigegebene Originaldateien.
+
+**English:** Bottom-up: identity, data structures, relationships, integrity, history, permissions and extensibility form the foundation, followed by API, application and UI. A person has a stable identity within an organization; case, account, application, contract and external file references are separate objects. New modules use controlled relations rather than independent copies of master data. The database is the authoritative operational store, not a public filesystem. Development is independent of Adrian's unreleased original files.
+
+## Zielarchitektur / Target architecture
 
 ```mermaid
 flowchart TD
-    B[Betreuerportal] --> F[HTML / CSS / JavaScript]
-    K[Betreutenportal] --> F
-    F --> A[Python / FastAPI]
-    A --> R[Authentifizierung und Fallberechtigungen]
-    R --> S[Antrags- und Versionslogik]
-    S --> D[(MySQL)]
-    S --> P[PDF und Dokumente]
+    G["Betreuer / Guardian<br/>registrierter Hardware-Schlüssel / hardware key"] --> W
+    C["Betreute Person / Client<br/>registriertes Gerät / enrolled device"] --> W
+    M["PWA / native App (planned)"] --> W
+    subgraph PUBLIC["Öffentlicher Zugang / Public access"]
+      W["HTTPS 443 / Web UI and reverse proxy"]
+    end
+    subgraph PRIVATE["Privates Netz / Private network"]
+      A["Python / FastAPI (planned)"]
+      R["Identität, Fall, Modul, Aktion / Identity, case, module, action"]
+      S["Fachdienste / Domain services and data resolver"]
+      A --> R --> S
+      F["Firewall / restricted service identity"]
+      S --> F
+      F --> D[("Separater MySQL-Server / Separate database server")]
+      S --> P["Geschützte Dokumentablage / Protected document storage"]
+    end
+    W --> A
+    S -. optional, minimal .-> L["KI-Auskunft / LLM read-only adapter"]
 ```
 
-Die bestehende Offline-Anwendung bleibt als Ausgangspunkt erhalten; die genaue Synchronisation lokaler und zentraler Daten wird gesondert spezifiziert. Diese Architektur ist ein Entwurf, noch keine funktionsfähige Implementierung.
+**Status:** SQL-Schicht bis Migration 014 implementiert und mit fiktiven Daten getestet. Web/API, produktive Authentifizierung, separater physischer Server, TLS/Firewall, sichere Dokumentablage und Apps sind Zielarchitektur, keine bereits nachgewiesene Installation. Die API kann intern auf dem Webserver oder einem separaten Host laufen; diese Betriebsentscheidung ist offen. / SQL layer through migration 014 implemented and tested with fictional data. Web/API, production authentication, separate physical server, TLS/firewall, protected document store and apps are target architecture, not a verified deployment. API placement remains undecided.
 
-## Datenmodell – geplante Entitäten
+## Datenmodell / Data model
 
-| Entität | Aufgabe |
+| Schicht / Layer | Implementierte Beispiele / Implemented examples |
 | --- | --- |
-| users | Benutzerkonten |
-| roles | Rollen und Berechtigungen |
-| clients | Betreute Personen |
-| assignments | Fallbezogene Zugriffszuordnung |
-| cases | Eindeutige unveränderliche Fall-ID, behördliches Aktenzeichen als separates Attribut |
-| applications | Anträge je Fall |
-| application_versions | Historische Versionen mit Gültigkeit und Herkunft |
-| changes | Eindeutige Änderungs-ID, Inhalt und Importstatus |
-| documents | Dokumentmetadaten und geschützte Ablage-Referenzen |
-| messages | Fallbezogene Kommunikation |
-| audit_log | Nachvollziehbare Änderungen und Zugriffe |
+| Identität und Zugriff / Identity and access | organizations, users, memberships, clients, cases, case_permissions |
+| Anträge und Historie / Applications and history | applications, changes, application_versions, imports, import_items, status_events |
+| Institutionen / Institutions | authorities, institution_types, institution_field_definitions, institution_field_values |
+| Gericht und Module / Court and modules | court_order_revisions, court_order_scopes, client_support_profiles, module_catalog, client_module_events |
+| Formulare / Forms | form_families, form_template_versions, form_template_fields, form_fill_revisions, form_outputs |
+| Wiederverwendung / Reuse | form_reuse_policies, client_fact_series, client_fact_revisions |
+| Profil und Finanzen / Profile and finances | client_network_versions, client_contract_versions, client_financial_accounts, client_ledger_entries, funds_requests |
+| Neuaufnahme und Datenschutz / Intake and privacy | court_extraction_candidates, case_intake_question_versions, disclosure_review_versions, form_transfer_events |
+| QR-Referenzen / QR references | case_logical_addresses, qr_data_targets, qr_access_links, qr_link_revocations, qr_access_events |
+| Kommunikation / Communication | documents, messages, audit_log |
 
-## Zeit und Konsistenz
+Alle 86 Tabellen und ihre Migrationen sind über das [Datenwörterbuch / data dictionary](../database/DATA_DICTIONARY.md) und die [SQL-Definitionen / SQL definitions](../database/migrations) nachvollziehbar. / The dictionary and SQL definitions describe the schema.
 
-Erfassungszeitpunkt, Importzeitpunkt und fachlicher Gültigkeitszeitpunkt werden getrennt gespeichert. Die fachliche Zeit kann auch rückwirkend sein. Der Importzeitpunkt bestimmt niemals allein den gültigen Datenstand.
+## Zeit, Gültigkeit und Konsistenz / Time, validity and consistency
 
-- Neue Ereignisse historisch speichern statt Altstände zu überschreiben.
-- Unveränderliche Fall-ID, Antrags-ID und Änderungs-ID prüfen.
-- Identische Ereignisse idempotent behandeln; widersprüchliche Ereignisse ausdrücklich als Konflikte markieren.
-- Gültigen Stand nach fachlicher Gültigkeit und dokumentierten Korrekturregeln ermitteln.
-- Änderungen an mehreren Feldern atomar in Transaktionen speichern.
-- Prüfsumme über eine fest definierte kanonische Darstellung zur Integritätsprüfung verwenden; Prüfsummen allein beweisen weder Reihenfolge noch Authentizität.
-- Datenbankschlüssel, Fremdschlüssel und Eindeutigkeitsregeln sichern referenzielle Integrität. MySQL allein ersetzt keine fachlichen Validierungsregeln.
+- Erfassung, Import, fachliche Gültigkeit und Version sind getrennt. / Recording, import, business validity and revision are separate.
+- Die bestätigte Antragshistorie verwendet eine lineare Vorgängerkette; fehlende Vorgänger bleiben unbestätigt, konkurrierende oder rückwirkende Änderungen werden nicht automatisch zusammengeführt. / Confirmed application history uses a linear predecessor chain; missing predecessors stay unconfirmed, competing or retroactive changes are not auto-merged.
+- Wiederverwendbare Fakten haben eine eigene zeitliche Historie: ältere fachliche Werte können später erfasst werden, ohne einen neueren gültigen Wert zu verdrängen. / Reusable facts have independent effective-date history; later-recorded older values do not displace a newer valid value.
+- Prüfsummen unterstützen Integritätsprüfung, ersetzen weder Herkunftsprüfung noch fachliche Reihenfolge und Berechtigung. / Hashes support integrity, not origin verification, business ordering or authorization.
+- Geprüfte Formularübernahme protokolliert Abweichungen und Begründungen. Kontextgebundene automatische Zuordnung und vollständige Pflichtfeld-/Rendererprüfung bleiben offen. / Checked transfer records discrepancies and reasons. Context-bound auto-mapping and complete required-field/render validation remain pending.
 
-## Fiktives Beispiel
+Beispiel / Example (fiktiv / fictional): Oktober 100 EUR, November 200 EUR. Ein später erfasster Oktober-Fakt ändert nicht den gültigen Novemberwert. Bei Antragsereignissen muss die bestätigte Vorgängerkette eingehalten werden. / A late October fact does not alter the valid November amount. Application events must respect the confirmed predecessor chain.
 
-| Version | Fachlich gültig ab | Betrag |
-| --- | --- | --- |
-| 1 | September | 200 EUR |
-| 2 | Oktober | 100 EUR |
-| 3 | November | 200 EUR |
+## Berechtigungen und Konfigurierbarkeit / Authorization and configurability
 
-Ein verspäteter Import der Oktoberänderung bleibt historisch nachvollziehbar. Der gültige Stand ab November bleibt 200 EUR, sofern kein neuer fachlicher Korrekturvorgang vorliegt.
+Gerichtliche Aufgabenbereiche, Einwilligungsvorbehalte, praktische Unterstützung, Modulaktivierung und technische Rechte sind getrennt. Die Oberfläche soll dynamisch Metadaten verwenden; die Serverlogik prüft Rechte, Typen und Kontext unabhängig davon. Die aktuelle Sprachebene ist DE/EN: technische Schlüssel bleiben sprachunabhängig, weitere Sprachen benötigen noch die Erweiterung von Schema/Metadaten und Oberfläche.
 
-## Schutzbedarf
+Court duties, consent reservations, practical support, module activation and technical permissions are distinct. Dynamic UI metadata is planned; server logic independently validates rights, types and context. Current language support is DE/EN: machine keys remain language-independent, while additional languages still need schema/metadata and UI extensions.
 
-Serverseitige Zugriffskontrolle für jeden Fall und jede Aktion, gesicherte Kommunikation, Passwort-Hashing, sichere Dokumentablage, Datensicherung und Wiederherstellung sowie Test- und Produktionsumgebungen strikt trennen. Keine produktiven Daten im öffentlichen Repository.
+## Kommunikation und Datenreferenzen / Communication and data references
+
+QR-Datenreferenzen aus Migration 014 enthalten keine Klartext-Stammdaten; sie verweisen auf eng definierte Ziele, sind widerrufbar und empfängergebunden. QR-Login ist ein separater geplanter Authentifizierungsprozess. Ein QR-Code ist kein Datenbankzugang. Kontozugänge werden durch das Büro angelegt, nicht öffentlich registriert. Die produktive Konto-/Gerätebindung und Sitzungsverwaltung fehlen noch.
+
+Migration 014 QR references contain no plaintext master data; they point to narrowly defined targets, are recipient-bound and revocable. QR sign-in is a separate planned authentication process. A QR code is not database access. Accounts are provisioned by the office, not publicly registered. Production account/device binding and sessions are still pending.
+
+## Abgrenzung / Boundary
+
+Keine Produktivdaten, keine ungeklärten Fremddateien. Die Architektur erfordert noch API-Autorisierung, dienstbezogene DB-Rechte, vollständige Auditierung, Aufbewahrung, Backup/Wiederherstellung und Systemtests. / No production data or unreleased third-party files. API authorization, database service grants, comprehensive auditing, retention, backup/restore and system tests remain required.
+
+[Roadmap](ROADMAP.md) · [PAP / Flowcharts](PAP.md) · [OpenAPI contract (draft)](../api/openapi.json).

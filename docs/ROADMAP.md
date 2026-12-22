@@ -2,6 +2,10 @@
 
 Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 14 Migrationen, 86 Tabellen, 12 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 14 migrations, 86 tables, 12 MySQL test groups passed; review pending.
 
+[Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
+
+Frühere Zahlen bei einzelnen Features sind historische Meilensteine, nicht der aktuelle Gesamtbestand. / Earlier feature counts are historical milestones, not the current inventory.
+
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
 ## Entwicklungsablauf
@@ -23,8 +27,8 @@ flowchart TD
     Q4 -- Nein --> P4
     Q4 -- Ja --> G{"Adrians Freigabe zur Übernahme vorhanden?"}
     G -- Nein --> W["Freigabe abwarten; unabhängige Entwicklung möglich"]
-    W --> G
-    G -- Ja --> P5["5 · Vorhandenes HTML modularisieren"]
+    W --> P5["5 · Eigenständige HTML-Module / Independent HTML modules"]
+    G -- Ja --> P5
     P5 --> P6["6 · Vollständiges PDF-Mapping, Import und Renderer"]
     P6 --> Q6{"PDF-Feldzuordnung, Wiederverwendung und Regressionstests bestanden?"}
     Q6 -- Nein --> P6
@@ -58,11 +62,13 @@ flowchart TD
 - [ ] 2 – MySQL-Schema und Migrationen (14 Migrationen und 12 Testgruppen bestanden; fachliche Abnahme offen / review pending)
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
-- [ ] 5 – HTML-Modularisierung nach Freigabe
+- [ ] 5 – Eigenständige HTML-Module; Adrians Material nur nach Freigabe / Independent HTML modules; Adrian’s materials only with authorization
 - [ ] 6 – Import, vollständige PDF-Feldzuordnung und automatische Befüllung / Import, full field mapping and automated PDF filling
 - [ ] 7 – Dynamische Weboberfläche, gemeinsame Dateneingabe, Formularvorschau und Betreutenportal / Dynamic web UI, shared data entry, preview and client portal
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
+
+English phase sequence: 0 project foundation (complete), 1 domain model (approved), 2 MySQL implementation (tested, acceptance pending), 3 backend and data resolver, 4 authentication/authorization, 5 independent HTML modules, 6 complete PDF mapping/rendering, 7 web portal, 8 security/system/restore tests, 9 release and pilot decision. No fixed release dates. Independent development is not blocked by third-party publication consent.
 
 ## Optionale Erweiterung: Mobile App / Optional extension: Mobile app
 
@@ -197,7 +203,7 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 
 ## Verbindlicher Meilenstein M-PDF-UI – Automatische Datenübernahme und Weboberfläche / Mandatory milestone: automatic data reuse and web UI
 
-**Status (22.12.2026): offen / pending.** Datenbankgrundlage implementiert und getestet: 54 Tabellen, 10 Migrationen, 9 erfolgreiche MySQL-Testgruppen, 29 wiederverwendbare semantische Datenschlüssel. 15 amtliche Jobcenter-PDFs lokal geprüft, 1.341 tatsächliche PDF-Felder und 64 erste Zuordnungskandidaten; noch nicht vollständig gemappt. / Database foundation implemented and tested; full mapping and runtime pending.
+**Status (22.12.2026): offen / pending.** Datenbankgrundlage implementiert und getestet: 86 Tabellen, 14 Migrationen, 12 erfolgreiche MySQL-Testgruppen, 29 semantische Wiederverwendungsregeln (27 aktiv). 15 amtliche Jobcenter-PDFs lokal geprüft, 1.341 tatsächliche PDF-Felder und 64 erste Zuordnungskandidaten; noch nicht vollständig gemappt. / Database foundation implemented and tested; full mapping and runtime pending.
 
 ### Phase 3 – Backend und Datenresolver / Backend and data resolver
 - [ ] Authentifizierte API für zentrale Eingabe, Bestätigung, Änderung und Wiederverwendung von Daten ohne PDF-Zwang. / Authenticated API for independent data entry, confirmation, updates and reuse without PDF creation.
@@ -292,3 +298,16 @@ flowchart TD
 Quellen / References: [FIDO Alliance – Passkeys and Cross-Device Authentication](https://fidoalliance.org/passkeys-2/), [NIST SP 800-63B-4 – restricted telephone authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
 
 Status: Planung, keine Authentifizierungsimplementierung in dieser Änderung; 14 SQL-Migrationen und 86 Tabellen bleiben unverändert. / Planning only, no authentication implementation in this change; 14 SQL migrations and 86 tables remain unchanged.
+
+
+## F15 – Änderungsanträge betreuter Personen / Client amendment requests
+
+**Geplant / Planned.** Ein authentifizierter, berechtigter Klient schlägt eine Änderung geschützter Stammdaten vor; der verbindliche Wert bleibt bis zur ausdrücklichen Entscheidung unverändert. Separate Vorschlagsdaten, Bezug zur bisherigen Revision, Zeitstempel, Benachrichtigung, Begründung und protokollierte Entscheidung; nach Genehmigung neue Faktenrevision. Sieben Tage Bearbeitungsfenster; Ablauf/Eskalation ist fachlich noch festzulegen, keine automatische Übernahme. / An authenticated authorized client proposes changes to protected master data; the canonical value remains unchanged until explicit approval. Separate proposal, base-revision link, timestamps, notification, rationale and logged decision; approval creates a new revision. Seven-day review window; expiry/escalation rules are unresolved, no automatic approval.
+
+## F16 – Hardware-gebundener Betreuerzugang / Hardware-backed guardian access
+
+**Geplant / Planned.** Registrierter kryptografischer Sicherheitsschlüssel, nicht bloß eine kopierbare USB-Datei; getrennte fachliche Verwaltung und technische Systemadministration. Zeitlich begrenzte Sitzung, erneute Authentifizierung für sensible Vorgänge, kontrollierter Widerruf und Wiederherstellung. Hardwarestandard und Intervalle werden vor Umsetzung festgelegt. / Registered cryptographic security key rather than a copyable USB file; separate domain administration from system administration; bounded sessions, step-up for sensitive actions, controlled revocation and recovery. Hardware standard and intervals TBD. Siehe / See [Security](SICHERHEIT.md).
+
+## F17 – Dynamische Mehrsprachigkeit / Dynamic multilingual support
+
+**Geplant / Planned.** Bestehende DE/EN-Kataloge und feste Locale-Werte schrittweise um ein erweiterbares Übersetzungsmodell ergänzen. Technische Schlüssel und fachliche Daten bleiben sprachunabhängig. Neue Sprachen (z. B. Bulgarisch, Türkisch, Arabisch, Ukrainisch und Französisch) benötigen geprüfte Übersetzungen, Fallbacks, Layout- und Eingabetests; kein paralleler personenbezogener Datenbestand. / Extend existing DE/EN catalogs and fixed locale values with an extensible translation model. Machine keys and business records remain language-independent. Additional languages require reviewed translations, fallbacks and layout/input tests; no duplicate personal data stores.

@@ -25,4 +25,9 @@ Diese acht Fälle wurden mit einer kleinen isolierten JavaScript-Modellprüfung 
 
 ## Abnahme Phase 1
 
-Fachliches Datenmodell und Testvektoren liegen vor. Vor Phase 2 sind die Modellannahmen gemeinsam zu prüfen, insbesondere die Vorgängerkette, die Organisations-/Fallzuordnung und das Vorgehen bei Altdaten. Die Phase bleibt bis dahin in Prüfung.
+Fachliches Datenmodell und Testvektoren liegen vor. Vor Phase 2 sind die Modellannahmen gemeinsam zu prüfen, insbesondere die Vorgängerkette, die Organisations-/Fallzuordnung und das Vorgehen bei Altdaten. Dieser Abschnitt beschreibt die ursprüngliche Abnahmebedingung. Phase 1 wurde inzwischen zur Umsetzung freigegeben; siehe [Projektstatus](PROJEKTSTATUS.md).
+
+
+## English – historical phase 1 model tests
+
+Eight fictional cases were checked in an isolated JavaScript model: chronological events, out-of-order predecessor arrival, duplicate replay, different authority reference, same change ID with conflicting contents, incorrect previous amount, future-effective change, and different internal case ID. Expected behavior: retain the confirmed state on conflicts or unauthorized references; do not make future changes current prematurely. All eight model checks passed; no database or production API was involved. B-002 remains a requirement for network/UI testing. Phase 2 has since been implemented and integration-tested; see [current status](PROJEKTSTATUS.md). These historical results do not replace end-to-end testing.

@@ -1,6 +1,8 @@
-# Phase 1 – Fachliches Datenmodell und Datenfluss
+# Fachliches Datenmodell und Datenfluss / Domain data model and flow
 
-Stand: 22.12.2026 · Entwurf zur gemeinsamen Abnahme vor Phase 2.
+Stand / Snapshot: 22.12.2026 · Historischer Phase-1-Entwurf, ergänzt um den SQL-Stand bis 014 / Historical phase 1 design with current SQL status through 014.
+
+[Aktueller Stand / Current status](PROJEKTSTATUS.md). Die nachstehenden ursprünglichen Entitäten sind ein logisches Kernmodell; das tatsächliche SQL umfasst inzwischen 86 Tabellen. / The original entities below are a logical core model; actual SQL now contains 86 tables.
 
 ## 1. Grundprinzip
 
@@ -91,6 +93,17 @@ Siehe [fiktive Testvektoren](../tests/fixtures/phase1_import_cases.json) und [Ab
 - Mehrere Büros und mehrere zugeordnete Betreuer je Fall sind als erweiterbare Struktur vorgesehen, nicht als sofort zwingende Oberfläche.
 - Im ersten Inkrement wird eine eindeutige Vorgängerkette je Antrag vorausgesetzt. Änderungen aus Altdateien werden nicht automatisch anhand gleicher Werte verknüpft.
 - Regeln für unabhängige parallele Feldänderungen und rückwirkende Korrekturen, Dokumentaufbewahrung, konkrete Rollen und Statussichtbarkeit mit dem fachlichen Auftraggeber klären.
-- MySQL-Schema erst nach gemeinsamer Prüfung dieses Entwurfs erstellen.
+- Historischer Abnahmepunkt: MySQL-Schema nach Prüfung erstellen; inzwischen Migrationen 001–014 vorhanden.
 
 Adrians Originaldateien sind weder Bestandteil des Entwurfs noch veröffentlicht.
+
+
+## 8. English core model and current additions
+
+The original design separates person, user account, organization membership, case, application, change event, version, import, status, document, message and audit record. See the ER diagram above. A case is not an application and an external reference is not an internal ID. Organization-scoped identities and explicit case permissions protect relations; membership alone grants no case access. Internal identifiers remain stable. The SQL definitions contain the definitive constraints.
+
+Recording time, import time, effective date and revision are distinct. A confirmed application event has a stable event identity and a predecessor; identical replays are idempotent and conflicting replays are rejected. An absent predecessor remains pending; the future backend import workflow must manage retry and source validation. The confirmed application chain does not automatically merge independent changes or insert retroactive corrections. Reusable facts (010) instead carry business dates and may be recorded late without displacing more recent effective facts. A hash checks content consistency; neither identity nor authenticity is established by a hash alone.
+
+Current domains: finance (003), contact/region/authority relations (004), configurable institution fields (005), court duties and module history (006), versioned form metadata and official form catalogs (007–009), reusable facts (010), extended profile and intake (011–012), privacy/disclosure review and checked transfers (013), and QR data references (014). See [full inventory](PROJEKTSTATUS.md) and [data dictionary](../database/DATA_DICTIONARY.md). A form reference or module switch does not establish legal or technical authority. Only approved, contextualized facts may be reused; recorded differences require a reason and review.
+
+Status/document visibility, identity-to-account mapping, DB service privileges and complete UI/API authorization, context resolution, retention and corrections need remaining implementation and acceptance. The initial Phase-1 tests are historical model tests, not evidence of full production behavior. No real data or Adrian originals are included.
