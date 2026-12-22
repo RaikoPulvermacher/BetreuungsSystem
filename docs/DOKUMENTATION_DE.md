@@ -1,0 +1,170 @@
+# BetreuungsSystem – Deutsche Dokumentation
+
+[Zurück zur README](../README.md) · **Deutsch** · [English](DOCUMENTATION_EN.md)
+
+Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung in Deutschland. Das Projekt verbindet die Verwaltung von Betreuungsfällen mit der Transparenz und den Mitwirkungsmöglichkeiten betreuter Personen.
+
+**Entwicklerin:** Destiny Rai-Ko Pulvermacher  
+**Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
+**Entwicklungsmethodik:** Bottom-up  
+**Stand:** 22.12.2026 – Phase 2A implementiert und integriert getestet; Phase 2B und fachliche Abnahme offen. Keine produktive Anwendung.
+
+[Projektstatus](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Anforderungsmatrix](ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+
+## 1. Hintergrund und Ziel
+
+Ausgangspunkt war eine Beta-Test-Anfrage von Adrian Beer, Entwickler des Sozialhilfe-Assistenten 2.0. BetreuungsSystem ist eine eigenständige Entwicklung; Adrians separat bereitgestelltes, fiktives Testpaket und dessen Originalquellcode sind nicht Bestandteil dieses öffentlichen Repositorys. Eine Veröffentlichung bedarf seiner ausdrücklichen Freigabe und ist keine Voraussetzung für die eigenständige Entwicklung.
+
+Die Entwicklerin verbindet ihre IT-Ausbildung mit eigener Erfahrung aus der Perspektive einer betreuten Person. Ziel ist eine zentrale Datenbasis für Betreuungsbüros und individuelle, autorisierte Zugänge für betreute Personen: Antragsstatus, Finanzübersicht, Dokumente, Termine, Kommunikation und kontrollierte Änderungsmöglichkeiten.
+
+## 2. Architektur und Entwicklungsmethodik
+
+Die Entwicklung erfolgt von unten nach oben: Identitäten und Beziehungen, Datenintegrität, Historisierung, Berechtigungsstruktur und Erweiterbarkeit bilden das Fundament. Danach folgen Backend, Authentifizierung, Anwendungsfunktionen und Benutzeroberflächen.
+
+Eine Person besitzt innerhalb einer Organisation eine eindeutige Identität. Benutzerkonto, Betreuungsfall, Antrag, Vertrag und externe Aktenzeichen sind getrennte Objekte. Neue Module verwenden die verbindliche Datenbasis, statt parallele personenbezogene Stammdaten aufzubauen. Die fachliche Gültigkeit einer Information ist nicht allein durch den Importzeitpunkt bestimmt.
+
+```mermaid
+flowchart TD
+    G["Betreuer / Betreuungsbüro"] --> W
+    C["Betreute Person / registriertes Gerät"] --> W
+    M["PWA / Smartphone-App (geplant)"] --> W
+    W["Webserver / HTTPS 443"] --> A["Python / FastAPI (geplant)"]
+    A --> R["Identität, Fallrechte, Modulrechte, Fachdienste"]
+    R --> F["Privates Netz / Firewall"]
+    F --> D[("Separater MySQL-Server")]
+    R --> S["Geschützte Dokumentablage"]
+    R -. optional .-> KI["KI-Auskunft ohne Schreibrechte"]
+```
+
+Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dokumentablage und Apps sind Zielarchitektur, keine bereits geprüfte Betriebsinstallation. Die MySQL-Grundlage ist implementiert.
+
+[Architektur](ARCHITEKTUR.md) · [Fachliches Datenmodell](DATENMODELL.md) · [Sicherheitskonzept](SICHERHEIT.md)
+
+## 3. Aktueller Entwicklungsstand
+
+| Kennzahl | Stand |
+| --- | ---: |
+| SQL-Migrationen | 14 |
+| Datenbanktabellen | 86 |
+| Trigger | 119 |
+| Gespeicherte Prozeduren | 11 |
+| SQL-Funktionen | 2 |
+| Institutionstypen | 43 |
+| Gerichtliche Aufgabenkategorien | 17 |
+| Module im Katalog | 25 |
+| Formularfamilien | 93 |
+| Semantische Wiederverwendungsregeln | 29 (27 aktiv) |
+| Lokal untersuchte BA-PDF-Originale | 15 |
+| Erfasste PDF-Felder | 1.341 |
+| Erste Mapping-Kandidaten | 64 |
+| OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
+| Erfolgreiche MySQL-Testgruppen | 12 |
+
+Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
+
+## 4. Implementierte Datenbankbereiche
+
+Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausbaustufe, nicht separate Datenbanken.
+
+| Migration | Inhalt | Tabellen insgesamt |
+| --- | --- | ---: |
+| 001–002 | Organisationen, Nutzer, Berechtigungen, Personen, Fälle, Anträge, bestätigte Historie, Import, Status, Dokumente, Kommunikation und Audit | 17 |
+| 003 | Finanzübersichten, Geldanfragen und Statusverlauf; keine automatische Auszahlung | 20 |
+| 004 | Kontakte, Wohnsitzhistorie, Regionen, Behörden- und Zuständigkeitszuordnung | 27 |
+| 005 | Konfigurierbare Institutionstypen und versionierte Zusatzfelder | 31 |
+| 006 | Gerichtliche Aufgabenbereiche, Einwilligungsvorbehalte, Unterstützung und getrennte Modulfreigaben | 38 |
+| 007–009 | Amtliche Formularfamilien, Vorlagen-/Feld-/Freigabestand, Verwaltungs-, Versicherungs- und Steuerkataloge, BA-Manifest | 51 |
+| 010 | Typisierte, versionierte, bestätigte Fakten mit Herkunft, fachlicher Gültigkeit und Wiederverwendungsregeln | 54 |
+| 011–012 | Profil, Ärzte/Hilfenetz, Beschäftigung, Leistungen, Gesundheit, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge, Konten, Buchungen und gerichtliche Neuaufnahme | 76 |
+| 013 | Datenschutz-/Schweigepflichtprüfung, Versicherungsvertragsidentität, geprüfte Übertragung mit Konfliktbegründung und Ausgabesperre | 81 |
+| 014 | Logische Falladressen, typisierte aktuelle oder historische QR-Datenziele, empfängergebundene Zufallsreferenzen, Hashspeicherung, Ablauf, Widerruf und Einlösungsprotokoll | 86 |
+
+Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
+
+## 5. PDF- und Antragsintegration
+
+15 amtliche Jobcenter-PDFs (Stand 10/2026) wurden lokal unverändert heruntergeladen und technisch analysiert. 1.341 Felder und 64 erste Zuordnungskandidaten wurden dokumentiert. HA und WBA wurden mit je acht fiktiven Eingaben geprüft; SV wurde aufgrund einer eingebetteten Datei blockiert. Die Original-PDFs sind nicht Teil des öffentlichen Repositorys.
+
+Die vollständige Feldzuordnung, Pflichtfeld-/Kontextprüfung, geschützte Vorlagenfreigabe, Renderer und autorisierte Übermittlung bleiben offen. Steuerberechnung, ELSTER-Übermittlung und externe Bankzugriffe sind nicht implementiert.
+
+[PDF-Formulare](../database/PDF_FORMS.md) · [BA-Formularanalyse und Import](../forms/README.md) · [Verwaltungs- und Steuerkataloge](../database/ADMINISTRATION_TAX.md) · [Wiederverwendbare Fakten](../database/REUSABLE_FACTS.md)
+
+## 6. Geplante und teilweise umgesetzte Funktionen
+
+| Feature | Funktion | Status |
+| --- | --- | --- |
+| F1–F2 | Installierbare PWA; eigenständige Android-/iOS-App bei Bedarf | Geplant |
+| F3 | Finanzübersicht und Geldanfrage mit Begründung und Status | SQL-Basis vorhanden; Portal/API offen |
+| F4 | Optionale KI-Auskunft über kontrollierte, minimierte Leseschnittstelle | Entwurf; standardmäßig deaktiviert |
+| F5–F10 | Institutionen, individuelle Module, Formularverwaltung, Verwaltung/Steuern und Wiederverwendung | SQL-Basis vorhanden; Anwendung offen |
+| F11 | Erweitertes Profil und gerichtliche Neuaufnahme | SQL-Basis vorhanden |
+| F12 | Datenschutz und Konsistenzprüfung | SQL-Basis vorhanden |
+| F13 | Gezielte QR-Datenfreigabe | SQL-Basis vorhanden; weitere Zieladapter und Anzeige offen |
+| F14 | Gerätegebundener, geräteübergreifender QR-Login | Geplant, getrennt von QR-Datenreferenzen |
+| F15 | Änderungsanträge betreuter Personen | Geplant; sieben Tage Bearbeitungsfenster, Ablaufregel offen, keine automatische Übernahme |
+| F16 | Kryptografischer Hardware-Schlüssel zur Betreuer-Authentifizierung | Geplant; Standard und erneute Verifikationsintervalle offen |
+| F17 | Dynamische Mehrsprachigkeit | DE/EN vorhanden; erweiterbares Sprachmodell offen |
+| F18 | Physisch getrennte Server und Betriebsarchitektur | Geplant |
+| F19 | Transparenz, Beteiligung und Büroverwaltung | SQL-Basis vorhanden; Anwendung offen |
+| F20 | Archivierung, Datenschutz und Betriebskontinuität | Teilweise SQL-Basis vorhanden; Betriebskonzept offen |
+
+Betreute Personen sollen keine direkte MySQL-Verbindung erhalten. QR-Datenfreigaben sollen nur die gezielt autorisierten Informationen offenlegen, ohne personenbezogene Klartextdaten im QR-Code. QR-Anmeldung, Registrierung und Geräteverlust benötigen eigene Authentifizierungs- und Wiederherstellungsverfahren. Die Anwendung soll technische Schlüssel sprachunabhängig halten und zusätzliche Sprachen ermöglichen, ohne die personenbezogenen Daten zu vervielfältigen.
+
+[Anforderungsmatrix mit allen 28 Sachabschnitten](ANFORDERUNGEN.md)
+
+## 7. Roadmap
+
+| Phase | Aufgabe | Stand |
+| --- | --- | --- |
+| 0 | Projekt, Lizenz und Bestandsanalyse | Abgeschlossen |
+| 1 | Fachliches Datenmodell | Zur Umsetzung freigegeben |
+| 2A | SQL-Grundlage 001–014 | Implementiert, Integrationstest bestanden |
+| 2B | Weitere Datenbankgrundlagen und fachliche Abnahme | Offen; nächster Arbeitsschritt |
+| 3 | Python/FastAPI, zentrale Autorisierung und Datenresolver | Geplant |
+| 4 | Geschlossene Kontoanlage, Geräte, QR-Login, Hardware-MFA, Sitzungen | Geplant |
+| 5 | Eigenständige HTML/CSS/JavaScript-Module | Geplant |
+| 6 | Vollständige PDF-Zuordnung, Import, Konsistenz, Renderer und Freigabe | Geplant |
+| 7 | Büro- und Betreutenportal, Finanzen, Beteiligung, Sprachen | Geplant |
+| 8 | Getrennte Server, Netz, Backup, Datenschutz und Systemprüfung | Geplant |
+| 9 | Kontrollierte Pilot- und Freigabeentscheidung | Geplant |
+
+Die Phase 2B enthält neun Arbeitspakete (DB-01 bis DB-09): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen. Die Nummerierung entspricht geplanten Aufgaben, nicht bereits vorhandenen neuen Migrationen.
+
+[Roadmap und Arbeitspakete](ROADMAP.md) · [Entwicklungsplan](ENTWICKLUNGSPLAN.md) · [Programmablaufplan (PAP)](PAP.md)
+
+## 8. Sicherheits- und Datenschutzkonzept
+
+Ziel ist eine geschlossene Registrierung durch autorisierte Betreuungsbüros, eine geprüfte Konto-/Personen-/Gerätebindung und fallbezogene Autorisierung jeder Operation. Öffentlicher Zugriff nur über erforderliche Anwendungsdienste; kein öffentliches MySQL, keine öffentliche Root-Manager-Schnittstelle. Hardware-Schlüssel, Sitzungswiderruf und Wiederherstellung sind geplant. Fachliche Verwaltungsrechte sind keine System-Root-Rechte.
+
+Aufbewahrung und Löschung werden zweckbezogen festgelegt; verschlüsselte Sicherungen, Wiederherstellung, minimale API-Antworten, Protokolle/Caches und kontrollierte Exporte werden vor Produktivbetrieb geprüft. Keine Sicherheitsgarantie ohne nachgewiesene Implementierung und Abnahme.
+
+[Sicherheitskonzept](SICHERHEIT.md) · [Datenschutz und Konsistenz](../database/PRIVACY_TRANSFER_CONSISTENCY.md) · [QR-Datenreferenzen](../database/QR_REFERENCE_ADDRESSES.md)
+
+## 9. Technische Dokumentation
+
+| Projektführung | Datenbank und Fachmodule |
+| --- | --- |
+| [Aktueller Projektstatus](PROJEKTSTATUS.md) | [Datenbankdokumentation](../database/README.md) |
+| [Architektur](ARCHITEKTUR.md) | [Datenwörterbuch – vollständiger Tabellenindex](../database/DATA_DICTIONARY.md) |
+| [Anforderungsmatrix](ANFORDERUNGEN.md) | [SQL-Migrationen](../database/migrations) |
+| [Roadmap](ROADMAP.md) | [MySQL-Tests](../tests/mysql) |
+| [Entwicklungsplan](ENTWICKLUNGSPLAN.md) | [Finanzmodul](../database/FINANCE.md) |
+| [Programmablaufplan](PAP.md) | [Kontakte, Regionen und Behörden](../database/CONTACTS_REGIONS.md) |
+| [Fachliches Datenmodell](DATENMODELL.md) | [Konfigurierbare Institutionen](../database/INSTITUTIONS.md) |
+| [Historische Bestandsanalyse](BESTANDSANALYSE.md) | [Gerichtliche Aufgaben und Module](../database/GUARDIANSHIP_MODULES.md) |
+| [Historische Modellprüfung](PHASE1_TESTFAELLE.md) | [Amtliche PDF-Formulare](../database/PDF_FORMS.md) |
+| [Sicherheitskonzept](SICHERHEIT.md) | [Verwaltung und Steuern](../database/ADMINISTRATION_TAX.md) |
+| [KI-API-Entwurf](KI_API.md) | [Wiederverwendbare Fakten](../database/REUSABLE_FACTS.md) |
+| [OpenAPI-Vertrag – Entwurf](../api/openapi.json) | [Profil und Neuaufnahme](../database/CLIENT_PROFILE_INTAKE.md) |
+| [BA-PDF-Analyse](../forms/README.md) | [Datenschutz und Konsistenz](../database/PRIVACY_TRANSFER_CONSISTENCY.md) |
+| [GitHub-Testlauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) | [QR-Datenreferenzen](../database/QR_REFERENCE_ADDRESSES.md) |
+
+Die fachlichen Detaildateien sind überwiegend zweisprachig oder enthalten englische Zusammenfassungen. Der OpenAPI-Vertrag ist eine Spezifikation, kein vorhandener laufender FastAPI-Dienst.
+
+## 10. Dokumentationspflege und Lizenz
+
+Die beiden eigenständigen Markdown-Dokumentationen [DOKUMENTATION_DE.md](DOKUMENTATION_DE.md) (Deutsch) und [DOCUMENTATION_EN.md](DOCUMENTATION_EN.md) (Englisch) sind inhaltlich gleichwertig und werden bei jeder neuen Funktion, Migration oder relevanten Statusänderung gemeinsam im selben Commit gepflegt. Kennzahlen, Implementierungsstatus, Testnachweise und Links müssen übereinstimmen. Änderungen an den betroffenen Detaildokumenten, Roadmap, PAP und Datenwörterbuch gehören ebenfalls zum Arbeitspaket. Kein PDF für diese Dokumentationen erforderlich. Die zentrale [README.md](../README.md) verlinkt auf beide Sprachfassungen.
+
+Eigene Projektinhalte stehen unter der unveränderten [PORL 1.0](../LICENSE) aus dem [PORL-Repository](https://github.com/RaikoPulvermacher/PORL). Fremdmaterial wird dadurch nicht neu lizenziert. Die PORL ist ursprünglich auf Forschungsinhalte ausgerichtet; die ausdrückliche Ausgestaltung für Software wird vor einer späteren Freigabe geklärt.
+
+**Keine echten personenbezogenen Daten, Zugangsdaten, produktiven Logs, Sicherungen oder Datenbankdateien veröffentlichen. Entwicklung und Tests ausschließlich mit fiktiven Daten.**

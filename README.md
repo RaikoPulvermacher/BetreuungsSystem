@@ -1,170 +1,158 @@
 # BetreuungsSystem
 
-**Deutsch** · [English](README.en.md)
+**Ausführliche Projektdokumentation / Detailed project documentation:** [🇩🇪 Deutsch](docs/DOKUMENTATION_DE.md) · [🇬🇧 English](docs/DOCUMENTATION_EN.md)
 
-Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung in Deutschland. Das Projekt verbindet die Verwaltung von Betreuungsfällen mit der Transparenz und den Mitwirkungsmöglichkeiten betreuter Personen.
+Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung: Antragsverwaltung, Fallverwaltung, Dokumente, Bearbeitungsstände und Kommunikation zwischen Betreuern und betreuten Personen.
 
-**Entwicklerin:** Destiny Rai-Ko Pulvermacher  
-**Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](LICENSE)  
-**Entwicklungsmethodik:** Bottom-up  
-**Stand:** 22.12.2026 – Phase 2A implementiert und integriert getestet; Phase 2B und fachliche Abnahme offen. Keine produktive Anwendung.
+**Status / Status (22.12.2026):** Phase 2A – MySQL-Datenbank implementiert, 14 Migrationen, 86 Tabellen und 12 erfolgreiche Testgruppen; Phase 2B und fachliche Abnahme offen. Backend, Portal und produktive Sicherheit ausstehend. / Phase 2A – MySQL database implemented, 14 migrations, 86 tables and 12 successful test groups; phase 2B and domain acceptance pending. Backend, portal and production security pending.
 
-[Projektstatus](docs/PROJEKTSTATUS.md) · [Roadmap](docs/ROADMAP.md) · [Anforderungsmatrix](docs/ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+[Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md) · [MySQL 8.4 CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
-## 1. Hintergrund und Ziel
+## Ausgangspunkt und Beteiligte
 
-Ausgangspunkt war eine Beta-Test-Anfrage von Adrian Beer, Entwickler des Sozialhilfe-Assistenten 2.0. BetreuungsSystem ist eine eigenständige Entwicklung; Adrians separat bereitgestelltes, fiktives Testpaket und dessen Originalquellcode sind nicht Bestandteil dieses öffentlichen Repositorys. Eine Veröffentlichung bedarf seiner ausdrücklichen Freigabe und ist keine Voraussetzung für die eigenständige Entwicklung.
+- Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.
+- Adrian Beer – Entwickler des bestehenden Sozialhilfe-Assistenten 2.0 und fachlicher Ausgangspunkt des Projekts. Eine mögliche gemeinsame Weiterentwicklung ist besprochen; Veröffentlichungsgenehmigung für sein Original-Testpaket steht noch aus.
 
-Die Entwicklerin verbindet ihre IT-Ausbildung mit eigener Erfahrung aus der Perspektive einer betreuten Person. Ziel ist eine zentrale Datenbasis für Betreuungsbüros und individuelle, autorisierte Zugänge für betreute Personen: Antragsstatus, Finanzübersicht, Dokumente, Termine, Kommunikation und kontrollierte Änderungsmöglichkeiten.
+Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand eines separat bereitgestellten, fiktiven Testpakets untersucht. Seine Originaldateien sind nicht Bestandteil dieses öffentlichen Repositorys. Es wird keine Mitautorenschaft an seinem bisherigen Quellcode beansprucht.
 
-## 2. Architektur und Entwicklungsmethodik
+## Ziele
 
-Die Entwicklung erfolgt von unten nach oben: Identitäten und Beziehungen, Datenintegrität, Historisierung, Berechtigungsstruktur und Erweiterbarkeit bilden das Fundament. Danach folgen Backend, Authentifizierung, Anwendungsfunktionen und Benutzeroberflächen.
+- Eigenständige Bottom-up-Entwicklung: zentrale organisationsbezogene Personenidentität, Fallbeziehungen, Datenintegrität, Historie und modulare Erweiterbarkeit zuerst; fremde Originaldateien nur nach ausdrücklicher Freigabe separat berücksichtigen.
+- Frontend (HTML, CSS, JavaScript), Backend (Python/FastAPI) und MySQL-Datenhaltung trennen.
+- Geschlossener Benutzerkreis: ausschließlich durch das Betreuungsbüro geprüfte, eingeladene Konten; jede Falloperation autorisieren, nur notwendige öffentliche Netzwerkports.
+- Benutzer, Berechtigungen und Fälle eindeutig zuordnen.
+- Kontaktwege, Wohnregionen und ausdrücklich bestätigte Zuständigkeiten lokaler Jobcenter, Sozialämter und weiterer Stellen verwalten.
+- Daten historisch erhalten; Gültigkeit unabhängig von der Importreihenfolge bestimmen.
+- Bearbeitungsstände für betreute Personen zugänglich machen.
+- Optional: installierbare PWA und später Android-/iOS-App über dieselbe abgesicherte Server-API.
+- Kernfunktion: freigegebene Finanzübersicht und nachvollziehbare Geldanfragen direkt an das zuständige Betreuungsbüro, ohne automatische Auszahlung.
+- Reproduzierbare Tests ausschließlich mit erfundenen Daten durchführen.
 
-Eine Person besitzt innerhalb einer Organisation eine eindeutige Identität. Benutzerkonto, Betreuungsfall, Antrag, Vertrag und externe Aktenzeichen sind getrennte Objekte. Neue Module verwenden die verbindliche Datenbasis, statt parallele personenbezogene Stammdaten aufzubauen. Die fachliche Gültigkeit einer Information ist nicht allein durch den Importzeitpunkt bestimmt.
+## Aktueller Funktionsumfang und Zielbild / Current scope and target
 
-```mermaid
-flowchart TD
-    G["Betreuer / Betreuungsbüro"] --> W
-    C["Betreute Person / registriertes Gerät"] --> W
-    M["PWA / Smartphone-App (geplant)"] --> W
-    W["Webserver / HTTPS 443"] --> A["Python / FastAPI (geplant)"]
-    A --> R["Identität, Fallrechte, Modulrechte, Fachdienste"]
-    R --> F["Privates Netz / Firewall"]
-    F --> D[("Separater MySQL-Server")]
-    R --> S["Geschützte Dokumentablage"]
-    R -. optional .-> KI["KI-Auskunft ohne Schreibrechte"]
-```
+Die SQL-Basis umfasst inzwischen auch Gesundheits-/Hilfenetzdaten, Beschäftigung, Sozialleistungen, Verträge, Konten, gerichtliche Neuaufnahme, kontrollierte Formularübernahmen und logische QR-Datenreferenzen. Die geplante Gesamtanwendung trennt physisch Web- und Datenbankserver; der Zugriff erfolgt ausschließlich über die autorisierte API. Geschlossene Kontenanlage, gerätegebundener QR-Login, kryptografische Hardware-Schlüssel für Betreuer, Änderungsanträge mit siebentägigem Bearbeitungsfenster, dynamische Sprachen und mobile Apps sind noch nicht produktiv implementiert.
 
-Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dokumentablage und Apps sind Zielarchitektur, keine bereits geprüfte Betriebsinstallation. Die MySQL-Grundlage ist implementiert.
+The SQL foundation also covers health/care networks, employment, benefits, contracts, bank accounts, court intake, checked form transfers and logical QR data references. The target application separates web and database hosts physically and uses an authorized API for access. Closed enrollment, device-bound QR login, cryptographic staff hardware keys, amendment requests with a seven-day review window, dynamic languages and mobile apps are not yet production implementations.
 
-[Architektur](docs/ARCHITEKTUR.md) · [Fachliches Datenmodell](docs/DATENMODELL.md) · [Sicherheitskonzept](docs/SICHERHEIT.md)
+## Dokumentation / Documentation
 
-## 3. Aktueller Entwicklungsstand
+- [Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md)
 
-| Kennzahl | Stand |
-| --- | ---: |
-| SQL-Migrationen | 14 |
-| Datenbanktabellen | 86 |
-| Trigger | 119 |
-| Gespeicherte Prozeduren | 11 |
-| SQL-Funktionen | 2 |
-| Institutionstypen | 43 |
-| Gerichtliche Aufgabenkategorien | 17 |
-| Module im Katalog | 25 |
-| Formularfamilien | 93 |
-| Semantische Wiederverwendungsregeln | 29 (27 aktiv) |
-| Lokal untersuchte BA-PDF-Originale | 15 |
-| Erfasste PDF-Felder | 1.341 |
-| Erste Mapping-Kandidaten | 64 |
-| OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
-| Erfolgreiche MySQL-Testgruppen | 12 |
+- [Bestandsanalyse](docs/BESTANDSANALYSE.md)
+- [Architektur und Datenmodell](docs/ARCHITEKTUR.md)
+- [Phase 1 – Fachliches Datenmodell](docs/DATENMODELL.md)
+- [Phase 1 – Modellprüfung](docs/PHASE1_TESTFAELLE.md)
+- [Schrittweiser Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md)
+- [Roadmap – grafischer Entwicklungsablauf](docs/ROADMAP.md)
+- [Programmablaufplan (PAP) – Antrags- und Änderungsverarbeitung](docs/PAP.md)
 
-Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
+## Lizenz
 
-## 4. Implementierte Datenbankbereiche
+Die neu erstellten Projektinhalte stehen unter der [Pulvermacher Open Research License (PORL), Version 1.0](LICENSE), unverändert aus dem [PORL-Repository](https://github.com/RaikoPulvermacher/PORL). Fremdmaterial und insbesondere Adrians bestehender Quellcode werden dadurch nicht neu lizenziert. Die PORL ist ursprünglich auf Forschungsinhalte ausgerichtet; die ausdrückliche Ausgestaltung für Software wird vor einer späteren Freigabe gemeinsam geklärt.
 
-Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausbaustufe, nicht separate Datenbanken.
+Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine produktiven Datenbankdateien veröffentlichen.
 
-| Migration | Inhalt | Tabellen insgesamt |
-| --- | --- | ---: |
-| 001–002 | Organisationen, Nutzer, Berechtigungen, Personen, Fälle, Anträge, bestätigte Historie, Import, Status, Dokumente, Kommunikation und Audit | 17 |
-| 003 | Finanzübersichten, Geldanfragen und Statusverlauf; keine automatische Auszahlung | 20 |
-| 004 | Kontakte, Wohnsitzhistorie, Regionen, Behörden- und Zuständigkeitszuordnung | 27 |
-| 005 | Konfigurierbare Institutionstypen und versionierte Zusatzfelder | 31 |
-| 006 | Gerichtliche Aufgabenbereiche, Einwilligungsvorbehalte, Unterstützung und getrennte Modulfreigaben | 38 |
-| 007–009 | Amtliche Formularfamilien, Vorlagen-/Feld-/Freigabestand, Verwaltungs-, Versicherungs- und Steuerkataloge, BA-Manifest | 51 |
-| 010 | Typisierte, versionierte, bestätigte Fakten mit Herkunft, fachlicher Gültigkeit und Wiederverwendungsregeln | 54 |
-| 011–012 | Profil, Ärzte/Hilfenetz, Beschäftigung, Leistungen, Gesundheit, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge, Konten, Buchungen und gerichtliche Neuaufnahme | 76 |
-| 013 | Datenschutz-/Schweigepflichtprüfung, Versicherungsvertragsidentität, geprüfte Übertragung mit Konfliktbegründung und Ausgabesperre | 81 |
-| 014 | Logische Falladressen, typisierte aktuelle oder historische QR-Datenziele, empfängergebundene Zufallsreferenzen, Hashspeicherung, Ablauf, Widerruf und Einlösungsprotokoll | 86 |
+## Datenbank / Database (Phase 2)
 
-Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
+- [Dokumentation / Documentation](database/README.md)
+- [Datenwörterbuch / Data dictionary](database/DATA_DICTIONARY.md)
+- [Migrationen / Migrations](database/migrations)
+- [MySQL-Tests / MySQL tests](tests/mysql)
 
-## 5. PDF- und Antragsintegration
+## English project overview
 
-15 amtliche Jobcenter-PDFs (Stand 10/2026) wurden lokal unverändert heruntergeladen und technisch analysiert. 1.341 Felder und 64 erste Zuordnungskandidaten wurden dokumentiert. HA und WBA wurden mit je acht fiktiven Eingaben geprüft; SV wurde aufgrund einer eingebetteten Datei blockiert. Die Original-PDFs sind nicht Teil des öffentlichen Repositorys.
+BetreuungsSystem is an independent, bottom-up legal guardianship application developed by Destiny Rai-Ko Pulvermacher under PORL 1.0. Adrian Beer's Sozialhilfe-Assistent 2.0 inspired the project; his original test package is neither published nor incorporated. The goal is to support care-office administration and increase transparency for clients themselves.
 
-Die vollständige Feldzuordnung, Pflichtfeld-/Kontextprüfung, geschützte Vorlagenfreigabe, Renderer und autorisierte Übermittlung bleiben offen. Steuerberechnung, ELSTER-Übermittlung und externe Bankzugriffe sind nicht implementiert.
+The central MySQL data model separates organization, person, user account, case, application and external references. It includes versioned facts, financial snapshots and funds requests, contacts and regions, configurable institutions, court duties, individually activated modules, official form catalogs, care profiles, intake, checked data transfers and recipient-bound QR references. The current schema contains 86 tables in 14 migrations; the latest documented MySQL 8.4 run passed 12 test groups. There are 93 form families, 43 institution types, 25 modules and 29 semantic reuse policies (27 active). The BA PDF manifest records 15 locally examined original forms and 1,341 fields; 64 are initial mapping candidates, not approved full mappings. Original PDF binaries are not public.
 
-[PDF-Formulare](database/PDF_FORMS.md) · [BA-Formularanalyse und Import](forms/README.md) · [Verwaltungs- und Steuerkataloge](database/ADMINISTRATION_TAX.md) · [Wiederverwendbare Fakten](database/REUSABLE_FACTS.md)
+Planned architecture: Python/FastAPI, HTML/CSS/JavaScript, a physically separate private MySQL host and restricted API access. Closed enrollment, hardware-backed staff authentication, separately planned cross-device QR sign-in, client amendment requests, responsive multilingual portal, PWA/native app and optional read-only LLM assistant remain planned, not operational. No production data. See the [current status](docs/PROJEKTSTATUS.md), [architecture](docs/ARCHITEKTUR.md), [roadmap](docs/ROADMAP.md) and [security requirements](docs/SICHERHEIT.md).
 
-## 6. Geplante und teilweise umgesetzte Funktionen
+## Finanzmodul und KI-API / Financial module and LLM API
 
-| Feature | Funktion | Status |
-| --- | --- | --- |
-| F1–F2 | Installierbare PWA; eigenständige Android-/iOS-App bei Bedarf | Geplant |
-| F3 | Finanzübersicht und Geldanfrage mit Begründung und Status | SQL-Basis vorhanden; Portal/API offen |
-| F4 | Optionale KI-Auskunft über kontrollierte, minimierte Leseschnittstelle | Entwurf; standardmäßig deaktiviert |
-| F5–F10 | Institutionen, individuelle Module, Formularverwaltung, Verwaltung/Steuern und Wiederverwendung | SQL-Basis vorhanden; Anwendung offen |
-| F11 | Erweitertes Profil und gerichtliche Neuaufnahme | SQL-Basis vorhanden |
-| F12 | Datenschutz und Konsistenzprüfung | SQL-Basis vorhanden |
-| F13 | Gezielte QR-Datenfreigabe | SQL-Basis vorhanden; weitere Zieladapter und Anzeige offen |
-| F14 | Gerätegebundener, geräteübergreifender QR-Login | Geplant, getrennt von QR-Datenreferenzen |
-| F15 | Änderungsanträge betreuter Personen | Geplant; sieben Tage Bearbeitungsfenster, Ablaufregel offen, keine automatische Übernahme |
-| F16 | Kryptografischer Hardware-Schlüssel zur Betreuer-Authentifizierung | Geplant; Standard und erneute Verifikationsintervalle offen |
-| F17 | Dynamische Mehrsprachigkeit | DE/EN vorhanden; erweiterbares Sprachmodell offen |
-| F18 | Physisch getrennte Server und Betriebsarchitektur | Geplant |
-| F19 | Transparenz, Beteiligung und Büroverwaltung | SQL-Basis vorhanden; Anwendung offen |
-| F20 | Archivierung, Datenschutz und Betriebskontinuität | Teilweise SQL-Basis vorhanden; Betriebskonzept offen |
+- [Finanzmodul / Financial module](database/FINANCE.md)
+- [KI-Auskunft / LLM status assistant](docs/KI_API.md)
+- [OpenAPI-Vertrag / OpenAPI contract](api/openapi.json)
 
-Betreute Personen sollen keine direkte MySQL-Verbindung erhalten. QR-Datenfreigaben sollen nur die gezielt autorisierten Informationen offenlegen, ohne personenbezogene Klartextdaten im QR-Code. QR-Anmeldung, Registrierung und Geräteverlust benötigen eigene Authentifizierungs- und Wiederherstellungsverfahren. Die Anwendung soll technische Schlüssel sprachunabhängig halten und zusätzliche Sprachen ermöglichen, ohne die personenbezogenen Daten zu vervielfältigen.
+Finanzdatenbank implementiert; API-Vertrag ist ein Entwurf, noch kein laufender Endpunkt. / Financial database implemented; API contract is a draft, not a running endpoint.
 
-[Anforderungsmatrix mit allen 28 Sachabschnitten](docs/ANFORDERUNGEN.md)
+- [Kontakte, Regionen und Behörden / Contacts, regions and authorities](database/CONTACTS_REGIONS.md)
 
-## 7. Roadmap
+## Sicherheit / Security
 
-| Phase | Aufgabe | Stand |
-| --- | --- | --- |
-| 0 | Projekt, Lizenz und Bestandsanalyse | Abgeschlossen |
-| 1 | Fachliches Datenmodell | Zur Umsetzung freigegeben |
-| 2A | SQL-Grundlage 001–014 | Implementiert, Integrationstest bestanden |
-| 2B | Weitere Datenbankgrundlagen und fachliche Abnahme | Offen; nächster Arbeitsschritt |
-| 3 | Python/FastAPI, zentrale Autorisierung und Datenresolver | Geplant |
-| 4 | Geschlossene Kontoanlage, Geräte, QR-Login, Hardware-MFA, Sitzungen | Geplant |
-| 5 | Eigenständige HTML/CSS/JavaScript-Module | Geplant |
-| 6 | Vollständige PDF-Zuordnung, Import, Konsistenz, Renderer und Freigabe | Geplant |
-| 7 | Büro- und Betreutenportal, Finanzen, Beteiligung, Sprachen | Geplant |
-| 8 | Getrennte Server, Netz, Backup, Datenschutz und Systemprüfung | Geplant |
-| 9 | Kontrollierte Pilot- und Freigabeentscheidung | Geplant |
+[Verbindliche Sicherheitsarchitektur / Mandatory security architecture](docs/SICHERHEIT.md). Keine öffentliche Selbstregistrierung; intern betriebene Datenbank; Zugriff nur für geprüfte berechtigte Konten; Sicherheitsabnahme vor Pilotbetrieb. / No public self-registration; private database; access only for verified authorized accounts; security acceptance before pilot. Deployment/authentication are not yet implemented.
 
-Die Phase 2B enthält neun Arbeitspakete (DB-01 bis DB-09): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen. Die Nummerierung entspricht geplanten Aufgaben, nicht bereits vorhandenen neuen Migrationen.
+## Erweiterbare Institutionen / Extensible institutions
 
-[Roadmap und Arbeitspakete](docs/ROADMAP.md) · [Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md) · [Programmablaufplan (PAP)](docs/PAP.md)
+[Konfigurierbare Typen, Zusatzfelder und Erweiterungspunkte / Configurable types, custom fields and extension points](database/INSTITUTIONS.md). Migration 005 erweitert das Schema auf 31 Tabellen und 28 initiale Institutionentypen. Neue Kategorien und unterstützte Eingabefelder sollen nach Umsetzung der generischen API/Formulare ohne Codeänderung konfigurierbar sein. / Migration 005 expands the schema to 31 tables and 28 initial institution types. New categories and supported fields can be configured without code changes once the generic API/forms are implemented.
 
-## 8. Sicherheits- und Datenschutzkonzept
+## Kernfeature F7 – Gerichtliche Aufgabenbereiche und Modulfreigaben / Court duties and module activation
 
-Ziel ist eine geschlossene Registrierung durch autorisierte Betreuungsbüros, eine geprüfte Konto-/Personen-/Gerätebindung und fallbezogene Autorisierung jeder Operation. Öffentlicher Zugriff nur über erforderliche Anwendungsdienste; kein öffentliches MySQL, keine öffentliche Root-Manager-Schnittstelle. Hardware-Schlüssel, Sitzungswiderruf und Wiederherstellung sind geplant. Fachliche Verwaltungsrechte sind keine System-Root-Rechte.
+Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Module; Beschluss, Einwilligungsvorbehalt, praktische Unterstützung sowie Büro-/Portalaktivierung und technische Fallrechte bleiben unabhängig. Neues Modul standardmäßig aus. / Migration 006: seven tables, 38 total. 17 scope categories, 24 modules; court decision, consent reservation, practical support, office/portal activation and technical case grants remain independent. Modules off by default.
 
-Aufbewahrung und Löschung werden zweckbezogen festgelegt; verschlüsselte Sicherungen, Wiederherstellung, minimale API-Antworten, Protokolle/Caches und kontrollierte Exporte werden vor Produktivbetrieb geprüft. Keine Sicherheitsgarantie ohne nachgewiesene Implementierung und Abnahme.
+[Dokumentation / Documentation](database/GUARDIANSHIP_MODULES.md). [Integrationstest / Integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed. Keine produktive Rechtefreigabe oder Benutzeroberfläche bisher / No production authorization or UI yet.
 
-[Sicherheitskonzept](docs/SICHERHEIT.md) · [Datenschutz und Konsistenz](database/PRIVACY_TRANSFER_CONSISTENCY.md) · [QR-Datenreferenzen](database/QR_REFERENCE_ADDRESSES.md)
+## Kernfeature F8 – Amtliche PDF-Formulare / Official PDF forms
 
-## 9. Technische Dokumentation
+Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 17 semantische Datenschlüssel. Versionierte PDF-Vorlagen, exakte Dateihashes, Feldmapping, Freigabe/Widerruf je Büro, fallbezogene Eingabeversionen und erzeugte Dokumente. / Seven tables (45 total), 18 initial form families and 17 semantic data keys; versioned templates, exact hashes, field mapping, office-level approval/withdrawal, case-bound input revisions and generated documents.
 
-| Projektführung | Datenbank und Fachmodule |
-| --- | --- |
-| [Aktueller Projektstatus](docs/PROJEKTSTATUS.md) | [Datenbankdokumentation](database/README.md) |
-| [Architektur](docs/ARCHITEKTUR.md) | [Datenwörterbuch – vollständiger Tabellenindex](database/DATA_DICTIONARY.md) |
-| [Anforderungsmatrix](docs/ANFORDERUNGEN.md) | [SQL-Migrationen](database/migrations) |
-| [Roadmap](docs/ROADMAP.md) | [MySQL-Tests](tests/mysql) |
-| [Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md) | [Finanzmodul](database/FINANCE.md) |
-| [Programmablaufplan](docs/PAP.md) | [Kontakte, Regionen und Behörden](database/CONTACTS_REGIONS.md) |
-| [Fachliches Datenmodell](docs/DATENMODELL.md) | [Konfigurierbare Institutionen](database/INSTITUTIONS.md) |
-| [Historische Bestandsanalyse](docs/BESTANDSANALYSE.md) | [Gerichtliche Aufgaben und Module](database/GUARDIANSHIP_MODULES.md) |
-| [Historische Modellprüfung](docs/PHASE1_TESTFAELLE.md) | [Amtliche PDF-Formulare](database/PDF_FORMS.md) |
-| [Sicherheitskonzept](docs/SICHERHEIT.md) | [Verwaltung und Steuern](database/ADMINISTRATION_TAX.md) |
-| [KI-API-Entwurf](docs/KI_API.md) | [Wiederverwendbare Fakten](database/REUSABLE_FACTS.md) |
-| [OpenAPI-Vertrag – Entwurf](api/openapi.json) | [Profil und Neuaufnahme](database/CLIENT_PROFILE_INTAKE.md) |
-| [BA-PDF-Analyse](forms/README.md) | [Datenschutz und Konsistenz](database/PRIVACY_TRANSFER_CONSISTENCY.md) |
-| [GitHub-Testlauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) | [QR-Datenreferenzen](database/QR_REFERENCE_ADDRESSES.md) |
+[Dokumentation / Documentation](database/PDF_FORMS.md). Historischer Stand 007; die lokale PDF-Analyse folgte mit 009. Vollständige Feldzuordnung bleibt offen. / Historical migration 007 status; local PDF analysis followed with 009. Complete mapping remains pending.
 
-Die fachlichen Detaildateien sind überwiegend zweisprachig oder enthalten englische Zusammenfassungen. Der OpenAPI-Vertrag ist eine Spezifikation, kein vorhandener laufender FastAPI-Dienst.
+## F9 – Verwaltung, Versicherungen und Steuererklärungen / Administration, insurance and tax returns
 
-## 10. Dokumentationspflege und Lizenz
+Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen, 86 Formulargruppen, 12 Fachbereiche, 27 rechtliche Referenztags, 29 semantische Datenschlüssel und 25 Module. Neue Arten, Rechtsgrundlagen, Formulare und Quellen werden konfiguriert; Rechts-Tags sind keine automatische Anspruchsprüfung. Jahresbezogene Steuerformulare müssen zum Antragsjahr passen. / Six additional tables (51 total), 43 institution types, 86 form families, 12 domains, 27 legal tags, 29 semantic keys and 25 modules. Configure additional types, laws, forms and sources; legal tags do not establish eligibility. Annual tax forms must match the application year.
 
-Die beiden eigenständigen Markdown-Startdokumentationen [README.md](README.md) (Deutsch) und [README.en.md](README.en.md) (Englisch) sind inhaltlich gleichwertig und werden bei jeder neuen Funktion, Migration oder relevanten Statusänderung gemeinsam im selben Commit gepflegt. Kennzahlen, Implementierungsstatus, Testnachweise und Links müssen übereinstimmen. Änderungen an den betroffenen Detaildokumenten, Roadmap, PAP und Datenwörterbuch gehören ebenfalls zum Arbeitspaket. Kein PDF für diese Startdokumentationen erforderlich.
+[Dokumentation / Documentation](database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Historischer Stand von Migration 008; lokale BA-PDF-Analyse folgte mit 009. Steuerberechnung, ELSTER-Übermittlung und externe Kontozugriffe bleiben offen. / Historical migration 008 snapshot; local BA PDF inspection followed with 009. Tax calculation, ELSTER transmission and external account access remain pending.
 
-Eigene Projektinhalte stehen unter der unveränderten [PORL 1.0](LICENSE) aus dem [PORL-Repository](https://github.com/RaikoPulvermacher/PORL). Fremdmaterial wird dadurch nicht neu lizenziert. Die PORL ist ursprünglich auf Forschungsinhalte ausgerichtet; die ausdrückliche Ausgestaltung für Software wird vor einer späteren Freigabe geklärt.
+## Erste echte PDF-Integration / First actual PDF integration (22.12.2026)
 
-**Keine echten personenbezogenen Daten, Zugangsdaten, produktiven Logs, Sicherungen oder Datenbankdateien veröffentlichen. Entwicklung und Tests ausschließlich mit fiktiven Daten.**
+Migration 009: 93 Formulargruppen, weiterhin 51 Tabellen. 15 amtliche Jobcenter-PDFs (Stand 10/2026) lokal unverändert heruntergeladen und technisch analysiert; 1.341 tatsächliche PDF-Felder und 64 erste Zuordnungskandidaten. HA/WBA mit je acht fiktiven Feldern ausgefüllt und geprüft. Ein PDF (SV) wegen eingebetteter Datei blockiert. Keine dritte Seite oder Original-PDF-Datei im öffentlichen Repository; privater Originaldatei-Import über Skript. / 93 form families, still 51 tables. 15 original official PDFs downloaded and inspected locally, 1,341 actual fields and 64 initial mapping candidates. HA/WBA tested with eight fictional inputs each; SV blocked due to embedded attachment. Public repo contains no PDF binaries; local import via script.
+
+[Details / Details](forms/README.md). [MySQL 8.4: neun Migrationen und acht Testgruppen bestanden / nine migrations and eight test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51064264110). Keine produktive Vorlagenfreigabe, vollständige Zuordnung oder Übermittlung. / No production template approvals, complete mapping or submission.
+
+## F10 – Zentraler wiederverwendbarer Datenbestand / Canonical reusable client facts
+
+Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankroutinen. 29 semantische Datenschlüssel mit expliziter Wiederverwendungsregel, typisierten und versionierten Werten, Herkunft und fachlicher Gültigkeit. Ein Wert kann manuell ohne PDF bestätigt oder aus einer genau zugeordneten Formularrevision übernommen werden. / Three tables (54 total) and guarded routines. 29 semantic keys with explicit reuse policies, typed versioned values, provenance and business validity. Confirm manually without a PDF or transfer from an exact mapped form revision.
+
+[Dokumentation / Documentation](database/REUSABLE_FACTS.md). Backend/GUI und vollständiger Formular-Resolver ausstehend; keine automatische Übernahme, keine neuen Berechtigungen durch einen Formularwert. / Backend/UI and complete form resolver pending; no automatic reuse or grants from a form value.
+
+
+## Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
+
+Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare Aufnahmefragekategorien. Ärzte, Hilfenetz, Einrichtungen, Beschäftigung, Sozialleistungen, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge und Buchungen sowie gerichtliche Neuaufnahme und notwendige Empfängerprüfung. / 22 additional tables (76 total): profile, care network, employment, benefits, disability and care grade, household, office workflows, contracts, ledger and court appointment intake.
+
+[Zweisprachige Spezifikation und Aufnahme-PAP / Bilingual specification and intake flow](database/CLIENT_PROFILE_INTAKE.md).
+
+- [ ] Backend: geprüfte PDF/OCR-Kandidaten, aktuelle Fakten und offene Fragen ermitteln; individuellen PDF-Aufnahmebogen und Portalformular generieren. / Verified PDF/OCR candidates, current facts, missing questions and individual PDF/portal intake forms.
+- [ ] Empfängerkandidaten nach gültigem Aufgabenkreis und tatsächlicher Zuständigkeit, Nachweis minimieren, manuell freigeben, sicheren Versand protokollieren; keine pauschale Ausweisweitergabe. / Candidate recipients by effective scope and actual jurisdiction, minimal proof, human approval, secure dispatch evidence.
+- [ ] Datenschutz, Lese- und Schreibrechte je Fachbereich, transaktionale Auditierung, Verschlüsselung, Aufbewahrung, Backup und Wiederherstellung testen. / Test privacy, domain access, transactional audit, encryption, retention, backup and recovery.
+
+
+[MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
+
+
+## Datenschutz und geprüfte Übernahme / Privacy and checked transfer (Migration 013)
+
+Fünf zusätzliche Tabellen (81 insgesamt). Getrennte Datenschutzhinweise, fallbezogene Einwilligungs-/Schweigepflichtprüfung, Versicherungsvertragsidentität und transaktionale Feldübernahme mit Konfliktbegründung und Ausgabesperre. / Five additional tables (81 total): notice evidence, disclosure review, policy identity and transactional field copy, conflict rationale and output guard. 29 Wiederverwendungsregeln, 27 aktiv; Policen-/Schadennummern generisch deaktiviert, bis der konkrete Vertrags-/Schadenkontext geprüft werden kann. / 29 reuse rules, 27 active; unsafe generic policy/claim keys disabled.
+
+[Zweisprachige Spezifikation, PDF-Anlage und PAP / Bilingual specification, PDF annex and flow](database/PRIVACY_TRANSFER_CONSISTENCY.md).
+
+- [ ] Rechtlich geprüfte Datenschutzhinweise und separate freiwillige Einwilligungs-/Schweigepflichtentbindung als dynamische PDF-Anlage, Nachweiserfassung und aktuelle Widerrufs-/Geltungsprüfung vor jeder Weitergabe. / Reviewed privacy information, separate optional consent/release PDF annex, evidence and per-disclosure validity/revocation checks.
+- [ ] Zielkontext für Versicherungsvertrag, versichertes Objekt, Schadenfall, Behörden und Zeiträume eindeutig binden; Abweichungen anzeigen, Pflichtbegründung erfassen und freigeben, offene Konflikte nicht exportieren. / Bind exact insurance contract, insured object, claim, authority and period; show differences, require rationale, approve and block unresolved output.
+- [ ] Vollständige Feld-/Format-/Pflichtfeldprüfungen, UI, Berechtigungs- und Regressionstests mit fiktiven Daten. / Full mapping, format and required field checks, UI, permissions and regression tests with fictional data.
+
+
+[MySQL 8.4 – 13 Migrationen und 11 Testgruppen erfolgreich / 13 migrations and 11 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51071248690) (22.12.2026). Fiktive Testdaten; kein produktiver Betrieb und keine rechtliche/Datenschutzabnahme. / Fictional test data only; no production or legal/privacy acceptance.
+
+
+## Logische Datenadressen und QR-Referenzen / Logical data addresses and QR references (Migration 014)
+
+Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte aktuelle oder historische Ziele, empfängergebundene Zufallsreferenzen (nur Hash gespeichert), Widerruf und Einlösungsprotokoll. / Five additional tables (86 total): logical case aliases, typed current/pinned targets, recipient-bound random references (hash only), revocation and redemption history.
+
+[Zweisprachige Spezifikation und PAP / Bilingual specification and flow](database/QR_REFERENCE_ADDRESSES.md).
+
+- [ ] QR-Symbol nach Standard ISO/IEC 18004 lokal/serverseitig generieren, E-Mail-Link und Kamera/PWA/App anbinden; nur zufällige Referenzen ohne personenbezogene Daten. / Render standard QR locally/server-side, email link and camera/PWA/app integration; opaque random references only.
+- [ ] Authentifizierte API-Auflösung, MFA, Rechteprüfung bei jedem Zugriff, Widerruf/Ablauf, Rate-Limit, kein Token-Logging, Updateformular und Konsistenzprüfung. / Authenticated API redemption, MFA, per-request rights, expiry/revocation, rate limits, no token logging, update form and consistency check.
+- [ ] Erweiterbare Fachziele, historische Vergleichsansicht, rechtlich geprüfte Aufbewahrungs-/Archiv-/Löschregeln, Backup/Restore, Sicherheitstest. / Extensible domain targets, historical comparison, reviewed retention/archive/deletion rules, backup/recovery, security acceptance.
+
+
+[MySQL 8.4 – 14 Migrationen und 12 Testgruppen erfolgreich / 14 migrations and 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) (22.12.2026). Fiktive Testdaten; noch keine produktive API/App oder Sicherheitsabnahme. / Fictional test data only; no production API/app or security acceptance yet.

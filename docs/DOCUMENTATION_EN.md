@@ -1,15 +1,15 @@
-# BetreuungsSystem
+# BetreuungsSystem – English documentation
 
-[Deutsch](README.md) · **English**
+[Back to README](../README.md) · [Deutsch](DOKUMENTATION_DE.md) · **English**
 
 Modular, database-driven software supporting legal guardianship in Germany. The project combines case management with transparency and participation for people under guardianship.
 
 **Developer:** Destiny Rai-Ko Pulvermacher  
-**License:** [Pulvermacher Open Research License (PORL 1.0)](LICENSE)  
+**License:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Development methodology:** Bottom-up  
 **Status:** 22 December 2026 – phase 2A implemented and integration-tested; phase 2B and domain acceptance pending. Not a production application.
 
-[Project status](docs/PROJEKTSTATUS.md) · [Roadmap](docs/ROADMAP.md) · [Requirements matrix](docs/ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+[Project status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Requirements matrix](ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
 ## 1. Background and goal
 
@@ -38,7 +38,7 @@ flowchart TD
 
 Physical server separation, production authentication, API, protected document storage and apps are target architecture, not a verified deployment. The MySQL foundation is implemented.
 
-[Architecture](docs/ARCHITEKTUR.md) · [Domain data model](docs/DATENMODELL.md) · [Security architecture](docs/SICHERHEIT.md)
+[Architecture](ARCHITEKTUR.md) · [Domain data model](DATENMODELL.md) · [Security architecture](SICHERHEIT.md)
 
 ## 3. Current development status
 
@@ -87,7 +87,7 @@ Fifteen official Jobcenter PDFs (October 2026 version) were downloaded unmodifie
 
 Complete field mapping, required-field/context validation, protected template approval, rendering and authorized submission remain pending. Tax calculation, ELSTER submission and external bank access are not implemented.
 
-[PDF forms](database/PDF_FORMS.md) · [BA form analysis and import](forms/README.md) · [Administration and tax catalogs](database/ADMINISTRATION_TAX.md) · [Reusable facts](database/REUSABLE_FACTS.md)
+[PDF forms](../database/PDF_FORMS.md) · [BA form analysis and import](../forms/README.md) · [Administration and tax catalogs](../database/ADMINISTRATION_TAX.md) · [Reusable facts](../database/REUSABLE_FACTS.md)
 
 ## 6. Planned and partially implemented features
 
@@ -110,7 +110,7 @@ Complete field mapping, required-field/context validation, protected template ap
 
 Clients must not receive direct MySQL access. QR data sharing should disclose only specifically authorized information, without personal plaintext in the QR code. QR sign-in, enrollment and device loss require separate authentication and recovery workflows. Machine keys should remain language-independent and additional languages should be possible without duplicating personal records.
 
-[Requirements matrix covering all 28 substantive sections](docs/ANFORDERUNGEN.md)
+[Requirements matrix covering all 28 substantive sections](ANFORDERUNGEN.md)
 
 ## 7. Roadmap
 
@@ -130,7 +130,7 @@ Clients must not receive direct MySQL access. QR data sharing should disclose on
 
 Phase 2B contains nine work packages (DB-01 through DB-09): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks. These are planned work packages, not already implemented new migrations.
 
-[Roadmap and work packages](docs/ROADMAP.md) · [Development plan](docs/ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](docs/PAP.md)
+[Roadmap and work packages](ROADMAP.md) · [Development plan](ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](PAP.md)
 
 ## 8. Security and privacy architecture
 
@@ -138,33 +138,33 @@ The goal is closed enrollment by authorized guardianship offices, verified accou
 
 Retention and deletion are defined by purpose; encrypted backups, recovery, minimized API responses, logs/caches and controlled exports require testing before production. No security assurance without verified implementation and acceptance.
 
-[Security architecture](docs/SICHERHEIT.md) · [Privacy and consistency](database/PRIVACY_TRANSFER_CONSISTENCY.md) · [QR data references](database/QR_REFERENCE_ADDRESSES.md)
+[Security architecture](SICHERHEIT.md) · [Privacy and consistency](../database/PRIVACY_TRANSFER_CONSISTENCY.md) · [QR data references](../database/QR_REFERENCE_ADDRESSES.md)
 
 ## 9. Technical documentation
 
 | Project planning | Database and domain modules |
 | --- | --- |
-| [Current project status](docs/PROJEKTSTATUS.md) | [Database documentation](database/README.md) |
-| [Architecture](docs/ARCHITEKTUR.md) | [Data dictionary – complete table index](database/DATA_DICTIONARY.md) |
-| [Requirements matrix](docs/ANFORDERUNGEN.md) | [SQL migrations](database/migrations) |
-| [Roadmap](docs/ROADMAP.md) | [MySQL tests](tests/mysql) |
-| [Development plan](docs/ENTWICKLUNGSPLAN.md) | [Finance module](database/FINANCE.md) |
-| [Program flowcharts](docs/PAP.md) | [Contacts, regions and authorities](database/CONTACTS_REGIONS.md) |
-| [Domain data model](docs/DATENMODELL.md) | [Configurable institutions](database/INSTITUTIONS.md) |
-| [Historical baseline analysis](docs/BESTANDSANALYSE.md) | [Court duties and modules](database/GUARDIANSHIP_MODULES.md) |
-| [Historical model tests](docs/PHASE1_TESTFAELLE.md) | [Official PDF forms](database/PDF_FORMS.md) |
-| [Security architecture](docs/SICHERHEIT.md) | [Administration and tax](database/ADMINISTRATION_TAX.md) |
-| [LLM API draft](docs/KI_API.md) | [Reusable facts](database/REUSABLE_FACTS.md) |
-| [OpenAPI contract – draft](api/openapi.json) | [Profile and intake](database/CLIENT_PROFILE_INTAKE.md) |
-| [BA PDF analysis](forms/README.md) | [Privacy and consistency](database/PRIVACY_TRANSFER_CONSISTENCY.md) |
-| [GitHub test run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) | [QR data references](database/QR_REFERENCE_ADDRESSES.md) |
+| [Current project status](PROJEKTSTATUS.md) | [Database documentation](../database/README.md) |
+| [Architecture](ARCHITEKTUR.md) | [Data dictionary – complete table index](../database/DATA_DICTIONARY.md) |
+| [Requirements matrix](ANFORDERUNGEN.md) | [SQL migrations](../database/migrations) |
+| [Roadmap](ROADMAP.md) | [MySQL tests](../tests/mysql) |
+| [Development plan](ENTWICKLUNGSPLAN.md) | [Finance module](../database/FINANCE.md) |
+| [Program flowcharts](PAP.md) | [Contacts, regions and authorities](../database/CONTACTS_REGIONS.md) |
+| [Domain data model](DATENMODELL.md) | [Configurable institutions](../database/INSTITUTIONS.md) |
+| [Historical baseline analysis](BESTANDSANALYSE.md) | [Court duties and modules](../database/GUARDIANSHIP_MODULES.md) |
+| [Historical model tests](PHASE1_TESTFAELLE.md) | [Official PDF forms](../database/PDF_FORMS.md) |
+| [Security architecture](SICHERHEIT.md) | [Administration and tax](../database/ADMINISTRATION_TAX.md) |
+| [LLM API draft](KI_API.md) | [Reusable facts](../database/REUSABLE_FACTS.md) |
+| [OpenAPI contract – draft](../api/openapi.json) | [Profile and intake](../database/CLIENT_PROFILE_INTAKE.md) |
+| [BA PDF analysis](../forms/README.md) | [Privacy and consistency](../database/PRIVACY_TRANSFER_CONSISTENCY.md) |
+| [GitHub test run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) | [QR data references](../database/QR_REFERENCE_ADDRESSES.md) |
 
 Domain detail files are predominantly bilingual or contain English summaries. The OpenAPI contract is a specification, not an existing running FastAPI service.
 
 ## 10. Documentation maintenance and license
 
-The two independent Markdown entry documents [README.md](README.md) (German) and [README.en.md](README.en.md) (English) have equivalent content and must be maintained together in the same commit for every new feature, migration or relevant status change. Inventory counts, implementation status, test evidence and links must agree. Update affected detailed documents, roadmap, flowcharts and data dictionary as part of the same work package. No PDF is required for these entry documents.
+The two independent Markdown documents [DOKUMENTATION_DE.md](DOKUMENTATION_DE.md) (German) and [DOCUMENTATION_EN.md](DOCUMENTATION_EN.md) (English) have equivalent content and must be maintained together in the same commit for every new feature, migration or relevant status change. Inventory counts, implementation status, test evidence and links must agree. Update affected detailed documents, roadmap, flowcharts and data dictionary as part of the same work package. No PDF is required for these documents. The single root [README.md](../README.md) links to both languages.
 
-Original project materials use the unchanged [PORL 1.0](LICENSE) from the [PORL repository](https://github.com/RaikoPulvermacher/PORL). Third-party materials are not relicensed. PORL was originally designed for research materials; its explicit software licensing scope will be clarified before a later release.
+Original project materials use the unchanged [PORL 1.0](../LICENSE) from the [PORL repository](https://github.com/RaikoPulvermacher/PORL). Third-party materials are not relicensed. PORL was originally designed for research materials; its explicit software licensing scope will be clarified before a later release.
 
 **Do not publish real personal data, credentials, production logs, backups or database files. Development and testing use exclusively fictional data.**
