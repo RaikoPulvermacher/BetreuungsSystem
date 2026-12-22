@@ -88,3 +88,14 @@ Siehe / See [FINANCE.md](FINANCE.md). Der erweiterte [MySQL-Integrationstest](ht
 Migration 004 ergänzt sieben Tabellen für Kontakte, Wohnsitzhistorie, Regionen und Behördenzuordnung. Damit 27 Tabellen insgesamt; alle 16 Bundesländer sind eingetragen. Keine realen lokalen Behördenadressen importiert. / Migration 004 adds seven tables for contacts, residence history, regions and authorities. 27 tables in total; all 16 federal states seeded. No real local authority addresses imported.
 
 [Dokumentation / Documentation](CONTACTS_REGIONS.md). [Erweiterter Integrationstest / Extended integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51055970244) bestanden / passed.
+
+## Erweiterung F6 / F6 extension
+
+Migration 005 ergänzt vier Tabellen; 31 insgesamt. Der konfigurierbare Typenkatalog ersetzt das ENUM in `authorities.authority_type`. Versionierte, typisierte Zusatzfelder für Fälle und Anträge schaffen eine Datenbankgrundlage für dynamische Formulare. / Migration 005 adds four tables (31 total). The configurable type catalog replaces the ENUM in `authorities.authority_type`. Versioned typed case/application fields provide the database foundation for dynamic forms.
+
+```bash
+mysql -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/005_configurable_institutions.sql
+python3 tests/mysql/test_institutions.py
+```
+
+[Institutionen und Erweiterungspunkte / Institutions and extension points](INSTITUTIONS.md). Backend und generischer Renderer ausstehend / Backend and generic renderer pending.
