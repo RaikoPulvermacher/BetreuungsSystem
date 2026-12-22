@@ -17,7 +17,7 @@ INSERT INTO memberships VALUES ('{org}','{actor}','{user}','tester'),('{org}','{
 INSERT INTO clients VALUES ('{org}','{client}','Testprofil'),('{org}','{otherclient}','Fremdprofil');
 INSERT INTO cases VALUES ('{org}','{case}','{client}','Testfall','open'),('{org}','{othercase}','{otherclient}','Fremdfall','open');
 INSERT INTO documents(organization_id,case_id,document_id,storage_ref) VALUES ('{org}','{case}','{doc}','fictional-profile-source'),('{org}','{othercase}','{otherdoc}','fictional-other-source');
-INSERT INTO authorities(authority_id,authority_type,official_name,source_url,checked_at) VALUES ('{authority}','jobcenter','Fiktives Amt Profil','https://example.invalid',UTC_TIMESTAMP()),('{court}','court','Fiktives Gericht Profil','https://example.invalid',UTC_TIMESTAMP());
+INSERT INTO authorities(authority_id,authority_type,official_name,source_url,checked_at) VALUES ('{authority}','jobcenter','Fiktives Amt Profil','https://example.invalid',UTC_TIMESTAMP()),('{court}','guardianship_court','Fiktives Gericht Profil','https://example.invalid',UTC_TIMESTAMP());
 """)
 for perm in ['health.write','health.read','profile.write','benefits.write','household.write','workflow.write','correspondence.write','contracts.write','finance.ledger.write','guardianship.verify','guardianship.intake.write','guardianship.notice.approve']:
     q(f"INSERT INTO case_permissions(organization_id,case_id,membership_id,permission_code,valid_from) VALUES ('{org}','{case}','{actor}','{perm}','2020-01-01')")
