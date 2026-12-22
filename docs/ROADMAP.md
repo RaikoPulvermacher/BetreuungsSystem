@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: MySQL-Integrationstest bestanden, Abnahme offen / Phase 1 approved for implementation; Phase 2 integration test passed, review pending.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 10 Migrationen, 54 Tabellen, 9 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 10 migrations, 54 tables, 9 MySQL test groups passed; review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -16,7 +16,7 @@ flowchart TD
     P2 --> Q2{"Integrität, Historie und Importkonflikte getestet?"}
     Q2 -- Nein --> P2
     Q2 -- Ja --> P3["3 · Python/FastAPI-Backend"]
-    P3 --> Q3{"API und Transaktionen getestet?"}
+    P3 --> Q3{"API, zentraler Datenresolver und Transaktionen getestet?"}
     Q3 -- Nein --> P3
     Q3 -- Ja --> P4["4 · Geschlossener Benutzerkreis, MFA und Fallberechtigungen / Closed enrollment, MFA and case permissions"]
     P4 --> Q4{"Zugriffstrennung nachgewiesen?"}
@@ -25,10 +25,10 @@ flowchart TD
     G -- Nein --> W["Freigabe abwarten; unabhängige Entwicklung möglich"]
     W --> G
     G -- Ja --> P5["5 · Vorhandenes HTML modularisieren"]
-    P5 --> P6["6 · VÄM/WBA-Import und PDF integrieren"]
-    P6 --> Q6{"Regressionstests B-001 bis B-003 bestanden?"}
+    P5 --> P6["6 · Vollständiges PDF-Mapping, Import und Renderer"]
+    P6 --> Q6{"PDF-Feldzuordnung, Wiederverwendung und Regressionstests bestanden?"}
     Q6 -- Nein --> P6
-    Q6 -- Ja --> P7["7 · Betreutenportal und Statusverfolgung"]
+    Q6 -- Ja --> P7["7 · Weboberfläche, dynamische Formulare und Betreutenportal"]
     P7 -. Optionales Feature / Optional feature .-> M1["F1 · Installierbare PWA / Installable PWA"]
     M1 --> M2{"Native App erforderlich? / Native app needed?"}
     M2 -- Ja / Yes --> M3["F2 · Android / iOS App"]
@@ -38,7 +38,8 @@ flowchart TD
     F3 --> F3T["Fachliche und Zugriffstests / Domain and access tests"]
     F3T --> P8
     P3 -. Geplante Schnittstelle / Planned interface .-> F4["F4 · KI-Auskunft / LLM status assistant"]
-    F4 --> F4T["Read-only API, Fallback und Sicherheitstests / fallback and security tests"]["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
+    F4 --> F4T["Read-only API, Fallback und Sicherheitstests / fallback and security tests"]
+    F3T --> P8["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
     P8 --> Q8{"Abnahmekriterien erfüllt?"}
     Q8 -- Nein --> Fix["Fehler beheben und betroffene Phase erneut testen"]
     Fix --> P8
@@ -54,12 +55,12 @@ flowchart TD
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen
-- [ ] 3 – Python/FastAPI-Backend
+- [ ] 2 – MySQL-Schema und Migrationen (10 Migrationen und 9 Testgruppen bestanden; fachliche Abnahme offen / review pending)
+- [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – HTML-Modularisierung nach Freigabe
-- [ ] 6 – Import und PDF-Integration
-- [ ] 7 – Betreutenportal
+- [ ] 6 – Import, vollständige PDF-Feldzuordnung und automatische Befüllung / Import, full field mapping and automated PDF filling
+- [ ] 7 – Dynamische Weboberfläche, gemeinsame Dateneingabe, Formularvorschau und Betreutenportal / Dynamic web UI, shared data entry, preview and client portal
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
 
@@ -193,3 +194,31 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 - Phase 7: wiederverwendbare Stammdaten erfassen, Vorschläge und Herkunft anzeigen, nur fehlende/geänderte Werte abfragen / Capture reusable facts, show suggestions and provenance, ask for missing/changed data only.
 
 [MySQL 8.4: alle zehn Migrationen und neun Testgruppen bestanden / all ten migrations and nine test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066365735).
+
+## Verbindlicher Meilenstein M-PDF-UI – Automatische Datenübernahme und Weboberfläche / Mandatory milestone: automatic data reuse and web UI
+
+**Status (22.12.2026): offen / pending.** Datenbankgrundlage implementiert und getestet: 54 Tabellen, 10 Migrationen, 9 erfolgreiche MySQL-Testgruppen, 29 wiederverwendbare semantische Datenschlüssel. 15 amtliche Jobcenter-PDFs lokal geprüft, 1.341 tatsächliche PDF-Felder und 64 erste Zuordnungskandidaten; noch nicht vollständig gemappt. / Database foundation implemented and tested; full mapping and runtime pending.
+
+### Phase 3 – Backend und Datenresolver / Backend and data resolver
+- [ ] Authentifizierte API für zentrale Eingabe, Bestätigung, Änderung und Wiederverwendung von Daten ohne PDF-Zwang. / Authenticated API for independent data entry, confirmation, updates and reuse without PDF creation.
+- [ ] Aktuell gültigen Wert je Person, Fall, Institution, Zeitraum und semantischem Schlüssel auflösen; Herkunft, Aktualität, Version und Rechte prüfen. / Resolve latest valid value with matching person, case, institution, period and semantic key; validate provenance, freshness, version and grants.
+- [ ] Bereits bestätigte Formularwerte übernehmen, neue Werte explizit bestätigen; keine ungeprüfte Übernahme fremder Daten oder historischer Werte; keine Schattenstammdaten. / Reuse verified prior form values, explicitly confirm new facts, block wrong-person/stale data, avoid redundant master records.
+
+### Phase 6 – Vollständige PDF-Integration / Complete PDF integration
+- [ ] Fehlende amtliche Vorlagen priorisiert importieren (insbesondere VÄM, weitere Jobcenter-Anlagen, Sozialamt/SGB XII, Arbeitsagentur, Krankenkassen, Rentenversicherung, Steuerformulare und weitere Institutionen); tatsächliche Quellen, Versionen und Prüfsummen verifizieren. / Prioritize missing official templates and verify sources, versions and hashes.
+- [ ] Sämtliche Felder je geprüfter Vorlage klassifizieren: wiederverwendbarer semantischer Schlüssel, antragsspezifische Eingabe, Wiederholungsgruppe/Mehrfachperson, Auswahlfeld, berechnete Angabe, Behördenfeld, Unterschrift oder technisch nicht unterstütztes Feld. / Classify every field in each verified template: shared fact, application-specific input, repeated/multi-person group, choice, calculated value, authority field, signature or unsupported.
+- [ ] Unterstützte Antragstellerfelder vollständig und versionsgenau zuordnen; Pflichtfelder, Abhängigkeiten, Auswahlwerte, Datentypen, Formate und Sonderfälle verifizieren. Nicht zuordenbare oder gesperrte Felder eindeutig ausweisen, nicht raten oder automatisch befüllen. / Fully map supported applicant fields per version; verify conditions, choices and formats; explicitly report unmapped/blocked fields instead of guessing.
+- [ ] Automatische Befüllung über zentralen Datenresolver und AcroForm-/Overlay-Renderer implementieren; PDF-Vorschau, logische Feldwerte und Druckdarstellung testen. Original-PDF unverändert erhalten. / Implement automatic filling using central resolver and renderer; test data and rendered output; preserve original PDF.
+
+### Phase 7 – Weboberfläche / Web UI
+- [ ] Dynamische zweisprachige Formulare aus geprüften Felddefinitionen erzeugen; Daten nur einmal erfassen, vorhandene aktuelle Angaben anzeigen und nur fehlende/geänderte Werte nachfragen. / Render bilingual forms from verified definitions, capture data once, show valid existing values and ask for missing/changed values only.
+- [ ] Autorisierte Betreuer- und Betreutenansichten mit Modulfreigabe, Datenherkunft, Konflikthinweisen, Vorschau, Korrektur und ausdrücklicher Bestätigung implementieren. / Authorized guardian and client views with module access, provenance, conflicts, preview, corrections and confirmation.
+- [ ] Keine direkte MySQL-Anbindung aus Browser/App; dieselbe geschützte API für Web, App und KI. / No direct browser/app MySQL connection; use same protected API for web, app and AI.
+
+### Verbindliche Abnahme / Mandatory acceptance gate (Phase 8)
+- [ ] Für jede zur Nutzung freigegebene PDF-Version: 100 % Feldinventar klassifiziert, sämtliche unterstützten Antragstellerfelder fachlich korrekt zugeordnet oder ausdrücklich mit nachvollziehbarem Grund blockiert; keine stillen Lücken. / For each released PDF version, 100% of inventoried fields classified and every supported applicant field correctly mapped or explicitly blocked with reason; no silent omissions.
+- [ ] Einmal bestätigte fiktive Daten im HA erfassen, WBA und mindestens eine weitere institutionsübergreifende Vorlage ohne erneute Eingabe derselben gültigen, berechtigten Fakten befüllen; anschließend Änderung eines Wertes testen: neue Anträge nutzen den neuen gültigen Wert, alte Dokumente und Formularrevisionen bleiben unverändert. / Enter fictional facts once, reuse in HA/WBA and at least one other institution template, test updates and immutable old documents.
+- [ ] Fehlende, abgelaufene, widerrufene, widersprüchliche und unberechtigte Daten sowie fremde Personen, falsche Zeiträume, veraltete PDF-Versionen und nicht unterstützte Felder sicher behandeln. / Fail safely for missing, expired, withdrawn, conflicting, unauthorized, wrong-person/period/version and unsupported values.
+- [ ] Regressionstest, Browser-/PDF-Ausgabetest, Sicherheitsabnahme und dokumentierte Freigabe mit ausschließlich fiktiven Entwicklungsdaten; keine automatische Unterschrift oder Übermittlung. / Regression, browser/PDF output and security tests, documented release using fictional development data only; no automatic signature or dispatch.
+
+**Abhängigkeit / Dependency:** Phase 9 (Pilotbetrieb) erst nach erfolgreicher Abnahme dieses Meilensteins für den festgelegten Pilot-Formularumfang. Erweiterung des Formularbestands erfolgt anschließend mit derselben Prüfung je neuer Version. / Pilot release requires this milestone for the agreed pilot scope; future forms require the same review per version.
