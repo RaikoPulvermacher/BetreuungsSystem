@@ -1158,6 +1158,172 @@
           }
         ]
       }
+    },
+    "/v1/cases/{case_id}/facts/{series_id}/candidate": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "series_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getReusableFactCandidate",
+        "summary": "Gültigen Wert vorschlagen / Propose valid fact",
+        "description": "Draft. Authenticated target and source case rights, exact requested context, as-of date. Candidate only, no automatic form update.",
+        "parameters": [
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "target_application_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "authority_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "period_from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "period_until",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Candidate or null / Vorschlag oder null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ReusableFactCandidate"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated / Nicht angemeldet"
+          },
+          "403": {
+            "description": "Forbidden / Nicht berechtigt"
+          },
+          "409": {
+            "description": "Context or version conflict / Kontext- oder Versionskonflikt"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/facts/{series_id}/revisions": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "series_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "confirmReusableFact",
+        "summary": "Wert bestätigen oder widerrufen / Confirm or withdraw reusable fact",
+        "description": "Draft. Actor derived from authenticated session; explicit source-case confirmation, client scope sharing grant and revision check. No automatic changes to forms.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReusableFactConfirmation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Revision accepted / Version bestätigt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated / Nicht angemeldet"
+          },
+          "403": {
+            "description": "Forbidden / Nicht berechtigt"
+          },
+          "409": {
+            "description": "Context or version conflict / Kontext- oder Versionskonflikt"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2328,6 +2494,129 @@
           "institution_types",
           "domains",
           "legal_basis_tags"
+        ],
+        "additionalProperties": false
+      },
+      "ReusableFactCandidate": {
+        "type": "object",
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data_key": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "value": {
+            "type": [
+              "string",
+              "integer",
+              "boolean"
+            ]
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "form"
+            ]
+          }
+        },
+        "required": [
+          "series_id",
+          "data_key",
+          "revision",
+          "value",
+          "effective_from",
+          "effective_until",
+          "source_kind"
+        ],
+        "additionalProperties": false
+      },
+      "ReusableFactConfirmation": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "fact_status": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "withdrawn"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          },
+          "source_form": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "application_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "fill_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "field_code": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "application_id",
+              "fill_id",
+              "revision",
+              "field_code"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "expected_revision",
+          "effective_from",
+          "fact_status",
+          "value"
         ],
         "additionalProperties": false
       }
