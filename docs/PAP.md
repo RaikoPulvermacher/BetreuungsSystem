@@ -90,3 +90,24 @@ flowchart TD
 ```
 
 [Metadaten und Erweiterungspunkte / Metadata and extension points](../database/INSTITUTIONS.md). Datenbankbasis implementiert; Ausführung im Backend und UI ausstehend. / Database base implemented; backend and UI runtime pending.
+
+## F7 – Individuelle Modulfreigabe / Individual module activation (Zielentwurf / Target design)
+
+```mermaid
+flowchart TD
+  A([Betreuer anmelden / Guardian sign-in]) --> B{Fallrecht zur Konfiguration / Configure grant?}
+  B -- Nein / No --> X[Kein Zugriff / Deny]
+  B -- Ja / Yes --> C[Person und Fall / Client and case]
+  C --> D[Modulkatalog und Verlauf / Catalog and history]
+  D --> E[Schalter Büro und Portal / Office and portal toggles]
+  E --> F{Zulässig und Version aktuell / Eligible and revision valid?}
+  F -- Nein / No --> X
+  F -- Ja / Yes --> G[Neue Revision und Audit / Append revision and audit]
+  G --> H{Aufruf durch Portal / Portal request?}
+  H -- Ja / Yes --> I{Modul aktiv UND separate Rechte / Active AND separate grants?}
+  I -- Nein / No --> X
+  I -- Ja / Yes --> J[Autorisierte Funktion / Authorized function]
+  H -- Nein / No --> K[Bürorechte prüfen / Check office grants]
+```
+
+Gerichtlicher Beschluss und Unterstützungsvereinbarung getrennt erfassen; Modulschalter ändert keines von beiden. / Record court decisions and practical support separately; module toggles change neither.
