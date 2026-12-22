@@ -131,3 +131,22 @@ flowchart TD
 ```
 
 Keine Veränderung der Originalvorlage; keine automatische Unterschrift oder Übermittlung. / Preserve original template; no automatic signature or submission.
+
+## F10 – Werte wiederverwenden / Reuse confirmed data (Zielentwurf / Target design)
+
+```mermaid
+flowchart TD
+  A[Fall und Antrag / Case and application] --> B[Semantische Feldkennung / Semantic field key]
+  B --> C{Passende Person, Rechte, Zeitraum, Institution / Matching context and rights?}
+  C -- Nein / No --> D[Wert neu erfassen / Capture value]
+  C -- Ja / Yes --> E[Letzten gültigen bestätigten Wert laden / Load latest effective fact]
+  E --> F{Gültig und überprüft / Current and reviewed?}
+  F -- Nein / No --> D
+  F -- Ja / Yes --> G[Wert vorschlagen / Propose value]
+  D --> H[Bei Freigabe neue Faktenrevision / Confirm new fact revision]
+  H --> G
+  G --> I[Neue Formularversion speichern / Save independent form revision]
+  I --> J[Alte Anträge bleiben unverändert / Historical forms unchanged]
+```
+
+[Details / Details](../database/REUSABLE_FACTS.md).
