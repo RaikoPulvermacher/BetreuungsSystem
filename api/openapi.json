@@ -1,0 +1,664 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BetreuungsSystem API",
+    "version": "0.1.0-draft",
+    "description": "Vertrag für Phase 3, nicht implementiert / Phase 3 contract, not implemented. Authenticated case-specific data only. AI assistant read-only, no execution of funds decisions."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/cases/{case_id}/applications/{application_id}/status": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "application_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getApplicationStatus",
+        "summary": "Antragsstatus / Application status",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/finance/overview": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getFinancialOverview",
+        "summary": "Freigegebene Finanzübersicht / Released financial overview",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialOverview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/funds-requests": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listFundsRequests",
+        "summary": "Geldanfragen / Funds requests",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FundsRequest"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      },
+      "post": {
+        "operationId": "submitFundsRequest",
+        "summary": "Geldanfrage stellen / Submit funds request",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FundsRequestInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FundsRequest"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/funds-requests/{request_id}/status": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "request_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "transitionFundsRequest",
+        "summary": "Status ändern mit separatem Bürorecht / Change status with separate office permission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FundsRequest"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/assistant/query": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "queryAssistant",
+        "summary": "Nur Auskünfte / Read-only assistant",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/messages": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "sendMessage",
+        "summary": "Rückfrage an das Büro / Message to office",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Geplante serverseitige Authentifizierung / Planned server-side authentication"
+      }
+    },
+    "schemas": {
+      "ApplicationStatus": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "string"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status_code",
+          "verified_at",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "FinancialOverview": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "balance_minor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "available_minor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency",
+          "balance_minor",
+          "available_minor",
+          "as_of",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "FundsRequestInput": {
+        "type": "object",
+        "properties": {
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "requested_for": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "amount_minor",
+          "currency",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "FundsRequest": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_minor": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "EUR"
+            ]
+          },
+          "status_code": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "under_review",
+              "inquiry",
+              "approved",
+              "rejected",
+              "payment_confirmed",
+              "withdrawn"
+            ]
+          },
+          "sequence_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "request_id",
+          "amount_minor",
+          "currency",
+          "status_code",
+          "sequence_no",
+          "recorded_at"
+        ],
+        "additionalProperties": false
+      },
+      "StatusChange": {
+        "type": "object",
+        "properties": {
+          "expected_sequence_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status_code": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "under_review",
+              "inquiry",
+              "approved",
+              "rejected",
+              "payment_confirmed",
+              "withdrawn"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "expected_sequence_no",
+          "status_code"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantQuery": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en"
+            ]
+          }
+        },
+        "required": [
+          "question",
+          "locale"
+        ],
+        "additionalProperties": false
+      },
+      "AssistantAnswer": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "deterministic",
+              "llm",
+              "escalation"
+            ]
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "source_id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "kind",
+                "source_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "needs_office_review": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "answer",
+          "mode",
+          "as_of",
+          "sources",
+          "needs_office_review"
+        ],
+        "additionalProperties": false
+      },
+      "MessageInput": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "MessageResult": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "received"
+            ]
+          }
+        },
+        "required": [
+          "message_id",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
