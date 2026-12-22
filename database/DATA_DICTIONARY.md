@@ -147,3 +147,23 @@ Die sieben Statuswerte sind in `labels` auf Deutsch und Englisch hinterlegt. / A
 | IMMUTABLE_FIELD_VALUE | Historischer Feldwert unveränderlich | Historical field value immutable |
 
 Ab Migration 005: `authorities` ist das allgemeine Institutionenverzeichnis; Typen und Übersetzungen stammen aus `institution_types`. / From migration 005: `authorities` is the general institution directory; its types and translations come from `institution_types`.
+
+## Gerichtliche Aufgaben und Module / Court duties and modules (F7)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| guardianship_scope_types | Aufgabenkreis-Katalog | Court duty catalog |
+| module_catalog | Modulkatalog | Module catalog |
+| court_order_revisions | Versionierte Gerichtsbeschlüsse | Versioned court orders |
+| court_order_scopes | Angeordnete Aufgabenbereiche und Wortlaut | Court-ordered duties and wording |
+| court_order_verifications | Beschlussverifikation | Order verification |
+| client_support_profiles | Praktische Unterstützungsvereinbarungen | Practical support arrangements |
+| client_module_events | Historie individueller Modulaktivierung | Client module activation history |
+| consent_reservation | Gerichtlicher Einwilligungsvorbehalt | Court-ordered consent reservation |
+| support_mode | Unterstützungsmodus | Support mode |
+| office_enabled / portal_enabled | Büro-/Portalaktivierung | Office/portal activation |
+| portal_eligible | Portal grundsätzlich zulässig | Portal eligible |
+| guardianship.verify | Beschlussverifikation (Fallrecht) | Verify order (case grant) |
+| module.configure | Modulkonfiguration (Fallrecht) | Configure module (case grant) |
+
+Die Einstellungen sind keine automatische Vertretungsbefugnis oder Änderung der Geschäftsfähigkeit und erzeugen keine technischen Fallrechte. / Settings do not automatically grant legal representation, alter legal capacity or create technical case grants.
