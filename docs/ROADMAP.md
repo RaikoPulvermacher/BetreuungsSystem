@@ -29,6 +29,11 @@ flowchart TD
     P6 --> Q6{"Regressionstests B-001 bis B-003 bestanden?"}
     Q6 -- Nein --> P6
     Q6 -- Ja --> P7["7 · Betreutenportal und Statusverfolgung"]
+    P7 -. Optionales Feature / Optional feature .-> M1["F1 · Installierbare PWA / Installable PWA"]
+    M1 --> M2{"Native App erforderlich? / Native app needed?"}
+    M2 -- Ja / Yes --> M3["F2 · Android / iOS App"]
+    M2 -- Nein / No --> M4["Mobile Sicherheits- und Funktionstests / Mobile security and functional tests"]
+    M3 --> M4
     P7 --> P8["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
     P8 --> Q8{"Abnahmekriterien erfüllt?"}
     Q8 -- Nein --> Fix["Fehler beheben und betroffene Phase erneut testen"]
@@ -53,6 +58,20 @@ flowchart TD
 - [ ] 7 – Betreutenportal
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
+
+## Optionale Erweiterung: Mobile App / Optional extension: Mobile app
+
+- [ ] F1 – Installierbare Progressive Web App (PWA) für Android und iOS / Installable Progressive Web App for Android and iOS.
+- [ ] F2 – Native Android- und iOS-App bei Bedarf / Native Android and iOS app if needed.
+- [ ] Mobile Abnahmetests / Mobile acceptance tests.
+
+**Abhängigkeiten / Dependencies:** Phase 3 (API), Phase 4 (Authentifizierung und Fallberechtigungen), Phase 7 (Betreutenportal) sowie ein sicher betriebener Server mit HTTPS. / Phases 3 (API), 4 (authentication and case permissions), 7 (client portal), and a securely operated HTTPS server.
+
+**Funktionsumfang / Scope:** Antragsstatus, sichere Dokumentenübermittlung, Kommunikation, Termine und Fristen, optionale Push-Benachrichtigungen. / Application status, secure document transfer, communication, appointments and deadlines, optional push notifications.
+
+Webportal und mobile Clients nutzen dieselbe API. Kein direkter Zugriff der App auf MySQL; keine vertraulichen Inhalte in Push-Nachrichten oder standardmäßig im Offline-Cache. Mobile Funktionen werden vor ihrer eigenen Freigabe gesondert geprüft. / The web portal and mobile clients share the same API. No direct app access to MySQL; no confidential content in push notifications or default offline cache. Mobile features require separate acceptance testing before release.
+
+Die Erweiterung blockiert nicht den Pilotbetrieb der Webanwendung. / This extension does not block the web application pilot.
 
 ## Phase 2 – in Prüfung / Under review
 
