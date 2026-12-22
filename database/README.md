@@ -47,12 +47,14 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/003_financial
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/004_contacts_regions_authorities.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/005_configurable_institutions.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/006_guardianship_modules.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/007_official_pdf_forms.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_contacts_regions.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_institutions.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_guardianship_modules.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_pdf_forms.py
 ```
 Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
 
@@ -115,3 +117,9 @@ python3 tests/mysql/test_institutions.py
 Migration 006 ergänzt sieben Tabellen (38 insgesamt): Aufgabenkreis-Katalog, Modulkatalog, Beschlussrevisionen, Beschlussaufgaben, Verifikation, Unterstützung und Modulereignisse. / Migration 006 adds seven tables (38 total): scope catalog, module catalog, order revisions, scopes, verification, support profiles and module events.
 
 [Dokumentation / Documentation](GUARDIANSHIP_MODULES.md). [Alle sechs Migrationen und fünf Testgruppen / All six migrations and five test groups](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed. Runtime/API and UI pending / Laufzeit-API und Oberfläche ausstehend.
+
+## Kernfeature F8 – Amtliche PDF-Formulare / Official PDF forms
+
+Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 17 semantische Datenschlüssel. Versionierte PDF-Vorlagen, exakte Dateihashes, Feldmapping, Freigabe/Widerruf je Büro, fallbezogene Eingabeversionen und erzeugte Dokumente. / Seven tables (45 total), 18 initial form families and 17 semantic data keys; versioned templates, exact hashes, field mapping, office-level approval/withdrawal, case-bound input revisions and generated documents.
+
+[Dokumentation / Documentation](PDF_FORMS.md). Keine realen PDF-Dateien importiert, noch keine Feldzuordnungen für Behörden-PDFs verifiziert. / No actual PDFs imported or real PDF mappings verified yet.
