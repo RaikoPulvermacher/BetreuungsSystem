@@ -1,6 +1,6 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 22.12.2026 · Implementierungsentwurf, nicht produktionsreif / implementation draft, not production-ready.
+**Stand / Status:** 22.12.2026 · MySQL-Integrationstest bestanden, nicht produktionsreif / MySQL integration test passed, not production-ready.
 
 ## Deutsch
 
@@ -50,7 +50,7 @@ Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei).
 
 ### Abnahmegrenzen
 
-In der verfügbaren Ausführungsumgebung ist kein MySQL-Server installiert. Ein GitHub-Actions-Integrationslauf ist eingerichtet; Phase 2 gilt erst nach einem erfolgreichen MySQL-Testlauf und Prüfung als abgeschlossen. Kein produktiver Einsatz. Datenbankrollen, echte Authentifizierung, Geheimnisverwaltung, Zugriffskontrolle für Leseoperationen und Aufbewahrungs-/Löschkonzept sind noch offen. Trigger schützen vor gewöhnlichen Änderungen/Löschungen, nicht vor Administratoren oder DDL. Anwendungskonten dürfen später keine unbeschränkten Schreibrechte auf die Historie erhalten. Gleichzeitige Feldänderungen und rückwirkende Korrekturen sind bewusst nicht automatisch umgesetzt.
+In der verfügbaren Ausführungsumgebung ist kein MySQL-Server installiert. Der erste [GitHub-Actions-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) hat beide Migrationen und die Integrationstests erfolgreich ausgeführt. Phase 2 wartet noch auf die fachliche Abnahme. Kein produktiver Einsatz. Datenbankrollen, echte Authentifizierung, Geheimnisverwaltung, Zugriffskontrolle für Leseoperationen und Aufbewahrungs-/Löschkonzept sind noch offen. Trigger schützen vor gewöhnlichen Änderungen/Löschungen, nicht vor Administratoren oder DDL. Anwendungskonten dürfen später keine unbeschränkten Schreibrechte auf die Historie erhalten. Gleichzeitige Feldänderungen und rückwirkende Korrekturen sind bewusst nicht automatisch umgesetzt.
 
 ## English
 
@@ -75,4 +75,4 @@ Use the commands in the German section above with MySQL 8.4 and a fresh, empty t
 
 ### Acceptance limitations
 
-No MySQL server is installed in the available local execution environment. A GitHub Actions integration workflow is configured; Phase 2 is not complete until a successful MySQL run and review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
+No MySQL server is installed in the available local execution environment. The first [GitHub Actions integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) successfully executed both migrations and the integration tests. Phase 2 awaits review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
