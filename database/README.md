@@ -51,6 +51,8 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/007_official_
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/008_open_administration_tax.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/009_ba_form_families.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/010_reusable_client_facts.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/011_client_profile_operations.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/012_guardianship_intake.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
@@ -151,3 +153,14 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 [Dokumentation / Documentation](REUSABLE_FACTS.md). Backend/GUI und vollständiger Formular-Resolver ausstehend; keine automatische Übernahme, keine neuen Berechtigungen durch einen Formularwert. / Backend/UI and complete form resolver pending; no automatic reuse or grants from a form value.
 
 [MySQL 8.4: alle zehn Migrationen und neun Testgruppen bestanden / all ten migrations and nine test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066365735).
+
+
+## Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
+
+Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare Aufnahmefragekategorien. Ärzte, Hilfenetz, Einrichtungen, Beschäftigung, Sozialleistungen, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge und Buchungen sowie gerichtliche Neuaufnahme und notwendige Empfängerprüfung. / 22 additional tables (76 total): profile, care network, employment, benefits, disability and care grade, household, office workflows, contracts, ledger and court appointment intake.
+
+[Zweisprachige Spezifikation und Aufnahme-PAP / Bilingual specification and intake flow](CLIENT_PROFILE_INTAKE.md).
+
+- [ ] Backend: geprüfte PDF/OCR-Kandidaten, aktuelle Fakten und offene Fragen ermitteln; individuellen PDF-Aufnahmebogen und Portalformular generieren. / Verified PDF/OCR candidates, current facts, missing questions and individual PDF/portal intake forms.
+- [ ] Empfängerkandidaten nach gültigem Aufgabenkreis und tatsächlicher Zuständigkeit, Nachweis minimieren, manuell freigeben, sicheren Versand protokollieren; keine pauschale Ausweisweitergabe. / Candidate recipients by effective scope and actual jurisdiction, minimal proof, human approval, secure dispatch evidence.
+- [ ] Datenschutz, Lese- und Schreibrechte je Fachbereich, transaktionale Auditierung, Verschlüsselung, Aufbewahrung, Backup und Wiederherstellung testen. / Test privacy, domain access, transactional audit, encryption, retention, backup and recovery.
