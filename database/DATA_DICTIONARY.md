@@ -126,3 +126,24 @@ Die sieben Statuswerte sind in `labels` auf Deutsch und Englisch hinterlegt. / A
 | case_authorities | Bestätigte Fallzuständigkeiten | Confirmed case authority assignments |
 | application_authorities | Antragsbezogene Behörden | Application authority links |
 | confirmed_by | Bestätigt durch | Confirmed by |
+
+## Konfigurierbare Institutionen / Configurable institutions (F6)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| institution_types | Typenkatalog für Institutionen | Institution type catalog |
+| institution_field_definitions | Versionierte Zusatzfelddefinitionen | Versioned field definitions |
+| institution_field_options | Auswahlwerte | Choice options |
+| institution_field_values | Historische typisierte Zusatzwerte | Historical typed custom values |
+| type_code | Institutionstyp | Institution type |
+| field_code | Feldkennung | Field identifier |
+| definition_revision | Definitionsversion | Definition revision |
+| field_scope | Fall- oder Antragsbereich | Case or application scope |
+| value_type | Feldart | Field kind |
+| required_flag | Pflichtfeld (Backend-Prüfung) | Required field (backend validation) |
+| sensitive_flag | Sensitivitätsmerkmal (kein Zugriffsrecht) | Sensitivity flag (not a permission) |
+| display_order | Anzeigereihenfolge | Display order |
+| value_revision | Wertversion | Value revision |
+| IMMUTABLE_FIELD_VALUE | Historischer Feldwert unveränderlich | Historical field value immutable |
+
+Ab Migration 005: `authorities` ist das allgemeine Institutionenverzeichnis; Typen und Übersetzungen stammen aus `institution_types`. / From migration 005: `authorities` is the general institution directory; its types and translations come from `institution_types`.
