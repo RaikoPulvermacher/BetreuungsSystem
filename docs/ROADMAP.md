@@ -191,3 +191,5 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 - Phase 2: semantische Datenreihen und bestätigte Revisionen, Quelle, Gültigkeit, Kontext und Fallrechte / Semantic series and confirmed revisions, provenance, validity, context and case grants.
 - Phase 3/6: authentifizierter Resolver für passende Datenreihen, explizite Bestätigung, aktuelle Kandidaten, Aktualitätsprüfung, keine Schattenstammdaten; typisierte Übernahme in neue Formulare / Authenticated resolver, explicit confirmation, current candidates, freshness checks, no shadow records; typed reuse in new forms.
 - Phase 7: wiederverwendbare Stammdaten erfassen, Vorschläge und Herkunft anzeigen, nur fehlende/geänderte Werte abfragen / Capture reusable facts, show suggestions and provenance, ask for missing/changed data only.
+
+[MySQL 8.4: alle zehn Migrationen und neun Testgruppen bestanden / all ten migrations and nine test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066365735).
