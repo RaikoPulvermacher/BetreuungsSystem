@@ -82,3 +82,9 @@ No MySQL server is installed in the available local execution environment. The f
 Migration 003 ergänzt drei Tabellen und zwei transaktionale Schreibprozeduren für Geldanfragen, Finanzübersichten und Statushistorie. Damit sind 20 Tabellen vorgesehen. / Migration 003 adds three tables and two transactional write procedures for funds requests, financial snapshots and status history, bringing the schema to 20 tables.
 
 Siehe / See [FINANCE.md](FINANCE.md). Der erweiterte [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51054896932) mit Migration 003 und Finanztests wurde bestanden. / The extended MySQL integration test including migration 003 and finance tests passed.
+
+## Erweiterung F5 / F5 extension
+
+Migration 004 ergänzt sieben Tabellen für Kontakte, Wohnsitzhistorie, Regionen und Behördenzuordnung. Damit 27 Tabellen insgesamt; alle 16 Bundesländer sind eingetragen. Keine realen lokalen Behördenadressen importiert. / Migration 004 adds seven tables for contacts, residence history, regions and authorities. 27 tables in total; all 16 federal states seeded. No real local authority addresses imported.
+
+[Dokumentation / Documentation](CONTACTS_REGIONS.md). Integrationstest / integration test pending.
