@@ -18,7 +18,7 @@ flowchart TD
     Q2 -- Ja --> P3["3 · Python/FastAPI-Backend"]
     P3 --> Q3{"API und Transaktionen getestet?"}
     Q3 -- Nein --> P3
-    Q3 -- Ja --> P4["4 · Benutzerkonten und Fallberechtigungen"]
+    Q3 -- Ja --> P4["4 · Geschlossener Benutzerkreis, MFA und Fallberechtigungen / Closed enrollment, MFA and case permissions"]
     P4 --> Q4{"Zugriffstrennung nachgewiesen?"}
     Q4 -- Nein --> P4
     Q4 -- Ja --> G{"Adrians Freigabe zur Übernahme vorhanden?"}
@@ -111,6 +111,12 @@ Phase 2: Datenmodell für mehrere Kontaktwege, Wohnsitzhistorie, Bundesländer u
 Phase 3/4: autorisierte Pflege und Suche; Phase 7: Anzeige und Auswahl durch berechtigte Nutzer. Behördendirectory aus verifizierten offiziellen Quellen gesondert aufbauen. / Phase 3/4: authorized management and search; phase 7: display and selection for authorized users. Build authority directory separately from verified official sources.
 
 [Kontakte und Regionen / Contacts and regions](../database/CONTACTS_REGIONS.md)
+
+## Verbindliche Sicherheit / Mandatory security gate – S1
+
+Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene Betreute mit aktiver persönlicher Fallzuordnung; separat autorisierte Mitarbeiter. Öffentlich ausschließlich notwendiger HTTPS-Einstieg oder VPN, interne MySQL-/Backend-/Admin-Ports nicht veröffentlichen. Authentifizierung, Fallberechtigungen für jede Operation, MFA, Sitzungswiderruf und reale Netzwerkprüfung sind vor Freigabe Pflicht. / No public self-registration. Only verified office-invited clients with active personal case mapping and separately authorized staff. Expose only necessary HTTPS entry or VPN; keep MySQL/backend/admin ports private. Authentication, per-operation case authorization, MFA, revocation and real network tests are release gates.
+
+[Verbindliches Sicherheitskonzept und SEC-01–SEC-09 / Mandatory security architecture and acceptance tests](SICHERHEIT.md).
 
 ## Phase 2 – in Prüfung / Under review
 
