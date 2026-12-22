@@ -47,3 +47,9 @@ Kontaktwege, Wohnort/Region, lokales Behördenverzeichnis und bestätigte Fall-/
 [Dokumentation / Documentation](../database/CONTACTS_REGIONS.md).
 
 Verbindliches Sicherheitskonzept / Mandatory security architecture: [SICHERHEIT.md](SICHERHEIT.md).
+
+## Kernfeature F6 / Core feature F6
+
+Konfigurierbare Institutionentypen und versionierte Zusatzfelder in Phase 2 (Migration 005). Phase 3: generische Metadaten-API, kontrollierter Konfigurationsdienst, validierte Schreiboperationen und Modulschnittstellen. Phase 7: dynamische Formulare. Abnahme: neue unterstützte Kategorie und Feld ohne Änderung am Web-/Backendcode; Rechte, historische Werte und Audit bleiben intakt. / Configurable institution types and versioned custom fields in Phase 2 (migration 005). Phase 3: generic metadata API, controlled configuration service, validated writes and module interfaces. Phase 7: dynamic forms. Acceptance: add a supported category and field without web/backend code changes; permissions, history and audit remain intact.
+
+[Dokumentation / Documentation](../database/INSTITUTIONS.md). [MySQL-Integration / MySQL integration](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51058167531) bestanden / passed.
