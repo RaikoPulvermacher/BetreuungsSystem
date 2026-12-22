@@ -167,3 +167,21 @@ Ab Migration 005: `authorities` ist das allgemeine Institutionenverzeichnis; Typ
 | module.configure | Modulkonfiguration (Fallrecht) | Configure module (case grant) |
 
 Die Einstellungen sind keine automatische Vertretungsbefugnis oder Änderung der Geschäftsfähigkeit und erzeugen keine technischen Fallrechte. / Settings do not automatically grant legal representation, alter legal capacity or create technical case grants.
+
+## Amtliche PDF-Formulare / Official PDF forms (F8)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| form_families | Formulargruppen | Form families |
+| form_data_fields | Semantische Datenschlüssel | Semantic data keys |
+| form_template_versions | Versionierte PDF-Vorlagen | Versioned PDF templates |
+| form_template_fields | Zugeordnete PDF-Felder | Mapped PDF fields |
+| form_template_approvals | Bürobezogene Vorlagenfreigabe | Office-level template approval |
+| form_fill_revisions | Versionierte Formulareingaben | Versioned form inputs |
+| form_outputs | Verknüpfte PDF-Ausgaben | Linked PDF output documents |
+| mapping_revision | Zuordnungsversion | Mapping revision |
+| pdf_sha256 | Prüfsumme der PDF-Datei | PDF file checksum |
+| render_mode | AcroForm, Koordinaten oder nicht unterstützt | AcroForm, coordinates or unsupported |
+| field_owner | Antragsteller, Behörde, Unterschrift | Applicant, authority, signature |
+| FORM_FIELD_INVALID | Unbekanntes, reserviertes oder falsch typisiertes Feld | Unknown, reserved or wrongly typed field |
+| FORM_NOT_APPROVED | Vorlagenfreigabe fehlt oder widerrufen | Missing or withdrawn approval |
