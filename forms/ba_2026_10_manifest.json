@@ -1,0 +1,742 @@
+{
+  "source": "Bundesagentur für Arbeit",
+  "retrieved_on": "2026-12-22",
+  "templates": [
+    {
+      "form_code": "sgb2_ha",
+      "filename": "HA.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/antrag-sgb2_ba042689.pdf",
+      "version_label": "Jobcenter-HA - 10/2026",
+      "sha256": "ca83914379b236b229de91f6d02a5995cc8db2e8270cbee82be5c4a414b5d99a",
+      "bytes": 624564,
+      "page_count": 8,
+      "field_count": 116,
+      "widget_count": 147,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfPersonStr",
+          "data_key": "address.street",
+          "data_type": "text",
+          "label_de": "Straße",
+          "label_en": "Street",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonHausNr",
+          "data_key": "address.house_number",
+          "data_type": "text",
+          "label_de": "Hausnummer",
+          "label_en": "House number",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonPlz",
+          "data_key": "address.postal_code",
+          "data_type": "text",
+          "label_de": "Postleitzahl",
+          "label_en": "Postal code",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonOrt",
+          "data_key": "address.locality",
+          "data_type": "text",
+          "label_de": "Wohnort",
+          "label_en": "Locality",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonTel",
+          "data_key": "contact.phone",
+          "data_type": "text",
+          "label_de": "Telefon",
+          "label_en": "Telephone",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_wba",
+      "filename": "WBA.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/weiterbewilligung-sgb2_ba042699.pdf",
+      "version_label": "Jobcenter-WBA - 10/2026",
+      "sha256": "cd1b875257256fb668957b16f1007f26f100488b2974cffc51c8dc555bff356e",
+      "bytes": 434433,
+      "page_count": 6,
+      "field_count": 135,
+      "widget_count": 148,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonStr",
+          "data_key": "address.street",
+          "data_type": "text",
+          "label_de": "Straße",
+          "label_en": "Street",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonHausNr",
+          "data_key": "address.house_number",
+          "data_type": "text",
+          "label_de": "Hausnummer",
+          "label_en": "House number",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonPlz",
+          "data_key": "address.postal_code",
+          "data_type": "text",
+          "label_de": "Postleitzahl",
+          "label_en": "Postal code",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonOrt",
+          "data_key": "address.locality",
+          "data_type": "text",
+          "label_de": "Wohnort",
+          "label_en": "Locality",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_ek",
+      "filename": "EK.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageek_ba032960.pdf",
+      "version_label": "Jobcenter-EK - 10/2026",
+      "sha256": "78218d99991efbfa03f75c39560e1acbbd5d8d1e1288a1f10e56e7d379a3155d",
+      "bytes": 376818,
+      "page_count": 4,
+      "field_count": 68,
+      "widget_count": 77,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_vm",
+      "filename": "VM.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagevm_ba033055.pdf",
+      "version_label": "Jobcenter-VM - 10/2026",
+      "sha256": "dd0f8cebc3049d4567ccb43b48e1f0634dee949697c4c01e5a2325a261382a49",
+      "bytes": 474130,
+      "page_count": 6,
+      "field_count": 196,
+      "widget_count": 212,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_wep",
+      "filename": "WEP.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagewep_ba033100.pdf",
+      "version_label": "Jobcenter-WEP - 10/2026",
+      "sha256": "de9e9b6249d8827888dbd6bc712cd923002978c8fa069e02c736b0f40bc203c2",
+      "bytes": 411719,
+      "page_count": 7,
+      "field_count": 104,
+      "widget_count": 133,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_ki",
+      "filename": "KI.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageki_ba033000.pdf",
+      "version_label": "Jobcenter-KI - 10/2026",
+      "sha256": "6c7f97165fca5f8461b974e9e4b52d100dc82ab5450edd2a32edc104c2772f07",
+      "bytes": 315672,
+      "page_count": 5,
+      "field_count": 63,
+      "widget_count": 82,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_kdu",
+      "filename": "KDU.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagekdu_ba032980.pdf",
+      "version_label": "Jobcenter-KDU - 10/2026",
+      "sha256": "c451fabb6f3110d6a2640c1fd380d203d93f9b226d2f588f3bf4ab276c90ee20",
+      "bytes": 342558,
+      "page_count": 3,
+      "field_count": 77,
+      "widget_count": 80,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_hg",
+      "filename": "HG.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagehg_ba032950.pdf",
+      "version_label": "Jobcenter-HG - 10/2026",
+      "sha256": "40f602a40f07d86d9e46a3c2e73af633d6f22e876063183efe210035d7e3fbf8",
+      "bytes": 258267,
+      "page_count": 2,
+      "field_count": 22,
+      "widget_count": 26,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_eks",
+      "filename": "EKS.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageeks_ba033540.pdf",
+      "version_label": "Jobcenter-EKS - 10/2026",
+      "sha256": "c1cac86eb8632d52eb87169402b080bc0f6fcbb1ad5606fc138ad9419df35fcd",
+      "bytes": 476015,
+      "page_count": 9,
+      "field_count": 358,
+      "widget_count": 388,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_uh1",
+      "filename": "UH1.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageuh1_ba032990.pdf",
+      "version_label": "Jobcenter-UH1 - 10/2026",
+      "sha256": "3bc7d4141d154fc4d3b1b3966bb2e88387c68e9198be08d89007fe16c398feb0",
+      "bytes": 239681,
+      "page_count": 3,
+      "field_count": 41,
+      "widget_count": 44,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_uh2",
+      "filename": "UH2.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageuh2_ba032995.pdf",
+      "version_label": "Jobcenter-UH2 - 10/2026",
+      "sha256": "94c26600242f8f52820a7b920a6aaac2e0344f909f8c1d3a19cb12550c026b87",
+      "bytes": 264051,
+      "page_count": 3,
+      "field_count": 41,
+      "widget_count": 44,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_uh3",
+      "filename": "UH3.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageuh3_ba033050.pdf",
+      "version_label": "Jobcenter-UH3 - 10/2026",
+      "sha256": "73b0d29ad99cf64da52ed917e8aead4c4827e903d202dc43736310985a1c5bab",
+      "bytes": 279853,
+      "page_count": 4,
+      "field_count": 66,
+      "widget_count": 78,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_bb",
+      "filename": "BB.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagebb_ba032985.pdf",
+      "version_label": "Jobcenter-BB - 10/2026",
+      "sha256": "7f113da78445bc9ef48cf5d0853c3aea474b169ae6aad436cc8f4edcdc6c4cc1",
+      "bytes": 200432,
+      "page_count": 2,
+      "field_count": 25,
+      "widget_count": 27,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    },
+    {
+      "form_code": "sgb2_sv",
+      "filename": "SV.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlagesv_ba033005.pdf",
+      "version_label": "Jobcenter-SV - 10/2026",
+      "sha256": "c24b142bf60865018067a018413dbfbc39a0a009de1a48891bb3ef57364dd7ab",
+      "bytes": 199465,
+      "page_count": 2,
+      "field_count": 14,
+      "widget_count": 19,
+      "embedded_files": true,
+      "render_mode": "unsupported",
+      "mappings": []
+    },
+    {
+      "form_code": "sgb2_ve",
+      "filename": "VE.pdf",
+      "source_pdf_url": "https://www.arbeitsagentur.de/datei/anlageve_ba033130.pdf",
+      "version_label": "Jobcenter-VE - 10/2026",
+      "sha256": "acd507c0efa4e563f26f79f3602c7adccaa10641f0fcf0f07124ce8648964b10",
+      "bytes": 198191,
+      "page_count": 2,
+      "field_count": 15,
+      "widget_count": 20,
+      "embedded_files": false,
+      "render_mode": "acroform",
+      "mappings": [
+        {
+          "pdf_field_name": "txtfPersonVorname",
+          "data_key": "person.given_name",
+          "data_type": "text",
+          "label_de": "Vorname",
+          "label_en": "Given name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "txtfPersonNachname",
+          "data_key": "person.family_name",
+          "data_type": "text",
+          "label_de": "Nachname",
+          "label_en": "Family name",
+          "format": "literal_text"
+        },
+        {
+          "pdf_field_name": "datePersonGebDatum",
+          "data_key": "person.birth_date",
+          "data_type": "date",
+          "label_de": "Geburtsdatum",
+          "label_en": "Date of birth",
+          "format": "DD.MM.YYYY"
+        },
+        {
+          "pdf_field_name": "txtfBGNr",
+          "data_key": "benefit.bg_number",
+          "data_type": "text",
+          "label_de": "BG-Nummer",
+          "label_en": "Benefit household number",
+          "format": "literal_text"
+        }
+      ]
+    }
+  ]
+}
