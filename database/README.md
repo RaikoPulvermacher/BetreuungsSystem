@@ -1,0 +1,78 @@
+# Datenbank / Database – Phase 2
+
+**Stand / Status:** 22.12.2026 · Implementierungsentwurf, nicht produktionsreif / implementation draft, not production-ready.
+
+## Deutsch
+
+### Aufbau
+
+- Zielsystem: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), Zeitstempel in UTC.
+- Migration 001 erstellt 17 Tabellen für Organisationen, Benutzer, Berechtigungen, Fälle, Anträge, unveränderliche Historie, Import, Status, Dokumente, Kommunikation, Audit und Übersetzungen.
+- Migration 002 erstellt eine transaktionale Schreibprozedur, unveränderliche Historie/Versionen per Trigger und dokumentiert die stichtagsbezogene Abfrage.
+- Stabile technische Bezeichner in Englisch. Alle übersetzbaren Systembegriffe in der Tabelle `labels` auf Deutsch und Englisch. Benutzer wählen `preferred_locale`. Personen-, Dokument- und Antragsinhalte werden nicht künstlich verdoppelt oder automatisch übersetzt.
+- Zusammengesetzte Schlüssel und Fremdschlüssel binden jede fachliche Referenz an Organisation, Fall und Antrag. Einzigartige Vorgängerschlüssel verhindern zweite Wurzeln und Verzweigungen in der bestätigten Historie.
+- Vollständige JSON-Snapshots sind die gewählte erste Darstellung der bestätigten Antragsstände. Geldbeträge in den Testbeispielen sind Ganzzahlen in Cent. Das konkrete Fachschema für alle Antragsfelder folgt später.
+
+### Transaktionsablauf
+
+```mermaid
+flowchart TD
+    A([Schreibvorgang / Write]) --> L["Antrag sperren / Lock application"]
+    L --> B{"Fallrecht und Referenz gültig? / Authorized and reference valid?"}
+    B -- Nein / No --> R[Rollback]
+    B -- Ja / Yes --> C{"Ereignis-ID vorhanden? / Event ID exists?"}
+    C -- Ja, identisch / Yes, identical --> D["Duplikat / Duplicate"]
+    C -- Ja, abweichend / Yes, different --> R
+    C -- Nein / No --> E{"Vorgänger bekannt und gültig? / Valid predecessor?"}
+    E -- Nein / No --> R
+    E -- Ja / Yes --> F["Snapshot und Version speichern / Insert snapshot and version"]
+    F --> G["Audit schreiben / Write audit"]
+    G --> H{Commit}
+    H -- Fehler / Error --> R
+    H -- Erfolg / Success --> I([Angenommen / Accepted])
+```
+
+Die Prozedur `append_confirmed_change` sperrt den Antrag mit `SELECT ... FOR UPDATE`, prüft fallbezogene Schreibrechte, behördliche Referenz-ID, Ereignis-ID, Vorgängerhash und Datum. Snapshot, Versionszeile und Audit-Eintrag werden gemeinsam bestätigt oder zurückgerollt. Ein fehlender Vorgänger führt zu `PENDING_PREDECESSOR`, nicht zu einer bestätigten Änderung. Der künftige Backend-Import muss wartende Elemente in `import_items` verwalten und erneut prüfen, sobald der Vorgänger vorhanden ist. Die Datenbank verhindert das stille Überschreiben bereits bestätigter Daten; sie führt keine automatische fachliche Konfliktlösung durch.
+
+Die SHA-256-Prüfsumme der MySQL-JSON-Darstellung ist für die interne Snapshot-Prüfung gedacht. Eine interoperable kanonische Ereignissignatur, Verifikation des Quelldokuments und zuverlässige Altwert-Validierung gehören in das Backend. Die Prozedur überprüft die vom aufrufenden Dienst übergebene Vorgängerprüfsumme; sie kann ohne authentifizierte Quelle nicht wissen, ob ein neuer Wert fachlich richtig ist.
+
+### Installation nur in einer frischen Testdatenbank
+
+MySQL-Server 8.4 und mysql-Kommandozeilenclient bereitstellen. Eine leere Datenbank `betreuung_test` anlegen und einen Testbenutzer konfigurieren. Zugangsdaten ausschließlich lokal setzen, nie produktive Daten verwenden.
+```sh
+mysql -h 127.0.0.1 -u root -p -e 'CREATE DATABASE betreuung_test CHARACTER SET utf8mb4;'
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/001_initial_schema.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/002_confirmed_history.sql
+# MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
+```
+Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
+
+### Abnahmegrenzen
+
+In der verfügbaren Ausführungsumgebung ist kein MySQL-Server installiert. Ein GitHub-Actions-Integrationslauf ist eingerichtet; Phase 2 gilt erst nach einem erfolgreichen MySQL-Testlauf und Prüfung als abgeschlossen. Kein produktiver Einsatz. Datenbankrollen, echte Authentifizierung, Geheimnisverwaltung, Zugriffskontrolle für Leseoperationen und Aufbewahrungs-/Löschkonzept sind noch offen. Trigger schützen vor gewöhnlichen Änderungen/Löschungen, nicht vor Administratoren oder DDL. Anwendungskonten dürfen später keine unbeschränkten Schreibrechte auf die Historie erhalten. Gleichzeitige Feldänderungen und rückwirkende Korrekturen sind bewusst nicht automatisch umgesetzt.
+
+## English
+
+### Structure
+
+- Target: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), UTC timestamps.
+- Migration 001 creates 17 tables for organizations, users, permissions, cases, applications, immutable history, imports, status, documents, communication, audit and translations.
+- Migration 002 creates a transactional write procedure, immutable-history/version triggers, and documents the as-of-date query.
+- Stable English machine identifiers; all translatable system terms in `labels` have German and English entries. Users select `preferred_locale`. Personal, document and application contents are not duplicated or automatically translated.
+- Composite keys and foreign keys bind each business reference to its organization, case and application. Unique predecessor keys prevent multiple roots and branches in confirmed history.
+- Full JSON snapshots are the initial representation of confirmed application states. Money in the test fixtures is represented as integer cents. The complete application field schema will be defined later.
+
+### Transaction
+
+`append_confirmed_change` locks the application with `SELECT ... FOR UPDATE`, checks case-specific write permission, authority reference ID, event ID, predecessor hash and date. Snapshot, version and audit record commit together or roll back. Missing predecessors yield `PENDING_PREDECESSOR`, not a confirmed change. The future backend import service must keep pending items in `import_items` and retry after the predecessor arrives. The database prevents silent overwrites of confirmed states but does not automatically resolve business conflicts.
+
+The SHA-256 hash of MySQL's JSON representation is for internal snapshot integrity. Interoperable canonical event signatures, source verification and reliable prior-value validation belong to the backend. The procedure checks the caller-supplied predecessor hash; without an authenticated source it cannot determine whether a new value is factually correct.
+
+### Installation and tests
+
+Use the commands in the German section above with MySQL 8.4 and a fresh, empty test database. Set local test credentials via the environment (see the test script); do not use production data or rerun against a populated database. The MySQL test script checks chronological order, duplicates, reference and content conflicts, permissions, future-effective values, immutable history, cross-organization foreign keys and bilingual labels.
+
+### Acceptance limitations
+
+No MySQL server is installed in the available local execution environment. A GitHub Actions integration workflow is configured; Phase 2 is not complete until a successful MySQL run and review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
