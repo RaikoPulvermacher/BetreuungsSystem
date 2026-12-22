@@ -7,10 +7,10 @@ CREATE TABLE intake_question_catalog (
  question_code VARCHAR(60) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
  label_de VARCHAR(250) NOT NULL,
  label_en VARCHAR(250) NOT NULL,
- sensitive BOOLEAN NOT NULL DEFAULT TRUE,
+ health_sensitive BOOLEAN NOT NULL DEFAULT TRUE,
  active BOOLEAN NOT NULL DEFAULT TRUE
 ) ENGINE=InnoDB;
-INSERT INTO intake_question_catalog(question_code,label_de,label_en,sensitive) VALUES
+INSERT INTO intake_question_catalog(question_code,label_de,label_en,health_sensitive) VALUES
  ('identity','Stammdaten bestätigen','Confirm personal details',0),
  ('contact','Telefon, E-Mail, bevorzugter Kontaktweg','Phone, email, preferred contact channel',0),
  ('housing','Wohnung, Wohnform und Haushalt','Housing, living arrangement and household',0),
@@ -118,7 +118,7 @@ END//
 CREATE TRIGGER question_intake_insert BEFORE INSERT ON case_intake_question_versions FOR EACH ROW
 BEGIN
  DECLARE s BOOLEAN DEFAULT NULL;
- SELECT sensitive INTO s FROM intake_question_catalog WHERE question_code=NEW.question_code AND active=1;
+ SELECT health_sensitive INTO s FROM intake_question_catalog WHERE question_code=NEW.question_code AND active=1;
  IF s IS NULL OR NOT fact_has_permission(NEW.organization_id,NEW.case_id,NEW.recorded_by,'guardianship.intake.write') OR (s=1 AND NOT fact_has_permission(NEW.organization_id,NEW.case_id,NEW.recorded_by,'health.write')) THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='INTAKE_WRITE_FORBIDDEN'; END IF;
 END//
 CREATE TRIGGER notice_intake_insert BEFORE INSERT ON case_guardian_notice_versions FOR EACH ROW
