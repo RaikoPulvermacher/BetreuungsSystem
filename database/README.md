@@ -48,6 +48,7 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/004_contacts_
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/005_configurable_institutions.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/006_guardianship_modules.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/007_official_pdf_forms.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/008_open_administration_tax.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
@@ -55,6 +56,7 @@ MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_contacts_regions.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_institutions.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_guardianship_modules.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_pdf_forms.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_administration_tax.py
 ```
 Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
 
@@ -125,3 +127,9 @@ Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 1
 [Dokumentation / Documentation](PDF_FORMS.md). Keine realen PDF-Dateien importiert, noch keine Feldzuordnungen für Behörden-PDFs verifiziert. / No actual PDFs imported or real PDF mappings verified yet.
 
 [MySQL 8.4: alle sieben Migrationen und sechs Testgruppen bestanden / all seven migrations and six test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061403900).
+
+## F9 – Verwaltung, Versicherungen und Steuererklärungen / Administration, insurance and tax returns
+
+Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen, 86 Formulargruppen, 12 Fachbereiche, 27 rechtliche Referenztags, 29 semantische Datenschlüssel und 25 Module. Neue Arten, Rechtsgrundlagen, Formulare und Quellen werden konfiguriert; Rechts-Tags sind keine automatische Anspruchsprüfung. Jahresbezogene Steuerformulare müssen zum Antragsjahr passen. / Six additional tables (51 total), 43 institution types, 86 form families, 12 domains, 27 legal tags, 29 semantic keys and 25 modules. Configure additional types, laws, forms and sources; legal tags do not establish eligibility. Annual tax forms must match the application year.
+
+[Dokumentation / Documentation](ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388). Keine echten amtlichen PDFs, Steuerberechnung, ELSTER-Übermittlung oder externe Kontozugriffe implementiert. / No actual PDFs imported, tax calculation, ELSTER transmission or external account access implemented.
