@@ -59,3 +59,11 @@ Konfigurierbare Institutionentypen und versionierte Zusatzfelder in Phase 2 (Mig
 Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Module; Beschluss, Einwilligungsvorbehalt, praktische Unterstützung sowie Büro-/Portalaktivierung und technische Fallrechte bleiben unabhängig. Neues Modul standardmäßig aus. / Migration 006: seven tables, 38 total. 17 scope categories, 24 modules; court decision, consent reservation, practical support, office/portal activation and technical case grants remain independent. Modules off by default.
 
 [Dokumentation / Documentation](../database/GUARDIANSHIP_MODULES.md). [MySQL test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed. Abnahme: Gerichtsbeschluss mit Beleg und Verifikation, Supportmodus separat; zwei Schalter pro Modul, Fallrecht und Audit; keine automatische Rechtsänderung; neue Module über Katalog und überprüfte Adapter. / Acceptance: source-backed verified court order, separate support mode, two module toggles, case grant and audit; no automatic legal changes; new modules via catalog and reviewed adapters.
+
+## Kernfeature F8 – Amtliche PDF-Formulare / Official PDF forms
+
+Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 17 semantische Datenschlüssel. Versionierte PDF-Vorlagen, exakte Dateihashes, Feldmapping, Freigabe/Widerruf je Büro, fallbezogene Eingabeversionen und erzeugte Dokumente. / Seven tables (45 total), 18 initial form families and 17 semantic data keys; versioned templates, exact hashes, field mapping, office-level approval/withdrawal, case-bound input revisions and generated documents.
+
+[Dokumentation / Documentation](../database/PDF_FORMS.md). Keine realen PDF-Dateien importiert, noch keine Feldzuordnungen für Behörden-PDFs verifiziert. / No actual PDFs imported or real PDF mappings verified yet.
+
+Abnahme in Phase 6: zunächst echte HA/WBA-Dateien aus offizieller Quelle mit ausschließlich fiktiven Daten prüfen, danach VÄM/Anlagen sowie lokale SGB-XII- und andere Formulare. Neues kompatibles Formular durch geprüfte Konfiguration statt Codeänderung. / Phase 6 acceptance: verify actual official HA/WBA files with fictional inputs only, then VÄM, annexes, local SGB XII and other forms; compatible new forms via verified configuration rather than code changes.
