@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 12 Migrationen, 76 Tabellen, neue Tests in Prüfung; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 12 migrations, 76 tables, new tests pending; review pending.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 12 Migrationen, 76 Tabellen, 10 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 12 migrations, 76 tables, 10 MySQL test groups passed; review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -55,7 +55,7 @@ flowchart TD
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen (12 Migrationen; neue Testgruppen in Prüfung; fachliche Abnahme offen / review pending)
+- [ ] 2 – MySQL-Schema und Migrationen (12 Migrationen und 10 Testgruppen bestanden; fachliche Abnahme offen / review pending)
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – HTML-Modularisierung nach Freigabe
@@ -233,3 +233,6 @@ Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare 
 - [ ] Backend: geprüfte PDF/OCR-Kandidaten, aktuelle Fakten und offene Fragen ermitteln; individuellen PDF-Aufnahmebogen und Portalformular generieren. / Verified PDF/OCR candidates, current facts, missing questions and individual PDF/portal intake forms.
 - [ ] Empfängerkandidaten nach gültigem Aufgabenkreis und tatsächlicher Zuständigkeit, Nachweis minimieren, manuell freigeben, sicheren Versand protokollieren; keine pauschale Ausweisweitergabe. / Candidate recipients by effective scope and actual jurisdiction, minimal proof, human approval, secure dispatch evidence.
 - [ ] Datenschutz, Lese- und Schreibrechte je Fachbereich, transaktionale Auditierung, Verschlüsselung, Aufbewahrung, Backup und Wiederherstellung testen. / Test privacy, domain access, transactional audit, encryption, retention, backup and recovery.
+
+
+[MySQL 8.4 – 12 Migrationen angewendet und 10 Testgruppen bestanden / 12 migrations applied and 10 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) (22.12.2026). Ausschließlich fiktive Testdaten; keine Produktions- oder Datenschutzabnahme. / Fictional test data only; no production or privacy acceptance.
