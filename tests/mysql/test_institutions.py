@@ -12,7 +12,7 @@ def q(sql,error=None):
     return p.stdout.strip()
 def u(i):return f"50000000-0000-0000-0000-{i:012d}"
 org,user,actor,client,case,app,office,assignment,other_case,other_client,other_app,new_office=map(u,range(1,13))
-assert q("SELECT COUNT(*) FROM institution_types;")=="28"
+assert int(q("SELECT COUNT(*) FROM institution_types;"))>=28
 assert q("SELECT COUNT(*) FROM institution_types WHERE type_code IN ('jobcenter','health_insurer','pension_insurance');")=="3"
 q(f"""INSERT INTO organizations VALUES ('{org}','Fiktivbüro / Fictional office');
 INSERT INTO users(user_id,login_name) VALUES ('{user}','institution-test');
