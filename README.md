@@ -35,3 +35,16 @@ Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand
 Die neu erstellten Projektinhalte stehen unter der [Pulvermacher Open Research License (PORL), Version 1.0](LICENSE), unverändert aus dem [PORL-Repository](https://github.com/RaikoPulvermacher/PORL). Fremdmaterial und insbesondere Adrians bestehender Quellcode werden dadurch nicht neu lizenziert. Die PORL ist ursprünglich auf Forschungsinhalte ausgerichtet; die ausdrückliche Ausgestaltung für Software wird vor einer späteren Freigabe gemeinsam geklärt.
 
 Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine produktiven Datenbankdateien veröffentlichen.
+
+## Datenbank / Database (Phase 2)
+
+- [Dokumentation / Documentation](database/README.md)
+- [Datenwörterbuch / Data dictionary](database/DATA_DICTIONARY.md)
+- [Migrationen / Migrations](database/migrations)
+- [MySQL-Tests / MySQL tests](tests/mysql)
+
+## English project overview
+
+BetreuungsSystem is a modular application concept for legal care management: applications, cases, documents, status tracking and communication. The existing Sozialhilfe-Assistent 2.0 by Adrian Beer is the technical starting point; publication of his original test package has not been authorized, so it is not included. Raiko Pulvermacher initiates and develops the new project. New project materials use the unchanged PORL 1.0; third-party material is not relicensed.
+
+The proposed architecture separates HTML/CSS/JavaScript, a Python/FastAPI backend and MySQL. Phase 1 defined case identity, historical validity and private access. Phase 2 contains MySQL migrations, a transactional history procedure, tests and German/English system labels. No real personal or production data may enter the public repository. Existing German planning documents remain the source of the detailed roadmap; the database documentation is bilingual. Phase 2 is awaiting an actual MySQL integration test result.
