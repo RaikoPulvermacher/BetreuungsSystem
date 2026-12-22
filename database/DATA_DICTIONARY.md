@@ -185,3 +185,18 @@ Die Einstellungen sind keine automatische Vertretungsbefugnis oder Änderung der
 | field_owner | Antragsteller, Behörde, Unterschrift | Applicant, authority, signature |
 | FORM_FIELD_INVALID | Unbekanntes, reserviertes oder falsch typisiertes Feld | Unknown, reserved or wrongly typed field |
 | FORM_NOT_APPROVED | Vorlagenfreigabe fehlt oder widerrufen | Missing or withdrawn approval |
+
+## Offene Verwaltungs- und Steuerkataloge / Open administration and tax catalogs (F9)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| form_domains | Fachbereiche | Business domains |
+| legal_basis_catalog | Rechtsgrundlagen-Tags | Legal reference tags |
+| form_family_domains | Formular-Fachbereich-Zuordnung | Form-domain relation |
+| form_family_legal_bases | Formular-Rechtsgrundlagen-Zuordnung | Form-law relation |
+| form_family_institution_types | Formular-Institutionstyp-Zuordnung | Form-institution type relation |
+| form_catalog_sources | Einstiegsquellen | Discovery sources |
+| period_policy | Periodenregel | Period policy |
+| reporting_year | Berichts-/Veranlagungsjahr | Reporting/assessment year |
+| tax_preparation | Steuerunterlagen vorbereiten | Tax record preparation |
+| FORM_REPORTING_YEAR_MISMATCH | Abweichendes Veranlagungsjahr | Assessment year mismatch |
