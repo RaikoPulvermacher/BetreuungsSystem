@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 als Nächstes.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 in Prüfung: Datenmodell und Testvektoren liegen vor.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -9,7 +9,7 @@ Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfb
 ```mermaid
 flowchart TD
     Start([Projektstart]) --> P0["0 · Projektgrundlage und Lizenz – abgeschlossen"]
-    P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – nächster Schritt"]
+    P0 --> P1["1 · Fachliches Datenmodell und Datenfluss – in Prüfung"]
     P1 --> Q1{"Fall-ID, Antrags-ID, Gültigkeit und Versionen eindeutig?"}
     Q1 -- Nein --> P1
     Q1 -- Ja --> P2["2 · MySQL-Schema und Migrationen"]
@@ -54,7 +54,11 @@ flowchart TD
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests
 - [ ] 9 – Freigabe und Pilotbetrieb
 
-## Nächste konkrete Arbeit: Phase 1
+## Phase 1 – in Prüfung
+
+[Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. MySQL-Implementierung folgt nach der Prüfung.
+
+### Aufgaben
 
 1. Entitäten und Beziehungen definieren: Benutzer, Betreute, Fälle, Anträge, Änderungsereignisse, Dokumente, Status.
 2. Fallidentität von behördlichen Aktenzeichen trennen.
