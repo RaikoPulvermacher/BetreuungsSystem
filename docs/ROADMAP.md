@@ -264,3 +264,31 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 
 
 [MySQL 8.4 – 14 Migrationen und 12 Testgruppen erfolgreich / 14 migrations and 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) (22.12.2026). Fiktive Testdaten; noch keine produktive API/App oder Sicherheitsabnahme. / Fictional test data only; no production API/app or security acceptance yet.
+
+
+## F14 – Geräteübergreifender QR-Login / Cross-device QR sign-in (Security)
+
+**Geplant / Planned** — getrennt von QR-Datenreferenzen; keine Eigenbau-Kryptografie und keine Anmeldung allein per Telefonnummer. / Separate from QR data references; no custom authentication cryptography and no phone-number-only login.
+
+- [ ] Geschlossene Kontoanlage durch das Betreuungsbüro; Identität prüfen, WebAuthn-Passkey registrieren, Wiederherstellungsverfahren und alternative zugängliche Authentifizierung anbieten. / Office-authorized enrollment, identity verification, WebAuthn passkey registration, accessible recovery and alternative authentication.
+- [ ] FIDO2/WebAuthn Cross-Device Authentication implementieren: Browser/OS zeigt standardisierten QR-Code, Smartphone nutzt die registrierte Passkey-Anmeldung und lokale Benutzerverifikation (PIN/Biometrie), Browser/Server prüft Challenge, Origin, RP-ID, Signatur und UV; Bluetooth-Nähe nach Plattformstandard. / Browser/OS standard QR, phone passkey and local user verification, server verifies challenge, origin, RP ID, signature and UV; platform proximity checks. Do not copy a proprietary UI; use platform-native authentication.
+- [ ] Datenmodell im Authentifizierungs-Backend: Account–Credential-Zuordnung (öffentlicher Schlüssel, Credential-ID, relevante Flags/Status), kurzlebige serverseitige Challenge mit Browsersitzungs- und Zweckbindung, verbraucht/abgelaufen, Sessions (nur gehashte Referenzen sofern zutreffend), Widerruf, Audit. Keine biometrischen Rohdaten, private Schlüssel oder SMS-Codes in der DB. / Account–credential binding, short-lived browser- and purpose-bound challenges, session registry, revocation and security audit. No raw biometrics, private keys or SMS codes stored.
+- [ ] QR-Login erst nach expliziter Benutzerverifikation; mit neuen Geräten, verlorenen Geräten, Challenge-Replay, Phishing, fremden Konten, Session-Fixation, Ablauf, parallelen Einlösungen und Widerruf testen. Nach jeder Anmeldung unabhängig Fall- und Modulrechte prüfen. / Verify user, test replay, phishing, wrong accounts, lost devices, session fixation, expiration, concurrent redemption and revocation; re-check case/module privileges independently.
+- [ ] Telefonnummer nur Kontakt-/optional verifizierte Registrierungsinformation; SMS höchstens separat risikogeprüfte Alternative, nicht alleinige Konto-Wiederherstellung oder sicherer Identitätsnachweis. / Phone number for contact or optional registration verification, SMS only as separately risk-reviewed fallback, not sole account recovery or identity proof.
+
+```mermaid
+flowchart TD
+ A[Browser: Anmeldung / Sign in] --> B[WebAuthn Challenge + Plattform QR / platform QR]
+ B --> C[Smartphone scannt / scans]
+ C --> D{Passkey und lokale Verifikation / Passkey and user verification}
+ D -- Nein / No --> E[Ablehnung / Deny]
+ D -- Ja / Yes --> F[Signatur und Challenge serverseitig prüfen / Verify assertion]
+ F --> G{Korrekt, zugelassen, nicht verbraucht? / Valid, authorized, fresh?}
+ G -- Nein / No --> E
+ G -- Ja / Yes --> H[Neue sichere Browsersitzung / New secure browser session]
+ H --> I[Fall- und Modulrechte pro Request prüfen / Case and module authorization]
+```
+
+Quellen / References: [FIDO Alliance – Passkeys and Cross-Device Authentication](https://fidoalliance.org/passkeys-2/), [NIST SP 800-63B-4 – restricted telephone authentication](https://pages.nist.gov/800-63-4/sp800-63b.html).
+
+Status: Planung, keine Authentifizierungsimplementierung in dieser Änderung; 14 SQL-Migrationen und 86 Tabellen bleiben unverändert. / Planning only, no authentication implementation in this change; 14 SQL migrations and 86 tables remain unchanged.
