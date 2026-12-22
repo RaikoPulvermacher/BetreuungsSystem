@@ -34,9 +34,11 @@ flowchart TD
     M2 -- Ja / Yes --> M3["F2 · Android / iOS App"]
     M2 -- Nein / No --> M4["Mobile Sicherheits- und Funktionstests / Mobile security and functional tests"]
     M3 --> M4
-    P7 -. Optionales Feature / Optional feature .-> F3["F3 · Finanzübersicht und Geldanfrage / Financial overview and funds request"]
+    P7 --> F3["F3 · Finanzübersicht und Geldanfrage / Financial overview and funds request"]
     F3 --> F3T["Fachliche und Zugriffstests / Domain and access tests"]
-    P7 --> P8["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
+    F3T --> P8
+    P3 -. Geplante Schnittstelle / Planned interface .-> F4["F4 · KI-Auskunft / LLM status assistant"]
+    F4 --> F4T["Read-only API, Fallback und Sicherheitstests / fallback and security tests"]["8 · Browser-, Sicherheits- und Wiederherstellungstests"]
     P8 --> Q8{"Abnahmekriterien erfüllt?"}
     Q8 -- Nein --> Fix["Fehler beheben und betroffene Phase erneut testen"]
     Fix --> P8
@@ -75,7 +77,7 @@ Webportal und mobile Clients nutzen dieselbe API. Kein direkter Zugriff der App 
 
 Die Erweiterung blockiert nicht den Pilotbetrieb der Webanwendung. / This extension does not block the web application pilot.
 
-## Feature F3 – Finanzübersicht und Geldanfrage / Financial overview and funds request
+## Kernfeature F3 – Finanzübersicht und Geldanfrage / Financial overview and funds request
 
 Betreute mit eingeschränktem oder fehlendem selbstständigem Zugriff auf ihr Konto können über das Portal (später auch über die App) eine für ihren Fall freigegebene Finanzübersicht einsehen und eine Geldanfrage direkt an das zuständige Betreuungsbüro senden. Die Funktion ist auch für andere betreute Personen optional verfügbar, soweit die jeweilige Berechtigung vorliegt.
 
@@ -92,6 +94,15 @@ Clients with limited or no independent access to their bank account can view an 
 **Voraussetzungen / Dependencies:** Phase 3 (API), Phase 4 (Berechtigungen / authorization), Phase 7 (Portal), ergänzendes Finanzdatenmodell und fachliche Abnahme / extended financial data model and domain review.
 
 **Abnahme / Acceptance:** Fiktive Anfragen werden nur an die zuständige Stelle geleitet; nicht berechtigte Nutzer bleiben ausgeschlossen; Statusänderungen und tatsächliche Auszahlungsbestätigungen werden eindeutig unterschieden. / Fictional requests are routed only to the assigned office; unauthorized users are excluded; status changes and actual disbursement confirmations are distinct.
+
+F3 ist jetzt Bestandteil des Hauptprojekts; Zugriff bleibt fallbezogen freischaltbar. Die [Datenbankmigration und Dokumentation / database migration and documentation](../database/FINANCE.md) sind angelegt; Integrationstest läuft. / F3 is now a core project feature; access remains case-specific. Database migration and documentation are in place; integration test pending.
+
+## Feature F4 – KI-Auskunft / LLM status assistant
+
+In Phase 3 wird eine autorisierte Auskunfts-API entworfen, mit regelbasiertem Fallback und optionalem LLM-Adapter. Keine automatischen Geldentscheidungen oder externen Übertragungen vertraulicher Daten ohne geklärte Freigabe. / Phase 3 includes an authorized information API with deterministic fallback and optional LLM adapter. No automated funds decisions or external transfers of confidential data without established authorization.
+
+- [KI-API-Dokumentation / LLM API documentation](KI_API.md)
+- [OpenAPI-Schnittstellenvertrag / OpenAPI interface contract](../api/openapi.json)
 
 ## Phase 2 – in Prüfung / Under review
 
