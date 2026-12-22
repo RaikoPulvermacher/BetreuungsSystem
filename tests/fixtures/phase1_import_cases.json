@@ -1,0 +1,172 @@
+{
+  "schema_version": "phase1-draft",
+  "description": "Ausschließlich erfundene Daten. Beträge in Cent als Ganzzahlen. Stichtag 2026-12-22.",
+  "base": {
+    "case_id": "TEST-CASE-1001",
+    "application_id": "TEST-APP-1001",
+    "reference": "TEST-AZ-1001",
+    "event_id": "E1",
+    "effective_from": "2026-09-01",
+    "amount_cents": 20000
+  },
+  "events": {
+    "october": {
+      "id": "E2",
+      "predecessor": "E1",
+      "case_id": "TEST-CASE-1001",
+      "application_id": "TEST-APP-1001",
+      "reference": "TEST-AZ-1001",
+      "effective_from": "2026-10-01",
+      "old_cents": 20000,
+      "new_cents": 10000
+    },
+    "november": {
+      "id": "E3",
+      "predecessor": "E2",
+      "case_id": "TEST-CASE-1001",
+      "application_id": "TEST-APP-1001",
+      "reference": "TEST-AZ-1001",
+      "effective_from": "2026-11-01",
+      "old_cents": 10000,
+      "new_cents": 20000
+    }
+  },
+  "scenarios": [
+    {
+      "id": "T01",
+      "sequence": [
+        "october",
+        "november"
+      ],
+      "expected_amounts": [
+        10000,
+        20000
+      ],
+      "expected_states": [
+        "accepted",
+        "accepted"
+      ]
+    },
+    {
+      "id": "T02",
+      "sequence": [
+        "november",
+        "october"
+      ],
+      "expected_amounts": [
+        20000,
+        20000
+      ],
+      "expected_states": [
+        "pending",
+        "accepted"
+      ]
+    },
+    {
+      "id": "T03",
+      "sequence": [
+        "october",
+        "november",
+        "october"
+      ],
+      "expected_amounts": [
+        10000,
+        20000,
+        20000
+      ],
+      "expected_states": [
+        "accepted",
+        "accepted",
+        "duplicate"
+      ]
+    },
+    {
+      "id": "T04",
+      "sequence": [
+        "october"
+      ],
+      "overrides": {
+        "0": {
+          "reference": "TEST-AZ-OTHER"
+        }
+      },
+      "expected_amounts": [
+        20000
+      ],
+      "expected_states": [
+        "conflict"
+      ]
+    },
+    {
+      "id": "T05",
+      "sequence": [
+        "october",
+        "october"
+      ],
+      "overrides": {
+        "1": {
+          "new_cents": 9000
+        }
+      },
+      "expected_amounts": [
+        10000,
+        10000
+      ],
+      "expected_states": [
+        "accepted",
+        "conflict"
+      ]
+    },
+    {
+      "id": "T06",
+      "sequence": [
+        "october"
+      ],
+      "overrides": {
+        "0": {
+          "old_cents": 9999
+        }
+      },
+      "expected_amounts": [
+        20000
+      ],
+      "expected_states": [
+        "conflict"
+      ]
+    },
+    {
+      "id": "T07",
+      "sequence": [
+        "october"
+      ],
+      "overrides": {
+        "0": {
+          "effective_from": "2027-01-01"
+        }
+      },
+      "expected_amounts": [
+        20000
+      ],
+      "expected_states": [
+        "accepted"
+      ]
+    },
+    {
+      "id": "T08",
+      "sequence": [
+        "october"
+      ],
+      "overrides": {
+        "0": {
+          "case_id": "TEST-CASE-OTHER"
+        }
+      },
+      "expected_amounts": [
+        20000
+      ],
+      "expected_states": [
+        "rejected"
+      ]
+    }
+  ]
+}
