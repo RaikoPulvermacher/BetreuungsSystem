@@ -141,3 +141,14 @@ Der eigentliche [Programmablaufplan für die Datenverarbeitung](PAP.md) konkreti
 - Sicherheitsabnahme: keine frei ausführbare Konfiguration; Rechte- und Versionsprüfung, Audit, vertrauliche Daten getrennt von Metadaten. / Security gate: no executable configuration; permission/version validation and audit; confidential values separate from metadata.
 
 [Details / Details](../database/INSTITUTIONS.md).
+
+## Kernfeature F7 – Gerichtliche Aufgabenbereiche und Modulfreigaben / Court duties and module activation
+
+Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Module; Beschluss, Einwilligungsvorbehalt, praktische Unterstützung sowie Büro-/Portalaktivierung und technische Fallrechte bleiben unabhängig. Neues Modul standardmäßig aus. / Migration 006: seven tables, 38 total. 17 scope categories, 24 modules; court decision, consent reservation, practical support, office/portal activation and technical case grants remain independent. Modules off by default.
+
+[Dokumentation / Documentation](../database/GUARDIANSHIP_MODULES.md). [MySQL test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed.
+
+- Phase 2: Datenbasis und Änderungsverlauf implementiert / Database foundation and history implemented.
+- Phase 3/4: authentifizierte, fallbezogene Konfigurations- und Freigabe-API, Berechtigungsmatrix, Audit, strikte Modulprüfung auch für LLM/App / Authenticated case-scoped configuration API, action permission matrix, audit, strict module enforcement including LLM/apps.
+- Phase 7: individuell konfigurierbare Modulansicht mit getrennten Schaltern und Aufgabenkreis-/Unterstützungsformularen / Individual module view with independent switches and scope/support forms.
+- Phase 8: Modul aus = kein Zugriff über API, UI, App oder KI; Ausnahme gesetzlich erforderliche Auskunftswege separat; keine automatische rechtliche Beschränkung / Off = no module access via API, UI, app or AI; independent legally required access channels; no automatic legal restriction.
