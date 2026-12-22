@@ -104,6 +104,14 @@ In Phase 3 wird eine autorisierte Auskunfts-API entworfen, mit regelbasiertem Fa
 - [KI-API-Dokumentation / LLM API documentation](KI_API.md)
 - [OpenAPI-Schnittstellenvertrag / OpenAPI interface contract](../api/openapi.json)
 
+## Kernfeature F5 – Kontakte, Regionen und Behörden / Core feature F5 – contacts, regions and authorities
+
+Phase 2: Datenmodell für mehrere Kontaktwege, Wohnsitzhistorie, Bundesländer und lokale Behörden, ausdrückliche Fall-/Antragszuordnung mit Quellen- und Gültigkeitsangaben. / Phase 2: data model for multiple contact channels, residence history, federal states and local authorities, explicit case/application assignment with source and validity.
+
+Phase 3/4: autorisierte Pflege und Suche; Phase 7: Anzeige und Auswahl durch berechtigte Nutzer. Behördendirectory aus verifizierten offiziellen Quellen gesondert aufbauen. / Phase 3/4: authorized management and search; phase 7: display and selection for authorized users. Build authority directory separately from verified official sources.
+
+[Kontakte und Regionen / Contacts and regions](../database/CONTACTS_REGIONS.md)
+
 ## Phase 2 – in Prüfung / Under review
 
 [Datenmodell](DATENMODELL.md) und [Modellprüfung](PHASE1_TESTFAELLE.md) liegen zur gemeinsamen Abnahme vor. Die Umsetzung wurde freigegeben. Die [Datenbankdokumentation / database documentation](../database/README.md) liegt vor; der [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) wurde bestanden. Fachliche Abnahme offen. / Integration test passed; review pending.
