@@ -163,3 +163,5 @@ Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 1
 - Phase 3/6: kontrollierter Import offizieller PDFs, isolierte Format-/Integritätsprüfung, Mapping-Editor, Stammdatenresolver und typisierte/bedingte Validierung, AcroForm-/Overlay-Renderer, visuelle Regressionstests / Controlled official PDF import, isolated integrity and format checks, mapping editor, data resolver and typed conditional validation, rendering and visual regression tests.
 - Phase 7: berechtigte Eingabe und Vorschau; keine automatische Unterschrift/Übermittlung / Authorized input and preview; no automatic signature or dispatch.
 - Phase 8: Versionswechsel, Zuständigkeit, unberechtigte Eingaben, Überläufe, fehlende Pflichtfelder, Widerruf, Dokumentrechte und sichere Speicherung testen / Test version changes, jurisdiction, unauthorized inputs, overflows, required fields, withdrawal, document rights and storage.
+
+[MySQL 8.4: alle sieben Migrationen und sechs Testgruppen bestanden / all seven migrations and six test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061403900).
