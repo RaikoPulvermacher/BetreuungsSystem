@@ -846,6 +846,208 @@
           }
         }
       }
+    },
+    "/v1/cases/{case_id}/applications/{application_id}/form-templates": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "application_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listOfficialFormTemplates",
+        "summary": "Freigegebene amtliche Vorlagen / Approved official templates",
+        "description": "Only applicable, current, approved and supported templates, applicant fields only. Case permissions and enabled modules required. Draft.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfficialFormTemplate"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht oder Modul deaktiviert / Forbidden or module disabled"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt oder Vorlage widerrufen / Conflict or withdrawn template"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/applications/{application_id}/form-fills/{fill_id}": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "application_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "fill_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "appendOfficialFormFill",
+        "summary": "Formulareingaben versionieren / Append form inputs",
+        "description": "Transactional expected revision and current approval validation. Only applicant fields, typed values, no signatures or automatic send. Draft.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormFillInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormFillRevision"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht oder Modul deaktiviert / Forbidden or module disabled"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt oder Vorlage widerrufen / Conflict or withdrawn template"
+          }
+        }
+      }
+    },
+    "/v1/cases/{case_id}/applications/{application_id}/form-fills/{fill_id}/revisions/{revision}/pdf": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "application_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "fill_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        {
+          "name": "revision",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      ],
+      "post": {
+        "operationId": "generateOfficialFormPdf",
+        "summary": "PDF-Vorschau erzeugen / Generate PDF preview",
+        "description": "After validation, generate separate protected preview document, no submission or signature. Draft; rendering not implemented.",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormPdfOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ungültige Eingabe / Invalid input"
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Fallrecht oder Modul deaktiviert / Forbidden or module disabled"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt oder Vorlage widerrufen / Conflict or withdrawn template"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1743,6 +1945,190 @@
           "agreed_arrangement",
           "effective_from",
           "review_due"
+        ],
+        "additionalProperties": false
+      },
+      "OfficialFormField": {
+        "type": "object",
+        "properties": {
+          "field_code": {
+            "type": "string"
+          },
+          "data_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "data_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "integer",
+              "date",
+              "boolean",
+              "choice"
+            ]
+          },
+          "label_de": {
+            "type": "string"
+          },
+          "label_en": {
+            "type": "string"
+          },
+          "required_flag": {
+            "type": "boolean"
+          },
+          "display_order": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "field_code",
+          "data_key",
+          "data_type",
+          "label_de",
+          "label_en",
+          "required_flag",
+          "display_order"
+        ],
+        "additionalProperties": false
+      },
+      "OfficialFormTemplate": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "form_code": {
+            "type": "string"
+          },
+          "label_de": {
+            "type": "string"
+          },
+          "label_en": {
+            "type": "string"
+          },
+          "version_label": {
+            "type": "string"
+          },
+          "mapping_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pdf_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfficialFormField"
+            }
+          }
+        },
+        "required": [
+          "template_id",
+          "form_code",
+          "label_de",
+          "label_en",
+          "version_label",
+          "mapping_revision",
+          "pdf_sha256",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "FormFillInput": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "field_values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": [
+          "template_id",
+          "expected_revision",
+          "field_values"
+        ],
+        "additionalProperties": false
+      },
+      "FormFillRevision": {
+        "type": "object",
+        "properties": {
+          "fill_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "template_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "field_values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "integer",
+                "boolean"
+              ]
+            }
+          }
+        },
+        "required": [
+          "fill_id",
+          "revision",
+          "template_id",
+          "field_values"
+        ],
+        "additionalProperties": false
+      },
+      "FormPdfOutput": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fill_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pdf_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        },
+        "required": [
+          "document_id",
+          "fill_id",
+          "revision",
+          "pdf_sha256"
         ],
         "additionalProperties": false
       }
