@@ -43,6 +43,7 @@ transfer(32,2,1,who=otheractor,error='TRANSFER_FORBIDDEN')
 append(1,'Neu')
 transfer(32,2,1,error='TRANSFER_SOURCE_STALE')
 assert transfer(32,2,2)=='conflict_pending\tNULL'
+q(f"INSERT INTO form_outputs(organization_id,case_id,application_id,fill_id,revision,document_id,pdf_sha256,generated_by) VALUES ('{org}','{case}','{app}','{fill}',2,'{doc}',UNHEX(SHA2('fictional output',256)),'{actor}')",'FORM_TRANSFER_CONFLICT_OPEN')
 transfer(33,2,2,'keep_target',error='TRANSFER_REASON_REQUIRED')
 transfer(33,2,2,'keep_target','   ',error='TRANSFER_REASON_REQUIRED')
 assert transfer(33,2,2,'keep_target','Fiktiver Nachweis fuer bisherige Angabe')=='kept_target\tNULL'
