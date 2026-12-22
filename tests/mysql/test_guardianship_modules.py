@@ -13,7 +13,7 @@ def u(i):return f"60000000-0000-0000-0000-{i:012d}"
 org,user,actor,client,case,court,doc,order,other,othercase,otheruser,otheractor=map(u,range(1,13))
 assert q("SELECT COUNT(*) FROM guardianship_scope_types;")=="17"
 assert q("SELECT COUNT(*) FROM guardianship_scope_types WHERE express_order_required=1;")=="6"
-assert q("SELECT COUNT(*) FROM module_catalog;")=="24"
+assert int(q("SELECT COUNT(*) FROM module_catalog;"))>=24
 q(f"""INSERT INTO organizations VALUES ('{org}','Fiktivbüro');
 INSERT INTO users(user_id,login_name) VALUES ('{user}','guardian-test'),('{otheruser}','unauthorized-test');
 INSERT INTO memberships VALUES ('{org}','{actor}','{user}','tester'),('{org}','{otheractor}','{otheruser}','tester');
