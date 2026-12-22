@@ -366,6 +366,215 @@
           }
         }
       }
+    },
+    "/v1/cases/{case_id}/contacts": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listCaseContacts",
+        "summary": "Autorisierte Kontaktwege / Authorized contact channels",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClientContact"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Zugriff / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      },
+      "post": {
+        "operationId": "addCaseContact",
+        "summary": "Kontakt hinzufügen mit separatem Schreibrecht / Add contact with separate write permission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientContact"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Zugriff / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/regions": {
+      "get": {
+        "operationId": "listRegions",
+        "summary": "Regionsverzeichnis / Region directory",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Region"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Zugriff / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
+    },
+    "/v1/authorities": {
+      "get": {
+        "operationId": "searchAuthorities",
+        "summary": "Behördenkandidaten suchen, nicht automatisch zuordnen / Search candidate authorities, not automatic assignment",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Authority"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Zugriff / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "name": "region_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "authority_type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/cases/{case_id}/authorities": {
+      "parameters": [
+        {
+          "name": "case_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listCaseAuthorities",
+        "summary": "Bestätigte Fallzuständigkeiten / Confirmed case authorities",
+        "responses": {
+          "200": {
+            "description": "Erfolgreich / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuthorityAssignment"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Nicht angemeldet / Unauthenticated"
+          },
+          "403": {
+            "description": "Kein Zugriff / Forbidden"
+          },
+          "404": {
+            "description": "Nicht gefunden / Not found"
+          },
+          "409": {
+            "description": "Konflikt / Conflict"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -656,6 +865,239 @@
         "required": [
           "message_id",
           "status"
+        ],
+        "additionalProperties": false
+      },
+      "ContactInput": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "telephone",
+              "email"
+            ]
+          },
+          "contact_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          },
+          "preferred": {
+            "type": "boolean"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "channel",
+          "contact_value",
+          "valid_from"
+        ],
+        "additionalProperties": false
+      },
+      "ClientContact": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "telephone",
+              "email"
+            ]
+          },
+          "contact_value": {
+            "type": "string"
+          },
+          "preferred": {
+            "type": "boolean"
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "contact_id",
+          "channel",
+          "contact_value",
+          "preferred",
+          "verified_at",
+          "valid_from",
+          "valid_until"
+        ],
+        "additionalProperties": false
+      },
+      "Region": {
+        "type": "object",
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parent_region_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "region_type": {
+            "type": "string",
+            "enum": [
+              "country",
+              "state",
+              "district",
+              "municipality"
+            ]
+          },
+          "region_code": {
+            "type": "string"
+          },
+          "name_de": {
+            "type": "string"
+          },
+          "name_en": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "region_id",
+          "parent_region_id",
+          "region_type",
+          "region_code",
+          "name_de",
+          "name_en"
+        ],
+        "additionalProperties": false
+      },
+      "Authority": {
+        "type": "object",
+        "properties": {
+          "authority_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authority_type": {
+            "type": "string"
+          },
+          "official_name": {
+            "type": "string"
+          },
+          "office_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "telephone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "authority_id",
+          "authority_type",
+          "official_name",
+          "office_address",
+          "telephone",
+          "email",
+          "website",
+          "source_url",
+          "checked_at"
+        ],
+        "additionalProperties": false
+      },
+      "AuthorityAssignment": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "authority_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reference_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "purpose_code": {
+            "type": "string"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "valid_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "assignment_id",
+          "authority_id",
+          "reference_id",
+          "purpose_code",
+          "valid_from",
+          "valid_until"
         ],
         "additionalProperties": false
       }
