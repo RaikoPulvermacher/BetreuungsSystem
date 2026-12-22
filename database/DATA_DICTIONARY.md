@@ -216,3 +216,14 @@ Die Einstellungen sind keine automatische Vertretungsbefugnis oder Änderung der
 | FACT_CONTEXT_MISMATCH | Unpassender Kontext | Context mismatch |
 | FACT_REVISION_CONFLICT | Versionskonflikt | Revision conflict |
 | NO_CURRENT_VALUE | Kein gültiger Wert | No current value |
+
+
+## Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
+
+Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare Aufnahmefragekategorien. Ärzte, Hilfenetz, Einrichtungen, Beschäftigung, Sozialleistungen, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge und Buchungen sowie gerichtliche Neuaufnahme und notwendige Empfängerprüfung. / 22 additional tables (76 total): profile, care network, employment, benefits, disability and care grade, household, office workflows, contracts, ledger and court appointment intake.
+
+[Zweisprachige Spezifikation und Aufnahme-PAP / Bilingual specification and intake flow](CLIENT_PROFILE_INTAKE.md).
+
+- [ ] Backend: geprüfte PDF/OCR-Kandidaten, aktuelle Fakten und offene Fragen ermitteln; individuellen PDF-Aufnahmebogen und Portalformular generieren. / Verified PDF/OCR candidates, current facts, missing questions and individual PDF/portal intake forms.
+- [ ] Empfängerkandidaten nach gültigem Aufgabenkreis und tatsächlicher Zuständigkeit, Nachweis minimieren, manuell freigeben, sicheren Versand protokollieren; keine pauschale Ausweisweitergabe. / Candidate recipients by effective scope and actual jurisdiction, minimal proof, human approval, secure dispatch evidence.
+- [ ] Datenschutz, Lese- und Schreibrechte je Fachbereich, transaktionale Auditierung, Verschlüsselung, Aufbewahrung, Backup und Wiederherstellung testen. / Test privacy, domain access, transactional audit, encryption, retention, backup and recovery.
