@@ -70,3 +70,9 @@ Finanzdatenbank implementiert; API-Vertrag ist ein Entwurf, noch kein laufender 
 ## Erweiterbare Institutionen / Extensible institutions
 
 [Konfigurierbare Typen, Zusatzfelder und Erweiterungspunkte / Configurable types, custom fields and extension points](database/INSTITUTIONS.md). Migration 005 erweitert das Schema auf 31 Tabellen und 28 initiale Institutionentypen. Neue Kategorien und unterstützte Eingabefelder sollen nach Umsetzung der generischen API/Formulare ohne Codeänderung konfigurierbar sein. / Migration 005 expands the schema to 31 tables and 28 initial institution types. New categories and supported fields can be configured without code changes once the generic API/forms are implemented.
+
+## Kernfeature F7 – Gerichtliche Aufgabenbereiche und Modulfreigaben / Court duties and module activation
+
+Migration 006: sieben Tabellen, insgesamt 38. 17 Aufgabenkreis-Kategorien, 24 Module; Beschluss, Einwilligungsvorbehalt, praktische Unterstützung sowie Büro-/Portalaktivierung und technische Fallrechte bleiben unabhängig. Neues Modul standardmäßig aus. / Migration 006: seven tables, 38 total. 17 scope categories, 24 modules; court decision, consent reservation, practical support, office/portal activation and technical case grants remain independent. Modules off by default.
+
+[Dokumentation / Documentation](database/GUARDIANSHIP_MODULES.md). [Integrationstest / Integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51059212210) bestanden / passed. Keine produktive Rechtefreigabe oder Benutzeroberfläche bisher / No production authorization or UI yet.
