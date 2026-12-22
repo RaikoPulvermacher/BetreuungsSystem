@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 10 Migrationen, 54 Tabellen, 9 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 10 migrations, 54 tables, 9 MySQL test groups passed; review pending.
+Stand: 22.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 12 Migrationen, 76 Tabellen, neue Tests in Prüfung; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 12 migrations, 76 tables, new tests pending; review pending.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
 
@@ -55,7 +55,7 @@ flowchart TD
 
 - [x] 0 – Repository, Lizenz, Analyse und Projektplanung
 - [x] 1 – Fachliches Datenmodell und Datenfluss / Data model and flow
-- [ ] 2 – MySQL-Schema und Migrationen (10 Migrationen und 9 Testgruppen bestanden; fachliche Abnahme offen / review pending)
+- [ ] 2 – MySQL-Schema und Migrationen (12 Migrationen; neue Testgruppen in Prüfung; fachliche Abnahme offen / review pending)
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
 - [ ] 5 – HTML-Modularisierung nach Freigabe
@@ -222,3 +222,14 @@ Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankrou
 - [ ] Regressionstest, Browser-/PDF-Ausgabetest, Sicherheitsabnahme und dokumentierte Freigabe mit ausschließlich fiktiven Entwicklungsdaten; keine automatische Unterschrift oder Übermittlung. / Regression, browser/PDF output and security tests, documented release using fictional development data only; no automatic signature or dispatch.
 
 **Abhängigkeit / Dependency:** Phase 9 (Pilotbetrieb) erst nach erfolgreicher Abnahme dieses Meilensteins für den festgelegten Pilot-Formularumfang. Erweiterung des Formularbestands erfolgt anschließend mit derselben Prüfung je neuer Version. / Pilot release requires this milestone for the agreed pilot scope; future forms require the same review per version.
+
+
+## Erweitertes Profil und Neuaufnahme / Extended profile and onboarding
+
+Migrationen 011–012: 22 zusätzliche Tabellen (76 insgesamt); 16 erweiterbare Aufnahmefragekategorien. Ärzte, Hilfenetz, Einrichtungen, Beschäftigung, Sozialleistungen, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge und Buchungen sowie gerichtliche Neuaufnahme und notwendige Empfängerprüfung. / 22 additional tables (76 total): profile, care network, employment, benefits, disability and care grade, household, office workflows, contracts, ledger and court appointment intake.
+
+[Zweisprachige Spezifikation und Aufnahme-PAP / Bilingual specification and intake flow](../database/CLIENT_PROFILE_INTAKE.md).
+
+- [ ] Backend: geprüfte PDF/OCR-Kandidaten, aktuelle Fakten und offene Fragen ermitteln; individuellen PDF-Aufnahmebogen und Portalformular generieren. / Verified PDF/OCR candidates, current facts, missing questions and individual PDF/portal intake forms.
+- [ ] Empfängerkandidaten nach gültigem Aufgabenkreis und tatsächlicher Zuständigkeit, Nachweis minimieren, manuell freigeben, sicheren Versand protokollieren; keine pauschale Ausweisweitergabe. / Candidate recipients by effective scope and actual jurisdiction, minimal proof, human approval, secure dispatch evidence.
+- [ ] Datenschutz, Lese- und Schreibrechte je Fachbereich, transaktionale Auditierung, Verschlüsselung, Aufbewahrung, Backup und Wiederherstellung testen. / Test privacy, domain access, transactional audit, encryption, retention, backup and recovery.
