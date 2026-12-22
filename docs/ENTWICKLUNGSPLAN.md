@@ -22,11 +22,17 @@ Grundsatz: Schritte getrennt umsetzen, testen und erst danach zum nächsten Schr
 | F1 | Installierbare PWA nach Phase 7 / Installable PWA after phase 7 | Android- und iOS-Browsertests, sichere Anmeldung, fallbezogene Zugriffsprüfung / Android and iOS browser tests, secure sign-in, case-specific authorization |
 | F2 | Eigenständige Android-/iOS-App bei Bedarf / Dedicated Android/iOS app if needed | Dieselbe abgesicherte API und separate mobile Sicherheitstests / Same secured API and separate mobile security tests |
 
-| F3 | Finanzübersicht und Geldanfragen an das Betreuungsbüro / Financial overview and funds requests to the care office | Fallbezogene Rechte, nachvollziehbarer Anfrageverlauf, keine automatische Auszahlung / Case-specific access, traceable request history, no automatic disbursement |
+| F4 | KI-Auskunft per API / LLM status assistant via API | Autorisierte Statusdaten, regelbasierter Fallback, kein KI-Schreibzugriff / Authorized status data, deterministic fallback, no AI write access |
 
 Die Funktionen sind optional und setzen eine abgesicherte Serverbereitstellung voraus. / Features are optional and require secure server deployment.
 
+## Kernfeature F3 / Core feature F3
+
+Finanzübersicht und Geldanfragen gehören zum Hauptportal. Datenbank bereits in Phase 2 erweitert; fallbezogene Lese-/Schreib-API in Phase 3/4, Oberfläche in Phase 7. / Financial overview and funds requests belong to the core portal. Database extended in phase 2; case-authorized API in phase 3/4 and portal UI in phase 7.
+
 Details zu F3: [Roadmap – Finanzübersicht und Geldanfrage / Financial overview and funds request](ROADMAP.md#feature-f3--finanzübersicht-und-geldanfrage--financial-overview-and-funds-request).
+
+[KI-API / LLM API](KI_API.md) und [OpenAPI-Vertrag / OpenAPI contract](../api/openapi.json) für Phase 3.
 
 ## Nächster Schritt: Datenmodell
 
