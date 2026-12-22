@@ -50,6 +50,7 @@ mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/006_guardians
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/007_official_pdf_forms.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/008_open_administration_tax.sql
 mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/009_ba_form_families.sql
+mysql -h 127.0.0.1 -u root -p betreuung_test < database/migrations/010_reusable_client_facts.sql
 # MYSQL_PWD nur in isolierter Testumgebung setzen / only set in isolated tests
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_history.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_finance.py
@@ -59,6 +60,7 @@ MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_guardianship_modules.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_pdf_forms.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_administration_tax.py
 MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_ba_manifest.py
+MYSQL_DATABASE=betreuung_test python3 tests/mysql/test_reusable_facts.py
 ```
 Die Tests benötigen passende lokale MySQL-Umgebungsvariablen (siehe Testdatei). Nicht erneut gegen eine bereits befüllte Testdatenbank ausführen. Nicht gegen eine produktive Datenbank ausführen.
 
@@ -141,3 +143,9 @@ Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen
 Migration 009: 93 Formulargruppen, weiterhin 51 Tabellen. 15 amtliche Jobcenter-PDFs (Stand 10/2026) lokal unverändert heruntergeladen und technisch analysiert; 1.341 tatsächliche PDF-Felder und 64 erste Zuordnungskandidaten. HA/WBA mit je acht fiktiven Feldern ausgefüllt und geprüft. Ein PDF (SV) wegen eingebetteter Datei blockiert. Keine dritte Seite oder Original-PDF-Datei im öffentlichen Repository; privater Originaldatei-Import über Skript. / 93 form families, still 51 tables. 15 original official PDFs downloaded and inspected locally, 1,341 actual fields and 64 initial mapping candidates. HA/WBA tested with eight fictional inputs each; SV blocked due to embedded attachment. Public repo contains no PDF binaries; local import via script.
 
 [Details / Details](../forms/README.md). [MySQL 8.4: neun Migrationen und acht Testgruppen bestanden / nine migrations and eight test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51064264110). Keine produktive Vorlagenfreigabe, vollständige Zuordnung oder Übermittlung. / No production template approvals, complete mapping or submission.
+
+## F10 – Zentraler wiederverwendbarer Datenbestand / Canonical reusable client facts
+
+Migration 010 ergänzt drei Tabellen (54 insgesamt) und geschützte Datenbankroutinen. 29 semantische Datenschlüssel mit expliziter Wiederverwendungsregel, typisierten und versionierten Werten, Herkunft und fachlicher Gültigkeit. Ein Wert kann manuell ohne PDF bestätigt oder aus einer genau zugeordneten Formularrevision übernommen werden. / Three tables (54 total) and guarded routines. 29 semantic keys with explicit reuse policies, typed versioned values, provenance and business validity. Confirm manually without a PDF or transfer from an exact mapped form revision.
+
+[Dokumentation / Documentation](REUSABLE_FACTS.md). Backend/GUI und vollständiger Formular-Resolver ausstehend; keine automatische Übernahme, keine neuen Berechtigungen durch einen Formularwert. / Backend/UI and complete form resolver pending; no automatic reuse or grants from a form value.
