@@ -165,3 +165,13 @@ Migration 007: sieben Tabellen (45 insgesamt), 18 initiale Formulargruppen und 1
 - Phase 8: Versionswechsel, Zuständigkeit, unberechtigte Eingaben, Überläufe, fehlende Pflichtfelder, Widerruf, Dokumentrechte und sichere Speicherung testen / Test version changes, jurisdiction, unauthorized inputs, overflows, required fields, withdrawal, document rights and storage.
 
 [MySQL 8.4: alle sieben Migrationen und sechs Testgruppen bestanden / all seven migrations and six test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061403900).
+
+## F9 – Verwaltung, Versicherungen und Steuererklärungen / Administration, insurance and tax returns
+
+Migration 008: sechs zusätzliche Tabellen (51 insgesamt), 43 Institutionentypen, 86 Formulargruppen, 12 Fachbereiche, 27 rechtliche Referenztags, 29 semantische Datenschlüssel und 25 Module. Neue Arten, Rechtsgrundlagen, Formulare und Quellen werden konfiguriert; Rechts-Tags sind keine automatische Anspruchsprüfung. Jahresbezogene Steuerformulare müssen zum Antragsjahr passen. / Six additional tables (51 total), 43 institution types, 86 form families, 12 domains, 27 legal tags, 29 semantic keys and 25 modules. Configure additional types, laws, forms and sources; legal tags do not establish eligibility. Annual tax forms must match the application year.
+
+[Dokumentation / Documentation](../database/ADMINISTRATION_TAX.md). [MySQL 8.4 – alle acht Migrationen und sieben Testgruppen bestanden / all eight migrations and seven test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51062434388).
+
+- Phase 2: offene Fach-, Rechts-, Institutions- und Quellenkataloge, Steuerjahrprüfung / Open domains, legal tags, multi-institution and source catalogs, tax year check.
+- Phase 3/6: kontrollierter Import, Formularsuche, feld- und jahresspezifische Validierung, modulare Verwaltungs-/Versicherungsadapter. Steuerunterlagen zunächst nur vorbereiten und prüfen. / Controlled import, form discovery, field/year validation, modular administration and insurance adapters. Tax initially preparation/review only.
+- Zukunft: ERiC-Adapter separat nach Herstellerregistrierung, Rechts-/Sicherheitsprüfung, Test und ausdrücklicher Übermittlungsfreigabe. / Future ERiC adapter only after registration, legal/security review, tests and explicit submission authorization.
