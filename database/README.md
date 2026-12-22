@@ -76,3 +76,9 @@ Use the commands in the German section above with MySQL 8.4 and a fresh, empty t
 ### Acceptance limitations
 
 No MySQL server is installed in the available local execution environment. The first [GitHub Actions integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51052677906) successfully executed both migrations and the integration tests. Phase 2 awaits review. Not for production use. Database grants, actual authentication, secret management, read authorization and retention/deletion policy remain to be implemented. Triggers guard against ordinary updates/deletions, not administrators or DDL. Application accounts must not have unrestricted history-write privileges. Concurrent independent fields and retroactive corrections are deliberately not auto-merged.
+
+## Erweiterung F3 / F3 extension
+
+Migration 003 ergänzt drei Tabellen und zwei transaktionale Schreibprozeduren für Geldanfragen, Finanzübersichten und Statushistorie. Damit sind 20 Tabellen vorgesehen. / Migration 003 adds three tables and two transactional write procedures for funds requests, financial snapshots and status history, bringing the schema to 20 tables.
+
+Siehe / See [FINANCE.md](FINANCE.md). Die neue Migration benötigt ihren eigenen Integrationstest. / The new migration requires its own integration test.
