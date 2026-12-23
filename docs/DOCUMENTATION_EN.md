@@ -66,6 +66,8 @@ All 14 migrations and twelve test groups were successfully executed in the [docu
 
 On 23 Dec 2026, all 103 historical GitHub Actions runs from 22 Dec 2026 were reviewed: 93 successful and 10 failed. In all ten failures the migration failed and consistency tests were skipped. Three incident groups were documented from corrective diffs: corrupted JSON path literal (007), damaged regular expression (010), and reserved column name (012). Retests #38, #65 and #79 and the latest reviewed full run #103 succeeded. No new test run was launched for this review. Full evidence, causes, limitations and mandatory future failure reporting: [Test and failure history](TESTHISTORIE.md).
 
+**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code is identical to the current main branch; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+
 ## 4. Implemented database domains
 
 Counts in this table describe cumulative schema increments, not separate databases.

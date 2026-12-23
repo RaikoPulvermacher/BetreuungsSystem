@@ -66,6 +66,8 @@ Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-I
 
 Am 23.12.2026 wurden alle 103 historischen GitHub-Actions-Ausführungen vom 22.12.2026 ausgewertet: 93 erfolgreich, 10 fehlgeschlagen. Bei allen zehn Fehlschlägen scheiterte die Migration, der Konsistenztest wurde übersprungen. Drei Fehlergruppen wurden anhand der Korrektur-Diffs dokumentiert: fehlerhaftes JSON-Pfadliteral (007), beschädigter regulärer Ausdruck (010), reservierter Spaltenname (012). Die jeweiligen Nachtests #38, #65 und #79 sowie der letzte geprüfte vollständige Lauf #103 waren erfolgreich. Keine neue Testausführung im Rahmen dieser Auswertung. Vollständige Belege, Ursachen, Grenzen und verbindliche künftige Fehlerpflege: [Test- und Fehlerhistorie](TESTHISTORIE.md).
 
+**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der getestete SQL-/Teststand ist identisch mit dem aktuellen Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
+
 ## 4. Implementierte Datenbankbereiche
 
 Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausbaustufe, nicht separate Datenbanken.

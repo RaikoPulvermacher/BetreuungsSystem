@@ -58,9 +58,55 @@ Datum aller Läufe / Date of all runs: 22.12.2026. Zeiten in UTC (MEZ = UTC+1). 
 
 ## Beleggrenzen / Evidence limitations
 
-DE: Quelle sind GitHub-Actions-Run- und Jobmetadaten sowie die historischen SQL-Diffs der drei Korrektur-Commits. Die konkreten beschädigten Codezeilen sind dort sichtbar; vollständige ursprüngliche CI-Konsolenlogs waren über die verfügbare Schnittstelle nicht abrufbar. Deshalb werden keine exakten MySQL-Fehlernummern oder wörtlichen Logmeldungen behauptet. Die Gruppierung beruht auf Fehlerphase, zeitlicher Abfolge und Korrektur-Diffs. Alle drei Gruppen sind im historischen CI-Nachtest behoben, nicht als produktiv sicher abgenommen. Die Fehler betreffen die eigenständige SQL-Entwicklung, nicht die separat unter [Bestandsanalyse](BESTANDSANALYSE.md) dokumentierten Befunde B-001–B-003 des Vorgängerprogramms. Eine API-Fehlermeldung außerhalb dieser Workflow-Historie wäre separat zu erfassen.
+DE: Quelle sind GitHub-Actions-Run- und Jobmetadaten sowie die historischen SQL-Diffs der drei Korrektur-Commits. Die konkreten beschädigten Codezeilen sind dort sichtbar; vollständige ursprüngliche CI-Konsolenlogs waren bei der ersten Auswertung noch nicht abrufbar. Die nachträgliche Auswertung unten ergänzt nun die belegten Fehlernummern. Die Gruppierung beruht auf Fehlerphase, zeitlicher Abfolge und Korrektur-Diffs. Alle drei Gruppen sind im historischen CI-Nachtest behoben, nicht als produktiv sicher abgenommen. Die Fehler betreffen die eigenständige SQL-Entwicklung, nicht die separat unter [Bestandsanalyse](BESTANDSANALYSE.md) dokumentierten Befunde B-001–B-003 des Vorgängerprogramms. Eine API-Fehlermeldung außerhalb dieser Workflow-Historie wäre separat zu erfassen.
 
-EN: Evidence consists of GitHub Actions run/job metadata and historical SQL diffs from the three corrective commits. The damaged code is visible. Complete historical console logs could not be retrieved through the available interface, so no exact MySQL error numbers or verbatim log messages are asserted. Grouping is based on failure stage, sequence and corrective diffs. The three groups were corrected in historical CI retests; this is not production security acceptance. They concern the independent SQL development, not predecessor findings B-001–B-003 in the separate [analysis](BESTANDSANALYSE.md). API failures outside this workflow history must be recorded separately.
+EN: Evidence consists of GitHub Actions run/job metadata and historical SQL diffs from the three corrective commits. The damaged code is visible. Complete historical console logs were not available during the initial review. The follow-up below adds the verified error codes. Grouping is based on failure stage, sequence and corrective diffs. The three groups were corrected in historical CI retests; this is not production security acceptance. They concern the independent SQL development, not predecessor findings B-001–B-003 in the separate [analysis](BESTANDSANALYSE.md). API failures outside this workflow history must be recorded separately.
+
+## Nachprüfung am 23.12.2026 / Repeat verification on 23 Dec 2026
+
+**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der getestete SQL-/Teststand ist identisch mit dem aktuellen Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
+
+**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code is identical to the current main branch; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+
+**Originalprotokolle / Original logs:** Nach der ersten historischen Auswertung wurden alle zehn Original-Joblogs über den GitHub-Joblog-Endpunkt abgerufen. Sie enthalten übereinstimmend `ERROR 1064 (42000)` (SQL-Syntaxfehler), der Migrationsprozess endet mit Exit-Code 1. / After the initial historical review, all ten original job logs were retrieved through the GitHub job-log endpoint. Each contains MySQL error 1064 (42000), a syntax error; the migration process exited with code 1.
+
+| Fehlergruppe / Incident | Gemeldete SQL-Zeile / Reported SQL line | Log-Kontext / Log context |
+| --- | ---: | --- |
+| CI-001 (007) | 186 | `45000` / `FORM_NOT_APPROVED` |
+| CI-002 (010) | 143 | `45000` / `FACT_INVALID_DATE` |
+| CI-003 (012) | 6 | `sensitive BOOLEAN NOT NULL DEFAULT TRUE` |
+
+Die gemeldete Syntaxfehlerposition ist nicht notwendigerweise der Ursprung der beschädigten Anweisung. / The reported syntax-error position is not necessarily the origin of the corrupted statement.
+
+### Konkrete Codeänderungen (historisch) / Exact historical code changes
+
+| Migration | Vorher / Before | Nachher / After |
+| --- | --- | --- |
+| 007 – `form_fill`-Validierung / validation | JSON_TABLE-Pfadliteral geöffnet, nachfolgende Triggerdefinitionen versehentlich darin eingefügt / opened path literal with subsequent trigger code inserted | `PATH '$' ERROR ON ERROR`; duplizierter Block entfernt / duplicated block removed |
+| 010 – `append_client_fact` | Datums-Regex nach `[0-9]{2}` verstümmelt; zusätzlicher SQL-Abschnitt nach DELIMITER / truncated regex and additional SQL after delimiter | `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` wieder vollständig, Datumsumwandlungs-Rückvergleich wiederhergestellt, Duplikat entfernt / full regex and date round-trip restored, duplicate removed |
+| 012 – `intake_question_catalog` | Unquotierte Spalte `sensitive` in Tabellendefinition, INSERT und Trigger-SELECT / unquoted identifier in all three statements | In allen drei Stellen durch `health_sensitive` ersetzt / consistently replaced in all three locations |
+
+Diese Änderungen wurden bereits am 22.12. in den oben verlinkten Korrektur-Commits durchgeführt. Am 23.12. wurden die korrigierten SQL-Dateien lediglich erneut geprüft; kein SQL-Code, keine Testdateien, keine Datenbankstruktur geändert und keine Migration 015 angelegt. Diese Dokumentation ergänzt die Originalfehlercodes, Vorher-/Nachher-Beschreibung und den neuen Testbeleg. / These changes were already made on 22 Dec in the corrective commits linked above. On 23 Dec, the corrected SQL files were rechecked; no SQL, test file or database structure changed and migration 015 was not created. This documentation adds original error codes, before/after descriptions and new test evidence.
+
+### Wiederholungstest – Testgruppen / Repeat test – test groups
+
+| Testprogramm / Test program | Ergebnis / Result |
+| --- | --- |
+| `test_history.py` | PASS |
+| `test_finance.py` | PASS |
+| `test_contacts_regions.py` | PASS |
+| `test_institutions.py` | PASS |
+| `test_guardianship_modules.py` | PASS |
+| `test_pdf_forms.py` | PASS |
+| `test_administration_tax.py` | PASS |
+| `test_ba_manifest.py` | PASS |
+| `test_reusable_facts.py` | PASS |
+| `test_profile_intake.py` | PASS |
+| `test_privacy_transfer.py` | PASS |
+| `test_qr_references.py` | PASS |
+
+**Zählweise / Counting:** Versuch 2 ist ein zusätzlicher Testversuch desselben Workflow-Laufs #103, kein neuer Workflow mit neuer Run-Nummer. Die vorherige Bilanz von 103 Runs (93 success, 10 failure) bleibt daher als historische Momentaufnahme erhalten. / Attempt 2 is an additional attempt of workflow run #103, not a new numbered run. The earlier 103-run inventory remains a historical snapshot.
+
 
 ## Verbindlicher Ablauf für neue Fehlschläge / Mandatory future failure workflow
 

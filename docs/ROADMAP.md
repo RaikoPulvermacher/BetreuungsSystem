@@ -139,6 +139,8 @@ Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene 
 
 **Verbindliche Testtransparenz / Mandatory test transparency:** Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektur-Commits und Nachtests in der [Testhistorie](TESTHISTORIE.md) dauerhaft nachvollziehbar. / Preserve failed and skipped tests, causes, fix commits and retests in the [test history](TESTHISTORIE.md). Kein Arbeitspaket gilt als bestanden, wenn dessen Migration oder Tests fehlschlagen bzw. übersprungen werden; Korrektur und Nachtest vor Abnahme. / No package passes if its migration or tests fail or are skipped; fix and retest before acceptance.
 
+**Nachtest Datenbankbasis / Database baseline retest (23.12.2026):** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) bestanden / passed – MySQL 8.4.13, 14/14 Migrationen / migrations, 12/12 Testgruppen / test groups. Alle historischen CI-001–003-Fehler im geprüften Stand bereits korrigiert / all historical CI-001–003 defects already corrected in the tested revision. Phase 2B bleibt offen / remains pending. [Fehler und Änderungen / Defects and code changes](TESTHISTORIE.md).
+
 ## Phase 2B – Nächste Bottom-up-Arbeitspakete / Next bottom-up work packages
 
 Keine neue Migrationsnummer vor Detailentwurf und Abnahme der jeweiligen Aufgabe vergeben. / Do not assign new migration numbers before detailed design and review.
