@@ -7,7 +7,7 @@ Modular, database-driven software supporting legal guardianship in Germany. The 
 **Developer:** Destiny Rai-Ko Pulvermacher  
 **License:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Development methodology:** Bottom-up  
-**Status:** 22 December 2026 – phase 2A implemented and integration-tested; phase 2B and domain acceptance pending. Not a production application.
+**Status:** 23 December 2026 – phase 2A delivered; DB-05 locale pilot implemented and tested in phase 2B; remaining 2B work and domain acceptance pending. Not a production application.
 
 [Project status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Requirements matrix](ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -44,8 +44,8 @@ Physical server separation, production authentication, API, protected document s
 
 | Metric | Current inventory |
 | --- | ---: |
-| SQL migrations | 14 |
-| Database tables | 86 |
+| SQL migrations | 15 |
+| Database tables | 87 |
 | Triggers | 119 |
 | Stored procedures | 11 |
 | SQL functions | 2 |
@@ -58,7 +58,7 @@ Physical server separation, production authentication, API, protected document s
 | PDF fields recorded | 1,341 |
 | Initial mapping candidates | 64 |
 | OpenAPI paths / operations (draft) | 24 / 26 |
-| Successful MySQL test groups | 12 |
+| Successful MySQL test groups | 13 |
 
 All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
 
@@ -66,7 +66,9 @@ All 14 migrations and twelve test groups were successfully executed in the [docu
 
 On 23 Dec 2026, all 103 historical GitHub Actions runs from 22 Dec 2026 were reviewed: 93 successful and 10 failed. In all ten failures the migration failed and consistency tests were skipped. Three incident groups were documented from corrective diffs: corrupted JSON path literal (007), damaged regular expression (010), and reserved column name (012). Retests #38, #65 and #79 and the latest reviewed full run #103 succeeded. No new test run was launched for this review. Full evidence, causes, limitations and mandatory future failure reporting: [Test and failure history](TESTHISTORIE.md).
 
-**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code is identical to the current main branch; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code matched main until migration 015; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+
+Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new table), locale foreign keys replacing DE/EN ENUMs in `labels` and `users.preferred_locale`, and the `localized_labels` view with German fallback. 35 Russian system labels extend the existing 35 German and 35 English entries (105 translations). The machine key and fictional case remain unchanged. Bulgarian was added as a temporary test record and rolled back. Remaining bilingual domain catalogs, full UI/API localization and professionally reviewed translations are pending. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
 ## 4. Implemented database domains
 
@@ -84,6 +86,7 @@ Counts in this table describe cumulative schema increments, not separate databas
 | 011–012 | Profile, physicians/care network, employment, benefits, health, disability/care grade, household, tasks, correspondence, contracts, bank accounts, ledger and court intake | 76 |
 | 013 | Privacy/disclosure review, insurance contract identity, checked transfer with conflict rationale and output guard | 81 |
 | 014 | Logical case addresses, typed current or historical QR data targets, recipient-bound random references, hash storage, expiry, revocation and redemption log | 86 |
+| 015 | Dynamic locale registry, locale foreign keys, Russian system labels and fallback view | 87 |
 
 Court duties, practical support, module activation and technical permissions remain separate. Configurable institutions and form fields can be extended once the generic API/UI is implemented; new domain functionality may still require dedicated logic. Application history uses a confirmed predecessor chain; reusable facts have their own effective-date history. Unreviewed retroactive or competing corrections are not automatically merged.
 
@@ -109,7 +112,7 @@ Complete field mapping, required-field/context validation, protected template ap
 | F14 | Device-bound, cross-device QR sign-in | Planned, separate from QR data references |
 | F15 | Client amendment requests | Planned; seven-day review window, expiry rule TBD, no automatic approval |
 | F16 | Cryptographic hardware key for guardian authentication | Planned; standard and step-up intervals TBD |
-| F17 | Dynamic multilingual support | DE/EN present; extensible locale model pending |
+| F17 | Dynamic multilingual support | DE/EN/RU system labels tested; remaining domain catalogs and UI pending |
 | F18 | Physically separate servers and deployment architecture | Planned |
 | F19 | Transparency, participation and office administration | SQL foundation present; application pending |
 | F20 | Archiving, privacy and operational continuity | Partial SQL foundation present; operational policy pending |

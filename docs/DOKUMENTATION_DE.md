@@ -7,7 +7,7 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 **Entwicklerin:** Destiny Rai-Ko Pulvermacher  
 **Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Entwicklungsmethodik:** Bottom-up  
-**Stand:** 22.12.2026 – Phase 2A implementiert und integriert getestet; Phase 2B und fachliche Abnahme offen. Keine produktive Anwendung.
+**Stand:** 23.12.2026 – Phase 2A abgeschlossen; DB-05-Sprachpilot in Phase 2B implementiert und getestet; weitere 2B-Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
 
 [Projektstatus](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Anforderungsmatrix](ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -44,8 +44,8 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 
 | Kennzahl | Stand |
 | --- | ---: |
-| SQL-Migrationen | 14 |
-| Datenbanktabellen | 86 |
+| SQL-Migrationen | 15 |
+| Datenbanktabellen | 87 |
 | Trigger | 119 |
 | Gespeicherte Prozeduren | 11 |
 | SQL-Funktionen | 2 |
@@ -58,7 +58,7 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 | Erfasste PDF-Felder | 1.341 |
 | Erste Mapping-Kandidaten | 64 |
 | OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
-| Erfolgreiche MySQL-Testgruppen | 12 |
+| Erfolgreiche MySQL-Testgruppen | 13 |
 
 Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
 
@@ -66,7 +66,9 @@ Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-I
 
 Am 23.12.2026 wurden alle 103 historischen GitHub-Actions-Ausführungen vom 22.12.2026 ausgewertet: 93 erfolgreich, 10 fehlgeschlagen. Bei allen zehn Fehlschlägen scheiterte die Migration, der Konsistenztest wurde übersprungen. Drei Fehlergruppen wurden anhand der Korrektur-Diffs dokumentiert: fehlerhaftes JSON-Pfadliteral (007), beschädigter regulärer Ausdruck (010), reservierter Spaltenname (012). Die jeweiligen Nachtests #38, #65 und #79 sowie der letzte geprüfte vollständige Lauf #103 waren erfolgreich. Keine neue Testausführung im Rahmen dieser Auswertung. Vollständige Belege, Ursachen, Grenzen und verbindliche künftige Fehlerpflege: [Test- und Fehlerhistorie](TESTHISTORIE.md).
 
-**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der getestete SQL-/Teststand ist identisch mit dem aktuellen Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
+**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der damalige SQL-/Teststand war bis zur Migration 015 identisch mit dem Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
+
+Migration 015 ist ein geprüfter DB-05-Teilschritt: `supported_locales` (eine neue Tabelle), Locale-Fremdschlüssel statt DE/EN-ENUM in `labels` und `users.preferred_locale`, View `localized_labels` mit deutschem Fallback. 35 russische Systembegriffe ergänzen die bisherigen je 35 deutschen und englischen Werte (105 Übersetzungsdatensätze). Der technische Schlüssel und der fiktive Fall bleiben unverändert. Bulgarisch wurde rein als temporärer Datensatz im Test hinzugefügt und zurückgerollt. Weitere zweisprachige Fachkataloge, vollständige UI/API-Lokalisierung und fachlich geprüfte Übersetzungen bleiben offen. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
 ## 4. Implementierte Datenbankbereiche
 
@@ -84,6 +86,7 @@ Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausb
 | 011–012 | Profil, Ärzte/Hilfenetz, Beschäftigung, Leistungen, Gesundheit, GdB/Pflegegrad, Haushalt, Aufgaben, Korrespondenz, Verträge, Konten, Buchungen und gerichtliche Neuaufnahme | 76 |
 | 013 | Datenschutz-/Schweigepflichtprüfung, Versicherungsvertragsidentität, geprüfte Übertragung mit Konfliktbegründung und Ausgabesperre | 81 |
 | 014 | Logische Falladressen, typisierte aktuelle oder historische QR-Datenziele, empfängergebundene Zufallsreferenzen, Hashspeicherung, Ablauf, Widerruf und Einlösungsprotokoll | 86 |
+| 015 | Dynamischer Sprachkatalog, Locale-Fremdschlüssel, russische Systembegriffe und Fallback-View | 87 |
 
 Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
 
@@ -109,7 +112,7 @@ Die vollständige Feldzuordnung, Pflichtfeld-/Kontextprüfung, geschützte Vorla
 | F14 | Gerätegebundener, geräteübergreifender QR-Login | Geplant, getrennt von QR-Datenreferenzen |
 | F15 | Änderungsanträge betreuter Personen | Geplant; sieben Tage Bearbeitungsfenster, Ablaufregel offen, keine automatische Übernahme |
 | F16 | Kryptografischer Hardware-Schlüssel zur Betreuer-Authentifizierung | Geplant; Standard und erneute Verifikationsintervalle offen |
-| F17 | Dynamische Mehrsprachigkeit | DE/EN vorhanden; erweiterbares Sprachmodell offen |
+| F17 | Dynamische Mehrsprachigkeit | DE/EN/RU-Systembegriffe getestet; weitere Fachkataloge und UI offen |
 | F18 | Physisch getrennte Server und Betriebsarchitektur | Geplant |
 | F19 | Transparenz, Beteiligung und Büroverwaltung | SQL-Basis vorhanden; Anwendung offen |
 | F20 | Archivierung, Datenschutz und Betriebskontinuität | Teilweise SQL-Basis vorhanden; Betriebskonzept offen |

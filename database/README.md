@@ -1,6 +1,6 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 22.12.2026 · 14 Migrationen, 86 Tabellen, 12 MySQL-Testgruppen bestanden; nicht produktionsreif / 14 migrations, 86 tables, 12 MySQL test groups passed; not production-ready.
+**Stand / Status:** 23.12.2026 · 15 Migrationen, 87 Tabellen, 13 MySQL-Testgruppen bestanden; nicht produktionsreif / 15 migrations, 87 tables, 13 MySQL test groups passed; not production-ready.
 
 [Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI-Nachweis / CI evidence](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -13,7 +13,7 @@ Die Abschnitte zu einzelnen Migrationen beschreiben historische Ausbaustufen. / 
 - Zielsystem: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), Zeitstempel in UTC.
 - Migration 001 erstellt 17 Tabellen für Organisationen, Benutzer, Berechtigungen, Fälle, Anträge, unveränderliche Historie, Import, Status, Dokumente, Kommunikation, Audit und Übersetzungen.
 - Migration 002 erstellt eine transaktionale Schreibprozedur, unveränderliche Historie/Versionen per Trigger und dokumentiert die stichtagsbezogene Abfrage.
-- Stabile technische Bezeichner in Englisch. Die Tabelle `labels` enthält DE/EN-Systembegriffe; weitere Kataloge verwenden zweisprachige Felder. Zusätzliche Sprachen benötigen noch eine Erweiterung. Benutzer wählen `preferred_locale`. Personen-, Dokument- und Antragsinhalte werden nicht künstlich verdoppelt oder automatisch übersetzt.
+- Stabile technische Bezeichner in Englisch. Die Tabelle `labels` enthält DE/EN/RU-Systembegriffe; der dynamische Katalog erlaubt Zusatzsprachen per Datensatz. Weitere Fachkataloge verwenden weiterhin zweisprachige Felder. Benutzer wählen `preferred_locale`. Personen-, Dokument- und Antragsinhalte werden nicht künstlich verdoppelt oder automatisch übersetzt.
 - Zusammengesetzte Schlüssel und Fremdschlüssel binden jede fachliche Referenz an Organisation, Fall und Antrag. Einzigartige Vorgängerschlüssel verhindern zweite Wurzeln und Verzweigungen in der bestätigten Historie.
 - Vollständige JSON-Snapshots sind die gewählte erste Darstellung der bestätigten Antragsstände. Geldbeträge in den Testbeispielen sind Ganzzahlen in Cent. Das konkrete Fachschema für alle Antragsfelder folgt später.
 
@@ -86,7 +86,7 @@ Der erste Integrationslauf betraf Migrationen 001–002. Der letzte dokumentiert
 - Target: MySQL 8.4, InnoDB, UTF-8 (utf8mb4), UTC timestamps.
 - Migration 001 creates 17 tables for organizations, users, permissions, cases, applications, immutable history, imports, status, documents, communication, audit and translations.
 - Migration 002 creates a transactional write procedure, immutable-history/version triggers, and documents the as-of-date query.
-- Stable English machine identifiers; `labels` contains DE/EN system terms; additional catalogs use bilingual columns. Further languages still require extensions. Users select `preferred_locale`. Personal, document and application contents are not duplicated or automatically translated.
+- Stable English machine identifiers; `labels` contains DE/EN/RU system terms; the dynamic registry permits languages by record insertion. Additional domain catalogs still use bilingual columns. Users select `preferred_locale`. Personal, document and application contents are not duplicated or automatically translated.
 - Composite keys and foreign keys bind each business reference to its organization, case and application. Unique predecessor keys prevent multiple roots and branches in confirmed history.
 - Full JSON snapshots are the initial representation of confirmed application states. Money in the test fixtures is represented as integer cents. The complete application field schema will be defined later.
 
@@ -204,3 +204,7 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 
 
 [MySQL 8.4 – 14 Migrationen und 12 Testgruppen erfolgreich / 14 migrations and 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) (22.12.2026). Fiktive Testdaten; noch keine produktive API/App oder Sicherheitsabnahme. / Fictional test data only; no production API/app or security acceptance yet.
+
+## Migration 015 – Sprachkatalog / Locale registry
+
+[Details / Details](LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Eine neue Tabelle, eine View; 87 Tabellen insgesamt, 15 Migrationen, 13 Testgruppen. / One new table, one view; 87 tables total, 15 migrations, 13 test groups.

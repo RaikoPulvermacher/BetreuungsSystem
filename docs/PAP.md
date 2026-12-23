@@ -242,3 +242,17 @@ flowchart TD
 Dieser Entwicklungs-PAP ist von Laufzeit-PAPs getrennt. Die Matrix [ANFORDERUNGEN.md](ANFORDERUNGEN.md) und die [Roadmap](ROADMAP.md) weisen jede Anforderung einem nachprüfbaren Stand und den nächsten Arbeitspaketen zu. / This development flow is separate from application runtime flows. The matrix and roadmap tie requirements to evidence and next work packages.
 
 Fehlgeschlagene oder übersprungene Prüfungen sind keine Abnahme. Der Fehlschlag, die Ursache, der Korrektur-Commit und der Nachtest werden in der [Testhistorie](TESTHISTORIE.md) erfasst. / Failed or skipped checks are not acceptance. Record the failure, cause, fix commit and retest in the [test history](TESTHISTORIE.md).
+
+## DB-05 – Sprachauflösung / Locale resolution (015)
+
+```mermaid
+flowchart TD
+  A[Benutzersprache / User locale] --> B[Technischer Schlüssel / Machine key]
+  B --> C{Übersetzung vorhanden? / Translation available?}
+  C -- Ja / Yes --> D[Übersetzter Systembegriff / Translated label]
+  C -- Nein / No --> E[Deutscher Standardbegriff / German fallback]
+  D --> F[Unveränderte Fallidentität / Same case identity]
+  E --> F
+```
+
+[Details / Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).

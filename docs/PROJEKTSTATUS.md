@@ -1,6 +1,6 @@
 # Projektstatus / Project status
 
-Stand / Snapshot: 22.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+Stand / Snapshot: 23.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
 
 **Deutsch:** Eigenständiges Bottom-up-Projekt für rechtliche Betreuung. Ziel ist eine zentrale, organisationsbezogene Datenhaltung mit individuellen Fallrechten und verständlicher Beteiligung betreuter Personen. Die Datenbank ist bereits implementiert und integriert getestet; die Anwendung als Ganzes ist noch nicht betriebsfähig. Adrians Original-Testpaket ist nicht Bestandteil dieses Repositorys.
 
@@ -10,8 +10,8 @@ Stand / Snapshot: 22.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 
 | Kennzahl / Metric | Stand / Current snapshot |
 | --- | ---: |
-| SQL-Migrationen / SQL migrations | 14 |
-| Tabellen / Tables | 86 |
+| SQL-Migrationen / SQL migrations | 15 |
+| Tabellen / Tables | 87 |
 | Trigger / Triggers | 119 |
 | Gespeicherte Prozeduren / Stored procedures | 11 |
 | SQL-Funktionen / SQL functions | 2 |
@@ -26,17 +26,23 @@ Stand / Snapshot: 22.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 | Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
 | OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
 | OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
-| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 12 |
+| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 13 |
+| Sprachvarianten im Systemkatalog / System catalog locales | 3 |
+| Systembegriffe pro Sprache / System labels per locale | 35 |
 
-Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Die Kennzahlen beziehen sich auf das Schema bis 014, nicht auf einen produktiven Datenbestand. / Counts describe the schema through 014, not a production deployment.
+Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Kein produktiver Datenbestand / no production deployment.
 
 ## Historische Testbilanz / Historical test record
 
 Auswertung 23.12.2026 / Review 23 Dec 2026: 103 historische Workflow-Läufe, 93 erfolgreich, 10 fehlgeschlagen; in allen zehn Läufen scheiterte der Migrationsschritt, der Konsistenztest wurde jeweils übersprungen. / 103 historical workflow runs, 93 successful, 10 failed; migration failed in each of the ten runs, consistency tests skipped. Drei Fehlergruppen mit erfolgreichen Nachtests, letzter geprüfter Volllauf [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). / Three incident groups with successful retests, latest reviewed full run [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). Details: [Test- und Fehlerhistorie / Test and failure history](TESTHISTORIE.md). Keine neue Testausführung / No new test run.
 
-**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der getestete SQL-/Teststand ist identisch mit dem aktuellen Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
+**Erneuter vollständiger Test – 23.12.2026, 12:07–12:08 MEZ:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) erfolgreich, MySQL 8.4.13, 14/14 Migrationen und 12/12 Testgruppen bestanden (Original-Joblog geprüft). Der damalige SQL-/Teststand war bis Migration 015 identisch mit dem Hauptzweig; seit dem geprüften Commit `43afa725` wurden nur Dokumentationsdateien geändert. Alle zehn historischen Fehlermeldungen sind nun direkt aus den Logs bestätigt: MySQL 1064 (42000). Keine neue SQL-Korrektur nötig; die drei bereits vorgenommenen Korrekturen und ihre Vorher-/Nachher-Details sind in der Testhistorie dokumentiert. Keine Aussage über noch nicht implementierte Funktionen oder vollständige Produktionssicherheit.
 
-**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code is identical to the current main branch; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+**Full repeat test – 23 Dec 2026, 11:07–11:08 UTC:** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) succeeded, MySQL 8.4.13, 14/14 migrations and 12/12 test groups passed (original job log reviewed). The tested SQL/test code matched main until migration 015; only documentation changed since tested commit `43afa725`. All ten historical error messages are now confirmed directly from logs: MySQL 1064 (42000). No new SQL fix was needed; the three earlier fixes and their before/after details are documented in the test history. No claim about unimplemented features or complete production security.
+
+**DB-05 Pilot (23.12.2026):** Migration 015 ist ein geprüfter DB-05-Teilschritt: `supported_locales` (eine neue Tabelle), Locale-Fremdschlüssel statt DE/EN-ENUM in `labels` und `users.preferred_locale`, View `localized_labels` mit deutschem Fallback. 35 russische Systembegriffe ergänzen die bisherigen je 35 deutschen und englischen Werte (105 Übersetzungsdatensätze). Der technische Schlüssel und der fiktive Fall bleiben unverändert. Bulgarisch wurde rein als temporärer Datensatz im Test hinzugefügt und zurückgerollt. Weitere zweisprachige Fachkataloge, vollständige UI/API-Lokalisierung und fachlich geprüfte Übersetzungen bleiben offen. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
+
+Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new table), locale foreign keys replacing DE/EN ENUMs in `labels` and `users.preferred_locale`, and the `localized_labels` view with German fallback. 35 Russian system labels extend the existing 35 German and 35 English entries (105 translations). The machine key and fictional case remain unchanged. Bulgarian was added as a temporary test record and rolled back. Remaining bilingual domain catalogs, full UI/API localization and professionally reviewed translations are pending. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
 ## Implementierte Datenbankbereiche / Implemented database domains
 
@@ -52,6 +58,7 @@ Auswertung 23.12.2026 / Review 23 Dec 2026: 103 historische Workflow-Läufe, 93 
 | 011–012 | Profil, Hilfenetz, Verträge, Finanzdaten, Neuaufnahme / Profile, care network, contracts, finances, onboarding | 76 | [Profile and intake](../database/CLIENT_PROFILE_INTAKE.md) |
 | 013 | Datenschutzprüfungen, Versicherungsverträge, geprüfte Übernahme / Privacy reviews, insurance contracts, checked transfers | 81 | [Privacy and consistency](../database/PRIVACY_TRANSFER_CONSISTENCY.md) |
 | 014 | Logische Falladressen und QR-Referenzen / Logical case addresses and QR references | 86 | [QR references](../database/QR_REFERENCE_ADDRESSES.md) |
+| 015 | Dynamische Sprachkataloge DE/EN/RU / Dynamic locale catalog DE/EN/RU | 87 | [Locales](../database/LOCALES.md) |
 
 ## Umsetzung und Abnahme / Implementation and acceptance
 
@@ -65,7 +72,7 @@ Auswertung 23.12.2026 / Review 23 Dec 2026: 103 historische Workflow-Läufe, 93 
 | Geschlossene Registrierung, Gerätebindung, QR-Login, Hardware-Schlüssel und Sitzungen / Closed enrollment, device binding, QR sign-in, hardware keys and sessions | Zielarchitektur; nicht produktiv implementiert / Target architecture; not implemented for production |
 | Physisch getrennter Datenbankserver, internes Netz, Firewall / Physically separate DB server, private network, firewall | Zielarchitektur; keine geprüfte Installation / Target architecture; no verified deployment |
 | Änderungsanträge betreuter Personen / Client amendment requests | Geplant; sieben Tage als Bearbeitungsfenster, Ablaufregel offen / Planned; seven-day review window, expiry rule unresolved |
-| Weitere Sprachen / Additional languages | Technische Schlüssel und DE/EN vorhanden; dynamische Erweiterung noch ausstehend / Machine keys and DE/EN present; dynamic expansion pending |
+| Weitere Sprachen / Additional languages | DB-05-Pilot DE/EN/RU und Fallback getestet; weitere Fachkataloge/GUI offen / DE/EN/RU pilot and fallback tested; remaining domain catalogs/UI pending |
 | Sicherheits-, Datenschutz-, Betriebs- und fachliche Abnahme / Security, privacy, operational and domain acceptance | Offen; keine Produktivfreigabe / Pending; no production release |
 
 ## Erledigt und nächste Datenbankphase / Delivered and next database phase

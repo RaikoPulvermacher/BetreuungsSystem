@@ -119,3 +119,11 @@ Diese Änderungen wurden bereits am 22.12. in den oben verlinkten Korrektur-Comm
 7. Testhistorie, Projektstatus, Roadmap sowie deutsche und englische Dokumentation im selben Arbeitspaket aktualisieren. / Maintain history, status, roadmap and both language documents in the same work package.
 
 Ausschließlich fiktive Testdaten; keine echten personenbezogenen Daten oder Zugangsdaten veröffentlichen. / Fictional test data only; never publish real personal data or credentials.
+
+## CI-004 – Russischer Sprachpilot / Russian locale pilot (23.12.2026)
+
+- [CI #104](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318289716) (f205608e): 15 Migrationen erfolgreich und DE/EN bytegleich, alle 12 bisherigen Testgruppen bestanden; neuer Sprachtest gescheitert. / 15 migrations passed, DE/EN byte-identical, all 12 prior test groups passed; new locale test failed.
+- Originalfehler / Original error: MySQL 1136 (21S01), column count does not match value count at line 5 in the fictional fixture INSERT. Der Fall-Datensatz enthielt vier Werte für fünf Spalten; die Personenkennung fehlte. / Fictional case fixture supplied four values for five columns; client ID was missing.
+- Änderung / Fix: [2dac10af](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/2dac10af9c0913d9b084804eda61a231a855ee0a) ergänzt `client_id` und explizite Spaltenliste im INSERT in `tests/mysql/test_locales.py`. Keine Änderung an 015 erforderlich. / Added client ID and explicit column list to test fixture; no change to migration 015 required.
+- Nachtest / Retest: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856) erfolgreich / passed – 15 Migrationen, 13 Testgruppen; Russisch, Fallback und dynamisches Bulgarisch ohne DDL geprüft / Russian, fallback, dynamic Bulgarian without DDL verified.
+- Historische Bilanz erweitert / Expanded historical count: bis einschließlich #105 / through #105: 105 nummerierte Runs, 94 erfolgreich, 11 fehlgeschlagen (zusätzlicher Fehler im Testdatensatz, nicht in der Migration). / 105 numbered runs, 94 successful, 11 failed (additional fixture failure, not migration).

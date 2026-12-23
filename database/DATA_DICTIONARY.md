@@ -1,6 +1,6 @@
 # Datenwörterbuch / Data dictionary
 
-Stand / Snapshot: 22.12.2026 · 86 Tabellen / tables, 14 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
+Stand / Snapshot: 23.12.2026 · 87 Tabellen / tables, 15 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
 
 Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
 Technical names are stable English identifiers. German and English display labels are separate from business values.
@@ -255,7 +255,7 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 
 ## Vollständiger Tabellenindex / Complete table index
 
-Alle 86 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Abschnitte erklären die jeweiligen Begriffe; das SQL ist für Spalten, Typen und Constraints maßgeblich. / All 86 CREATE TABLE definitions by migration. SQL is authoritative for columns, types and constraints.
+Alle 87 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Abschnitte erklären die jeweiligen Begriffe; das SQL ist für Spalten, Typen und Constraints maßgeblich. / All 87 CREATE TABLE definitions by migration. SQL is authoritative for columns, types and constraints.
 
 | Tabelle / Table | Migration |
 | --- | --- |
@@ -345,3 +345,16 @@ Alle 86 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Ab
 | `qr_access_links` | [014](migrations/014_qr_reference_addresses.sql) |
 | `qr_link_revocations` | [014](migrations/014_qr_reference_addresses.sql) |
 | `qr_access_events` | [014](migrations/014_qr_reference_addresses.sql) |
+| `supported_locales` | [015](migrations/015_dynamic_locales.sql) |
+
+## Sprachkatalog / Locale catalog (015)
+
+| Objekt / Object | Bedeutung / Meaning |
+| --- | --- |
+| `supported_locales.locale_code` | Sprachkennung / Locale code; dynamischer Primärschlüssel / dynamic primary key |
+| `supported_locales.native_name` | Sprachname in eigener Sprache / native name, utf8mb4 |
+| `labels.locale` | VARCHAR(35), FK zum Sprachkatalog / FK to locale registry |
+| `users.preferred_locale` | VARCHAR(35), FK, Standard de / default de |
+| `localized_labels` | View: angefragte und tatsächlich gelieferte Sprache, deutscher Fallback / requested and resolved locale, German fallback |
+
+[Details / Details](LOCALES.md).

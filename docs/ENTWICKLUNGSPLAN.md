@@ -40,7 +40,7 @@ Details zu F3: [Roadmap – Finanzübersicht und Geldanfrage / Financial overvie
 
 ## Nächster Schritt / Next step
 
-Phase 1 ist abgeschlossen; Phase 2 umfasst 14 Migrationen, 86 Tabellen und 12 erfolgreiche MySQL-Testgruppen. Vor der produktiven Anwendung stehen fachliche Prüfung der DB-Regeln, zentrale API-Autorisierung, explizite Kontobindung, Dienstberechtigungen und vollständige Daten-/PDF-Resolver an. / Phase 1 is complete; phase 2 includes 14 migrations, 86 tables and 12 successful MySQL test groups. Before production, review database rules and implement central API authorization, explicit account binding, service grants and complete data/PDF resolvers.
+Phase 1 ist abgeschlossen; Phase 2 umfasst 15 Migrationen, 87 Tabellen und 13 erfolgreiche MySQL-Testgruppen. Vor der produktiven Anwendung stehen fachliche Prüfung der DB-Regeln, zentrale API-Autorisierung, explizite Kontobindung, Dienstberechtigungen und vollständige Daten-/PDF-Resolver an. / Phase 1 is complete; phase 2 includes 15 migrations, 87 tables and 13 successful MySQL test groups. Before production, review database rules and implement central API authorization, explicit account binding, service grants and complete data/PDF resolvers.
 
 Adrians Original-Testpaket bleibt getrennt; die unabhängige Entwicklung hängt nicht von seiner Freigabe ab. / Adrian's original test package remains separate; independent development does not depend on its release.
 
@@ -104,7 +104,7 @@ F14 QR-Anmeldung, F15 betreutenseitige Änderungsanträge (7 Tage, keine automat
 
 0. Establish project, license, origin and baseline analysis (complete).
 1. Define logical identity, relationships, time validity and import rules (approved for implementation).
-2. Implement and test MySQL migrations with fictional records (14 migrations and 12 test groups passed; domain acceptance pending).
+2. Implement and test MySQL migrations with fictional records (15 migrations and 13 test groups passed; domain acceptance pending).
 3. Implement FastAPI, transactional services and canonical data resolver.
 4. Implement office-controlled enrollment, account/client association, authentication, sessions, MFA and per-case rights.
 5. Implement independent HTML modules; third-party source only after explicit release.
@@ -126,3 +126,9 @@ Neue Featurebezeichnungen / New or clarified feature IDs: F11 profile/intake (SQ
 
 Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektur-Commits und Nachtests in der [Testhistorie](TESTHISTORIE.md) dauerhaft nachvollziehbar. / Preserve failed and skipped tests, causes, fix commits and retests in the [test history](TESTHISTORIE.md).
 Bei einem Fehlschlag zuerst Ursache eingrenzen, Korrektur versionieren und vollständigen relevanten Nachtest ausführen; bis dahin keine Abnahme. / On failure, isolate the cause, version the fix and rerun the relevant full test suite before acceptance.
+
+## DB-05 – Sprachpilot / Locale pilot
+
+Migration 015 ist ein geprüfter DB-05-Teilschritt: `supported_locales` (eine neue Tabelle), Locale-Fremdschlüssel statt DE/EN-ENUM in `labels` und `users.preferred_locale`, View `localized_labels` mit deutschem Fallback. 35 russische Systembegriffe ergänzen die bisherigen je 35 deutschen und englischen Werte (105 Übersetzungsdatensätze). Der technische Schlüssel und der fiktive Fall bleiben unverändert. Bulgarisch wurde rein als temporärer Datensatz im Test hinzugefügt und zurückgerollt. Weitere zweisprachige Fachkataloge, vollständige UI/API-Lokalisierung und fachlich geprüfte Übersetzungen bleiben offen. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
+
+Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new table), locale foreign keys replacing DE/EN ENUMs in `labels` and `users.preferred_locale`, and the `localized_labels` view with German fallback. 35 Russian system labels extend the existing 35 German and 35 English entries (105 translations). The machine key and fictional case remain unchanged. Bulgarian was added as a temporary test record and rolled back. Remaining bilingual domain catalogs, full UI/API localization and professionally reviewed translations are pending. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
