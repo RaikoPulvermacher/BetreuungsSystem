@@ -112,7 +112,7 @@ Complete field mapping, required-field/context validation, protected template ap
 | F12 | Privacy and consistency checking | SQL foundation present |
 | F13 | Targeted QR data sharing | SQL foundation present; more target adapters and display pending |
 | F14 | Device-bound, cross-device QR sign-in | Planned, separate from QR data references |
-| F15 | Client amendment requests | Planned; seven-day review window, expiry rule TBD, no automatic approval |
+| F15 | Client amendment requests | Planned; seven-day review target, retain pending thereafter, no automatic approval |
 | F16 | Cryptographic hardware key for guardian authentication | Planned; standard and step-up intervals TBD |
 | F17 | Dynamic multilingual support | DE/EN/RU system labels tested; remaining domain catalogs and UI pending |
 | F18 | Physically separate servers and deployment architecture | Planned |
@@ -146,6 +146,17 @@ Phase 2B contains nine work packages (DB-01 through DB-09): identity and rights,
 ### Planned independent language packs (F17-LP)
 
 Planned extension F17-LP: a separate GitHub project for installable language packs (proposed name `BetreuungsSystem-LanguagePacks`). German and English remain the core project's reference languages; machine keys remain language-independent. Packs contain locale identifiers, translations and version/compatibility metadata, import into the existing canonical MySQL database and do not create a separate personal-data store. Additional languages can be developed and released independently from the core project. Example packs: Arabic (ar), French (fr), Danish (da), Dutch (nl), and individual Slavic languages such as Russian (ru), Bulgarian (bg), Polish (pl), Ukrainian (uk) and Czech (cs). The separate repository and package importer are not implemented yet; they extend the tested DB-05 pilot rather than replacing it. [Roadmap](ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
+
+### Refined practitioner requirements (23 December 2026)
+
+- **Security F16:** Protected changes require specific cryptographic primary-key approval. Store backup separately with additional password and mandatory reason; on loss revoke primary and replace both credentials plus backup password, invalidate old access and log events on the database host. Local AI may only read authorized facts and prepare proposals; canonical changes require authorized staff. Separate service roles for proposals and audit.
+- **F13/F14:** Enrolled client app with account/device binding, confirmed contact number, authorized request and explicit office approval; QR data reference valid for at most 60 minutes. QR sign-in for staff, separate from data release and hardware write approval.
+- **F7/F19:** Per task, distinguish self-directed action, preference for assistance/delegation, or need for more extensive help. Separate capability and wishes from court-assigned duties and technical access.
+- **F12:** Disclose facts from other mandate areas for an application only after checking concrete legal basis, purpose and any required separate consent/confidentiality release; check evidence and revocation.
+- **F15/F4:** Do not auto-approve or delete proposals after seven days; retain pending for staff return, clarify discrepancies and approve the exact change.
+- **Practitioner catalog:** Must/should/could requirements requested from office, not yet received; map to SQL, outstanding features and tests when received.
+
+Reuse existing SQL foundations for support profiles, privacy (013) and QR data references (014). New application steps and acceptance tests are planned, not implemented. [Roadmap](ROADMAP.md) · [PAP](PAP.md) · [Security](SICHERHEIT.md).
 
 ## 8. Security and privacy architecture
 

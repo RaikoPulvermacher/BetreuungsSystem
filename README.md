@@ -44,6 +44,8 @@ Die SQL-Basis umfasst inzwischen auch Gesundheits-/Hilfenetzdaten, Beschäftigun
 
 The SQL foundation also covers health/care networks, employment, benefits, contracts, bank accounts, court intake, checked form transfers and logical QR data references. The target application separates web and database hosts physically and uses an authorized API for access. Closed enrollment, device-bound QR login, cryptographic staff hardware keys, amendment requests with a seven-day review window, dynamic languages and mobile apps are not yet production implementations.
 
+**Konkretisierungen vom 23.12.2026 / Refinements of 23 December 2026:** Hardware-Schreibfreigabe mit Haupt-/Ersatzschlüssel und Rotation, einstündige App-gebundene QR-Datenfreigabe, differenzierte Unterstützung, zweckgebundene Einwilligungen und offene Änderungsanträge nach sieben Tagen; Fachkatalog angefragt. / Hardware write approval with primary/backup key and rotation, one-hour app-bound QR sharing, individual support, purpose-bound consent and pending amendments after seven days; practitioner catalog requested. Vorhandene SQL-Basis wird genutzt; neue Anforderungen noch nicht implementiert/getestet. / Reuse existing SQL foundations; new requirements not implemented/tested. [Roadmap](docs/ROADMAP.md).
+
 ## Dokumentation / Documentation
 
 - [Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md)

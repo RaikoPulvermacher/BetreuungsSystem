@@ -256,3 +256,54 @@ flowchart TD
 ```
 
 [Details / Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
+
+## R-01/R-05 – Änderungsfreigabe und Schlüsselersatz / Amendment approval and key replacement (planned, 23.12.2026)
+
+```mermaid
+flowchart TD
+ A[Autorisierter Vorschlag / Authorized proposal] --> B[Getrennt speichern / Separate staging]
+ B --> C[Lokale KI: Vergleich und Rückfrage / Local AI: compare and clarify]
+ C --> D{Betreuer prüft / Staff reviews}
+ D -- Abwesend / Absent --> E[Nach sieben Tagen offen halten / Keep pending after seven days]
+ E --> D
+ D -- Unklar / Unclear --> F[Rückfrage / Clarification]
+ F --> C
+ D -- Ablehnung / Reject --> G[Entscheidung protokollieren / Audit decision]
+ D -- Zustimmung / Approve --> H{Konkrete Hardwarefreigabe gültig? / Bound hardware approval valid?}
+ H -- Nein / No --> I[Keine Änderung / No mutation]
+ H -- Ja / Yes --> J{Rechte und Ausgangsrevision gültig? / Rights and base revision valid?}
+ J -- Nein / No --> F
+ J -- Ja / Yes --> K[Neue Revision atomar und Audit / Atomic new revision and audit]
+```
+
+```mermaid
+flowchart TD
+ A[Hauptschlüssel verloren / Primary lost] --> B[Widerruf und Sitzungssperre / Revoke and invalidate sessions]
+ B --> C{Ersatzschlüssel plus Passwort und Grund gültig? / Backup plus password and reason valid?}
+ C -- Nein / No --> D[Kein Schreibzugriff oder geprüfte Wiederherstellung / Deny or verified recovery]
+ C -- Ja / Yes --> E[Wiederherstellung protokollieren / Audit recovery]
+ E --> F[Neue Haupt- und Ersatzidentität plus neues Ersatzpasswort / Renew both credentials and backup password]
+ F --> G[Beide neuen Schlüssel verifizieren / Verify both new keys]
+ G --> H[Alten Ersatz und Recovery-Sitzungen widerrufen / Revoke old backup and recovery sessions]
+ H --> I[Normalbetrieb / Normal operation]
+```
+
+## R-02/R-04 – QR-Freigabe und Datenweitergabe / QR release and disclosure (planned)
+
+```mermaid
+flowchart TD
+ A[Registrierte App: Anfrage / Enrolled app request] --> B{Identität, Gerät, Fall und Rechte gültig? / Identity, device, case and grants valid?}
+ B -- Nein / No --> X[Ablehnen / Deny]
+ B -- Ja / Yes --> C{Zweck und ggf Einwilligung gültig? / Purpose and required consent valid?}
+ C -- Nein / No --> X
+ C -- Ja / Yes --> D{Büro bestätigt Datenausschnitt? / Office approves subset?}
+ D -- Nein / No --> X
+ D -- Ja / Yes --> E[Opake QR-Referenz max 60 min / Opaque QR reference max 60 min]
+ E --> F{Einlösung: aktuelle Rechte, Gerät, Zeit, Widerruf prüfen / Recheck grants, device, expiry and revocation}
+ F -- Nein / No --> X
+ F -- Ja / Yes --> G[Nur genehmigte Daten anzeigen und protokollieren / Display approved subset and audit]
+```
+
+Bei einer Übermittlung an Dritte für Anträge ist eine gesonderte Prüfung von Empfänger, Aufgabenbereich, Rechtsgrundlage und erforderlicher Einwilligung/Schweigepflichtentbindung notwendig; der QR-Ablauf ersetzt diese nicht. / Third-party application disclosure requires its own recipient, mandate, legal basis and required consent/confidentiality-release checks; QR workflow does not replace them.
+
+Diese PAPs beschreiben Zielabläufe; vorhandene SQL-Basis wird weiterverwendet, die neuen End-to-End-Abläufe sind nicht implementiert oder getestet. / Target diagrams only; reuse existing SQL foundation, new end-to-end flows not implemented or tested.

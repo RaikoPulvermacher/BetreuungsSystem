@@ -26,7 +26,7 @@ Basisnachweis / Baseline evidence: [14 SQL migrations](../database/migrations), 
 | 12 | Formular-/Antragsverwaltung / Forms and applications | DB/TEST: 007–010/013; 93 Familien, 15 lokale BA-PDFs, 1,341 Felder, 64 Kandidaten / families, inspected PDFs, fields, candidates | Vollständige geprüfte Zuordnung, Pflichtfelder, Renderer, Vorschau, Freigabe, Versand nur mit bestätigter Aktion / complete mapping, validation, output, release and verified submission | F8–F10, 6–7 |
 | 13 | Mehrsprachigkeit / Multilingual support | TEIL: DE/EN/RU, dynamischer Systemsprachkatalog 015, technische Schlüssel / dynamic system locale registry and machine keys | Erweiterbare Sprachkataloge, Fallbacks, Übersetzungen, separates Sprachpaket-Repository, Rechtsraum separat / extensible catalogs, fallbacks, translations, separate language-pack repository, jurisdiction separate | F17/F17-LP, 2B, 3, 7 |
 | 14 | Transparenz für betreute Personen / Client transparency | DB: Anträge, Status, Dokumente, Nachrichten, Finanzübersicht, Aufgaben / applications, status, documents, messages, finance, tasks | Autorisierte Ansichten, Kontakte, Benachrichtigungen, Aktualitätsanzeige, zugängliche Oberfläche / authorized views, notices, freshness, accessible UI | F3, F19, 3, 7 |
-| 15 | Änderungsanträge / Amendment requests | PLAN: F15; noch keine allgemeine Vorschlagstabelle / no general proposal table | Baseline-Revision, sieben Tage, Benachrichtigung, Konfliktprüfung, Entscheidung, keine Autoübernahme; Fristende offen / base revision, seven-day window, notification, conflict review, decision, no auto-approval, expiry TBD | F15, 2B, 3, 7 |
+| 15 | Änderungsanträge / Amendment requests | PLAN: F15; noch keine allgemeine Vorschlagstabelle / no general proposal table | Baseline-Revision, sieben Tage, Benachrichtigung, Konfliktprüfung, Entscheidung, keine Autoübernahme; nach sieben Tagen offen halten / base revision, seven-day window, notification, conflict review, decision, no auto-approval, retain pending after seven days | F15, 2B, 3, 7 |
 | 16 | Minimale öffentliche Angriffsfläche / Minimal public exposure | PLAN: Sicherheitskonzept; einzelne DB-Rechteprüfungen / security design, some DB permission checks | Dienstkonten, Berechtigungsprüfung, abgesicherte Schnittstellen und Exporte / service accounts, authorization, secure interfaces/exports | S1, 2B–4, 8 |
 | 17 | Physische Servertrennung / Physical server separation | PLAN | Separater MySQL-Host, geschützte Dokumentablage, API-Host noch zu entscheiden, Webserver austauschbar / separate DB host, protected documents, API placement TBD, replaceable web host | F18, 8 |
 | 18 | Netzwerk / Network | PLAN: öffentlicher HTTPS-Einstieg, internes DB-/API-Netz / public HTTPS, private DB/API | Testinstallation, Firewall für IPv4/IPv6, interne TLS-/Dienstidentität, private Administration; kein öffentliches SQL/SSH / deployment, firewall, authenticated encrypted internal links, private admin | F18, S1, 8 |
@@ -41,9 +41,22 @@ Basisnachweis / Baseline evidence: [14 SQL migrations](../database/migrations), 
 | 27 | Web/API/DB-Gesamtarchitektur / Complete system architecture | TEIL: Schema, OpenAPI; Zielarchitektur dokumentiert / schema, contract, architecture docs | Durchgängige Anwendung, getrennte Dienste, sichere Betriebsinstallation / end-to-end app, separate services, secure deployment | 3–9 |
 | 28 | Zentral, modular, erweiterbar, individuell und nachvollziehbar / Central, modular, extensible, individualized, accountable | TEIL: relationale Grundlage, Kataloge, Historie, Fallrechte / relational base, catalogs, history, grants | Fachliche Akzeptanz, Wartungs-/Lasttests, Nutzerbeteiligung, Produktionsfreigabe / acceptance, maintenance/load tests, user participation, release | 2B–9 |
 
+## Fachgespräch: zusätzliche Abnahmekriterien / Practitioner discussion: additional acceptance (23.12.2026)
+
+| ID | Grundlage / Foundation | Offen / Pending |
+| --- | --- | --- |
+| R-01 | PLAN F16, F4, F15 | Konkrete Hardware-Schreibfreigabe; Haupt-/Ersatzschlüssel inklusive Passwort, Pflichtgrund, Audit, Rotation und Widerruf; getrennte Dienstrollen und lokale KI ohne Freigaberecht / Operation-specific hardware approval; primary/backup keys, password, reason, audit, rotation and revocation; service roles and local AI without approval right |
+| R-02 | TEIL 014; PLAN F14 | App-/Gerätebindung, Bürofreigabe, maximal 60 min, QR-Login für Betreuer separat / App/device binding, office approval, max 60 min, separate staff QR sign-in |
+| R-03 | TEIL Unterstützungsprofile, F7/F19 / support profiles | Fähigkeit und Wunsch je Tätigkeit differenzieren; rechtliche und technische Rechte getrennt / Task-specific ability and preference; legal and technical rights separate |
+| R-04 | TEIL 013 F12 | Konkrete Zweck-/Bereichsprüfung und ggf. Einwilligungsnachweis inkl. Widerruf; PDF/API-Abnahme / Purpose/scope review and consent evidence where required, revocation; PDF/API acceptance |
+| R-05 | PLAN F15/F4 | Sieben Tage Bearbeitungsziel; offen halten, klären, hardwaregebunden entscheiden / Seven-day review target, retain pending, clarify, hardware-backed decision |
+| R-06 | PLAN | Anforderungskatalog Muss/Soll/Kann ausstehend, danach Abgleich mit Schema, Tests und Roadmap / Must/should/could catalog pending, then map to schema, tests and roadmap |
+
+[Details und Abnahmekriterien / Details and acceptance](ROADMAP.md).
+
 ## Entscheidungspunkte / Decision points
 
-- **D01:** Sieben-Tage-Fenster bei Änderungsanträgen: Erinnern, eskalieren oder offen lassen? Keine automatische Genehmigung. / Seven-day review window: reminder, escalation or remain pending? No automatic approval.
+- **D01:** Sieben-Tage-Bearbeitungsziel: Vorschläge bleiben offen, Erinnerungs-/Eskalationsintervalle noch festlegen. Keine automatische Genehmigung oder Löschung. / Seven-day review target: proposals remain pending, reminder/escalation intervals TBD. No automatic approval or deletion.
 - **D02:** API-Host auf Webserver oder separates System; tatsächliche Netz- und Dienstkonfiguration. / API host placement and actual network/service configuration.
 - **D03:** Hardwarestandard, Reauthentifizierungsintervalle und sichere Wiederherstellung; Alternativen für Personen ohne kompatibles Gerät. / Hardware standard, reauthentication intervals, secure recovery and accessible alternatives.
 - **D04:** Fachliche Korrekturregeln für lineare Antragsversionen, Mehrfachkonten, Vertrags-/Zeitraumkontexte und widersprüchliche Informationen. / Correction rules, multiple accounts, contract/period context and conflicts.

@@ -112,7 +112,7 @@ Die vollständige Feldzuordnung, Pflichtfeld-/Kontextprüfung, geschützte Vorla
 | F12 | Datenschutz und Konsistenzprüfung | SQL-Basis vorhanden |
 | F13 | Gezielte QR-Datenfreigabe | SQL-Basis vorhanden; weitere Zieladapter und Anzeige offen |
 | F14 | Gerätegebundener, geräteübergreifender QR-Login | Geplant, getrennt von QR-Datenreferenzen |
-| F15 | Änderungsanträge betreuter Personen | Geplant; sieben Tage Bearbeitungsfenster, Ablaufregel offen, keine automatische Übernahme |
+| F15 | Änderungsanträge betreuter Personen | Geplant; sieben Tage Bearbeitungsziel, danach offen halten, keine automatische Übernahme |
 | F16 | Kryptografischer Hardware-Schlüssel zur Betreuer-Authentifizierung | Geplant; Standard und erneute Verifikationsintervalle offen |
 | F17 | Dynamische Mehrsprachigkeit | DE/EN/RU-Systembegriffe getestet; weitere Fachkataloge und UI offen |
 | F18 | Physisch getrennte Server und Betriebsarchitektur | Geplant |
@@ -146,6 +146,17 @@ Die Phase 2B enthält neun Arbeitspakete (DB-01 bis DB-09): Identität und Recht
 ### Geplante eigenständige Sprachpakete (F17-LP)
 
 Geplante Erweiterung F17-LP: ein eigenständiges GitHub-Projekt für installierbare Sprachpakete (vorgeschlagener Name `BetreuungsSystem-LanguagePacks`). Deutsch und Englisch bleiben die Referenzsprachen des Kernprojekts, technische Schlüssel bleiben sprachunabhängig. Sprachpakete enthalten Sprachkennung, Übersetzungen und Versions-/Kompatibilitätsangaben, werden in die bestehende zentrale MySQL-Datenbank importiert und erzeugen keine separate personenbezogene Datenbank. Weitere Sprachen können unabhängig vom Kernprojekt entwickelt und veröffentlicht werden. Beispielpakete: Arabisch (ar), Französisch (fr), Dänisch (da), Niederländisch (nl) sowie einzelne slawische Sprachen wie Russisch (ru), Bulgarisch (bg), Polnisch (pl), Ukrainisch (uk) und Tschechisch (cs). Das separate Repository und der Paketimport sind noch nicht umgesetzt. Sie ergänzen den getesteten DB-05-Piloten, ersetzen ihn nicht. [Roadmap](ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
+
+### Konkretisierte Anforderungen aus dem Fachgespräch (23.12.2026)
+
+- **Sicherheit F16:** Geschützte Änderungen nur nach konkreter kryptografischer Haupt-Dongle-Freigabe. Ersatz separat verwahren, mit zusätzlichem Passwort und Pflichtgrund; bei Verlust Hauptschlüssel widerrufen und beide Schlüssel einschließlich Ersatzpasswort erneuern, alte Berechtigungen sperren und Vorgänge auf Datenbankserver protokollieren. Lokale KI darf nur freigegebene Informationen lesen, Vorschläge vorbereiten; verbindliche Datenänderung durch autorisierten Betreuer. Getrennte Dienstrollen für Vorschläge und Audit.
+- **F13/F14:** Registrierte Klienten-App mit Konto-/Gerätebindung, bestätigte Telefonnummer als Kontaktmerkmal, berechtigte Anfrage und konkrete Bürofreigabe; QR-Datenreferenz maximal 60 Minuten gültig. QR-Login auch für Betreuer, getrennt von Datenfreigabe und Hardware-Schreibfreigabe.
+- **F7/F19:** Tätigkeitsspezifisch unterscheiden, ob jemand selbst handeln kann und möchte, Hilfe/Übernahme wünscht oder umfassendere Unterstützung benötigt. Fähigkeiten und Wünsche getrennt von gerichtlich vergebenen Aufgaben und technischen Berechtigungen.
+- **F12:** Bei Anträgen Informationen aus anderen Zuständigkeitsbereichen nur nach Prüfung der konkreten Grundlage, des Zwecks und ggf. gesonderter Einwilligung/Schweigepflichtentbindung weitergeben; Widerruf und Nachweis berücksichtigen.
+- **F15/F4:** Vorschläge nach sieben Tagen nicht automatisch übernehmen oder löschen; offen halten, bei Rückkehr des Betreuers vorlegen, Unstimmigkeiten klären und konkrete Änderung bestätigen.
+- **Fachkatalog:** Muss-/Soll-/Kann-Anforderungen beim Büro angefragt, noch ausstehend; nach Eingang mit SQL, offenen Funktionen und Tests abgleichen.
+
+Die bestehende SQL-Basis für Unterstützungsprofile, Datenschutz (013) und QR-Datenreferenzen (014) wird weiterverwendet. Neue Anwendungsschritte und Abnahmetests sind geplant, nicht umgesetzt. [Roadmap](ROADMAP.md) · [PAP](PAP.md) · [Sicherheit](SICHERHEIT.md).
 
 ## 8. Sicherheits- und Datenschutzkonzept
 
