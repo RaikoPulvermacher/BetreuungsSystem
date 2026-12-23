@@ -32,7 +32,7 @@ case = "15000000-0000-0000-0000-000000000004"
 q(f"""INSERT INTO users(user_id,login_name) VALUES ('{uid}','locale-test-fictional');
 INSERT INTO organizations VALUES ('{oid}','Fictional locale office');
 INSERT INTO clients VALUES ('{oid}','{cid}','Вымышленная персона');
-INSERT INTO cases VALUES ('{oid}','{case}','Fictional case','open');""")
+INSERT INTO cases(organization_id,case_id,client_id,title,case_status) VALUES ('{oid}','{case}','{cid}','Fictional case','open');""")
 def displayed():
     return q(f"""SELECT c.case_id,c.client_id,c.case_status,l.label
        FROM cases c JOIN users u ON u.user_id='{uid}'
