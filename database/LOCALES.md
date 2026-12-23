@@ -27,3 +27,12 @@ The test checks the same fictional case and client with unchanged machine status
 **Limit:** Other catalogs with fixed `label_de/label_en` and `help_de/help_en` columns retain their existing structure; dynamic translation of those catalogs, UI/API, translation review, legal terms and additional languages remain pending. No automatic translation of personal records and no second database.
 
 [Migration](migrations/015_dynamic_locales.sql) · [Test](../tests/mysql/test_locales.py) · [Test history](../docs/TESTHISTORIE.md).
+
+
+## Externe Prüfung und Folgearbeiten / External review and follow-up
+
+Claude (23.12.2026) bestätigte den Mechanismus statisch; keine eigene MySQL-Ausführung. GitHub CI #106 durch ChatGPT erneut als erfolgreich verifiziert. Der Bulgarisch-Test arbeitet mit ROLLBACK und belegt keine dauerhafte Installation. Die View setzt einen deutschen Basisdatensatz für jeden Schlüssel voraus; fehlt er, fehlt der Schlüssel vollständig in der View. Fremdschlüssel binden sowohl Labels als auch Nutzersprachen an den Katalog. / Claude statically confirmed the mechanism, without running MySQL. ChatGPT reverified GitHub CI #106 success. Bulgarian test uses rollback, not persistent installation. The view requires a German base row per key; without it the key disappears entirely from the view. FKs bind labels and user locales to the registry.
+
+F17-LP ergänzt Manifest-/Kompatibilitätsprüfung, Vollständigkeit/Fallback-Quote, persistente Installation/Updates/Deinstallation, Contract-CI, RTL und fachliche Übersetzungsprüfung sowie messbasierte Leistungsprüfung. Keine Schemaänderung in dieser Dokumentationsaktualisierung. / F17-LP adds manifest/compatibility, completeness/fallback coverage, persistent install/update/uninstall, contract CI, RTL, specialist translation review and measured performance checks. No schema change in this documentation update.
+
+[Externe Prüfung / External review](../docs/TESTHISTORIE.md) · [Roadmap](../docs/ROADMAP.md).

@@ -131,3 +131,29 @@ Ausschließlich fiktive Testdaten; keine echten personenbezogenen Daten oder Zug
 **Hauptzweig / Main branch (23.12.2026):** [CI #106 – main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220/job/158537268412) – 15/15 Migrationen / migrations, 13/13 Testgruppen / test groups bestanden / passed; DE/EN bytegleich / byte-identical; Russisch und temporärer Bulgarisch-Test erfolgreich / Russian and temporary Bulgarian test passed.
 
 Aktualisierte historische Bilanz bis #106 / Updated historical count through #106: 106 numbered runs, 95 successful, 11 failed; earlier failed runs retained. / 106 nummerierte Läufe, 95 erfolgreich, 11 fehlgeschlagen; frühere Fehlschläge bleiben erhalten.
+
+
+## EXT-001 – Externe KI-Codeprüfung: Claude (23.12.2026) / External AI static review: Claude (23 Dec 2026)
+
+Quelle / Source: von Destiny Rai-Ko Pulvermacher übermittelter Claude-Bericht / Claude report supplied by Destiny Rai-Ko Pulvermacher. Methode / Method: statische Prüfung von Migration 015, `tests/mysql/test_locales.py` und CI-Dokumentation. Keine eigene MySQL-Ausführung, keine Repo-Änderung durch Claude. / Static review of migration, tests and CI documentation; no independent MySQL execution or repository modification by Claude.
+
+**Urteil / Verdict:** Der Mechanismus für dynamische zusätzliche Sprachen mittels Katalog, Fremdschlüsseln, Fallback-View und INSERT ist tragfähig. Dauerhafte paketbasierte Installation, Upgrade, Deinstallation und UI sind noch nicht nachgewiesen. / The registry/FK/fallback/INSERT mechanism is sound; persistent package installation, upgrades, uninstallation and UI remain unproven.
+
+| Befund / Finding | Evidenz / Evidence |
+| --- | --- |
+| ENUM durch Katalog und FK ersetzt / ENUM replaced by catalog and FKs | Statischer Code / Static code |
+| 35 RU-Begriffe, gleiche Fall-/Personen-ID und Statuscode DE/EN/RU; kyrillischer Roundtrip / 35 RU labels, same case/client ID and status, Cyrillic roundtrip | Testcode und bisheriger CI-Nachweis / Test code and prior CI evidence |
+| Bulgarisch per INSERT und Fallback, ROLLBACK / Bulgarian INSERT and fallback, rolled back | Mechanismus geprüft, keine Dauerinstallation / Mechanism tested, no persistent install |
+| Nicht registrierte Sprachen abgelehnt / Unregistered locales rejected | Erwartete FK-Negativtests, kein Defekt / Expected FK negative tests, not defects |
+| Upgrade-Pfad und Paketbetrieb / Upgrade and package lifecycle | Nicht ausgeführt / Not executed |
+| UI/RTL | Nicht implementiert oder geprüft / Not implemented or tested |
+
+**Abgleich durch ChatGPT / ChatGPT cross-check:** Migration 015 und Testcode auf main gelesen; GitHub-API für [CI #106](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220) erneut abgefragt: completed/success, Head `3b845c3e5030d70f8b0079dfbc73724d2e76d011`; Job-Schritte Migrationen und Konsistenztests jeweils success. Keine neue MySQL-Ausführung durch diese Dokumentationsänderung. / Read migration and test source on main; queried GitHub API again: run completed successfully, migration and consistency steps succeeded. No new MySQL execution in this documentation change.
+
+**Historische Korrektur / Historical clarification:** Claude sah keinen echten Defekt in der sichtbaren Testlogik. Der bereits protokollierte echte Fehlschlag CI #104 (fehlende client_id im Testdatensatz; MySQL 1136) bleibt bestehen und wurde durch #105/#106 nach Korrektur nachgetestet. Erwartete FK-Ablehnungen sind davon getrennt. / Claude saw no defect in the visible corrected test logic; earlier recorded CI #104 fixture failure remains and was retested successfully in #105/#106. Expected FK denials are separate.
+
+**Offene Risiken / Pending risks:** Fehlendes DE-Basislabel lässt einen Schlüssel in der View vollständig verschwinden; CROSS JOIN wächst mit Basislabelzahl × Locales; RTL und Fachübersetzungen offen; Paket-/Schemadrift, persistente Installation und FK-Löschsperren bei Nutzern *und Labels* prüfen; Governance und Contract-Tests fehlen. / Missing DE base label hides key from view; cross join grows with base labels × locales; RTL and domain translation pending; review package/schema drift, persistent installation and FK deletion constraints from both users and labels; package governance/contract tests pending.
+
+Claude empfiehlt Manifest, Vollständigkeits-/Fallback-Quote, RTL-Metadaten, persistente Installations-/Update-/Deinstallationstests, Contract-CI, Messung vor Performanceoptimierung, fachliche Übersetzungsprüfung und Dokumentation von Fehlermodi. Diese Punkte sind in [F17-LP](ROADMAP.md) eingeordnet. / Claude recommends manifest, completeness/fallback metrics, direction metadata, persistent lifecycle tests, contract CI, measurement before optimization, domain translation review and failure-mode documentation; tracked under F17-LP.
+
+**Evidenzgrenze / Evidence boundary:** Externe KI-Codeprüfung, kein unabhängiger Laufzeit-Test oder Sicherheitsnachweis; keine neue Testgruppe und keine Änderung der bisherigen CI-Bilanz. / External AI static review, not independent runtime testing or security certification; no additional test group or revised CI count.

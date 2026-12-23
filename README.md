@@ -18,6 +18,8 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 **Geplant / Planned – F17-LP:** Eigenständiges GitHub-Teilprojekt für optionale Sprachpakete, z. B. Arabisch, Französisch, Dänisch, Niederländisch und einzelne slawische Sprachen, importierbar in die vorhandene MySQL-Datenbank. / Separate GitHub subproject for optional language packs, e.g. Arabic, French, Danish, Dutch and individual Slavic languages, importable into the existing MySQL database. DE/EN bleiben Referenzsprachen / remain reference languages. [Roadmap](docs/ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
 
+**Externe Sprachprüfung / External locale review EXT-001 (23.12.2026):** Claude bestätigt den Mechanismus statisch; keine eigene MySQL-Ausführung. CI #106 erneut als erfolgreich verifiziert; dauerhafte Sprachpaketinstallation und Upgrade bleiben geplant. / Claude confirms the mechanism by static review, not independent MySQL execution. CI #106 reverified successful; persistent pack installation and upgrade remain planned. [Testhistorie / Test history](docs/TESTHISTORIE.md).
+
 ## Ausgangspunkt und Beteiligte
 
 - Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.
