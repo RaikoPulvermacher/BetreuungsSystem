@@ -143,6 +143,10 @@ Phase 2B contains nine work packages (DB-01 through DB-09): identity and rights,
 
 [Roadmap and work packages](ROADMAP.md) · [Development plan](ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](PAP.md)
 
+### Planned independent language packs (F17-LP)
+
+Planned extension F17-LP: a separate GitHub project for installable language packs (proposed name `BetreuungsSystem-LanguagePacks`). German and English remain the core project's reference languages; machine keys remain language-independent. Packs contain locale identifiers, translations and version/compatibility metadata, import into the existing canonical MySQL database and do not create a separate personal-data store. Additional languages can be developed and released independently from the core project. Example packs: Arabic (ar), French (fr), Danish (da), Dutch (nl), and individual Slavic languages such as Russian (ru), Bulgarian (bg), Polish (pl), Ukrainian (uk) and Czech (cs). The separate repository and package importer are not implemented yet; they extend the tested DB-05 pilot rather than replacing it. [Roadmap](ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
+
 ## 8. Security and privacy architecture
 
 The goal is closed enrollment by authorized guardianship offices, verified account/person/device association and case-specific authorization for every operation. Public access only through required application services; no public MySQL or root-manager interface. Hardware keys, session revocation and recovery are planned. Domain administration is not system root access.

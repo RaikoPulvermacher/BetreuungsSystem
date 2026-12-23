@@ -16,6 +16,8 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 **Hauptzweig / Main branch (23.12.2026):** [CI #106 – main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220/job/158537268412) – 15/15 Migrationen / migrations, 13/13 Testgruppen / test groups bestanden / passed; DE/EN bytegleich / byte-identical; Russisch und temporärer Bulgarisch-Test erfolgreich / Russian and temporary Bulgarian test passed.
 
+**Geplant / Planned – F17-LP:** Eigenständiges GitHub-Teilprojekt für optionale Sprachpakete, z. B. Arabisch, Französisch, Dänisch, Niederländisch und einzelne slawische Sprachen, importierbar in die vorhandene MySQL-Datenbank. / Separate GitHub subproject for optional language packs, e.g. Arabic, French, Danish, Dutch and individual Slavic languages, importable into the existing MySQL database. DE/EN bleiben Referenzsprachen / remain reference languages. [Roadmap](docs/ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
+
 ## Ausgangspunkt und Beteiligte
 
 - Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.

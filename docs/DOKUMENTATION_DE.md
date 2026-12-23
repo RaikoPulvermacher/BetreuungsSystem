@@ -143,6 +143,10 @@ Die Phase 2B enthält neun Arbeitspakete (DB-01 bis DB-09): Identität und Recht
 
 [Roadmap und Arbeitspakete](ROADMAP.md) · [Entwicklungsplan](ENTWICKLUNGSPLAN.md) · [Programmablaufplan (PAP)](PAP.md)
 
+### Geplante eigenständige Sprachpakete (F17-LP)
+
+Geplante Erweiterung F17-LP: ein eigenständiges GitHub-Projekt für installierbare Sprachpakete (vorgeschlagener Name `BetreuungsSystem-LanguagePacks`). Deutsch und Englisch bleiben die Referenzsprachen des Kernprojekts, technische Schlüssel bleiben sprachunabhängig. Sprachpakete enthalten Sprachkennung, Übersetzungen und Versions-/Kompatibilitätsangaben, werden in die bestehende zentrale MySQL-Datenbank importiert und erzeugen keine separate personenbezogene Datenbank. Weitere Sprachen können unabhängig vom Kernprojekt entwickelt und veröffentlicht werden. Beispielpakete: Arabisch (ar), Französisch (fr), Dänisch (da), Niederländisch (nl) sowie einzelne slawische Sprachen wie Russisch (ru), Bulgarisch (bg), Polnisch (pl), Ukrainisch (uk) und Tschechisch (cs). Das separate Repository und der Paketimport sind noch nicht umgesetzt. Sie ergänzen den getesteten DB-05-Piloten, ersetzen ihn nicht. [Roadmap](ROADMAP.md#f17-lp--separates-github-projekt-für-sprachpakete--separate-github-project-for-language-packs).
+
 ## 8. Sicherheits- und Datenschutzkonzept
 
 Ziel ist eine geschlossene Registrierung durch autorisierte Betreuungsbüros, eine geprüfte Konto-/Personen-/Gerätebindung und fallbezogene Autorisierung jeder Operation. Öffentlicher Zugriff nur über erforderliche Anwendungsdienste; kein öffentliches MySQL, keine öffentliche Root-Manager-Schnittstelle. Hardware-Schlüssel, Sitzungswiderruf und Wiederherstellung sind geplant. Fachliche Verwaltungsrechte sind keine System-Root-Rechte.

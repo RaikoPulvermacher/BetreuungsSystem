@@ -350,6 +350,49 @@ Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new 
 Weitere bestehende DE/EN-Fachkataloge schrittweise um ein erweiterbares Übersetzungsmodell ergänzen. Technische Schlüssel und fachliche Daten bleiben sprachunabhängig. Neue Sprachen (z. B. Bulgarisch, Türkisch, Arabisch, Ukrainisch und Französisch) benötigen geprüfte Übersetzungen, Fallbacks, Layout- und Eingabetests; kein paralleler personenbezogener Datenbestand. / Extend existing DE/EN catalogs and fixed locale values with an extensible translation model. Machine keys and business records remain language-independent. Additional languages require reviewed translations, fallbacks and layout/input tests; no duplicate personal data stores.
 
 
+## F17-LP – Separates GitHub-Projekt für Sprachpakete / Separate GitHub project for language packs
+
+**Geplant / Planned.** Separates Repository als zukünftiges Teilprojekt, vorgeschlagener Name: `BetreuungsSystem-LanguagePacks`. Noch nicht angelegt; dies ist eine Roadmap-Erweiterung, kein vorhandenes Paket-Repository. / A separate future subproject, proposed repository name: `BetreuungsSystem-LanguagePacks`. Not created yet; this is a roadmap extension, not an existing package repository.
+
+### Ziel / Goal
+
+DE: Deutsch und Englisch sind die verbindlichen technischen Referenz- und Dokumentationssprachen des Kernprojekts. Weitere Sprachen sind separat installierbare Übersetzungspakete für Anwender, nicht eigenständige Anwendungen oder Datenbanken. Eine Sprache ist nicht mit einem nationalen Rechtsraum gleichzusetzen. Das Sprachpaket verändert keine Personen-, Fall-, Behörden-, Rechts- oder Finanzdaten und erzeugt keine Kopien davon. Die russische Pilotübersetzung bleibt im Kernbestand.
+
+EN: German and English are the core project's technical reference and documentation languages. Additional languages are independently installable user-facing translation packs, not separate applications or databases. A language does not imply a national legal jurisdiction. Packages do not modify or duplicate person, case, authority, legal or financial records. The Russian pilot remains in the core baseline.
+
+### Vorgesehene Sprachpakete / Planned language packs
+
+| Sprachkennung / Locale | Sprache / Language | Status |
+| --- | --- | --- |
+| ar | Arabisch / Arabic | Geplant / Planned; RTL |
+| fr | Französisch / French | Geplant / Planned |
+| da | Dänisch / Danish | Geplant / Planned |
+| nl | Niederländisch / Dutch | Geplant / Planned |
+| ru | Russisch / Russian | 35 Systembegriffe in 015 getestet; später separates Paket möglich / 35 system labels tested in 015; future separate pack possible |
+| bg | Bulgarisch / Bulgarian | Technischer INSERT-/Fallback-Test zurückgerollt; dauerhaftes Paket geplant / temporary INSERT/fallback test rolled back; permanent pack planned |
+| pl | Polnisch / Polish | Geplant / Planned |
+| uk | Ukrainisch / Ukrainian | Geplant / Planned |
+| cs | Tschechisch / Czech | Geplant / Planned |
+
+Weitere einzelne Sprachen und Schriftvarianten sind ergänzbar. Slawische Sprachen sind keine gemeinsame Sprachkennung. / Additional languages and scripts may be added individually; Slavic languages do not share one locale code.
+
+### Aufbau und Import / Package structure and import
+
+- Ein Paket pro Sprachkennung bzw. definierter Sprachvariante; standardisierte Sprachkennungen, UTF-8/utf8mb4, Paketversion, benötigte Datenbank-/Katalogversion, Herkunft, Lizenz und Übersetzungsstatus. / One pack per locale or defined language variant; standard locale identifiers, UTF-8/utf8mb4, package version, compatible schema/catalog version, provenance, license and translation status.
+- Maschinenlesbare Übersetzungsdaten (z. B. JSON/CSV) referenzieren bestehende Schlüssel; ein kontrollierter Import registriert die Sprache und ergänzt Übersetzungszeilen in `supported_locales`, `labels` sowie künftig dynamisierten Fachkatalogen. Kein beliebiger SQL-/Code-Import. / Machine-readable translations (e.g. JSON/CSV) reference existing keys; a controlled importer registers locale and inserts translations in `supported_locales`, `labels` and future dynamic domain catalogs. No arbitrary SQL/code import.
+- Fehlende Übersetzungen nutzen den bereits vorhandenen deutschen Fallback; Englisch bleibt technische Referenz. Paketaktualisierung und Rücknahme müssen nachvollziehbar sein; bestehende DE/EN-Werte und andere Sprachpakete bleiben geschützt. / Missing translations use the existing German fallback; English remains a technical reference. Updates and rollback must be traceable and protect DE/EN and other packages.
+- Sprachpakete können unabhängig vom Kernrepository versioniert, geprüft und veröffentlicht werden. Geänderte technische Schlüssel erfordern eine Kompatibilitätsprüfung vor dem Import. / Packs may be versioned, checked and released independently from core; changed machine keys require a compatibility check before import.
+- Arabisch: Schreibrichtung RTL, bidirektionale Texte, Zahlen-/Datumsformatierung und barrierearme Oberflächen separat testen. Amtliche Formulare und fachliche/rechtliche Texte benötigen eigene Übersetzungsprüfung; keine automatische Rechtsraumanpassung. / Arabic requires RTL, bidirectional text, number/date formatting and accessibility tests. Official forms and domain/legal text require separate translation review; no automatic jurisdiction adaptation.
+
+### Abnahmeschritte / Acceptance steps
+
+- [ ] DB-05 vollständig dynamisieren: bisher feste Fachkatalogfelder in ein kompatibles Übersetzungsmodell überführen. / Complete dynamic localization of remaining fixed domain fields.
+- [ ] Separates GitHub-Repository mit Paketformat, Schema, Versionsregeln und DE/EN-Dokumentation anlegen. / Create independent GitHub repository with package format, schema, versioning and DE/EN documentation.
+- [ ] Kontrollierten Import mit Kompatibilitäts-, Schlüssel-, Duplikat- und Integritätsprüfung implementieren; ungültige Pakete ablehnen. / Implement controlled import with compatibility, key, duplication and integrity checks; reject invalid packs.
+- [ ] Paketinstallation, Update, Rücknahme, Fallback und unveränderte Personen-/Fallidentitäten mit fiktiven Daten testen. / Test installation, update, rollback, fallback and unchanged person/case identities using fictional data.
+- [ ] Freiwillig installierbare, geprüfte Pakete veröffentlichen; keine Pflicht zur Installation aller Sprachen. / Publish optional reviewed packs; installing every language is not required.
+- [ ] API-/UI-Integration, barrierearme Sprachwahl, RTL und Formatierung prüfen. / Verify API/UI integration, accessible locale selection, RTL and formatting.
+
 ## F18 – Getrennte Server und Betriebsarchitektur / Separate hosts and operational architecture
 
 **Geplant / Planned.** Physisch separater MySQL-Server ohne öffentliche Datenbank-, Web- oder Root-Manager-Schnittstelle; Webserver austauschbar ohne Kopie der Stammdaten. API-Platzierung noch offen. Öffentlicher Anwendungseinstieg HTTPS 443; Datenbank/API intern, SSH nicht öffentlich; notwendige Dienste, Firewall IPv4/IPv6, interne verschlüsselte authentifizierte Kommunikation und private Administration anhand Zielinstallation prüfen. / Physically separate MySQL host, no public DB/web/root-manager interface; replaceable web host without master-data copy. API placement TBD. Public application entry HTTPS 443; DB/API private, SSH not public. Verify required services, IPv4/IPv6 firewall, encrypted authenticated internal links and private administration on target deployment. [Sicherheit / Security](SICHERHEIT.md).
