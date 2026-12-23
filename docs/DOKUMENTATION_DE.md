@@ -62,6 +62,10 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 
 Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
 
+### Test- und Fehlerhistorie
+
+Am 23.12.2026 wurden alle 103 historischen GitHub-Actions-Ausführungen vom 22.12.2026 ausgewertet: 93 erfolgreich, 10 fehlgeschlagen. Bei allen zehn Fehlschlägen scheiterte die Migration, der Konsistenztest wurde übersprungen. Drei Fehlergruppen wurden anhand der Korrektur-Diffs dokumentiert: fehlerhaftes JSON-Pfadliteral (007), beschädigter regulärer Ausdruck (010), reservierter Spaltenname (012). Die jeweiligen Nachtests #38, #65 und #79 sowie der letzte geprüfte vollständige Lauf #103 waren erfolgreich. Keine neue Testausführung im Rahmen dieser Auswertung. Vollständige Belege, Ursachen, Grenzen und verbindliche künftige Fehlerpflege: [Test- und Fehlerhistorie](TESTHISTORIE.md).
+
 ## 4. Implementierte Datenbankbereiche
 
 Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausbaustufe, nicht separate Datenbanken.

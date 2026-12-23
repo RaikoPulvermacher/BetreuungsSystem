@@ -1,0 +1,75 @@
+# Test- und Fehlerhistorie / Test and failure history
+
+Stand der Auswertung / Review snapshot: **23.12.2026**. Erfasster Zeitraum / Recorded period: 22.12.2026. Entwickler / Developer: Destiny Rai-Ko Pulvermacher.
+
+## Gesamtübersicht / Overview
+
+| Kennzahl / Metric | Anzahl / Count |
+| --- | ---: |
+| GitHub Actions Workflow-Ausführungen / Workflow runs | 103 |
+| Erfolgreiche Ausführungen / Successful runs | 93 |
+| Fehlgeschlagene Ausführungen / Failed runs | 10 |
+| Fehlgeschlagene Migrationsschritte / Failed migration steps in failed runs | 10 |
+| Übersprungene Konsistenztest-Schritte / Skipped consistency test steps in failed runs | 10 |
+
+**DE:** Diese Zahlen sind eine historische Momentaufnahme der 103 vom GitHub-API zurückgegebenen Workflow-Ausführungen. Ein Workflow-Erfolg ist nicht mit einem einzelnen Testfall gleichzusetzen. Der Umfang entwickelte sich über die Migrationen hinweg. In allen zehn fehlgeschlagenen Läufen scheiterte die Migration; der nachgelagerte Konsistenztest wurde nicht ausgeführt. Die letzte geprüfte erfolgreiche Ausführung ist [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574) (22.12.2026, 18:25–18:26 Uhr MEZ; Commit [`43afa725`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/43afa7259041880f13a0aa12644e693d2877c4cc)). Sie umfasst Migrationen 001–014 und 12 Testgruppen. Die drei nachfolgenden Commits bis zum geprüften Ausgangsstand `c6243c85` änderten ausschließlich Dokumentation. Bei dieser historischen Auswertung wurde kein neuer MySQL-Test gestartet.
+
+**EN:** These counts are a historical snapshot of 103 workflow runs returned by the GitHub API. A successful workflow is not an individual test case; scope evolved across migrations. In all ten failed runs, migration failed and the subsequent consistency tests were skipped. The latest reviewed successful run is [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574) (22 Dec 2026, 17:25–17:26 UTC; commit [`43afa725`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/43afa7259041880f13a0aa12644e693d2877c4cc)), covering migrations 001–014 and 12 test groups. The three subsequent commits up to reviewed baseline `c6243c85` changed documentation only. No new MySQL run was launched for this historical review.
+
+## Einzelne Fehlschläge / Individual failures
+
+Datum aller Läufe / Date of all runs: 22.12.2026. Zeiten in UTC (MEZ = UTC+1). / Times in UTC (CET = UTC+1).
+
+| Workflow-Lauf / Run | UTC | Commit | Fehlergruppe / Incident | Migration | Konsistenztest / Consistency test |
+| --- | --- | --- | --- | --- | --- |
+| [#36](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061103535) | 12:46:41 | [`22499357`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/22499357a66ec471c87ec1171014a9ea5c85bf71) | CI-001 | failure | skipped |
+| [#37](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061321877) | 12:47:47 | [`d33f0b75`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/d33f0b75415dc7dc6f97723c676df4f5995c5e8d) | CI-001 | failure | skipped |
+| [#62](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066089714) | 13:11:42 | [`55c1e78c`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/55c1e78c4f9d0617e5b603bd1a4219357b9de273) | CI-002 | failure | skipped |
+| [#63](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066118943) | 13:11:51 | [`5da3d3e6`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/5da3d3e603e70d671b5d0d6b62b2ef0be10f5654) | CI-002 | failure | skipped |
+| [#64](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066284312) | 13:12:39 | [`8f099308`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/8f0993089285e1381aee0ef525dbc41a8b56169e) | CI-002 | failure | skipped |
+| [#74](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51069726037) | 13:29:22 | [`c36d2b53`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/c36d2b5353cf8e0b7c37b258dba395ab62a439c0) | CI-003 | failure | skipped |
+| [#75](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51069765524) | 13:29:34 | [`8b7352e2`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/8b7352e29de67e823010bfba9d995351ad9fa0e0) | CI-003 | failure | skipped |
+| [#76](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070055781) | 13:30:55 | [`e5948e3f`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/e5948e3f338ce798832ba3714cf5988d72a61d5d) | CI-003 | failure | skipped |
+| [#77](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070067949) | 13:30:58 | [`ad6c9950`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/ad6c99509001adbb7fa4b0b215f27e4c110a5292) | CI-003 | failure | skipped |
+| [#78](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070080463) | 13:31:01 | [`fadc6b29`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/fadc6b294a3123fd18d445eb853271e52e968c28) | CI-003 | failure | skipped |
+
+## CI-001 – PDF-Formularvalidierung / PDF form validation (Migration 007)
+
+- **Befund / Finding:** [#36](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061103535), [#37](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061321877): Migration fehlgeschlagen, Tests übersprungen. / Migration failed; tests skipped.
+- **Technische Ursache / Technical cause:** Im Trigger zur Prüfung von Formularfeldern in `database/migrations/007_official_pdf_forms.sql` war das JSON_TABLE-Pfadliteral nach `PATH '` beschädigt. Der Diff zeigt, dass nach dem geöffneten Literal ein zusätzlicher Block mit nachfolgenden Triggerdefinitionen und DELIMITER eingefügt war. Dadurch war die SQL-Anweisung nicht mehr gültig. / The JSON_TABLE path literal in the form-field validation trigger was corrupted: a duplicated block of subsequent trigger definitions and DELIMITER appeared after the opening literal, breaking the SQL statement.
+- **Korrektur / Correction:** Commit [`21793ab3`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/21793ab3ba66563ecb09ce4c352b1d124ae0466c) entfernte den versehentlich eingeschobenen Block und stellte das vollständige Literal `PATH '$' ERROR ON ERROR` wieder her. / Removed the inserted block and restored the complete path literal.
+- **Nachtest / Retest:** [#38](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51061403900) – Migration und Konsistenztest-Schritt erfolgreich. / Migration and consistency test step succeeded.
+
+## CI-002 – Datumsvalidierung wiederverwendbarer Fakten / Date validation for reusable facts (Migration 010)
+
+- **Befund / Finding:** [#62](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066089714), [#63](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066118943), [#64](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066284312): Migration fehlgeschlagen, Tests übersprungen. / Migration failed; tests skipped.
+- **Technische Ursache / Technical cause:** In `database/migrations/010_reusable_client_facts.sql` war der reguläre Ausdruck der Datumsprüfung in `append_client_fact` vor dem Ende des Literals abgeschnitten. Ein Teil der Prozedur stand zusätzlich hinter dem abschließenden DELIMITER. Damit war die SQL-Prozedur syntaktisch beschädigt. / The date-validation regular expression in the append procedure was truncated before the end of the literal, and a duplicate procedure segment appeared after the closing delimiter, corrupting SQL syntax.
+- **Korrektur / Correction:** Commit [`dd6895a2`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/dd6895a25b67c10177ccbc04ccaf4a759bb499ed) stellte den vollständigen Ausdruck `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` und die Datumsumwandlungs-/Rückvergleichsprüfung wieder her und entfernte den duplizierten SQL-Abschnitt. / Restored the complete regex and date conversion/round-trip validation and removed the duplicate SQL.
+- **Nachtest / Retest:** [#65](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51066365735) – Migration und Konsistenztest-Schritt erfolgreich. / Migration and consistency test step succeeded.
+
+**Gemeinsame tieferliegende Ursache CI-001/002 / Shared deeper cause:** Beide Diffs zeigen eine auffällige Beschädigung an einem Dollarzeichen direkt vor einem einfachen Anführungszeichen. Dies ist mit einer fehlerhaften Textsubstitution bei der Bearbeitung vereinbar (beispielsweise Sonderbehandlung von Dollarzeichen in Ersetzungsstrings). Der konkrete Entstehungsvorgang, das verwendete Bearbeitungswerkzeug und dessen Verantwortlichkeit sind anhand der verfügbaren Git-Daten nicht nachgewiesen. / Both diffs show corruption at a dollar sign immediately followed by a single quote. This is consistent with faulty text substitution during editing (for example, special treatment of dollar signs in replacement strings). The exact editing operation, tool and responsibility are not proven by the available Git evidence.
+
+## CI-003 – Gerichtliche Neuaufnahme / Guardianship intake (Migration 012)
+
+- **Befund / Finding:** [#74](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51069726037), [#75](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51069765524), [#76](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070055781), [#77](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070067949), [#78](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070080463): Migration fehlgeschlagen, Tests übersprungen. / Migration failed; tests skipped.
+- **Technische Ursache / Technical cause:** Die Spalte `sensitive` in `intake_question_catalog` kollidierte nach dem Korrektur-Commit mit einem reservierten MySQL-Schlüsselwort. Das unquotierte Bezeichnerproblem betraf sowohl Tabellendefinition als auch INSERT und Trigger-Abfrage. / According to the corrective commit, the column named `sensitive` collided with a reserved MySQL keyword. The unquoted identifier was used in the table definition, INSERT and trigger query.
+- **Korrektur / Correction:** Commit [`c85f33c9`](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/c85f33c937c54102cdf03ff949a01cfb5aa64c0d) benannte die Spalte konsistent in `health_sensitive` um; die INSERT-Spaltenliste und die Prüfung `SELECT health_sensitive INTO s` wurden angepasst. / Renamed the column consistently and updated the seed INSERT and trigger SELECT.
+- **Nachtest / Retest:** [#79](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51070138301) – Migration und Konsistenztest-Schritt erfolgreich. / Migration and consistency test step succeeded.
+
+## Beleggrenzen / Evidence limitations
+
+DE: Quelle sind GitHub-Actions-Run- und Jobmetadaten sowie die historischen SQL-Diffs der drei Korrektur-Commits. Die konkreten beschädigten Codezeilen sind dort sichtbar; vollständige ursprüngliche CI-Konsolenlogs waren über die verfügbare Schnittstelle nicht abrufbar. Deshalb werden keine exakten MySQL-Fehlernummern oder wörtlichen Logmeldungen behauptet. Die Gruppierung beruht auf Fehlerphase, zeitlicher Abfolge und Korrektur-Diffs. Alle drei Gruppen sind im historischen CI-Nachtest behoben, nicht als produktiv sicher abgenommen. Die Fehler betreffen die eigenständige SQL-Entwicklung, nicht die separat unter [Bestandsanalyse](BESTANDSANALYSE.md) dokumentierten Befunde B-001–B-003 des Vorgängerprogramms. Eine API-Fehlermeldung außerhalb dieser Workflow-Historie wäre separat zu erfassen.
+
+EN: Evidence consists of GitHub Actions run/job metadata and historical SQL diffs from the three corrective commits. The damaged code is visible. Complete historical console logs could not be retrieved through the available interface, so no exact MySQL error numbers or verbatim log messages are asserted. Grouping is based on failure stage, sequence and corrective diffs. The three groups were corrected in historical CI retests; this is not production security acceptance. They concern the independent SQL development, not predecessor findings B-001–B-003 in the separate [analysis](BESTANDSANALYSE.md). API failures outside this workflow history must be recorded separately.
+
+## Verbindlicher Ablauf für neue Fehlschläge / Mandatory future failure workflow
+
+1. Fehlschlag dokumentieren: ID, Datum, Commit, Testumgebung, Testumfang, fehlerhafter Schritt, Ergebnis (failure/skipped/cancelled), reproduzierbare Fehlermeldung ohne sensible Daten. / Record ID, date, commit, test environment, scope, failing step, outcome and reproducible sanitized error.
+2. Symptom, nachgewiesene technische Ursache und vermutete tieferliegende Ursache ausdrücklich unterscheiden. / Distinguish symptom, verified technical cause and hypothesized deeper cause.
+3. Korrektur-Commit, betroffene Dateien und Präventionsmaßnahme nachvollziehbar verlinken; keine negativen Resultate löschen. / Link fix commit, affected files and preventive measures; preserve negative results.
+4. Bei SQL-Änderungen vollständigen Migrationslauf auf leerer fiktiver Testdatenbank und relevante Regressionstests durchführen. Bei produktionsnahen Migrationen zusätzlich Upgrade-/Rollback-/Wiederherstellungsweg gesondert prüfen. / Rerun all migrations on an empty fictional test database and relevant regression tests; separately verify upgrade/rollback/recovery before production-like deployment.
+5. Status nur bei dokumentiertem Nachtest auf behoben setzen; übersprungene Tests gelten nie als bestanden. / Mark corrected only after evidenced retest; skipped tests never count as passed.
+6. Bei SQL-Textbearbeitung insbesondere Dollarzeichen, Anführungszeichen, reguläre Ausdrücke, DELIMITER, reservierte Schlüsselwörter und unbeabsichtigte Duplikate im Diff prüfen. / Review dollar signs, quotes, regexes, delimiters, reserved keywords and unintended duplication in SQL diffs.
+7. Testhistorie, Projektstatus, Roadmap sowie deutsche und englische Dokumentation im selben Arbeitspaket aktualisieren. / Maintain history, status, roadmap and both language documents in the same work package.
+
+Ausschließlich fiktive Testdaten; keine echten personenbezogenen Daten oder Zugangsdaten veröffentlichen. / Fictional test data only; never publish real personal data or credentials.

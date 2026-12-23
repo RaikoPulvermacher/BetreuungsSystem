@@ -62,6 +62,10 @@ Physical server separation, production authentication, API, protected document s
 
 All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
 
+### Test and failure history
+
+On 23 Dec 2026, all 103 historical GitHub Actions runs from 22 Dec 2026 were reviewed: 93 successful and 10 failed. In all ten failures the migration failed and consistency tests were skipped. Three incident groups were documented from corrective diffs: corrupted JSON path literal (007), damaged regular expression (010), and reserved column name (012). Retests #38, #65 and #79 and the latest reviewed full run #103 succeeded. No new test run was launched for this review. Full evidence, causes, limitations and mandatory future failure reporting: [Test and failure history](TESTHISTORIE.md).
+
 ## 4. Implemented database domains
 
 Counts in this table describe cumulative schema increments, not separate databases.

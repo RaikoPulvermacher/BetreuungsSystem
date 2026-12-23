@@ -30,6 +30,10 @@ Stand / Snapshot: 22.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 
 Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Die Kennzahlen beziehen sich auf das Schema bis 014, nicht auf einen produktiven Datenbestand. / Counts describe the schema through 014, not a production deployment.
 
+## Historische Testbilanz / Historical test record
+
+Auswertung 23.12.2026 / Review 23 Dec 2026: 103 historische Workflow-Läufe, 93 erfolgreich, 10 fehlgeschlagen; in allen zehn Läufen scheiterte der Migrationsschritt, der Konsistenztest wurde jeweils übersprungen. / 103 historical workflow runs, 93 successful, 10 failed; migration failed in each of the ten runs, consistency tests skipped. Drei Fehlergruppen mit erfolgreichen Nachtests, letzter geprüfter Volllauf [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). / Three incident groups with successful retests, latest reviewed full run [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). Details: [Test- und Fehlerhistorie / Test and failure history](TESTHISTORIE.md). Keine neue Testausführung / No new test run.
+
 ## Implementierte Datenbankbereiche / Implemented database domains
 
 | Migration | Bereich / Domain | Tabellen kumulativ / Tables cumulative | Dokumentation / Documentation |
@@ -81,3 +85,5 @@ Die dokumentierten Prüfpunkte sind keine bestätigten Laufzeitangriffe und kein
 Die einzige Startseite im Repository-Hauptverzeichnis ist [README.md](../README.md). Sie verlinkt die beiden gleichwertigen vollständigen Markdown-Dokumentationen [Deutsch](DOKUMENTATION_DE.md) und [English](DOCUMENTATION_EN.md). Beide Sprachfassungen bei jeder neuen Funktion, Migration oder relevanten Statusänderung gemeinsam im selben Commit aktualisieren und die README-Übersicht nachführen; Kennzahlen, Implementierungsstatus, Testbelege, Gliederung und Links abgleichen. / The single root entry page is README.md. It links to the two equivalent complete German and English Markdown documents. Update both language versions together in the same commit for each new feature, migration or relevant status change, and keep the README summary current; reconcile counts, implementation status, test evidence, structure and links.
 
 Bei jeder neuen Migration oder Funktion im selben Commit Status, betroffene Fachbeschreibung, Datenwörterbuch, Roadmap, PAP und Testnachweis aktualisieren, soweit betroffen. Historische Meilensteine bleiben ausdrücklich als solche gekennzeichnet. / For each new migration or feature, update affected status, domain docs, dictionary, roadmap, flow and test evidence in the same commit. Historical milestones remain explicitly labeled.
+
+Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektur-Commits und Nachtests in der [Testhistorie](TESTHISTORIE.md) dauerhaft nachvollziehbar. / Preserve failed and skipped tests, causes, fix commits and retests in the [test history](TESTHISTORIE.md).

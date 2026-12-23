@@ -121,3 +121,8 @@ Die bisherige Datenbankbasis wird als Phase 2A geführt (001–014, 86 Tabellen,
 Reihenfolge / Order: DB-01–DB-09 nach Abhängigkeiten einzeln bearbeiten → Phase 3 API/Resolver → Phase 4 geschlossener Zugang → Phase 5 UI-Bausteine → Phase 6 PDF → Phase 7 Portal → Phase 8 getrennte Server/Sicherheit/Abnahme → Phase 9 Pilot. / Work through database packages by dependency, then API/resolver, access, UI components, PDF, portal, deployment/acceptance, pilot.
 
 Neue Featurebezeichnungen / New or clarified feature IDs: F11 profile/intake (SQL 011–012), F12 privacy/checked transfer (SQL 013), F13 QR references (SQL 014), F14 QR sign-in, F15 amendment requests, F16 hardware authentication, F17 multilingual support, F18 deployment, F19 transparency/office workflows, F20 archive and operational continuity. See [requirements matrix](ANFORDERUNGEN.md) and [roadmap](ROADMAP.md). Keine neue Funktion gilt durch Dokumentation als implementiert. / Documentation alone does not implement a feature.
+
+## Testtransparenz / Test transparency
+
+Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektur-Commits und Nachtests in der [Testhistorie](TESTHISTORIE.md) dauerhaft nachvollziehbar. / Preserve failed and skipped tests, causes, fix commits and retests in the [test history](TESTHISTORIE.md).
+Bei einem Fehlschlag zuerst Ursache eingrenzen, Korrektur versionieren und vollständigen relevanten Nachtest ausführen; bis dahin keine Abnahme. / On failure, isolate the cause, version the fix and rerun the relevant full test suite before acceptance.

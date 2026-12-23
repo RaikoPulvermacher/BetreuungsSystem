@@ -8,6 +8,8 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 [Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md) · [MySQL 8.4 CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
+**Test- und Fehlerhistorie / Test and failure history (Auswertung / review 23.12.2026):** 103 historische CI-Läufe / historical CI runs, 93 erfolgreich / successful, 10 fehlgeschlagen / failed (Konsistenztests übersprungen / consistency tests skipped). [Ursachen, Korrekturen und Nachtests / Causes, fixes and retests](docs/TESTHISTORIE.md).
+
 ## Ausgangspunkt und Beteiligte
 
 - Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.

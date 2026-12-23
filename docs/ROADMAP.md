@@ -137,6 +137,8 @@ Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene 
 - [x] 014: Logische Falladressen, typisierte QR-Datenziele und empfängergebundene Einlösung mit Widerruf. / Logical case addresses, typed QR data targets, recipient-bound redemption and revocation.
 - [x] 12 MySQL-Testgruppen auf MySQL 8.4 erfolgreich; ausschließlich fiktive Daten. / 12 groups passed with fictional data only. [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049).
 
+**Verbindliche Testtransparenz / Mandatory test transparency:** Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektur-Commits und Nachtests in der [Testhistorie](TESTHISTORIE.md) dauerhaft nachvollziehbar. / Preserve failed and skipped tests, causes, fix commits and retests in the [test history](TESTHISTORIE.md). Kein Arbeitspaket gilt als bestanden, wenn dessen Migration oder Tests fehlschlagen bzw. übersprungen werden; Korrektur und Nachtest vor Abnahme. / No package passes if its migration or tests fail or are skipped; fix and retest before acceptance.
+
 ## Phase 2B – Nächste Bottom-up-Arbeitspakete / Next bottom-up work packages
 
 Keine neue Migrationsnummer vor Detailentwurf und Abnahme der jeweiligen Aufgabe vergeben. / Do not assign new migration numbers before detailed design and review.

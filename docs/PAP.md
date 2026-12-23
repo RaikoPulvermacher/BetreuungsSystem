@@ -230,7 +230,9 @@ flowchart TD
   C -- Nein / No --> E[Bestehende Datenbasis nutzen / Reuse current schema]
   D --> F{Tests und fachliche Prüfung bestanden? / Tests and domain review passed?}
   E --> F
-  F -- Nein / No --> B
+  F -- Nein / No --> K[Fehlschlag, Ursache und Belege dokumentieren / Record failure, cause and evidence]
+  K --> L[Korrektur versionieren / Version the fix]
+  L --> B
   F -- Ja / Yes --> G[Status, Datenwörterbuch und Roadmap aktualisieren / Update status, dictionary and roadmap]
   G --> H[Abnahme des Arbeitspakets / Package acceptance]
   H --> I[Nach Abhängigkeit API und Oberfläche entwickeln / Build API and UI by dependency]
@@ -238,3 +240,5 @@ flowchart TD
 ```
 
 Dieser Entwicklungs-PAP ist von Laufzeit-PAPs getrennt. Die Matrix [ANFORDERUNGEN.md](ANFORDERUNGEN.md) und die [Roadmap](ROADMAP.md) weisen jede Anforderung einem nachprüfbaren Stand und den nächsten Arbeitspaketen zu. / This development flow is separate from application runtime flows. The matrix and roadmap tie requirements to evidence and next work packages.
+
+Fehlgeschlagene oder übersprungene Prüfungen sind keine Abnahme. Der Fehlschlag, die Ursache, der Korrektur-Commit und der Nachtest werden in der [Testhistorie](TESTHISTORIE.md) erfasst. / Failed or skipped checks are not acceptance. Record the failure, cause, fix commit and retest in the [test history](TESTHISTORIE.md).
