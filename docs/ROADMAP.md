@@ -427,7 +427,7 @@ Weitere einzelne Sprachen und Schriftvarianten sind ergänzbar. Slawische Sprach
 
 ### F17-LP – Zusatzabnahme aus externer Codeprüfung EXT-001 / Additional acceptance from external code review
 
-[Claude-Prüfbericht / Claude review record](TESTHISTORIE.md#ext-001--externe-ki-codeprüfung-claude-23122026--external-ai-static-review-claude-23-dec-2026). Geplant; keine zusätzliche Migration vor Detailentwurf. / Planned; no additional migration before detailed design.
+[DeepSeek-Prüfbericht / DeepSeek review record](TESTHISTORIE.md#ext-001--externe-ki-codeprüfung-deepseek-23122026--external-ai-static-review-deepseek-23-dec-2026). Geplant; keine zusätzliche Migration vor Detailentwurf. / Planned; no additional migration before detailed design.
 
 - [ ] Manifest: `locale_code`, `pack_version`, `target_schema_version`, `direction` (ltr/rtl), `label_count`, `generated_at`, `license_doi`, `core_doi` (nur tatsächlich zugewiesene DOI, ansonsten klar als ausstehend kennzeichnen); Schlüssel-/Katalogkompatibilität prüfen und bei Abweichung abbrechen. / Manifest with declared locale, version, target schema, direction, count, date and actual assigned DOIs (otherwise explicitly pending); reject incompatible schema/catalog or keys.
 - [ ] Vollständigkeit gegen unabhängigen technischen Schlüsselkatalog prüfen: fehlende DE-Basislabels als Fehler melden, da die View diese Schlüssel sonst ausblendet; fehlende Übersetzungen und Fallback-Quote je Sprache anzeigen. / Check against independent machine-key inventory; missing DE base labels fail rather than silently disappear; report missing translations and fallback coverage.
