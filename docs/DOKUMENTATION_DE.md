@@ -70,6 +70,8 @@ Am 23.12.2026 wurden alle 103 historischen GitHub-Actions-Ausführungen vom 22.1
 
 Migration 015 ist ein geprüfter DB-05-Teilschritt: `supported_locales` (eine neue Tabelle), Locale-Fremdschlüssel statt DE/EN-ENUM in `labels` und `users.preferred_locale`, View `localized_labels` mit deutschem Fallback. 35 russische Systembegriffe ergänzen die bisherigen je 35 deutschen und englischen Werte (105 Übersetzungsdatensätze). Der technische Schlüssel und der fiktive Fall bleiben unverändert. Bulgarisch wurde rein als temporärer Datensatz im Test hinzugefügt und zurückgerollt. Weitere zweisprachige Fachkataloge, vollständige UI/API-Lokalisierung und fachlich geprüfte Übersetzungen bleiben offen. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
+Hauptzweig-Nachtest: [CI #106 – main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220/job/158537268412) – 15/15 Migrationen und 13/13 Testgruppen bestanden.
+
 ## 4. Implementierte Datenbankbereiche
 
 Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausbaustufe, nicht separate Datenbanken.

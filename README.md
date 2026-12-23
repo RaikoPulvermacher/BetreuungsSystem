@@ -14,6 +14,8 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 **DB-05 / Russischer Sprachpilot / Russian locale pilot:** 35 russische Systembegriffe / Russian system labels, DE/EN unverändert / unchanged, Erweiterung per Datensatz getestet / record-only extension tested. [Dokumentation / Documentation](database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
+**Hauptzweig / Main branch (23.12.2026):** [CI #106 – main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220/job/158537268412) – 15/15 Migrationen / migrations, 13/13 Testgruppen / test groups bestanden / passed; DE/EN bytegleich / byte-identical; Russisch und temporärer Bulgarisch-Test erfolgreich / Russian and temporary Bulgarian test passed.
+
 ## Ausgangspunkt und Beteiligte
 
 - Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.
