@@ -74,5 +74,5 @@ query(f"DELETE FROM changes WHERE change_id='{root}'","IMMUTABLE_HISTORY")
 query(f"UPDATE application_versions SET revision=999 WHERE change_id='{root}'","IMMUTABLE_VERSION")
 query(f"INSERT INTO cases VALUES ('{org}','{uid(30)}','{other_client}','cross tenant','open')","foreign key constraint fails")
 unchanged(4,20000)
-assert query("SELECT COUNT(*) FROM (SELECT domain_code,item_code FROM labels GROUP BY domain_code,item_code HAVING COUNT(*)<>2) t;")=="0"
+assert query("SELECT COUNT(*) FROM (SELECT domain_code,item_code FROM labels WHERE locale IN ('de','en') GROUP BY domain_code,item_code HAVING COUNT(*)<>2) t;")=="0"
 print("PASS: history, duplicate/conflict, reference, predecessor, access, date, atomicity counters, tenant FK, translations / Historie, Konflikte, Rechte, Gültigkeit, Integrität, Übersetzungen")

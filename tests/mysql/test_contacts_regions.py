@@ -42,5 +42,5 @@ q(f"INSERT INTO application_authorities VALUES ('{org}','{case}','{u(90)}','{ass
 assert q(f"SELECT r.region_code FROM client_addresses a JOIN regions r ON r.region_id=a.region_id WHERE a.organization_id='{org}' AND a.client_id='{client}' AND a.valid_from<='2026-12-22' AND (a.valid_until IS NULL OR a.valid_until>='2026-12-22');")=="DE-HE"
 # Moving does not silently change the explicitly stored destination / Umzug ändert die Zuordnung nicht automatisch.
 assert q(f"SELECT authority_id FROM case_authorities WHERE organization_id='{org}' AND case_id='{case}';")==office
-assert q("SELECT COUNT(*) FROM (SELECT domain_code,item_code FROM labels WHERE domain_code IN ('contact_channel','region_type','authority_type') GROUP BY domain_code,item_code HAVING COUNT(*)<>2) t;")=="0"
+assert q("SELECT COUNT(*) FROM (SELECT domain_code,item_code FROM labels WHERE domain_code IN ('contact_channel','region_type','authority_type') AND locale IN ('de','en') GROUP BY domain_code,item_code HAVING COUNT(*)<>2) t;")=="0"
 print("PASS: 16 states, multiple contacts, tenant FK, date interval, reference and application FK, residence vs authority, bilingual labels / 16 Länder, Kontakte, Falltrennung, Zeiträume, Zuordnung, Übersetzungen")

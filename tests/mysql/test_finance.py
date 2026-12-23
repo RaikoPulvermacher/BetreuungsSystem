@@ -49,5 +49,5 @@ q(request(u(21)))
 q(transition(1,"withdrawn",actor=req_actor,id_=u(21)))
 assert state(u(21))=="withdrawn"
 q(f"UPDATE funds_request_events SET status_code='approved' WHERE request_id='{req}'","IMMUTABLE_FUNDS_HISTORY")
-assert q("SELECT COUNT(*) FROM (SELECT item_code FROM labels WHERE domain_code='funds_status' GROUP BY item_code HAVING COUNT(*)<>2) t;")=="0"
+assert q("SELECT COUNT(*) FROM (SELECT item_code FROM labels WHERE domain_code='funds_status' AND locale IN ('de','en') GROUP BY item_code HAVING COUNT(*)<>2) t;")=="0"
 print("PASS: finance request, permissions, statuses, conflict, confirmation, withdrawal, translations / Geldanfrage, Rechte, Status, Konflikt, Bestätigung, Rücknahme, Übersetzungen")
