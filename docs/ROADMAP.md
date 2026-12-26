@@ -1,6 +1,6 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 23.12.2026 · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 15 Migrationen, 87 Tabellen, 13 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 15 migrations, 87 tables, 13 MySQL test groups passed; review pending.
+Stand: 26.12.2026 (Roadmap-/Herkunftsabgleich; SQL-Stand 23.12.2026) · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 15 Migrationen, 87 Tabellen, 13 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 15 migrations, 87 tables, 13 MySQL test groups passed; review pending.
 
 [Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
 
@@ -13,6 +13,40 @@ Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfb
 [Anforderungsmatrix / Requirements traceability](ANFORDERUNGEN.md) ordnet alle 28 Sachabschnitte der ausführlichen Projektbeschreibung dem erreichten Stand, den offenen Arbeiten und den Entwicklungsphasen zu. / Maps all 28 substantive sections of the extended project description to delivered work, remaining work and development phases.
 
 Statuskonvention / Status convention: **[x]** bezeichnet nachweislich erledigte Arbeit im genannten Umfang; **[ ]** bezeichnet eine offene Implementierung oder Abnahme. Eine vorhandene SQL-Grundlage ist keine fertige Web-/App-Funktion. / Checked items mean completed for the stated scope; unchecked items mean pending implementation or acceptance. A SQL foundation is not a finished web/app feature.
+
+## Integration der Sozialhilfemanager-Roadmap / Social assistance manager roadmap integration
+
+**Quelle / Source:** Adrian Beer, „Roadmap für Sozialhilfemanager“, Anhang der E-Mail vom 25.12.2026, 23:31:27 MEZ. Die folgende Übersicht übernimmt die fachlichen Vorhaben in eigenen Worten und ordnet sie dem bestehenden BetreuungsSystem zu. Die Original-HTML-Grundfassung 2.0 ist seit der ausdrücklichen GitHub-Veröffentlichungsgenehmigung separat archiviert: [Herkunft und Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md). / This is an attributed summary and traceability review of Adrian's roadmap, not a publication of his entire private correspondence.
+
+**Stand / Baseline:** 15 SQL-Migrationen, 87 Tabellen, 43 Institutionstypen, 25 Module, 93 Formularfamilien, 29 semantische Schlüssel mit 27 aktiven Wiederverwendungsregeln, 15 lokal analysierte BA-PDFs, 1.341 Felder, 64 Mapping-Kandidaten, 13 bestandene MySQL-Testgruppen ([Status](PROJEKTSTATUS.md), [CI #106](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220)). Diese historischen Kennzahlen betreffen die eigenständige Datenbankentwicklung. Eine Katalogdefinition ist keine fertige Antragssoftware, und ein bestandener SQL-Test ist keine fachliche oder UI-Abnahme. / Catalog coverage is not an implemented application or an end-to-end acceptance test.
+
+| ID | Adrians Vorhaben / Adrian's roadmap | Nachweis in BetreuungsSystem / Existing evidence | Noch offen / Remaining work |
+| --- | --- | --- | --- |
+| SA-01 | SGB XII: Erstantrag, Weiterbewilligung, Veränderung, individuelle PDF, lokale verschlüsselte Speicherung; Fehlerbehebung / initial, renewal, changes, PDF, encrypted local draft | **Datenbankbasis:** 001–002 Antrag, Version, Referenz, Historie; 007–008 `sgb12_basic`, `sgb12_living`, weitere SGB-XII-Familien; 010/013 Fakten/Transfer. **Grundfassung:** unveränderte lokale v2.0 von Adrian vorhanden; nicht in die DB integriert. | Vollständiger SGB-XII-Workflow und Adapter (Erstantrag, WBA, VÄM), Mappings, Nachweise, sichere Ausgabe/Import, drei Fehler in der Grundfassung noch offen; 2.1 in Arbeit bei Adrian |
+| SA-02 | SGB II: Erstantrag ohne jobcenter.digital, passende Anlagen, Nachweise und Schreiben / initial application, generated annexes and evidence/letters | **Fortgeschrittene Basis:** 007–009 Hauptantrag, WBA, VÄM und Anlagen; 15 BA-PDFs/Manifest, HA/WBA mit fiktiven Daten lokal geprüft, SV blockiert | Vollständige Frage-/Anlagenregeln, Nachweis- und Schreibenlogik, UI/Renderer; Originalformularrechte vor Weitergabe klären |
+| SA-03 | SGB I/X verständlich erklären / plain-language law | **Katalogbasis:** 008 `legal_basis_catalog` (`sgb1`, `sgb10`), `social_information`, Verwaltungsverfahren; 015 Sprachkatalog | Versionierte, fachlich geprüfte Erläuterungen und Beispiele, Quellen/Gültigkeit, zugängliche Oberfläche |
+| SA-04 | Bescheidprüfung, insbesondere fehlende Mitwirkung / decision review, missing cooperation | **Basis:** 001 Status/Dokumente; 008 `sgb10_hearing`, `sgb10_review`, `social_objection`; 013 Datenschutz | Dokumentanalyse mit nachvollziehbaren Textstellen, offene Fragen, Nachreichliste, menschliche Prüfung; keine individuelle Rechtsberatung |
+| SA-05 | Wohnen/Existenzsicherung: Wohngeld, WBS, Umzug, Kaution, Erstausstattung, Wohnungssicherung / housing and subsistence | **Katalog-/Profilbasis:** 004–006 Regionen, `housing`; 007–008 `housing_benefit`, `housing_renewal`, SGB II Unterkunft; 011 Verträge/Profil | Lebenssituation Umzug, WBS, Kaution/Erstausstattung/Wohnungssicherung mit regionalen Nachweisregeln |
+| SA-06 | Gesundheit/Pflege: Zuzahlungsbefreiung, Fahrtkosten, Begutachtung, Pflegebudget/Abrechnung/Restbetrag / health and care | **Katalogbasis:** 007–008 `health_exemption`, `health_cost`, `care_grade`, `care_allowance`, `care_relief`; 003 Finanzen, 011/013 Profil/Versicherungen | Fahrtkosten-, Begutachtungs- und Pflegebudgetlogik mit Zeitraum, Belegen und Restbetrag; keine fertige Budgetberechnung |
+| SA-07 | Behinderung/Teilhabe: Eingliederungshilfe, Schwerbehindertenantrag, Nachteilsausgleiche / disability and participation | **Katalogbasis:** 007 `disability`, 008 `sgb9_participation`, Institutionen, 006 Aufgaben/Unterstützung | Fachregeln, Nachteilsausgleiche nach Kontext und Region, geprüfte Formulare |
+| SA-08 | Hilfe-/Teilhabeplanung: Gesprächsvorbereitung, Berichtshilfen, ITP Thüringen, BIBay/HEB Bayern / regional support planning | **Allgemeine Basis:** 004 Regionen, 006 Unterstützung/Hilfenetz/Berichte, 011–012 Profil und Aufnahme | Spezifische ITP/BIBay/HEB-Versionen, Leitfragen, Berichtsvorlagen, regionale Zuständigkeiten und Prüfung |
+| SA-09 | Arbeit, Ausbildung, Rehabilitation und zuständiger Träger / employment, education and rehabilitation | **Katalogbasis:** 008 `alg1`, `vocational_training`, `employment_support`, `education_grant`, `sgb9_rehab`; 004–005 Behörden | Entscheidungshilfen, Nachweise und Zuständigkeitsregeln; keine automatische Anspruchs-/Trägerentscheidung |
+| SA-10 | Familie/Jugend: Kindergeld, Kinderzuschlag, Bildung/Teilhabe, junge Volljährige / family and youth | **Katalogbasis:** 008 `kindergeld`, `kinderzuschlag`, `youth_assistance`; 011 Profil | Spezifische BuT- und Volljährigenhilfen, fachliche Voraussetzungen und Anhänge |
+| SA-11 | Regionale Vergünstigungen, Migration, soziale Entschädigung, Pfändungsschutz, Beratungshilfe / other support | **Teilbasis:** 004 Regionen; 008 `residence_permit`, `sgb14_compensation`; 003 Finanzen; allgemeiner Verwaltungs-/Rechtskatalog | Spezifische Vergünstigungs-, Pfändungsschutz- und Beratungshilfedefinitionen, Quellen, Prüfregeln; nicht als fertige Module zählen |
+| SA-12 | Bestehende Onlineverfahren (DRV/Rundfunkbeitrag) durch direkte Links und Checklisten ergänzen / support existing online services | **Katalogbasis:** 007–008 `pension_r0100`, `pension_v0100`, `broadcast_exemption`, `form_catalog_sources` | Aktuelle, fachlich geprüfte Links, bedingte Nachweislisten, datensparsame Übergabe; keine automatische Übermittlung |
+
+### Leitlinien und gemeinsame Bausteine / Principles and shared building blocks
+
+- **Lebenssituationen:** z. B. Umzug bündelt potenziell relevante Hilfen über vorhandene Formularfamilien; die Zuordnung und fachliche Prüfung sind offen. / Group potential services by life situation, not yet implemented.
+- **Kostenfreier Zugang ohne Pflichtkonto:** Ziel des lokalen Sozialhilfemanagers, kein Zwang zur Registrierung im BetreuungsSystem. Optionaler Zugriff auf öffentliche Fachkataloge ohne Falldaten; die betreuungsbezogene zentrale Anwendung bleibt authentifiziert. / Preserve standalone access and authenticated case operations separately.
+- **Lokale Verarbeitung:** Grundfassung arbeitet eigenständig. Kein automatischer Versand oder Datenbankimport; ein optionaler Adapter erfordert ausdrückliche Freigabe und objektbezogene Rechte. / Local first, optional authorized integration.
+- **Wiederverwendbare Stammdaten, Nachweise, PDF und Behördenadressen:** 004–005, 007–010, 011–013 liefern bereits wesentliche SQL-Grundlagen. Einheitliche Nachweisregeln, Datenresolver, PDF-Renderer und produktive Verzeichnisse fehlen noch. / Reuse the existing SQL foundation; evidence rules, resolver, output and verified directories pending.
+- **Mehrsprachigkeit:** 015 hat DE/EN/RU-Systembegriffe mit Fallback erfolgreich getestet; weitere Fachkataloge/Sprachpakete und vollständige Nutzeroberfläche siehe F17/F17-LP. / Locale pilot verified; full localization pending.
+- **Fachliche/rechtliche Prüfung:** Rechte amtlicher Vorlagen, Quellen und Gültigkeit vor Nutzung prüfen. Kein echter Antrag/Bescheid oder personenbezogene Daten auf GitHub. Kein Versprechen individueller Rechtsberatung. / Verify content, sources and redistribution permissions; no real records on GitHub.
+
+**Abgleich-Ergebnis:** Alle zwölf oben abgegrenzten Vorhabengruppen haben bereits mindestens einen Bezug zu vorhandenen SQL-Strukturen/Katalogen (bei SA-08 und SA-11 nur allgemeine/teilweise Grundlage). Das bedeutet **12/12 mit Anknüpfungspunkten, nicht 12/12 fertig**. SGB II ist besonders weit auf der Formular-/Datenebene. Die eigenständige HTML-Grundfassung ist nachweislich vorhanden; eine fertige integrierte Webfunktion ist hier für keine Gruppe nachgewiesen. / All 12 groups have existing database touchpoints, not completed integrated features.
+
+**Nächster Schritt:** [SA-DB-01 bis SA-DB-06](../database/SOCIAL_ASSISTANCE.md) konkretisieren die identifizierten Datenstrukturlücken und den Adapter. Vor weiteren fachlichen SQL-Migrationen den noch ausstehenden Anforderungskatalog des Berufsbetreuers nach **hoher (Muss), mittlerer (Soll) und niedriger (Kann) Priorität** abgleichen. Diese Roadmap ist Adrians fachliche Produktplanung, keine vereinbarte Prioritätszuweisung; die drei bekannten Fehler behalten ihre bereits dokumentierte hohe Priorität. / Await the separate practitioner catalog; no invented priorities or release dates.
 
 ## Konkretisierung nach dem Fachgespräch (23.12.2026) / Practitioner discussion refinements
 
@@ -65,7 +99,7 @@ flowchart TD
     class P2B next
 ```
 
-Adrians nicht freigegebene Originaldateien bleiben außerhalb des Projekts. Ihre Freigabe ist kein Blocker für die eigenständige Entwicklung. Optionale KI- und App-Freigaben setzen ihre eigenen Abnahmen sowie eine sichere Basis voraus und blockieren nicht den Kernpilot. / Adrian's unreleased files stay outside the project. Permission is not a blocker for independent development. Optional AI and mobile releases have separate acceptance gates and require a secure foundation, but do not block the core pilot.
+Adrians ausdrücklich freigegebene HTML-Grundfassung ist seit 26.12.2026 separat dokumentiert; übriges Testpaket bleibt außerhalb. Die eigenständige Entwicklung hängt nicht von der Grundfassung ab. Optionale KI- und App-Freigaben setzen ihre eigenen Abnahmen sowie eine sichere Basis voraus und blockieren nicht den Kernpilot. / Adrian's authorized HTML baseline is documented separately as of 26 Dec 2026; other test material stays outside. Independent development does not depend on the baseline. Optional AI and mobile releases have separate acceptance gates and require a secure foundation, but do not block the core pilot.
 
 ## Fortschrittsübersicht
 
@@ -75,7 +109,7 @@ Adrians nicht freigegebene Originaldateien bleiben außerhalb des Projekts. Ihre
 - [ ] 2B – Bottom-up-Erweiterungen, Überprüfung und fachliche Abnahme / Bottom-up extensions, database review and domain acceptance
 - [ ] 3 – Python/FastAPI-Backend und zentraler Datenresolver / Backend and canonical data resolver
 - [ ] 4 – Authentifizierung und Rollenmodell
-- [ ] 5 – Eigenständige HTML-Module; Adrians Material nur nach Freigabe / Independent HTML modules; Adrian’s materials only with authorization
+- [ ] 5 – Eigenständige HTML-Module und geprüfter optionaler Adapter; die genehmigte historische Grundfassung ist separat archiviert / Independent HTML modules and verified optional adapter; authorized historical baseline separately archived
 - [ ] 6 – Import, vollständige PDF-Feldzuordnung und automatische Befüllung / Import, full field mapping and automated PDF filling
 - [ ] 7 – Dynamische Weboberfläche, gemeinsame Dateneingabe, Formularvorschau und Betreutenportal / Dynamic web UI, shared data entry, preview and client portal
 - [ ] 8 – System-, Sicherheits- und Wiederherstellungstests

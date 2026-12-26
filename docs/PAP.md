@@ -307,3 +307,7 @@ flowchart TD
 Bei einer Übermittlung an Dritte für Anträge ist eine gesonderte Prüfung von Empfänger, Aufgabenbereich, Rechtsgrundlage und erforderlicher Einwilligung/Schweigepflichtentbindung notwendig; der QR-Ablauf ersetzt diese nicht. / Third-party application disclosure requires its own recipient, mandate, legal basis and required consent/confidentiality-release checks; QR workflow does not replace them.
 
 Diese PAPs beschreiben Zielabläufe; vorhandene SQL-Basis wird weiterverwendet, die neuen End-to-End-Abläufe sind nicht implementiert oder getestet. / Target diagrams only; reuse existing SQL foundation, new end-to-end flows not implemented or tested.
+
+## SA – Optionale Anbindung des lokalen Assistenten / Optional local-assistant adapter (planned)
+
+Original lokal erhalten → ausdrückliche Freigabe für eine konkrete Übertragung → Format-/Versionsprüfung → eindeutige Organisations-, Fall-, Antrags- und Referenzzuordnung → Datum/Vorgänger und Datenkonflikte prüfen → bei Abweichung keine automatische Änderung → autorisierte atomare Übernahme bzw. manuelle Entscheidung; keine Falldaten in externen Suchlinks. / Preserve standalone original; explicit release, validate format/version, identify case/application/reference, check dates and predecessor, stop on conflict, write atomically only with authorization; no case data in external links. [Datenstruktur](../database/SOCIAL_ASSISTANCE.md).

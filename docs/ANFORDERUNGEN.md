@@ -12,7 +12,7 @@ Basisnachweis / Baseline evidence: [14 SQL migrations](../database/migrations), 
 
 | Abschnitt / Section | Anforderung / Requirement | Bereits erreicht / Delivered | Noch offen / Remaining work | Roadmap |
 | --- | --- | --- | --- | --- |
-| 1 | Eigenständige Entwicklung, getrennt von Adrians Projekt / Independent development | Dokumentation, PORL 1.0, getrennte Herkunft / documented origin and license | Originalpaket nur bei gesonderter Freigabe; keine Voraussetzung für Eigenentwicklung / originals only with separate permission; not a dependency | 0, 5 |
+| 1 | Eigenständige Entwicklung, getrennt von Adrians Projekt / Independent development | Dokumentation, PORL 1.0, getrennte Herkunft / documented origin and license | HTML-Grundfassung ausdrücklich per E-Mail freigegeben und separat archiviert; übriges Paket privat / HTML baseline explicitly authorized by email and separately archived; other test material private ([Nachweis / evidence](../baseline/sozialhilfe-assistent-2.0/README.md)) | 0, 5 |
 | 2 | Bottom-up | 001–014, Fachmodell, Tests / DB and tests | Phasenweise Abnahme und Dokumentationspflege / phased acceptance and documentation | 2–9 |
 | 3 | Zentraler Datenbestand, stabile Identität / Canonical data, stable identity | DB: organizations, clients, cases, users, memberships | Eindeutige geprüfte Konto-Person-Bindung, keine unkontrollierten Kopien / verified account-client binding, no uncontrolled copies | 2B, 3, 4 |
 | 4 | Redundanz und Synchronisationsfehler reduzieren / Reduce duplication and sync errors | DB: Relationen, Fakten und Historie / relations, facts and history | Resolver, Kontextprüfungen, Regression und echte Importlogik / resolver, context checks, import regression | 2B, 3, 6 |
@@ -65,3 +65,7 @@ Basisnachweis / Baseline evidence: [14 SQL migrations](../database/migrations), 
 - **D07:** Bedarfsabhängige native App, externe Behörden-/Bank-/Steueranbindungen und optionale KI: keine Zusage ohne geprüfte Schnittstelle und Freigabe. / Native app, authority/bank/tax integrations and optional AI require verified interfaces and authorization.
 
 [Roadmap und Phasen / Roadmap and phases](ROADMAP.md) · [PAP / Flowcharts](PAP.md) · [Projektstatus / Project status](PROJEKTSTATUS.md).
+
+## SA – Abgleich der fachlichen Sozialhilfemanager-Roadmap / Social assistance manager roadmap traceability
+
+SA-01–SA-12 in der [Roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) und SA-DB-01–06 in der [Datenstrukturplanung](../database/SOCIAL_ASSISTANCE.md) ergänzen die bestehende Matrix ohne Umnummerierung. Die priorisierten Muss/Soll/Kann-Anforderungen des Betreuers sind noch nicht eingegangen. / Adds domain traceability without renumbering existing requirements. Practitioner priorities remain pending.

@@ -208,3 +208,7 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 ## Migration 015 – Sprachkatalog / Locale registry
 
 [Details / Details](LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Eine neue Tabelle, eine View; 87 Tabellen insgesamt, 15 Migrationen, 13 Testgruppen. / One new table, one view; 87 tables total, 15 migrations, 13 test groups.
+
+## Sozialhilfemanager / Social assistance manager (26.12.2026)
+
+[Abgleich und Datenmodell-Arbeitspakete SA-DB-01–06](SOCIAL_ASSISTANCE.md) · [Grundfassung und Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md) · [Problembeschreibung](../docs/PROBLEMBESCHREIBUNG.md). Neue Repository-Struktur; 15 SQL-Migrationen und 87 Tabellen bleiben unverändert. / Repository structure updated; 15 migrations and 87 tables remain unchanged.

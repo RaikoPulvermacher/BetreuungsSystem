@@ -4,9 +4,9 @@ Stand / Snapshot: 22.12.2026. [Aktueller Stand / Current status](PROJEKTSTATUS.m
 
 ## Entwicklungsmethodik / Development methodology
 
-**Deutsch:** Bottom-up: Identität, Datenstrukturen, Relationen, Integrität, Historie, Berechtigungen und Erweiterbarkeit bilden das Fundament. Danach folgen API, Anwendung und Oberfläche. Eine Person besitzt innerhalb einer Organisation eine stabile Identität; Fall, Benutzerkonto, Antrag, Vertrag und externe Aktenzeichen sind getrennte Objekte. Neue Module beziehen Daten über kontrollierte Relationen statt unabhängige Stammdatenkopien zu erzeugen. Die Datenbank ist der verbindliche operative Bestand, nicht ein öffentliches Dateisystem. Die Entwicklung erfolgt eigenständig, ohne Adrians nicht freigegebene Originaldateien.
+**Deutsch:** Bottom-up: Identität, Datenstrukturen, Relationen, Integrität, Historie, Berechtigungen und Erweiterbarkeit bilden das Fundament. Danach folgen API, Anwendung und Oberfläche. Eine Person besitzt innerhalb einer Organisation eine stabile Identität; Fall, Benutzerkonto, Antrag, Vertrag und externe Aktenzeichen sind getrennte Objekte. Neue Module beziehen Daten über kontrollierte Relationen statt unabhängige Stammdatenkopien zu erzeugen. Die Datenbank ist der verbindliche operative Bestand, nicht ein öffentliches Dateisystem. Die Entwicklung erfolgt eigenständig und ohne Abhängigkeit von Adrians nun separat archivierter, zur Veröffentlichung freigegebener HTML-Grundfassung.
 
-**English:** Bottom-up: identity, data structures, relationships, integrity, history, permissions and extensibility form the foundation, followed by API, application and UI. A person has a stable identity within an organization; case, account, application, contract and external file references are separate objects. New modules use controlled relations rather than independent copies of master data. The database is the authoritative operational store, not a public filesystem. Development is independent of Adrian's unreleased original files.
+**English:** Bottom-up: identity, data structures, relationships, integrity, history, permissions and extensibility form the foundation, followed by API, application and UI. A person has a stable identity within an organization; case, account, application, contract and external file references are separate objects. New modules use controlled relations rather than independent copies of master data. The database is the authoritative operational store, not a public filesystem. Development is independent of Adrian's separately archived, publication-authorized HTML baseline.
 
 ## Zielarchitektur / Target architecture
 
@@ -78,3 +78,7 @@ Migration 014 QR references contain no plaintext master data; they point to narr
 Keine Produktivdaten, keine ungeklärten Fremddateien. Die Architektur erfordert noch API-Autorisierung, dienstbezogene DB-Rechte, vollständige Auditierung, Aufbewahrung, Backup/Wiederherstellung und Systemtests. / No production data or unreleased third-party files. API authorization, database service grants, comprehensive auditing, retention, backup/restore and system tests remain required.
 
 [Roadmap](ROADMAP.md) · [PAP / Flowcharts](PAP.md) · [OpenAPI contract (draft)](../api/openapi.json).
+
+## Sozialhilfemanager – getrennte Systeme / Separate systems (26.12.2026)
+
+[Original-Grundfassung und Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md) · [Problembeschreibung](PROBLEMBESCHREIBUNG.md) · [Datenstruktur](../database/SOCIAL_ASSISTANCE.md). Das eigenständige lokale HTML bleibt unverändert; es nutzt nicht automatisch die MySQL-Datenbank. Ein optionaler, autorisierter Adapter ist ein zukünftiges Arbeitspaket. Öffentliche Fachkataloge und personenbezogene Falldaten strikt trennen. / Local HTML remains unchanged and independent; no automatic SQL access. A future adapter must be explicitly authorized; separate public catalogs and private case data.

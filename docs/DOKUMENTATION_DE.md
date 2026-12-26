@@ -13,7 +13,9 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 ## 1. Hintergrund und Ziel
 
-Ausgangspunkt war eine Beta-Test-Anfrage von Adrian Beer, Entwickler des Sozialhilfe-Assistenten 2.0. BetreuungsSystem ist eine eigenständige Entwicklung; Adrians separat bereitgestelltes, fiktives Testpaket und dessen Originalquellcode sind nicht Bestandteil dieses öffentlichen Repositorys. Eine Veröffentlichung bedarf seiner ausdrücklichen Freigabe und ist keine Voraussetzung für die eigenständige Entwicklung.
+Ausgangspunkt war eine Beta-Test-Anfrage von Adrian Beer, Entwickler des Sozialhilfe-Assistenten 2.0. BetreuungsSystem ist eine eigenständige Entwicklung. Am 25.12.2026 um 23:31:27 MEZ genehmigte Adrian per E-Mail die öffentliche GitHub-Veröffentlichung seines SGB-XII-Assistenten im damaligen Stand. Nur die unveränderte HTML-Grundfassung ist separat archiviert; das übrige Testpaket verbleibt privat. [Herkunft, Wortlaut und Prüfsumme](../baseline/sozialhilfe-assistent-2.0/README.md). Die Veröffentlichung ändert nicht die Urheberschaft oder SQL-Implementierung.
+
+Die drei reproduzierten Befunde motivieren die zentrale Datenbank (siehe [Problembeschreibung](PROBLEMBESCHREIBUNG.md)). Adrians fachliche Roadmap ist in [unsere Roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) übernommen; zwölf Vorhabengruppen mit vorhandenen SQL-Bezügen und offenen Fach-/Anwendungsschritten. [Datenstrukturplanung](../database/SOCIAL_ASSISTANCE.md). Der separate priorisierte Anforderungskatalog des Betreuers steht noch aus. Keine neue Migration oder produktive Integration.
 
 Die Entwicklerin verbindet ihre IT-Ausbildung mit eigener Erfahrung aus der Perspektive einer betreuten Person. Ziel ist eine zentrale Datenbasis für Betreuungsbüros und individuelle, autorisierte Zugänge für betreute Personen: Antragsstatus, Finanzübersicht, Dokumente, Termine, Kommunikation und kontrollierte Änderungsmöglichkeiten.
 

@@ -13,7 +13,9 @@ Modular, database-driven software supporting legal guardianship in Germany. The 
 
 ## 1. Background and goal
 
-The starting point was a beta-test request from Adrian Beer, developer of Sozialhilfe-Assistent 2.0. BetreuungsSystem is an independent development; Adrian's separately supplied fictional test package and its original source code are not part of this public repository. Publication requires his explicit permission and is not a prerequisite for independent development.
+The starting point was a beta-test request from Adrian Beer, developer of Sozialhilfe-Assistent 2.0. BetreuungsSystem is an independent development. On 25 December 2026 at 23:31:27 CET Adrian explicitly authorized public GitHub publication of his then-current SGB XII assistant by email. Only the unchanged HTML baseline is archived separately; the remaining test package stays private. [Provenance, exact permission and checksum](../baseline/sozialhilfe-assistent-2.0/README.md). Publication does not change authorship or SQL implementation.
+
+The three reproduced findings motivate the central database (see [problem statement](PROBLEMBESCHREIBUNG.md)). Adrian's domain roadmap is integrated in [our roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration), mapping twelve groups to existing SQL touchpoints and outstanding domain/application work. [Data structure plan](../database/SOCIAL_ASSISTANCE.md). Separate practitioner priority catalog pending; no new migration or production integration.
 
 The developer combines IT training with personal experience from the perspective of a person under guardianship. The goal is a canonical data foundation for guardianship offices and individualized authorized client access: application status, financial overview, documents, appointments, communication and controlled amendment requests.
 

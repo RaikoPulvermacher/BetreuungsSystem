@@ -20,12 +20,14 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 **Externe Sprachprüfung / External locale review EXT-001 (23.12.2026):** DeepSeek bestätigt den Mechanismus statisch; keine eigene MySQL-Ausführung. CI #106 erneut als erfolgreich verifiziert; dauerhafte Sprachpaketinstallation und Upgrade bleiben geplant. / DeepSeek confirms the mechanism by static review, not independent MySQL execution. CI #106 reverified successful; persistent pack installation and upgrade remain planned. [Testhistorie / Test history](docs/TESTHISTORIE.md).
 
+**Neu / New (26.12.2026):** Adrians unveränderte [SGB-XII-Grundfassung 2.0 mit dokumentierter E-Mail-Freigabe](baseline/sozialhilfe-assistent-2.0/README.md) · [Problembeschreibung / Problem statement](docs/PROBLEMBESCHREIBUNG.md) · [Roadmap-Abgleich / Roadmap alignment](docs/ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) · [Datenstruktur / Data structure](database/SOCIAL_ASSISTANCE.md). SQL-Bestand unverändert / SQL baseline unchanged.
+
 ## Ausgangspunkt und Beteiligte
 
 - Destiny Rai-Ko Pulvermacher – Initiatorin dieses Repositorys, technische Konzeption und Weiterentwicklung.
-- Adrian Beer – Entwickler des bestehenden Sozialhilfe-Assistenten 2.0 und fachlicher Ausgangspunkt des Projekts. Eine mögliche gemeinsame Weiterentwicklung ist besprochen; Veröffentlichungsgenehmigung für sein Original-Testpaket steht noch aus.
+- Adrian Beer – Entwickler des bestehenden Sozialhilfe-Assistenten 2.0 und fachlicher Ausgangspunkt des Projekts. Eine mögliche gemeinsame Weiterentwicklung ist besprochen; am 25.12.2026, 23:31:27 MEZ genehmigte er per E-Mail die öffentliche GitHub-Veröffentlichung seines damaligen SGB-XII-Assistenten.
 
-Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand eines separat bereitgestellten, fiktiven Testpakets untersucht. Seine Originaldateien sind nicht Bestandteil dieses öffentlichen Repositorys. Es wird keine Mitautorenschaft an seinem bisherigen Quellcode beansprucht.
+Der Sozialhilfe-Assistent 2.0 (Stand 22.12.2026) wurde auf Funktionsebene anhand eines separat bereitgestellten, fiktiven Testpakets untersucht. Nur die genehmigte unveränderte HTML-Grundfassung liegt separat unter [baseline/sozialhilfe-assistent-2.0](baseline/sozialhilfe-assistent-2.0/README.md); das übrige Testpaket bleibt privat. Es wird keine Mitautorenschaft an seinem bisherigen Quellcode beansprucht.
 
 ## Ziele
 
@@ -75,7 +77,7 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 ## English project overview
 
-BetreuungsSystem is an independent, bottom-up legal guardianship application developed by Destiny Rai-Ko Pulvermacher under PORL 1.0. Adrian Beer's Sozialhilfe-Assistent 2.0 inspired the project; his original test package is neither published nor incorporated. The goal is to support care-office administration and increase transparency for clients themselves.
+BetreuungsSystem is an independent, bottom-up legal guardianship application developed by Destiny Rai-Ko Pulvermacher under PORL 1.0. Adrian Beer's Sozialhilfe-Assistent 2.0 inspired the project; his unchanged HTML baseline is separately archived following explicit email permission on 25 Dec 2026 at 23:31:27 CET; the remaining test package stays private. See [permission and provenance](baseline/sozialhilfe-assistent-2.0/README.md) and [problem statement](docs/PROBLEMBESCHREIBUNG.md). The goal is to support care-office administration and increase transparency for clients themselves.
 
 The central MySQL data model separates organization, person, user account, case, application and external references. It includes versioned facts, financial snapshots and funds requests, contacts and regions, configurable institutions, court duties, individually activated modules, official form catalogs, care profiles, intake, checked data transfers and recipient-bound QR references. The current schema contains 87 tables in 15 migrations; the latest documented MySQL 8.4 run passed 13 test groups. There are 93 form families, 43 institution types, 25 modules and 29 semantic reuse policies (27 active). The BA PDF manifest records 15 locally examined original forms and 1,341 fields; 64 are initial mapping candidates, not approved full mappings. Original PDF binaries are not public.
 

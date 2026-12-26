@@ -95,7 +95,7 @@ Siehe [fiktive Testvektoren](../tests/fixtures/phase1_import_cases.json) und [Ab
 - Regeln für unabhängige parallele Feldänderungen und rückwirkende Korrekturen, Dokumentaufbewahrung, konkrete Rollen und Statussichtbarkeit mit dem fachlichen Auftraggeber klären.
 - Historischer Abnahmepunkt: MySQL-Schema nach Prüfung erstellen; inzwischen Migrationen 001–014 vorhanden.
 
-Adrians Originaldateien sind weder Bestandteil des Entwurfs noch veröffentlicht.
+Adrians unveränderte genehmigte HTML-Grundfassung ist seit 26.12.2026 separat archiviert ([Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md)); sie ist keine SQL-Komponente. Übriges Testpaket bleibt privat. [Fachliche Datenmodellplanung](../database/SOCIAL_ASSISTANCE.md).
 
 
 ## 8. English core model and current additions
@@ -106,4 +106,4 @@ Recording time, import time, effective date and revision are distinct. A confirm
 
 Current domains: finance (003), contact/region/authority relations (004), configurable institution fields (005), court duties and module history (006), versioned form metadata and official form catalogs (007–009), reusable facts (010), extended profile and intake (011–012), privacy/disclosure review and checked transfers (013), and QR data references (014). See [full inventory](PROJEKTSTATUS.md) and [data dictionary](../database/DATA_DICTIONARY.md). A form reference or module switch does not establish legal or technical authority. Only approved, contextualized facts may be reused; recorded differences require a reason and review.
 
-Status/document visibility, identity-to-account mapping, DB service privileges and complete UI/API authorization, context resolution, retention and corrections need remaining implementation and acceptance. The initial Phase-1 tests are historical model tests, not evidence of full production behavior. No real data or Adrian originals are included.
+Status/document visibility, identity-to-account mapping, DB service privileges and complete UI/API authorization, context resolution, retention and corrections need remaining implementation and acceptance. The initial Phase-1 tests are historical model tests, not evidence of full production behavior. No real data are included; only Adrian's explicitly authorized unchanged HTML baseline is archived separately, not part of the SQL model.

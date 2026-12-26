@@ -4,7 +4,7 @@
 
 Der vorhandene Sozialhilfe-Assistent 2.0 von Adrian Beer ist eine lokale, clientseitige Anwendung für Erstanträge, Weiterbewilligungen (WBA) und Veränderungsmitteilungen (VÄM). Das separat bereitgestellte Testpaket enthält eine HTML-Anwendung, ein Testheft mit 15 Fällen und acht verschlüsselte fiktive Voranträge.
 
-Keine Originaldateien, Testdaten, Passwörter oder personenbezogenen Angaben aus dem Paket sind in diesem Repository veröffentlicht.
+Zum Prüfzeitpunkt 22.12.2026 wurden keine Originaldateien veröffentlicht. **Nachtrag 26.12.2026:** Nur die unveränderte HTML-Datei darf und wird nach der ausdrücklichen E-Mail-Freigabe vom 25.12.2026, 23:31:27 MEZ separat veröffentlicht ([Nachweis](../baseline/sozialhilfe-assistent-2.0/README.md)); Testdaten, Passwörter, Voranträge, übrige Paketdateien und personenbezogene Angaben bleiben privat.
 
 ## Technischer Befund
 
@@ -28,9 +28,9 @@ B-001 und B-002 waren bereits gemeldet; B-003 wurde in der unabhängigen Prüfun
 
 Die Funktionstests liefen mit dem unveränderten JavaScript in einer isolierten Node.js-Umgebung mit nachgebildeten Browserfunktionen. Der vollständige praktische Browsertest aller 15 Fälle ist noch offen. Keine Originaldateien wurden geändert, kein externer Suchlink geöffnet und keine echten Daten verwendet.
 
-Die veröffentlichte Analyse beschreibt die Befunde, nicht Adrians Quellcode. Die Übernahme seines Testpakets erfolgt erst nach seiner ausdrücklichen Veröffentlichungsfreigabe.
+Die Analyse vom 22.12. beschreibt die Befunde; die nun freigegebene Grundfassung bleibt unverändert. Die [Problembeschreibung](PROBLEMBESCHREIBUNG.md) ordnet die drei Probleme der unabhängigen MySQL-Entwicklung zu; neue Browserprüfungen oder Korrekturen am Original werden hier nicht behauptet.
 
 
 ## English – historical source analysis
 
-Adrian Beer's separate Sozialhilfe-Assistent 2.0 was examined from an unpublished fictional beta package. It consisted of a local HTML/CSS/JavaScript application with embedded JSON, local PDF and encrypted application-file functionality, without SQL/backend or user accounts. Eight fictional prior applications were imported in an isolated Node.js environment. Findings: B-001 older effective information may overwrite newer values; B-002 generated external search links may include entered file references; B-003 differing authority references were not checked during matching by name and birth date. No external link was opened and no original files were modified or published. A complete browser test of all 15 scenarios was not performed. These findings concern the predecessor application, not confirmed vulnerabilities in the independent BetreuungsSystem. See [current project status](PROJEKTSTATUS.md) for the separate SQL implementation.
+Adrian Beer's separate Sozialhilfe-Assistent 2.0 was examined from an unpublished fictional beta package. It consisted of a local HTML/CSS/JavaScript application with embedded JSON, local PDF and encrypted application-file functionality, without SQL/backend or user accounts. Eight fictional prior applications were imported in an isolated Node.js environment. Findings: B-001 older effective information may overwrite newer values; B-002 generated external search links may include entered file references; B-003 differing authority references were not checked during matching by name and birth date. At the time of the analysis no external link was opened and no original files were modified or published. The unchanged HTML alone is now archived under the [explicit email authorization](../baseline/sozialhilfe-assistent-2.0/README.md); the other test files remain private. A complete browser test of all 15 scenarios was not performed. These findings concern the predecessor application, not confirmed vulnerabilities in the independent BetreuungsSystem. See [current project status](PROJEKTSTATUS.md) for the separate SQL implementation.
