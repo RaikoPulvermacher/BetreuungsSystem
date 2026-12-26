@@ -55,6 +55,15 @@ jobs:
           mysql --default-character-set=utf8mb4 --batch --skip-column-names -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT domain_code,item_code,locale,label FROM labels WHERE locale IN ('de','en') ORDER BY domain_code,item_code,locale" > "$RUNNER_TEMP/labels-after.tsv"
           diff -u "$RUNNER_TEMP/labels-before.tsv" "$RUNNER_TEMP/labels-after.tsv"
           echo "PASS: original DE/EN labels unchanged"
+          python3 tests/mysql/test_practice.py --seed-upgrade
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/016_practice_initiatives.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/017_practice_initiative_links.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/018_practice_inbox_workflows.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/019_practice_profile_timeline.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/020_practice_client_accounting.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/021_practice_office_remuneration.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/022_practice_participation_documentation.sql
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/023_practice_rules_integrations.sql
       - name: Test consistency / Konsistenz prüfen
         run: |
           python3 tests/mysql/test_history.py
@@ -70,3 +79,4 @@ jobs:
           python3 tests/mysql/test_privacy_transfer.py
           python3 tests/mysql/test_qr_references.py
           python3 tests/mysql/test_locales.py
+          python3 tests/mysql/test_practice.py
