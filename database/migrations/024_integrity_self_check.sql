@@ -2470,10 +2470,10 @@ SQL SECURITY DEFINER
 BEGIN
  CALL db_integrity_collect(p_deep);
  SELECT severity,error_code,table_name,field_name,detail FROM bs_integrity_findings ORDER BY finding_id;
- SELECT IF(EXISTS(SELECT 1 FROM bs_integrity_findings WHERE severity='ERROR'),'FAIL','PASS') AS integrity_status,
+ SELECT IF(COUNT(*)>0,'FAIL','PASS') AS integrity_status,
  (SELECT COUNT(*) FROM db_integrity_tables) AS registered_tables,
  (SELECT COUNT(*) FROM db_integrity_fields) AS registered_fields,
- (SELECT COUNT(*) FROM bs_integrity_findings WHERE severity='ERROR') AS error_count;
+ COUNT(*) AS error_count FROM bs_integrity_findings WHERE severity='ERROR';
  DROP TEMPORARY TABLE bs_integrity_findings;
 END//
 
@@ -2503,6 +2503,7 @@ SQL SECURITY DEFINER
 proc: BEGIN
  DECLARE done BOOLEAN DEFAULT FALSE;
  DECLARE v_tid SMALLINT UNSIGNED; DECLARE v_tcode VARCHAR(24);
+ DECLARE v_old_gc BIGINT UNSIGNED DEFAULT NULL; DECLARE v_check_clause LONGTEXT; DECLARE v_projection LONGTEXT; DECLARE v_charset VARCHAR(64);
  DECLARE v_col VARCHAR(64); DECLARE v_code VARCHAR(32); DECLARE v_type VARCHAR(64); DECLARE v_coltype TEXT;
  DECLARE v_max BIGINT UNSIGNED; DECLARE v_prec INT UNSIGNED; DECLARE v_scale INT UNSIGNED;
  DECLARE v_nullable BOOLEAN; DECLARE v_required BOOLEAN; DECLARE v_generated BOOLEAN;
@@ -2511,8 +2512,8 @@ proc: BEGIN
  DECLARE v_year INT; DECLARE v_month INT; DECLARE v_day INT; DECLARE v_days INT;
  DECLARE v_from VARCHAR(64); DECLARE v_constraint VARCHAR(64); DECLARE v_comparison TEXT; DECLARE v_fk_code VARCHAR(32);
  DECLARE v_fk_fields VARCHAR(128); DECLARE v_fk_kind CHAR(4); DECLARE v_supplied INT; DECLARE v_members INT;
- DECLARE c_fields CURSOR FOR SELECT column_name,field_code,data_type,column_type,char_length,numeric_precision,numeric_scale,nullable_flag,required_on_insert,generated_flag
-  FROM db_integrity_fields WHERE table_id=v_tid ORDER BY field_id;
+ DECLARE c_fields CURSOR FOR SELECT f.column_name,f.field_code,f.data_type,f.column_type,f.char_length,f.numeric_precision,f.numeric_scale,f.nullable_flag,f.required_on_insert,f.generated_flag,c.CHARACTER_SET_NAME
+  FROM db_integrity_fields f JOIN information_schema.COLUMNS c ON c.TABLE_SCHEMA=DATABASE() AND c.TABLE_NAME=p_table AND c.COLUMN_NAME=f.column_name WHERE f.table_id=v_tid ORDER BY f.field_id;
  DECLARE c_refs CURSOR FOR
   SELECT k.REFERENCED_TABLE_NAME,k.CONSTRAINT_NAME,
    GROUP_CONCAT(CONCAT('p.`',k.REFERENCED_COLUMN_NAME,'`=',IF(f.data_type IN ('binary','varbinary'),'UNHEX(',''),
@@ -2531,7 +2532,28 @@ proc: BEGIN
   FROM information_schema.STATISTICS s JOIN db_integrity_fields f ON f.table_id=v_tid AND f.column_name=s.COLUMN_NAME
   WHERE s.TABLE_SCHEMA=DATABASE() AND s.TABLE_NAME=p_table AND s.NON_UNIQUE=0 AND p_operation='insert' AND s.SUB_PART IS NULL
   GROUP BY s.TABLE_NAME,s.INDEX_NAME;
+ DECLARE c_checks CURSOR FOR
+  SELECT cf.constraint_name,MAX(ck.CHECK_CLAUSE),
+   GROUP_CONCAT(CONCAT('CASE WHEN JSON_TYPE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), '))=',QUOTE('NULL'),' THEN NULL ELSE ',
+   CASE
+    WHEN f.data_type='json' THEN CONCAT('JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')),')')
+    WHEN f.data_type IN ('binary','varbinary','blob','tinyblob','mediumblob','longblob') THEN CONCAT('UNHEX(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')))')
+    WHEN f.data_type IN ('tinyint','smallint','mediumint','int','bigint') THEN CONCAT('CAST(CASE JSON_TYPE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) WHEN ',QUOTE('BOOLEAN'),' THEN IF(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), '))=',QUOTE('true'),',1,0) ELSE JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) END AS DECIMAL(65,0))')
+    WHEN f.data_type IN ('decimal','numeric') THEN CONCAT('CAST(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) AS DECIMAL(',f.numeric_precision,',',f.numeric_scale,'))')
+    WHEN f.data_type='date' THEN CONCAT('CAST(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) AS DATE)')
+    WHEN f.data_type IN ('datetime','timestamp') THEN CONCAT('CAST(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) AS DATETIME(6))')
+    WHEN c.CHARACTER_SET_NAME IS NOT NULL AND c.COLLATION_NAME IS NOT NULL THEN CONCAT('CONVERT(JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), ')) USING ',c.CHARACTER_SET_NAME,') COLLATE ',c.COLLATION_NAME)
+    ELSE CONCAT('JSON_UNQUOTE(JSON_EXTRACT(@bs_check_values,',QUOTE(CONCAT('$."',f.column_name,'"')), '))')
+   END,' END AS `',f.column_name,'`') ORDER BY f.field_id SEPARATOR ','),
+   MIN(f.field_code),LEFT(GROUP_CONCAT(f.column_name ORDER BY f.field_id SEPARATOR ','),128),
+   SUM(IF(JSON_CONTAINS_PATH(p_values,'one',CONCAT('$."',f.column_name,'"')),1,0)),COUNT(*)
+  FROM db_integrity_constraint_fields cf JOIN db_integrity_fields f USING(table_id,field_id)
+  JOIN information_schema.TABLE_CONSTRAINTS tc ON tc.TABLE_SCHEMA=DATABASE() AND tc.TABLE_NAME=p_table AND tc.CONSTRAINT_NAME=cf.constraint_name AND tc.CONSTRAINT_TYPE='CHECK' AND tc.ENFORCED='YES'
+  JOIN information_schema.CHECK_CONSTRAINTS ck ON ck.CONSTRAINT_SCHEMA=tc.CONSTRAINT_SCHEMA AND ck.CONSTRAINT_NAME=tc.CONSTRAINT_NAME
+  JOIN information_schema.COLUMNS c ON c.TABLE_SCHEMA=DATABASE() AND c.TABLE_NAME=p_table AND c.COLUMN_NAME=f.column_name
+  WHERE cf.table_id=v_tid GROUP BY cf.constraint_name;
  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done=TRUE;
+ DECLARE EXIT HANDLER FOR SQLEXCEPTION BEGIN IF v_old_gc IS NOT NULL THEN SET SESSION group_concat_max_len=v_old_gc; END IF; SET @bs_check_values=NULL; SET @bs_integrity_sql=NULL; SET @bs_integrity_count=NULL; RESIGNAL; END;
  CALL db_diagnostic_reset();
  SELECT MAX(table_id),MAX(table_code) INTO v_tid,v_tcode FROM db_integrity_tables WHERE table_name=p_table;
  IF v_tid IS NULL OR p_operation IS NULL OR p_operation NOT IN ('insert','update') OR p_values IS NULL OR JSON_TYPE(p_values)<>'OBJECT' THEN
@@ -2546,9 +2568,10 @@ proc: BEGIN
  LEFT JOIN db_integrity_fields f ON f.table_id=v_tid AND BINARY f.column_name=BINARY j.k WHERE f.field_id IS NULL) THEN
    INSERT INTO bs_integrity_findings(severity,error_code,table_name,field_name,detail) VALUES('ERROR',CONCAT(v_tcode,'-V000-E002'),p_table,'','Payload contains unregistered field(s)');
  END IF;
+ SET v_old_gc=@@SESSION.group_concat_max_len; SET SESSION group_concat_max_len=32768;
  OPEN c_fields;
  field_loop: LOOP
-   FETCH c_fields INTO v_col,v_code,v_type,v_coltype,v_max,v_prec,v_scale,v_nullable,v_required,v_generated;
+   FETCH c_fields INTO v_col,v_code,v_type,v_coltype,v_max,v_prec,v_scale,v_nullable,v_required,v_generated,v_charset;
    IF done THEN LEAVE field_loop; END IF;
    SET v_err=NULL; SET v_path=CONCAT('$."',v_col,'"');
    IF NOT JSON_CONTAINS_PATH(p_values,'one',v_path) THEN
@@ -2593,6 +2616,7 @@ proc: BEGIN
          INSERT INTO bs_integrity_findings(severity,error_code,table_name,field_name,detail) VALUES('WARNING',CONCAT(v_code,'-E014'),p_table,v_col,'Type requires native SQL validation');
       END IF;
    END IF;
+   IF v_err IS NULL AND JSON_CONTAINS_PATH(p_values,'one',v_path) AND v_kind='STRING' AND v_charset='ascii' AND LENGTH(v_text)<>CHAR_LENGTH(v_text) THEN SET v_err='E008'; END IF;
    IF v_err IS NOT NULL THEN
       INSERT INTO bs_integrity_findings(severity,error_code,table_name,field_name,detail)
        SELECT 'ERROR',CONCAT(v_code,'-',v_err),p_table,v_col,label_en FROM db_integrity_error_types WHERE error_type=v_err;
@@ -2625,7 +2649,34 @@ proc: BEGIN
      END IF;
    END LOOP;
    CLOSE c_refs;
+   -- Evaluate installed CHECK expressions only when every referenced field is supplied.
+   -- The SQL clause comes from the registered schema, never from the payload.
+   IF NOT EXISTS(SELECT 1 FROM bs_integrity_findings WHERE severity='ERROR') THEN
+     SET done=FALSE;
+     OPEN c_checks;
+     check_loop: LOOP
+       FETCH c_checks INTO v_constraint,v_check_clause,v_projection,v_fk_code,v_fk_fields,v_supplied,v_members;
+       IF done THEN LEAVE check_loop; END IF;
+       IF v_supplied=v_members THEN
+         SET @bs_integrity_count=1;
+         SET @bs_integrity_sql=CONCAT('SELECT COALESCE((',v_check_clause,'),TRUE) INTO @bs_integrity_count FROM (SELECT ',v_projection,') proposed');
+         PREPARE bs_integrity_stmt FROM @bs_integrity_sql;
+         EXECUTE bs_integrity_stmt; DEALLOCATE PREPARE bs_integrity_stmt;
+         IF @bs_integrity_count=0 THEN
+           INSERT INTO bs_integrity_findings(severity,error_code,table_name,field_name,detail)
+            SELECT 'ERROR',CONCAT(f.field_code,'-E011'),p_table,f.column_name,CONCAT(v_constraint,': check constraint violation')
+            FROM db_integrity_constraint_fields cf JOIN db_integrity_fields f USING(table_id,field_id)
+            WHERE cf.table_id=v_tid AND cf.constraint_name=v_constraint;
+         END IF;
+       ELSEIF p_operation='update' AND v_supplied>0 THEN
+         INSERT INTO bs_integrity_findings(severity,error_code,table_name,field_name,detail) VALUES('WARNING',CONCAT(v_fk_code,'-E014'),p_table,v_fk_fields,CONCAT(v_constraint,': partial update requires existing row context'));
+       END IF;
+     END LOOP;
+     CLOSE c_checks;
+   END IF;
+ 
  END IF;
+ SET SESSION group_concat_max_len=v_old_gc;
  SET @bs_check_values=NULL; SET @bs_integrity_sql=NULL; SET @bs_integrity_count=NULL;
 END//
 

@@ -84,3 +84,4 @@ jobs:
         run: |
           mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/024_integrity_self_check.sql
           python3 tests/mysql/test_self_check.py
+          python3 scripts/db_preflight.py check --deep

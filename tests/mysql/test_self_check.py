@@ -58,6 +58,7 @@ assert fk_code+"-E009" in candidate("clients","insert",{"organization_id":u(9),"
 q(f"INSERT INTO clients VALUES ('{org}','{client}','fictional')")
 assert candidate("cases","insert",{"organization_id":org,"case_id":case,"client_id":client,"title":"fixture"}).endswith("PASS")
 q(f"INSERT INTO cases VALUES ('{org}','{case}','{client}','fixture','open')")
+assert field("applications","schema_version")+"-E011" in candidate("applications","insert",{"organization_id":org,"case_id":case,"application_id":u(4),"application_type":"initial","schema_version":0})
 assert field("applications","schema_version")+"-E007" in candidate("applications","insert",{"organization_id":org,"case_id":case,"application_id":u(4),"application_type":"initial","schema_version":-1})
 assert field("applications","period_from")+"-E008" in candidate("applications","insert",{"organization_id":org,"case_id":case,"application_id":u(4),"application_type":"initial","schema_version":1,"period_from":"2026-02-31"})
 print("PASS: field codes and preflight errors before write, native FK and duplicate checking")
