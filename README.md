@@ -60,6 +60,7 @@ The SQL foundation also covers health/care networks, employment, benefits, contr
 - [Phase 1 – Modellprüfung](docs/PHASE1_TESTFAELLE.md)
 - [Schrittweiser Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md)
 - [Roadmap – grafischer Entwicklungsablauf](docs/ROADMAP.md)
+- [Roadmap 2 – Betreuungspraxis und Systemintegration / Practice and system integration](docs/ROADMAP_BETREUUNGSPRAXIS.md)
 - [Programmablaufplan (PAP) – Antrags- und Änderungsverarbeitung](docs/PAP.md)
 
 ## Lizenz

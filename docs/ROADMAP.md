@@ -4,6 +4,8 @@ Stand: 26.12.2026 (Roadmap-/Herkunftsabgleich; SQL-Stand 23.12.2026) · Phase 0 
 
 [Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
 
+**Separate Roadmap 2 / Companion roadmap:** [Betreuungspraxis und Systemintegration](ROADMAP_BETREUUNGSPRAXIS.md) – technischer Ist-Soll-Abgleich vom 26.12.2026 mit Datenbank-Erweiterungsplanung; keine Änderung des SQL-Bestands. / Practice requirements, database fit-gap analysis and proposed extensions; SQL unchanged.
+
 Frühere Zahlen bei einzelnen Features sind historische Meilensteine, nicht der aktuelle Gesamtbestand. / Earlier feature counts are historical milestones, not the current inventory.
 
 Ziel: Die Entwicklung erfolgt schrittweise. Jede Phase besitzt einen überprüfbaren Abschluss. Erst danach wird die nächste Phase begonnen. Fehlgeschlagene Prüfungen führen zurück zur jeweiligen Implementierungsphase. Keine festen Termine, bevor Aufwand und Voraussetzungen geklärt sind.
