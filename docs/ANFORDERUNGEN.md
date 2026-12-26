@@ -69,3 +69,13 @@ Basisnachweis / Baseline evidence: [14 SQL migrations](../database/migrations), 
 ## SA – Abgleich der fachlichen Sozialhilfemanager-Roadmap / Social assistance manager roadmap traceability
 
 SA-01–SA-12 in der [Roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) und SA-DB-01–06 in der [Datenstrukturplanung](../database/SOCIAL_ASSISTANCE.md) ergänzen die bestehende Matrix ohne Umnummerierung. Die priorisierten Muss/Soll/Kann-Anforderungen des Betreuers sind noch nicht eingegangen. / Adds domain traceability without renumbering existing requirements. Practitioner priorities remain pending.
+
+
+## Ergänzung 26.12.2026 – Rechtsgrundlagen und Formularfeldabdeckung / Legal foundation and form field coverage
+
+| Anforderung / Requirement | Bereits erreicht / Delivered | Noch offen / Remaining work | Roadmap |
+| --- | --- | --- | --- |
+| Grundrechte, versionierte Normen, Geltungsbereich und Normbeziehungen / Fundamental rights, versioned provisions, applicability and legal relationships | 008 Rechtsverweise, 023 Regelpakete, 024 technische Diagnostik / Law references, rule packages and technical diagnostics | Normtexte/Paragraphen, überprüfte Rechtsstände und Konfliktprüfung, keine automatische Rechtsentscheidung / Provision text, reviewed legal versions and conflict review, no autonomous legal determination | DB-10 (PLAN) |
+| Reale Behörden-/Trägerformularfelder, Norm- und Feldzuordnung / Real authority and provider form fields, provision and field mapping | 007–010 Formularbasis; 15 BA-Originale, 64 Kandidaten / Form foundation, 15 BA originals, 64 candidates | Abdeckungsinventar, weitere Formulare/Online-Felder, Rechtsverknüpfung, additive DB-Felder und Selbstprüfungen / Coverage inventory, further forms/online fields, legal links, additive fields and self-checks | DB-11 (PLAN) |
+
+[DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields) sind priorisierte offene Arbeitspakete in Phase 2B. / These are prioritized pending phase 2B work packages; existing numbering is unchanged.

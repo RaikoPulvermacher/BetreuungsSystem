@@ -154,7 +154,7 @@ Betreute Personen sollen keine direkte MySQL-Verbindung erhalten. QR-Datenfreiga
 | 8 | Getrennte Server, Netz, Backup, Datenschutz und Systemprüfung | Geplant |
 | 9 | Kontrollierte Pilot- und Freigabeentscheidung | Geplant |
 
-Die Phase 2B enthält neun Arbeitspakete (DB-01 bis DB-09): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen. Die Nummerierung entspricht geplanten Aufgaben, nicht bereits vorhandenen neuen Migrationen.
+Die Phase 2B enthält elf Arbeitspakete (DB-01 bis DB-11): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen sowie den aktuellen Entwicklungsschwerpunkt DB-10 (Grundrechte, Rechtsnormen, Fassungen, Geltungsbereich, Rechtsquellen) und DB-11 (reale Formularfeldanalyse aus allen relevanten Zuständigkeitsebenen und sozialen Trägern). Die verbindliche Abnahme der definierten Rechts- und Formularabdeckung liegt vor Phase 3. Die neuen Pakete sind offen; keine neue Migration oder fachliche Rechtsabnahme. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
 
 [Roadmap und Arbeitspakete](ROADMAP.md) · [Entwicklungsplan](ENTWICKLUNGSPLAN.md) · [Programmablaufplan (PAP)](PAP.md)
 

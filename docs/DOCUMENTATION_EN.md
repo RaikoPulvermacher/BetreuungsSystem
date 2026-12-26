@@ -154,7 +154,7 @@ Clients must not receive direct MySQL access. QR data sharing should disclose on
 | 8 | Separate servers, networking, backup, privacy and system tests | Planned |
 | 9 | Controlled pilot and release decision | Planned |
 
-Phase 2B contains nine work packages (DB-01 through DB-09): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks. These are planned work packages, not already implemented new migrations.
+Phase 2B contains eleven work packages (DB-01 through DB-11): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks, plus the current development focus DB-10 (fundamental rights, legal norms, versions, applicability and verified legal sources) and DB-11 (real form field analysis across relevant jurisdictions and social providers). Defined legal and form coverage must be reviewed before phase 3. The new packages are pending; no new migration or legal-domain acceptance. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
 
 [Roadmap and work packages](ROADMAP.md) · [Development plan](ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](PAP.md)
 
