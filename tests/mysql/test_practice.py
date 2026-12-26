@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import json
+import hashlib
 
 DB = os.environ.get("MYSQL_DATABASE", "betreuung_test")
 assert DB.endswith("_test")
@@ -175,7 +176,8 @@ case_ins("practice_private_drafts",dict(draft_id=draft,owner_membership_id=membe
 case_ins("practice_private_draft_versions",dict(draft_id=draft,**rev(dated=False),protected_storage_ref="fixture-private-ref",content_hash=digest,draft_state="draft"),who=member2)
 def read_private(who,error=None):
     return q("CALL practice_get_private_draft("+",".join(map(val,[org,case,client,draft,1,who]))+");",error)
-assert "fixture-private-ref" in read_private(member2)
+owner_read=read_private(member2)
+assert "fixture-private-ref" in owner_read and hashlib.sha256(b"fictional-test").hexdigest().upper() in owner_read
 read_private(actor,"PRACTICE_PRIVATE_READ_FORBIDDEN")
 sv=dict(share_id=share,draft_id=draft,draft_revision=1,recipient_membership_id=actor,purpose="fixture")
 case_ins("practice_private_share_versions",{**sv,**rev(dated=False), "share_state":"released","expires_at":future},who=member2)
