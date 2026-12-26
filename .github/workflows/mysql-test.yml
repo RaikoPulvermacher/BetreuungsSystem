@@ -80,3 +80,7 @@ jobs:
           python3 tests/mysql/test_qr_references.py
           python3 tests/mysql/test_locales.py
           python3 tests/mysql/test_practice.py
+      - name: Apply diagnostics and self-test / Diagnostik und Selbsttest
+        run: |
+          mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/024_integrity_self_check.sql
+          python3 tests/mysql/test_self_check.py
