@@ -7,18 +7,46 @@ Diese zweite Roadmap ergänzt die [Hauptroadmap](ROADMAP.md) und deren Sozialhil
 
 This second roadmap supplements the [main roadmap](ROADMAP.md) and its social assistance manager mapping. It translates practice needs into independent engineering work packages. Internal source materials, correspondence, real-world case examples and personal data are not included. Priorities are proposed engineering dependencies, not practitioner-approved priorities.
 
-## 1. Bestand und Entscheidung / Baseline and decision
+## Aktueller Umsetzungsstand / Current implementation (016–023)
+
+**SQL-Datenbasis für BP-01 bis BP-19 vorhanden.** Acht additive Migrationen mit 68 zusätzlichen Tabellen sind implementiert; insgesamt 23 Migrationen und 155 Basistabellen. [Datenmodell und SQL-Index](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Die vorstehende Klassifikation B/T/N in Abschnitt 2 ist der historische Ist-Soll-Abgleich vor der Erweiterung; die folgende Tabelle ist der aktuelle Datenbankstand. / The former fit-gap matrix is historical; the following is the current implemented SQL foundation, not feature acceptance.
+
+| ID | Aktuelle SQL-Grundlage / Current SQL foundation | Migration |
+| --- | --- | --- |
+| BP-01 | Vorhanden – Büroqueue, geprüfte Fall-/Dokumentzuordnung, Versionsstatus / Office queue and reviewed assignment | 018 |
+| BP-02 | Vorhanden – Priorität, Teilaufgaben, Fristen, Nachweise und Dokumentlinks / Priority and evidence | 018 |
+| BP-03 | Vorhanden – Regelversionen, deduplizierte Ereignisse, Vorschläge und Entscheidungen / Workflow proposals | 018, 023 |
+| BP-04 | Vorhanden – Schriftverkehrskontext, Antwortbezug und Versandmetadaten / Correspondence metadata | 018 |
+| BP-05 | Vorhanden – bestehendes Fallprofil, Notfallkontaktbezug, zusätzliche Daten / Profile | 001, 004, 010–012, 019 |
+| BP-06 | Vorhanden – Beschluss-/Ersatzbetreuungsbezug, Berichtspflichten, Ereignis-/Workflowbasis / Appointment lifecycle basis | 006, 012, 018–019 |
+| BP-07 | Vorhanden – Medikations- und Hilfsmittelrevisionen zusätzlich zum Gesundheitsprofil / Health profile extension | 011, 019 |
+| BP-08 | Vorhanden – getrennte Kalender- und Zeitachsen-Views / Distinct read projections | 019 |
+| BP-09 | Vorhanden – Besuchsregeln, geplante/bestätigte Besuche und Routenmetadaten / Visit models | 019, 023 |
+| BP-10 | Vorhanden – Maßnahmenidentität, Revisionen, typisierte N:M-Beziehungen und Zuständigkeitshistorie / Initiative core | 016–017 |
+| BP-11 | Vorhanden – konfigurierbare Typen, versionierte Felder und deklarative Regelpakete / Configurable types | 016, 023 |
+| BP-12 | Vorhanden – Bedarf-/Folgeantragssession mit Form-/Maßnahmenbezug und geprüften Fragekandidaten / Assistance sessions | 023 |
+| BP-13 | Vorhanden – Kontoverwaltung, Abgleichperioden, Belegstatus und Inventar / Client accounting | 020 |
+| BP-14 | Vorhanden – separate Bürokonten/-buchungen, Vergütungsansprüche und geprüfte Allokation / Office finances | 021 |
+| BP-15 | Vorhanden – private Entwürfe, überprüfte Identitätsbindung, Freigaben/Widerruf und Ziele / Participation | 022 |
+| BP-16 | Vorhanden – Connector-, Synchronisations- und Routenmetadaten / Adapter metadata; external services pending | 023 |
+| BP-17 | Vorhanden – temporäre Verarbeitung, Notizrevision und Prüfung / Note storage and review | 022 |
+| BP-18 | Vorhanden – Berichtsrevisionen, Quellbeziehungen und prüfbare Regelpakete / Reports and AI-rule data | 022–023 |
+| BP-19 | Vorhanden – Austauschjobs/Manifest/Dateireferenzen, Bestehendes Audit und Freigaben / Exchange and data control | 001–002, 013–014, 023 |
+
+**Abgrenzung:** Vorhanden bedeutet hier vorhandenes SQL-Schema und implementierte Kernprüfungen, nicht alle fachlichen Regeln, Read-/Write-APIs, externe Dienste, Auswertung, vollständige Rechnungslegung oder Endnutzeroberflächen. Ausstehende Arbeiten, z. B. As-of-Resolver, vollständige Autorisierung, sichere Speicheradapter, transaktionale Paketversiegelung, fachliche Priorisierung und Produktionsabnahme, bleiben verbindlich offen. / Database foundations implemented; business logic, complete authorization, application, integrations and production acceptance pending.
+
+## 1. Historischer Bestand vor 016 / Historical baseline before 016
 
 - **15 Migrationen, 87 Tabellen, 13 bestandene MySQL-Testgruppen** laut [Projektstatus](PROJEKTSTATUS.md). [CI #106](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51319053220), Commit `3b845c3e5030d70f8b0079dfbc73724d2e76d011`, erfolgreich; sämtliche 29 geprüften Dateien unter `database/migrations/`, `tests/mysql/` und die MySQL-Workflowdatei stimmen per Git-Blob-SHA mit dem geprüften Stand überein. Kein neuer Testlauf für diese Dokumentationsänderung.
 - Die SQL-Basis ist tatsächlich vorhanden. Die 24 Pfade im [OpenAPI-Entwurf](../api/openapi.json) dokumentieren Schnittstellen, beweisen aber kein laufendes Backend. Die getrennte HTML-Grundfassung ist nicht in die DB integriert. Portal, vollständige Antragsverarbeitung, Versand, produktive Authentifizierung und Sicherheitsabnahme bleiben offen.
 - **Kein Neuaufbau der Datenbank.** Erhalt der bisherigen Migrationen und stabilen Schlüssel. Gezielte additive Erweiterungen: eine fallbezogene Maßnahmenebene, typisierte Verknüpfungen, organisierter Posteingang vor Fallzuordnung, Prozess- und Finanzabgleich sowie zusätzliche Rechte- und Zeitmodelle. Bestehende Datensätze nicht umdeuten oder kopieren.
-- 15 migrations, 87 tables and 13 successful test groups are the documented baseline. Existing SQL is real; API contracts and application features are not deployed. Preserve all existing migrations and identifiers; extend the relational model, rather than replace it. No schema or runtime changes are made by this roadmap.
+- 15 migrations, 87 tables and 13 successful test groups are the documented baseline. Existing SQL is real; API contracts and application features are not deployed. Preserve all existing migrations and identifiers; extend the relational model, rather than replace it. This describes the earlier baseline; implementation is recorded above.
 
 **Klassifikation / Status:** B = SQL-Basis vorhanden / existing SQL foundation; T = Teilbasis, zusätzliche Tabellen/Relationen nötig / partial foundation, more schema needed; N = neue Datenstruktur oder neuer Dienst / new structure or service. Keiner dieser Einträge bestätigt eine fertige Endnutzerfunktion. / None is an end-to-end feature acceptance.
 
 **Prioritäten / Priorities:** H = hoch (fundamentale Daten- und Sicherheitsabhängigkeiten); M = mittel (Arbeitsprozesse auf dieser Grundlage); L = niedrig (optionale Integrationen/Assistenz nach Basisabnahme). / H = foundational; M = operational workflows; L = optional integrations after baseline acceptance.
 
-## 2. Ist-Soll-Abgleich / Requirements traceability
+## 2. Historischer Ist-Soll-Abgleich vor 016 / Historical requirements traceability
 
 | ID | Ziel / Target | Status, Priorität | Vorhanden (SQL-Nachweis) / Existing evidence | Noch erforderlich / Gap |
 | --- | --- | --- | --- | --- |
@@ -42,7 +70,7 @@ This second roadmap supplements the [main roadmap](ROADMAP.md) and its social as
 | BP-18 | Berichte und lokal gepflegte KI-Regeln / Reports and local AI rules | T · M/L | 001/002 Verlauf und Audit; 006 Unterstützung; 011 Profil; 010/013 Quellen und Prüfung; [KI-Entwurf](KI_API.md) | Berichtsentwürfe je Periode mit konkreten Quellenrevisionen, menschliche Freigabe; versionierte Regeldefinition, Test/Vorschau/Deaktivierung; lokale Modelle als optionale Adapter, keine direkte Schreibbefugnis. / Source-grounded reports and editable reviewed rules. |
 | BP-19 | Datenhoheit, Audit, Import und Export / Data control | T · H | 001 Import/Dateihash, Audit/Dokumente; 002 bestätigte Historie; 013 Datenschutz; 014 Freigaben/Widerruf; F20/DB-07 | Sichere Originaldateiverwaltung plus manifestbasierter Einzel-/Sammelimport und -export, Prüfung von Integrität, Aufbewahrung, Wiederherstellung und Zugriff auf Altdaten. / Controlled import/export and recovery. |
 
-## 3. Datenbankentwurf: additive Maßnahmenebene / Additive initiative layer
+## 3. Ursprünglicher Datenbankentwurf / Original initiative layer design
 
 ### 3.1 Grenzen und Verantwortlichkeiten / Boundaries
 
@@ -62,9 +90,9 @@ erDiagram
 
 Der Fall bleibt Mandats- und Berechtigungsgrenze; die Maßnahme gruppiert ein langlebiges Anliegen innerhalb eines Falls. Ein Antrag oder Dokument darf mehrere Maßnahmen desselben Falls betreffen. Art, Rolle, Gültigkeit und Provenienz einer Verknüpfung sind ausdrücklich festzulegen. Verknüpfungen zu versionierten Objekten referenzieren deren stabile Identität **und** bei historischen Nachweisen den konkreten Revisionsschlüssel. Keine polymorphen Freitext-IDs ohne überprüfbare Fremdschlüssel. / A case remains the authorization boundary; initiative is a domain grouping within it. Many-to-many links need enforceable same-case keys, relation roles, validity and provenance, and explicit revision references for historical evidence.
 
-### 3.2 Vorgeschlagene Strukturen, keine Migrationen / Candidate structures, no migrations yet
+### 3.2 Historische Arbeitsnamen vor Implementierung / Original candidate structures
 
-Die folgenden Bezeichnungen sind Arbeitsnamen; nach Detailentwurf mit den existierenden Konventionen abgleichen. / Names are illustrative and subject to review.
+Historische Arbeitsnamen; die tatsächlich implementierten Tabellen stehen im [Datenwörterbuch](../database/PRACTICE.md). / Original illustrative names; actual tables in the data dictionary.
 
 | Paket / Package | Additiv oder Wiederverwendung / Proposed treatment |
 | --- | --- |
@@ -95,7 +123,7 @@ Import: Schema-/Referenzprüfung → kontrollierter Kandidat → Vorschau/Diff u
 
 English: Validate versioned declarative JSON against schemas, reference catalogs and sources, stage a candidate, review diff/conflicts, approve and apply transactionally with audit. Reimports must be idempotent and rollback documented. Never execute arbitrary expressions or automatically grant permissions; real client files stay private.
 
-## 5. Umsetzungsreihenfolge / Delivery sequence
+## 5. Umsetzungsreihenfolge (Plan vor 016) / Original delivery sequence
 
 | Reihenfolge | Arbeitspaket / Deliverable | Abnahme / Gate |
 | --- | --- | --- |
@@ -106,7 +134,9 @@ English: Validate versioned declarative JSON against schemas, reference catalogs
 | 5 (L) | Externe Kanal-/Kalender-/Routenadapter, lokale KI, Diktat, Berichtshilfen und optionale Erweiterungen. | Anbieter- und Datenschutzprüfung, Test von Synchronisationskonflikten, Löschung und menschlicher Freigabe; Basissystem ohne diese Dienste nutzbar. |
 | 6 (H vor Produktion) | Phasen 8–9: Sicherheit, Datenschutz, Backup/Restore, Aufbewahrung, Pilot und Freigabe. | Nachgewiesene fachliche, technische und organisatorische Abnahme; keine echten Falldaten vor Freigabe. |
 
-## 6. Neue Abnahmeszenarien / Proposed regression and acceptance cases
+## 6. Abnahmeszenarien und weiterer Testumfang / Acceptance cases and remaining test scope
+
+Die SQL-Testgruppe 016–023 prüft ausgewählte positive/negative Szenarien; die folgenden vollständigen fachlichen und End-to-End-Abnahmekriterien bleiben separat zu bestätigen. / SQL tests cover selected cases, not full acceptance.
 
 - [ ] Unzugeordneter Eingang bleibt in der richtigen Büroqueue; nach geprüfter Fallzuordnung nur autorisierte Fallmitglieder. Fremdorganisation und doppelte Zuordnung werden abgelehnt. / Unassigned item and tenant isolation.
 - [ ] Ein Dokument ist mit mehreren Maßnahmen desselben Falls verknüpft; Fremdfall-/Fremdorganisationslink scheitert. Zwei parallele Anträge behalten ihre jeweilige Revision. / Many-to-many same-case links.
@@ -126,6 +156,6 @@ English: Validate versioned declarative JSON against schemas, reference catalogs
 - Gewünschte Muss/Soll/Kann-Prioritäten fachlich bestätigen; technische Reihenfolge ist nicht automatisch die Büropriorität. Externe Schnittstellen und lokale KI nur nach Prüfung der konkreten Voraussetzungen.
 - Agree scope boundaries, mandatory fields and permissions, workflow/financial semantics, practitioner priorities and integration feasibility before migrations.
 
-**Ergebnis / Conclusion:** Das MySQL-Fundament bleibt erhalten. Eine gezielte **Erweiterung der relationalen Verknüpfungs- und Historienebene** ist notwendig, nicht eine komplette Umstrukturierung. Büroeingang und Bürofinanzen brauchen neue organisationsbezogene Bereiche; bestehende fallbezogene Tabellen behalten ihre Schutzgrenze. Diese Roadmap ändert ausschließlich Dokumentation; Migrationen, API-Entwurf, Tests und Statuszahlen bleiben unverändert.
+**Ergebnis / Conclusion:** Das MySQL-Fundament bleibt erhalten. Eine gezielte **Erweiterung der relationalen Verknüpfungs- und Historienebene** ist notwendig, nicht eine komplette Umstrukturierung. Büroeingang und Bürofinanzen brauchen neue organisationsbezogene Bereiche; bestehende fallbezogene Tabellen behalten ihre Schutzgrenze. Die Migrationen 016–023 setzen die additive Datenbasis nun um; die API-Verträge und fachliche Abnahme bleiben offen.
 
 Weitere Nachweise / References: [Projektstatus](PROJEKTSTATUS.md) · [Datenbankmigrationen](../database/migrations) · [Profil und Neuaufnahme](../database/CLIENT_PROFILE_INTAKE.md) · [Finanzen](../database/FINANCE.md) · [Wiederverwendbare Fakten](../database/REUSABLE_FACTS.md) · [Datenschutz](../database/PRIVACY_TRANSFER_CONSISTENCY.md) · [MySQL-Tests](../tests/mysql).

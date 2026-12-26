@@ -7,7 +7,7 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 **Entwicklerin:** Destiny Rai-Ko Pulvermacher  
 **Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Entwicklungsmethodik:** Bottom-up  
-**Stand:** 23.12.2026 – Phase 2A abgeschlossen; DB-05-Sprachpilot in Phase 2B implementiert und getestet; weitere 2B-Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
+**Stand:** 26.12.2026 – Phase 2B um 016–023 erweitert; SQL-Basis der Betreuungspraxis implementiert, weitere Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
 
 [Projektstatus](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Anforderungsmatrix](ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -44,13 +44,15 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 
 ## 3. Aktueller Entwicklungsstand
 
+[Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Betreuungspraxis SQL (016–023)](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). 68 neue Tabellen ergänzen das unveränderte Schema 001–015.
+
 | Kennzahl | Stand |
 | --- | ---: |
-| SQL-Migrationen | 15 |
-| Datenbanktabellen | 87 |
-| Trigger | 119 |
-| Gespeicherte Prozeduren | 11 |
-| SQL-Funktionen | 2 |
+| SQL-Migrationen | 23 |
+| Datenbanktabellen | 155 |
+| Trigger | 319 |
+| Gespeicherte Prozeduren | 13 |
+| SQL-Funktionen | 4 |
 | Institutionstypen | 43 |
 | Gerichtliche Aufgabenkategorien | 17 |
 | Module im Katalog | 25 |
@@ -60,7 +62,7 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 | Erfasste PDF-Felder | 1.341 |
 | Erste Mapping-Kandidaten | 64 |
 | OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
-| Erfolgreiche MySQL-Testgruppen | 13 |
+| Erfolgreiche MySQL-Testgruppen | 14 |
 
 Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
 
@@ -91,6 +93,14 @@ Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausb
 | 013 | Datenschutz-/Schweigepflichtprüfung, Versicherungsvertragsidentität, geprüfte Übertragung mit Konfliktbegründung und Ausgabesperre | 81 |
 | 014 | Logische Falladressen, typisierte aktuelle oder historische QR-Datenziele, empfängergebundene Zufallsreferenzen, Hashspeicherung, Ablauf, Widerruf und Einlösungsprotokoll | 86 |
 | 015 | Dynamischer Sprachkatalog, Locale-Fremdschlüssel, russische Systembegriffe und Fallback-View | 87 |
+| [16](../database/migrations/016_practice_initiatives.sql) | Initiative core | 95 |
+| [17](../database/migrations/017_practice_initiative_links.sql) | Typed links | 104 |
+| [18](../database/migrations/018_practice_inbox_workflows.sql) | Inbox/workflows | 115 |
+| [19](../database/migrations/019_practice_profile_timeline.sql) | Profile/timelines | 122 |
+| [20](../database/migrations/020_practice_client_accounting.sql) | Client accounting | 128 |
+| [21](../database/migrations/021_practice_office_remuneration.sql) | Office remuneration | 133 |
+| [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
+| [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
 
 Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
 

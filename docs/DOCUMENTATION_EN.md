@@ -7,7 +7,7 @@ Modular, database-driven software supporting legal guardianship in Germany. The 
 **Developer:** Destiny Rai-Ko Pulvermacher  
 **License:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Development methodology:** Bottom-up  
-**Status:** 23 December 2026 – phase 2A delivered; DB-05 locale pilot implemented and tested in phase 2B; remaining 2B work and domain acceptance pending. Not a production application.
+**Status:** 26 December 2026 – phase 2B extended with 016–023; practice SQL foundation implemented, further work and domain acceptance pending. Not a production application.
 
 [Project status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Requirements matrix](ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -44,13 +44,15 @@ Physical server separation, production authentication, API, protected document s
 
 ## 3. Current development status
 
+[Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Practice SQL (016–023)](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). 68 new tables extend the unchanged 001–015 schema.
+
 | Metric | Current inventory |
 | --- | ---: |
-| SQL migrations | 15 |
-| Database tables | 87 |
-| Triggers | 119 |
-| Stored procedures | 11 |
-| SQL functions | 2 |
+| SQL migrations | 23 |
+| Database tables | 155 |
+| Triggers | 319 |
+| Stored procedures | 13 |
+| SQL functions | 4 |
 | Institution types | 43 |
 | Court duty categories | 17 |
 | Catalog modules | 25 |
@@ -60,7 +62,7 @@ Physical server separation, production authentication, API, protected document s
 | PDF fields recorded | 1,341 |
 | Initial mapping candidates | 64 |
 | OpenAPI paths / operations (draft) | 24 / 26 |
-| Successful MySQL test groups | 13 |
+| Successful MySQL test groups | 14 |
 
 All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
 
@@ -91,6 +93,14 @@ Counts in this table describe cumulative schema increments, not separate databas
 | 013 | Privacy/disclosure review, insurance contract identity, checked transfer with conflict rationale and output guard | 81 |
 | 014 | Logical case addresses, typed current or historical QR data targets, recipient-bound random references, hash storage, expiry, revocation and redemption log | 86 |
 | 015 | Dynamic locale registry, locale foreign keys, Russian system labels and fallback view | 87 |
+| [16](../database/migrations/016_practice_initiatives.sql) | Initiative core | 95 |
+| [17](../database/migrations/017_practice_initiative_links.sql) | Typed links | 104 |
+| [18](../database/migrations/018_practice_inbox_workflows.sql) | Inbox/workflows | 115 |
+| [19](../database/migrations/019_practice_profile_timeline.sql) | Profile/timelines | 122 |
+| [20](../database/migrations/020_practice_client_accounting.sql) | Client accounting | 128 |
+| [21](../database/migrations/021_practice_office_remuneration.sql) | Office remuneration | 133 |
+| [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
+| [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
 
 Court duties, practical support, module activation and technical permissions remain separate. Configurable institutions and form fields can be extended once the generic API/UI is implemented; new domain functionality may still require dedicated logic. Application history uses a confirmed predecessor chain; reusable facts have their own effective-date history. Unreviewed retroactive or competing corrections are not automatically merged.
 

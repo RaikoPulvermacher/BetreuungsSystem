@@ -1,6 +1,6 @@
 # Datenwörterbuch / Data dictionary
 
-Stand / Snapshot: 23.12.2026 · 87 Tabellen / tables, 15 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
+Stand / Snapshot: 26.12.2026 · 155 Tabellen / tables, 23 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
 
 Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
 Technical names are stable English identifiers. German and English display labels are separate from business values.
@@ -346,6 +346,74 @@ Alle 87 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Ab
 | `qr_link_revocations` | [014](migrations/014_qr_reference_addresses.sql) |
 | `qr_access_events` | [014](migrations/014_qr_reference_addresses.sql) |
 | `supported_locales` | [015](migrations/015_dynamic_locales.sql) |
+| `practice_office_permissions` | [016](migrations/016_practice_initiatives.sql) |
+| `practice_office_permission_revocations` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_types` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_type_versions` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_field_definitions` | [016](migrations/016_practice_initiatives.sql) |
+| `initiatives` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_revisions` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_field_values` | [016](migrations/016_practice_initiatives.sql) |
+| `initiative_party_assignments` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_application_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_document_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_work_item_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_correspondence_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_benefit_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_contract_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_position_links` | [017](migrations/017_practice_initiative_links.sql) |
+| `initiative_dependencies` | [017](migrations/017_practice_initiative_links.sql) |
+| `office_intake_items` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `office_intake_events` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_work_item_details` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_evidence_requirements` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_evidence_document_links` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_workflow_versions` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_case_events` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_workflow_suggestions` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_suggestion_decisions` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_correspondence_context` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_dispatch_events` | [018](migrations/018_practice_inbox_workflows.sql) |
+| `practice_emergency_contacts` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_guardian_substitutions` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_report_periods` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_medication_versions` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_aid_versions` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_visit_policies` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_visit_events` | [019](migrations/019_practice_profile_timeline.sql) |
+| `practice_account_management` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_accounting_periods` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_ledger_reconciliations` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_ledger_evidence_links` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_ledger_evidence_status` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_inventory_details` | [020](migrations/020_practice_client_accounting.sql) |
+| `practice_office_accounts` | [021](migrations/021_practice_office_remuneration.sql) |
+| `practice_office_ledger_entries` | [021](migrations/021_practice_office_remuneration.sql) |
+| `practice_remuneration_claims` | [021](migrations/021_practice_office_remuneration.sql) |
+| `practice_remuneration_revisions` | [021](migrations/021_practice_office_remuneration.sql) |
+| `practice_remuneration_allocations` | [021](migrations/021_practice_office_remuneration.sql) |
+| `practice_client_identity_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_private_drafts` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_private_draft_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_private_share_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_client_goal_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_case_sharing_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_transient_media_jobs` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_note_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_report_versions` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_report_note_sources` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_report_document_sources` | [022](migrations/022_practice_participation_documentation.sql) |
+| `practice_rule_packages` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_rule_package_reviews` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_rule_items` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_assistance_sessions` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_assistance_answers` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_connector_versions` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_calendar_sync_events` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_route_plans` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_route_stops` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_exchange_jobs` | [023](migrations/023_practice_rules_integrations.sql) |
+| `practice_exchange_documents` | [023](migrations/023_practice_rules_integrations.sql) |
 
 ## Sprachkatalog / Locale catalog (015)
 
@@ -358,3 +426,7 @@ Alle 87 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Ab
 | `localized_labels` | View: angefragte und tatsächlich gelieferte Sprache, deutscher Fallback / requested and resolved locale, German fallback |
 
 [Details / Details](LOCALES.md).
+
+## Betreuungspraxis / Practice (016–023)
+
+[68 zusätzliche Tabellen, Rechte, Relationen und Abgrenzungen / 68 additional tables, permissions, relations and limitations](PRACTICE.md).

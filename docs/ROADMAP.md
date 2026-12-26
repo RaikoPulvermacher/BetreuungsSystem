@@ -1,10 +1,10 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 26.12.2026 (Roadmap-/Herkunftsabgleich; SQL-Stand 23.12.2026) · Phase 0 abgeschlossen, Phase 1 zur Umsetzung freigegeben; Phase 2: 15 Migrationen, 87 Tabellen, 13 MySQL-Testgruppen bestanden; fachliche Abnahme offen / Phase 1 approved for implementation; Phase 2: 15 migrations, 87 tables, 13 MySQL test groups passed; review pending.
+Stand: 26.12.2026 · Phase 2B: 23 Migrationen, 155 Tabellen, 14 MySQL-Testgruppen bestanden; Betreuungspraxis-Datenbasis 016–023 umgesetzt; fachliche Abnahme offen / Phase 2B: 23 migrations, 155 tables, 14 successful test groups; practice database foundation implemented; domain review pending.
 
 [Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
 
-**Separate Roadmap 2 / Companion roadmap:** [Betreuungspraxis und Systemintegration](ROADMAP_BETREUUNGSPRAXIS.md) – technischer Ist-Soll-Abgleich vom 26.12.2026 mit Datenbank-Erweiterungsplanung; keine Änderung des SQL-Bestands. / Practice requirements, database fit-gap analysis and proposed extensions; SQL unchanged.
+**Separate Roadmap 2 / Companion roadmap:** [Betreuungspraxis und Systemintegration](ROADMAP_BETREUUNGSPRAXIS.md) – Ist-Soll-Abgleich und implementierte SQL-Erweiterung 016–023; 19 Bereiche mit vorhandener Datenbasis. / Practice requirements and implemented SQL foundations; see [Datenbank / database](../database/PRACTICE.md).
 
 Frühere Zahlen bei einzelnen Features sind historische Meilensteine, nicht der aktuelle Gesamtbestand. / Earlier feature counts are historical milestones, not the current inventory.
 
@@ -191,6 +191,8 @@ Keine öffentliche Selbstregistrierung. Nur geprüfte und vom Büro eingeladene 
 **Nachtest Datenbankbasis / Database baseline retest (23.12.2026):** [CI #103, Versuch 2 / attempt 2](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574/job/158530310027) bestanden / passed – MySQL 8.4.13, 14/14 Migrationen / migrations, 12/12 Testgruppen / test groups. Alle historischen CI-001–003-Fehler im geprüften Stand bereits korrigiert / all historical CI-001–003 defects already corrected in the tested revision. Phase 2B bleibt offen / remains pending. [Fehler und Änderungen / Defects and code changes](TESTHISTORIE.md).
 
 ## Phase 2B – Nächste Bottom-up-Arbeitspakete / Next bottom-up work packages
+
+**Update (26.12.2026):** Betreuungspraxis-Arbeitspakete BP-DB-A–H haben eine implementierte SQL-Basis in 016–023. Bestehende DB-01–DB-09 werden dadurch teilweise unterstützt, aber nicht pauschal als abgeschlossen gewertet. / Practice packages have SQL foundations; existing DB-01–DB-09 still require separate acceptance. [Details](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763).
 
 Keine neue Migrationsnummer vor Detailentwurf und Abnahme der jeweiligen Aufgabe vergeben. / Do not assign new migration numbers before detailed design and review.
 

@@ -1,6 +1,6 @@
 # Projektstatus / Project status
 
-Stand / Snapshot: 23.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
 
 **Deutsch:** Eigenständiges Bottom-up-Projekt für rechtliche Betreuung. Ziel ist eine zentrale, organisationsbezogene Datenhaltung mit individuellen Fallrechten und verständlicher Beteiligung betreuter Personen. Die Datenbank ist bereits implementiert und integriert getestet; die Anwendung als Ganzes ist noch nicht betriebsfähig. Nur die freigegebene HTML-Grundfassung 2.0 ist seit dem 26.12.2026 separat archiviert; übriges Testpaket bleibt privat. [Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md).
 
@@ -8,15 +8,17 @@ Stand / Snapshot: 23.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 
 **Update 26.12.2026:** [Adrians Roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) mit 12 Vorhabengruppen abgeglichen; alle weisen mindestens vorhandene Katalog-/Datenstrukturbezüge auf, keine als fertige integrierte Anwendung abgenommen. [Problembeschreibung](PROBLEMBESCHREIBUNG.md) · [SA-DB-Datenmodellplanung](../database/SOCIAL_ASSISTANCE.md). Repository-Struktur und Dokumentation geändert, SQL unverändert, letzter CI-Nachweis #106 erfolgreich, kein neuer MySQL-Lauf behauptet. / 12 roadmap groups mapped to existing catalog/database touchpoints; no integrated end-user workflow accepted. Repository structure and documentation updated; SQL unchanged, existing CI #106 successful, no new MySQL run claimed. Der separate Muss/Soll/Kann-Anforderungskatalog bleibt offen. / Separate practitioner priority catalog pending.
 
+**Update Betreuungspraxis (26.12.2026):** Acht additive SQL-Migrationen 016–023, 68 neue Tabellen, 200 Trigger, zwei Prozeduren und zwei SQL-Funktionen; Bestandsdaten und ursprüngliche Migrationen bleiben erhalten. SQL-Grundlage aller 19 BP-Anforderungsbereiche vorhanden. [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Keine neue produktive Anwendung, API oder fachliche/Sicherheitsabnahme. / Eight additive migrations; database foundations for 19 practice requirement areas, no application or domain/security acceptance. [Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Datenmodell](../database/PRACTICE.md).
+
 ## Bestandszahlen / Inventory
 
 | Kennzahl / Metric | Stand / Current snapshot |
 | --- | ---: |
-| SQL-Migrationen / SQL migrations | 15 |
-| Tabellen / Tables | 87 |
-| Trigger / Triggers | 119 |
-| Gespeicherte Prozeduren / Stored procedures | 11 |
-| SQL-Funktionen / SQL functions | 2 |
+| SQL-Migrationen / SQL migrations | 23 |
+| Tabellen / Tables | 155 |
+| Trigger / Triggers | 319 |
+| Gespeicherte Prozeduren / Stored procedures | 13 |
+| SQL-Funktionen / SQL functions | 4 |
 | Institutionstypen / Institution types | 43 |
 | Gerichtliche Aufgabenkategorien / Court duty categories | 17 |
 | Module im Katalog / Catalog modules | 25 |
@@ -28,13 +30,15 @@ Stand / Snapshot: 23.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 | Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
 | OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
 | OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
-| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 13 |
+| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 14 |
 | Sprachvarianten im Systemkatalog / System catalog locales | 3 |
 | Systembegriffe pro Sprache / System labels per locale | 35 |
 
 Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Kein produktiver Datenbestand / no production deployment.
 
 ## Historische Testbilanz / Historical test record
+
+Siehe [neue Testhistorie](TESTHISTORIE.md) für Lauf #110 und den korrigierten Nachtest. / See test history for failed first practice run and corrected repeat.
 
 Auswertung 23.12.2026 / Review 23 Dec 2026: 103 historische Workflow-Läufe, 93 erfolgreich, 10 fehlgeschlagen; in allen zehn Läufen scheiterte der Migrationsschritt, der Konsistenztest wurde jeweils übersprungen. / 103 historical workflow runs, 93 successful, 10 failed; migration failed in each of the ten runs, consistency tests skipped. Drei Fehlergruppen mit erfolgreichen Nachtests, letzter geprüfter Volllauf [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). / Three incident groups with successful retests, latest reviewed full run [#103](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51122656574). Details: [Test- und Fehlerhistorie / Test and failure history](TESTHISTORIE.md). Keine neue Testausführung / No new test run.
 
@@ -63,6 +67,14 @@ Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new 
 | 013 | Datenschutzprüfungen, Versicherungsverträge, geprüfte Übernahme / Privacy reviews, insurance contracts, checked transfers | 81 | [Privacy and consistency](../database/PRIVACY_TRANSFER_CONSISTENCY.md) |
 | 014 | Logische Falladressen und QR-Referenzen / Logical case addresses and QR references | 86 | [QR references](../database/QR_REFERENCE_ADDRESSES.md) |
 | 015 | Dynamische Sprachkataloge DE/EN/RU / Dynamic locale catalog DE/EN/RU | 87 | [Locales](../database/LOCALES.md) |
+| 16 | Maßnahmenkern / Initiative core | 95 | [Practice](../database/PRACTICE.md) |
+| 17 | Typisierte Maßnahmenverknüpfungen / Typed links | 104 | [Practice](../database/PRACTICE.md) |
+| 18 | Büroqueue, Aufgaben, Workflow / Inbox and workflows | 115 | [Practice](../database/PRACTICE.md) |
+| 19 | Profile und Zeitachsen / Profile and timelines | 122 | [Practice](../database/PRACTICE.md) |
+| 20 | Klientenrechnungslegung / Client accounting | 128 | [Practice](../database/PRACTICE.md) |
+| 21 | Bürovergütung / Office remuneration | 133 | [Practice](../database/PRACTICE.md) |
+| 22 | Beteiligung und Dokumentation / Participation and documentation | 144 | [Practice](../database/PRACTICE.md) |
+| 23 | Regelpakete und Integrationen / Rule packages and integrations | 155 | [Practice](../database/PRACTICE.md) |
 
 ## Umsetzung und Abnahme / Implementation and acceptance
 

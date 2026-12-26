@@ -4,7 +4,7 @@
 
 Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung: Antragsverwaltung, Fallverwaltung, Dokumente, Bearbeitungsstände und Kommunikation zwischen Betreuern und betreuten Personen.
 
-**Status / Status (23.12.2026):** Phase 2A abgeschlossen; erster Teilschritt 2B (DB-05): 15 Migrationen, 87 Tabellen, 13 erfolgreiche Testgruppen. Fachliche Abnahme, Backend, Portal und produktive Sicherheit offen. / Phase 2A delivered; first partial 2B increment (DB-05): 15 migrations, 87 tables, 13 successful test groups. Domain acceptance, backend, portal and production security pending.
+**Status / Status (26.12.2026):** Phase 2B erweitert: 23 Migrationen, 155 Tabellen, 14 erfolgreiche MySQL-Testgruppen; SQL-Basis der 19 Betreuungspraxisbereiche umgesetzt. Backend, fachliche Abnahme, Portal und produktive Sicherheit offen. / Phase 2B extended: 23 migrations, 155 tables, 14 successful MySQL test groups; database foundations for the 19 practice requirements implemented. Backend, domain acceptance, portal and production security pending.
 
 [Aktueller Entwicklungsstand / Current development status](docs/PROJEKTSTATUS.md) · [MySQL 8.4 CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -73,6 +73,7 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 - [Dokumentation / Documentation](database/README.md)
 - [Datenwörterbuch / Data dictionary](database/DATA_DICTIONARY.md)
+- [Betreuungspraxis / Practice SQL (016–023)](database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763)
 - [Migrationen / Migrations](database/migrations)
 - [MySQL-Tests / MySQL tests](tests/mysql)
 
@@ -80,7 +81,7 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 BetreuungsSystem is an independent, bottom-up legal guardianship application developed by Destiny Rai-Ko Pulvermacher under PORL 1.0. Adrian Beer's Sozialhilfe-Assistent 2.0 inspired the project; his unchanged HTML baseline is separately archived following explicit email permission on 25 Dec 2026 at 23:31:27 CET; the remaining test package stays private. See [permission and provenance](baseline/sozialhilfe-assistent-2.0/README.md) and [problem statement](docs/PROBLEMBESCHREIBUNG.md). The goal is to support care-office administration and increase transparency for clients themselves.
 
-The central MySQL data model separates organization, person, user account, case, application and external references. It includes versioned facts, financial snapshots and funds requests, contacts and regions, configurable institutions, court duties, individually activated modules, official form catalogs, care profiles, intake, checked data transfers and recipient-bound QR references. The current schema contains 87 tables in 15 migrations; the latest documented MySQL 8.4 run passed 13 test groups. There are 93 form families, 43 institution types, 25 modules and 29 semantic reuse policies (27 active). The BA PDF manifest records 15 locally examined original forms and 1,341 fields; 64 are initial mapping candidates, not approved full mappings. Original PDF binaries are not public.
+The central MySQL data model separates organization, person, user account, case, application and external references. It includes versioned facts, financial snapshots and funds requests, contacts and regions, configurable institutions, court duties, individually activated modules, official form catalogs, care profiles, intake, checked data transfers and recipient-bound QR references. The current schema contains 155 tables in 23 migrations; the latest documented MySQL 8.4 run passed 14 test groups. Migrations 016–023 add initiative links, office intake, workflow, accounting, private participation, rule packages and integration metadata. There are 93 form families, 43 institution types, 25 modules and 29 semantic reuse policies (27 active). The BA PDF manifest records 15 locally examined original forms and 1,341 fields; 64 are initial mapping candidates, not approved full mappings. Original PDF binaries are not public.
 
 Planned architecture: Python/FastAPI, HTML/CSS/JavaScript, a physically separate private MySQL host and restricted API access. Closed enrollment, hardware-backed staff authentication, separately planned cross-device QR sign-in, client amendment requests, responsive multilingual portal, PWA/native app and optional read-only LLM assistant remain planned, not operational. No production data. See the [current status](docs/PROJEKTSTATUS.md), [architecture](docs/ARCHITEKTUR.md), [roadmap](docs/ROADMAP.md) and [security requirements](docs/SICHERHEIT.md).
 

@@ -1,10 +1,10 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 23.12.2026 · 15 Migrationen, 87 Tabellen, 13 MySQL-Testgruppen bestanden; nicht produktionsreif / 15 migrations, 87 tables, 13 MySQL test groups passed; not production-ready.
+**Stand / Status:** 26.12.2026 · 23 Migrationen, 155 Tabellen, 14 MySQL-Testgruppen bestanden; nicht produktionsreif / 23 migrations, 155 tables, 14 MySQL test groups passed; not production-ready.
 
 [Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI-Nachweis / CI evidence](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
-Die Abschnitte zu einzelnen Migrationen beschreiben historische Ausbaustufen. / Sections about individual migrations describe historical increments.
+Neue SQL-Erweiterung: [Betreuungspraxis 016–023](PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Upgrade nach 015 in aufsteigender Reihenfolge. Die Abschnitte zu einzelnen Migrationen beschreiben historische Ausbaustufen. / Sections about individual migrations describe historical increments.
 
 ## Deutsch
 
