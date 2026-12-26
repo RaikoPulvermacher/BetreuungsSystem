@@ -10,15 +10,20 @@ Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 
 **Update Betreuungspraxis (26.12.2026):** Acht additive SQL-Migrationen 016–023, 68 neue Tabellen, 200 Trigger, zwei Prozeduren und zwei SQL-Funktionen; Bestandsdaten und ursprüngliche Migrationen bleiben erhalten. SQL-Grundlage aller 19 BP-Anforderungsbereiche vorhanden. [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Keine neue produktive Anwendung, API oder fachliche/Sicherheitsabnahme. / Eight additive migrations; database foundations for 19 practice requirement areas, no application or domain/security acceptance. [Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Datenmodell](../database/PRACTICE.md).
 
+**Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](../database/INTEGRITY.md) · [Feldcodes / Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
+
 ## Bestandszahlen / Inventory
 
 | Kennzahl / Metric | Stand / Current snapshot |
 | --- | ---: |
-| SQL-Migrationen / SQL migrations | 23 |
-| Tabellen / Tables | 155 |
-| Trigger / Triggers | 319 |
-| Gespeicherte Prozeduren / Stored procedures | 13 |
+| SQL-Migrationen / SQL migrations | 24 |
+| Tabellen / Tables | 160 |
+| Trigger / Triggers | 799 |
+| Gespeicherte Prozeduren / Stored procedures | 22 |
 | SQL-Funktionen / SQL functions | 4 |
+| Views / Views | 9 |
+| Stabile Feldcodes / Stable field codes | 1,746 |
+| Fehlerarten / Error kinds | 17 |
 | Institutionstypen / Institution types | 43 |
 | Gerichtliche Aufgabenkategorien / Court duty categories | 17 |
 | Module im Katalog / Catalog modules | 25 |
@@ -30,7 +35,7 @@ Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 | Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
 | OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
 | OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
-| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 14 |
+| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 15 |
 | Sprachvarianten im Systemkatalog / System catalog locales | 3 |
 | Systembegriffe pro Sprache / System labels per locale | 35 |
 

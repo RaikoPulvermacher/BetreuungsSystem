@@ -1,8 +1,10 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 26.12.2026 · 23 Migrationen, 155 Tabellen, 14 MySQL-Testgruppen bestanden; nicht produktionsreif / 23 migrations, 155 tables, 14 MySQL test groups passed; not production-ready.
+**Stand / Status:** 26.12.2026 · 24 Migrationen, 160 Tabellen, 15 MySQL-Testgruppen bestanden; nicht produktionsreif / 24 migrations, 160 tables, 15 MySQL test groups passed; not production-ready.
 
-[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI-Nachweis / CI evidence](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
+**Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](INTEGRITY.md) · [Feldcodes / Field codes](FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
+
+[Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651)
 
 Neue SQL-Erweiterung: [Betreuungspraxis 016–023](PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Upgrade nach 015 in aufsteigender Reihenfolge. Die Abschnitte zu einzelnen Migrationen beschreiben historische Ausbaustufen. / Sections about individual migrations describe historical increments.
 

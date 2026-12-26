@@ -11,6 +11,8 @@ This second roadmap supplements the [main roadmap](ROADMAP.md) and its social as
 
 **SQL-Datenbasis für BP-01 bis BP-19 vorhanden.** Acht additive Migrationen mit 68 zusätzlichen Tabellen sind implementiert; insgesamt 23 Migrationen und 155 Basistabellen. [Datenmodell und SQL-Index](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). Die vorstehende Klassifikation B/T/N in Abschnitt 2 ist der historische Ist-Soll-Abgleich vor der Erweiterung; die folgende Tabelle ist der aktuelle Datenbankstand. / The former fit-gap matrix is historical; the following is the current implemented SQL foundation, not feature acceptance.
 
+**Ergänzung nach 023 / Extension after 023:** Die 155 Tabellen sind der Stand der Praxis-Erweiterung. Migration 024 ergänzt bereichsübergreifende Selbstprüfung auf 160 Tabellen mit 1.746 stabilen Feldcodes. [Details](../database/INTEGRITY.md) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651).
+
 | ID | Aktuelle SQL-Grundlage / Current SQL foundation | Migration |
 | --- | --- | --- |
 | BP-01 | Vorhanden – Büroqueue, geprüfte Fall-/Dokumentzuordnung, Versionsstatus / Office queue and reviewed assignment | 018 |

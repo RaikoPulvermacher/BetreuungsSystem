@@ -1,6 +1,8 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 26.12.2026 · Phase 2B: 23 Migrationen, 155 Tabellen, 14 MySQL-Testgruppen bestanden; Betreuungspraxis-Datenbasis 016–023 umgesetzt; fachliche Abnahme offen / Phase 2B: 23 migrations, 155 tables, 14 successful test groups; practice database foundation implemented; domain review pending.
+Stand: 26.12.2026 · Phase 2B: 24 Migrationen, 160 Tabellen, 15 MySQL-Testgruppen bestanden; Betreuungspraxis-Datenbasis 016–023 umgesetzt; fachliche Abnahme offen / Phase 2B: 24 migrations, 160 tables, 15 successful test groups; practice database foundation implemented; domain review pending.
+
+**Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](../database/INTEGRITY.md) · [Feldcodes / Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
 
 [Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
 

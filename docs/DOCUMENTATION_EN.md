@@ -7,7 +7,7 @@ Modular, database-driven software supporting legal guardianship in Germany. The 
 **Developer:** Destiny Rai-Ko Pulvermacher  
 **License:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Development methodology:** Bottom-up  
-**Status:** 26 December 2026 – phase 2B extended with 016–023; practice SQL foundation implemented, further work and domain acceptance pending. Not a production application.
+**Status:** 26 December 2026 – phase 2B extended with 016–024; practice SQL foundation implemented, further work and domain acceptance pending. Not a production application.
 
 [Project status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Requirements matrix](ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -46,12 +46,14 @@ Physical server separation, production authentication, API, protected document s
 
 [Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Practice SQL (016–023)](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). 68 new tables extend the unchanged 001–015 schema.
 
+**Database self-check (024):** 1,746 stable field codes, 17 error types, five diagnostic tables, automatic write guards, schema checks and candidate preflight. [Details](../database/INTEGRITY.md) · [Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). No production deployment.
+
 | Metric | Current inventory |
 | --- | ---: |
-| SQL migrations | 23 |
-| Database tables | 155 |
-| Triggers | 319 |
-| Stored procedures | 13 |
+| SQL migrations | 24 |
+| Database tables | 160 |
+| Triggers | 799 |
+| Stored procedures | 22 |
 | SQL functions | 4 |
 | Institution types | 43 |
 | Court duty categories | 17 |
@@ -62,7 +64,7 @@ Physical server separation, production authentication, API, protected document s
 | PDF fields recorded | 1,341 |
 | Initial mapping candidates | 64 |
 | OpenAPI paths / operations (draft) | 24 / 26 |
-| Successful MySQL test groups | 14 |
+| Successful MySQL test groups | 15 |
 
 All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
 
@@ -101,6 +103,7 @@ Counts in this table describe cumulative schema increments, not separate databas
 | [21](../database/migrations/021_practice_office_remuneration.sql) | Office remuneration | 133 |
 | [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
 | [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
+| [24](../database/migrations/024_integrity_self_check.sql) | Self-check and field codes | 160 |
 
 Court duties, practical support, module activation and technical permissions remain separate. Configurable institutions and form fields can be extended once the generic API/UI is implemented; new domain functionality may still require dedicated logic. Application history uses a confirmed predecessor chain; reusable facts have their own effective-date history. Unreviewed retroactive or competing corrections are not automatically merged.
 

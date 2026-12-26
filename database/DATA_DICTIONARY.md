@@ -1,6 +1,6 @@
 # Datenwörterbuch / Data dictionary
 
-Stand / Snapshot: 26.12.2026 · 155 Tabellen / tables, 23 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
+Stand / Snapshot: 26.12.2026 · 160 Tabellen / tables, 24 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
 
 Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
 Technical names are stable English identifiers. German and English display labels are separate from business values.
@@ -430,3 +430,16 @@ Alle 87 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Ab
 ## Betreuungspraxis / Practice (016–023)
 
 [68 zusätzliche Tabellen, Rechte, Relationen und Abgrenzungen / 68 additional tables, permissions, relations and limitations](PRACTICE.md).
+
+
+## Datenbankdiagnostik / Integrity diagnostics (024)
+
+| SQL | Deutsch | English |
+|---|---|---|
+| db_integrity_tables | Fester Tabellenkatalog | Stable table catalog |
+| db_integrity_fields | Eindeutige Feldcodes | Stable field catalog |
+| db_integrity_error_types | Zweisprachiger Fehlerartenkatalog | Bilingual error kind catalog |
+| db_integrity_objects | Soll-Signaturen der Schemaobjekte | Expected schema object signatures |
+| db_integrity_constraint_fields | Schlüssel- und Constraint-Feldzuordnung | Constraint-field mapping |
+
+[Alle 1.746 Feldcodes / All 1,746 field codes](FIELD_CODES.csv) · [Selbstprüfung / Self-check](INTEGRITY.md).

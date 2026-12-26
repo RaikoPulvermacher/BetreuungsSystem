@@ -7,7 +7,7 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 **Entwicklerin:** Destiny Rai-Ko Pulvermacher  
 **Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Entwicklungsmethodik:** Bottom-up  
-**Stand:** 26.12.2026 – Phase 2B um 016–023 erweitert; SQL-Basis der Betreuungspraxis implementiert, weitere Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
+**Stand:** 26.12.2026 – Phase 2B um 016–024 erweitert; SQL-Basis der Betreuungspraxis implementiert, weitere Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
 
 [Projektstatus](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Anforderungsmatrix](ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -46,12 +46,14 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 
 [Roadmap 2](ROADMAP_BETREUUNGSPRAXIS.md) · [Betreuungspraxis SQL (016–023)](../database/PRACTICE.md) · [CI #111 – SQL 016–023](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52004298763). 68 neue Tabellen ergänzen das unveränderte Schema 001–015.
 
+**Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](../database/INTEGRITY.md) · [Feldcodes / Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
+
 | Kennzahl | Stand |
 | --- | ---: |
-| SQL-Migrationen | 23 |
-| Datenbanktabellen | 155 |
-| Trigger | 319 |
-| Gespeicherte Prozeduren | 13 |
+| SQL-Migrationen | 24 |
+| Datenbanktabellen | 160 |
+| Trigger | 799 |
+| Gespeicherte Prozeduren | 22 |
 | SQL-Funktionen | 4 |
 | Institutionstypen | 43 |
 | Gerichtliche Aufgabenkategorien | 17 |
@@ -62,7 +64,7 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 | Erfasste PDF-Felder | 1.341 |
 | Erste Mapping-Kandidaten | 64 |
 | OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
-| Erfolgreiche MySQL-Testgruppen | 14 |
+| Erfolgreiche MySQL-Testgruppen | 15 |
 
 Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
 
@@ -101,6 +103,7 @@ Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausb
 | [21](../database/migrations/021_practice_office_remuneration.sql) | Office remuneration | 133 |
 | [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
 | [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
+| [24](../database/migrations/024_integrity_self_check.sql) | Selbstprüfung und Feldcodes | 160 |
 
 Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
 
