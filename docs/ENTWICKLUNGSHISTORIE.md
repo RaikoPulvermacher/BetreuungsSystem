@@ -2,7 +2,7 @@
 
 [README](../README.md) · [Projektstatus / status](PROJEKTSTATUS.md) · [Test- und Fehlerhistorie / failure history](TESTHISTORIE.md) · [Rechtsdaten-Testprotokoll / legal data test log](../database/LEGAL_XML_TESTLOG.md)
 
-**Zeitraum / Period:** 22.12.2026, 12:50:07 MEZ bis 27.12.2026, 18:30:27 MEZ (letzter erfasster GitHub-Workflow-Status / latest recorded GitHub workflow update). Nachweisstand: Hauptzweig `6c612eb20009f45444151301251211d37e03caf9`, Workflows #1–119. Alle nachfolgenden Zeitangaben sind Europe/Berlin (MEZ, UTC+01:00); Zeitpunkte der Committer-Metadaten bzw. GitHub-Workflow-API und einzelne Original-Joblogs werden ausdrücklich unterschieden. Das sind keine gemessenen Arbeitsstunden; Gesprächs- und Bearbeitungszeitpunkte ohne belastbaren Nachweis werden nicht nachträglich erfunden.
+**Zeitraum / Period:** 22.12.2026, 12:50:07 MEZ bis 27.12.2026, 23:38:11 MEZ (letzter erfasster GitHub-Workflow-Status / latest recorded GitHub workflow update). Nachweisstand: Hauptzweig `6c612eb20009f45444151301251211d37e03caf9`, Workflows #1–119 sowie Signatur-Testzweige (SQL und Browser). Alle nachfolgenden Zeitangaben sind Europe/Berlin (MEZ, UTC+01:00); Zeitpunkte der Committer-Metadaten bzw. GitHub-Workflow-API und einzelne Original-Joblogs werden ausdrücklich unterschieden. Das sind keine gemessenen Arbeitsstunden; Gesprächs- und Bearbeitungszeitpunkte ohne belastbaren Nachweis werden nicht nachträglich erfunden.
 
 All timestamps below use Europe/Berlin (CET, UTC+01:00). Committer timestamps, recorded workflow start/update, and explicitly cited job log events are distinct. These are not measured work hours; unrecorded discussion or editing times are not invented. This documentation update itself is traceable via its GitHub commit timestamp.
 
@@ -419,3 +419,10 @@ Die vorherigen 217 Commit- und 119 Workflow-Einträge bilden weiterhin den ausdr
 | 27.12.2026 20:23:26 | Abschluss der geschützten Testdatenbank: `PASS 170 1819 0` / guarded schema deep check passed | [Original-Joblog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369/job/161287318676) |
 
 Benchmark #1 is a distinct workflow (not MySQL integration CI #1 or #121). No production data. No database or application code changed on main by this report.
+
+
+## Nachtrag 27.12.2026 – 026 und getrennte HTML-Testumgebung
+
+**27.12.2026 · Phase 2B – persönliche Hinterlegung und zweckgebundene Unterschriftsfreigabe:** Architektur: Destiny Rai-Ko Pulvermacher; Programmierung, Tests und Dokumentation: ChatGPT. Additive Migration 026: 5 Tabellen, 51 Feldkennungen, 15 Schreibguards. 23:33:29 MEZ MySQL-Tiefenprüfung ohne Befund; 23:38:02 MEZ echte Browser-/MySQL-Signaturtests einschließlich PDF-Testbild; 23:38:05 MEZ gesamter HTML-Test bestanden, 34.782 Hilfetextkombinationen, 17 reale Testszenarien; 23:38:07 MEZ temporäre Datenbank entfernt (`remaining_test_database=0`). Nur fiktive Grafik und simulierte Rollen; keine echte Signatur, E-Mail, Bankverbindung oder produktive UI. / Additive signature-release foundation; isolated browser test passed, production security and legal acceptance pending. [SQL CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432) · [Browser CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181888227) · [separater Testzweig](https://github.com/RaikoPulvermacher/BetreuungsSystem/tree/test/signature-release-20261227/tests/ui_phase2b).
+
+Alle absichtlich ausgelösten SQL-Ablehnungen sind dokumentiert: [026](../database/SIGNATURE_RELEASE.md), [Originalprotokoll](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432). Die lokalen Docker-Dateien wurden syntaktisch per Compose validiert; kein Build auf Adrians Rechner und kein produktiver Betrieb nachgewiesen.

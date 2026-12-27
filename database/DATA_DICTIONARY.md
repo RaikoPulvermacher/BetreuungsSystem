@@ -2,6 +2,8 @@
 
 Stand / Snapshot: 26.12.2026 · 160 Tabellen / tables, 24 Migrationen / migrations. [Aktueller Stand / Current status](../docs/PROJEKTSTATUS.md). Historische Zahlen in einzelnen Abschnitten beschreiben die jeweilige Migration. / Historical counts in individual sections describe the corresponding migration.
 
+**Aktueller Nachtrag / Current supplement (27.12.2026):** 26 Migrationen, 175 Tabellen, 1.870 Feldkennungen. [025](LEGAL_XML.md) · [026](SIGNATURE_RELEASE.md).
+
 Technische Namen bleiben sprachneutral verwendbare, stabile englische Bezeichner. Deutsche und englische Anzeigenamen sind getrennt von Fachwerten.
 Technical names are stable English identifiers. German and English display labels are separate from business values.
 
@@ -443,3 +445,16 @@ Alle 87 CREATE-TABLE-Definitionen nach Migration. Die vorstehenden fachlichen Ab
 | db_integrity_constraint_fields | Schlüssel- und Constraint-Feldzuordnung | Constraint-field mapping |
 
 [Alle 1.746 Feldcodes / All 1,746 field codes](FIELD_CODES.csv) · [Selbstprüfung / Self-check](INTEGRITY.md).
+
+
+## Migration 026 – Signature release
+
+| SQL | Deutsch | English |
+|---|---|---|
+| signature_assets | Referenz, Hash und Nachweis der persönlichen Hinterlegung | Asset reference, hash and enrollment evidence |
+| signature_asset_revocations | Widerruf der hinterlegten Grafik | Asset revocations |
+| signature_requests | Zweck-/Empfänger-/Dokumentgebundene Einzelfreigabeanfragen | Purpose-, recipient- and document-bound requests |
+| signature_decisions | Zustimmungen, Ablehnungen und Widerrufe | Approvals, refusals and revocations |
+| signature_uses | Einmalige, unveränderliche Verwendungsnachweise | Single-use immutable records |
+
+[Vollständige Feldkennungen](FIELD_CODES.csv) · [026](SIGNATURE_RELEASE.md).

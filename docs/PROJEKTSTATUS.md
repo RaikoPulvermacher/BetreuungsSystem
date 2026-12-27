@@ -1,6 +1,8 @@
 # Projektstatus / Project status
 
-Stand / Snapshot: 27.12.2026, 18:30:27 MEZ (CET) · Datenbankphase 2B / Database phase 2B · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+Stand / Snapshot: 27.12.2026, 23:38:11 MEZ (CET) · Datenbankphase 2B / Database phase 2B · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+
+**27.12.2026 · Phase 2B – persönliche Hinterlegung und zweckgebundene Unterschriftsfreigabe:** Architektur: Destiny Rai-Ko Pulvermacher; Programmierung, Tests und Dokumentation: ChatGPT. Additive Migration 026: 5 Tabellen, 51 Feldkennungen, 15 Schreibguards. 23:33:29 MEZ MySQL-Tiefenprüfung ohne Befund; 23:38:02 MEZ echte Browser-/MySQL-Signaturtests einschließlich PDF-Testbild; 23:38:05 MEZ gesamter HTML-Test bestanden, 34.782 Hilfetextkombinationen, 17 reale Testszenarien; 23:38:07 MEZ temporäre Datenbank entfernt (`remaining_test_database=0`). Nur fiktive Grafik und simulierte Rollen; keine echte Signatur, E-Mail, Bankverbindung oder produktive UI. / Additive signature-release foundation; isolated browser test passed, production security and legal acceptance pending. [SQL CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432) · [Browser CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181888227) · [separater Testzweig](https://github.com/RaikoPulvermacher/BetreuungsSystem/tree/test/signature-release-20261227/tests/ui_phase2b). [Migration 026](../database/SIGNATURE_RELEASE.md).
 
 **Deutsch:** Eigenständiges Bottom-up-Projekt für rechtliche Betreuung. Ziel ist eine zentrale, organisationsbezogene Datenhaltung mit individuellen Fallrechten und verständlicher Beteiligung betreuter Personen. Die Datenbank ist bereits implementiert und integriert getestet; die Anwendung als Ganzes ist noch nicht betriebsfähig. Nur die freigegebene HTML-Grundfassung 2.0 ist seit dem 26.12.2026 separat archiviert; übriges Testpaket bleibt privat. [Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md).
 
@@ -22,13 +24,13 @@ Stand / Snapshot: 27.12.2026, 18:30:27 MEZ (CET) · Datenbankphase 2B / Database
 
 | Kennzahl / Metric | Stand / Current snapshot |
 | --- | ---: |
-| SQL-Migrationen / SQL migrations | 25 |
-| Tabellen / Tables | 170 |
-| Trigger / Triggers (SQL-Objektinventar / SQL inventory) | 829 |
+| SQL-Migrationen / SQL migrations | 26 |
+| Tabellen / Tables | 175 |
+| Trigger / Triggers (SQL-Objektinventar / SQL inventory) | 844 |
 | Gespeicherte Prozeduren / Stored procedures | 23 |
 | SQL-Funktionen / SQL functions | 4 |
 | Views / Views | 10 |
-| Stabile Feldcodes / Stable field codes | 1,819 |
+| Stabile Feldcodes / Stable field codes | 1,870 |
 | Fehlerarten / Error kinds | 17 |
 | Rechtsoriginale / Original legal archives | 7 |
 | Norm-/Gliederungsdatensätze / Norm and structure nodes | 3,988 |
@@ -43,11 +45,11 @@ Stand / Snapshot: 27.12.2026, 18:30:27 MEZ (CET) · Datenbankphase 2B / Database
 | Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
 | OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
 | OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
-| Bisherige MySQL-Testgruppen + Rechtsdaten-Teststufen / Prior MySQL groups + legal-data stages | 15 + 2 |
+| Bisherige MySQL-Testgruppen + Rechtsdaten-Teststufen + Signaturtests / Prior groups + legal stages + signature tests | 15 + 2 + 1 |
 | Sprachvarianten im Systemkatalog / System catalog locales | 3 |
 | Systembegriffe pro Sprache / System labels per locale | 35 |
 
-Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Aktueller Nachweis / current evidence: [CI #119, main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) – 25 Migrationen, 170 Tabellen und 1.819 Feldcodes. Objektzahlen (829 Trigger, 23 Prozeduren, 4 Funktionen, 10 Views) aus statischer Auswertung der CREATE-/DROP-Definitionen 001–025; separate Laufzeitprüfung bestätigt 510 Schreibguards und den Feldkatalog. Kein produktiver Datenbestand / no production deployment.
+Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Historischer Hauptzweig-Nachweis bis 025: [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603). Aktueller Testzweig-Nachweis: [SQL CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432) – 26 Migrationen, 175 Tabellen, 1.870 Feldcodes. Objektzahlen: 844 Trigger (829 + 15), 23 Prozeduren, 4 Funktionen, 10 Views; statische Auswertung 001–026. Kein produktiver Datenbestand / no production deployment.
 
 ## Historische Testbilanz / Historical test record
 

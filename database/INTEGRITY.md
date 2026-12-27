@@ -2,6 +2,8 @@
 
 Stand / Snapshot: 26.12.2026 · [Migration 024](migrations/024_integrity_self_check.sql) · [vollständiger Feldcode-Katalog / complete field-code catalog](FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651)
 
+**Nachtrag 27.12.2026, 23:38 MEZ:** Migrationen 025/026 ergänzen den ursprünglichen, unten dokumentierten 024-Katalog ohne Neuvergabe vorhandener IDs. Aktuell 175 Tabellen, 1.870 Feldcodes, 17 Fehlerarten. MySQL-Tiefenprüfung `PASS 175 1870 0`, 23:33:29 MEZ; [SQL CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432). Bei der Einzelfreigabe blockieren zusätzliche 15 Schreibguards unberechtigte, abgelaufene, widerrufene oder erneut verwendete Freigaben; [026: Diagnosen](SIGNATURE_RELEASE.md). Die Browser-Übersetzung wurde separat getestet ([Browser CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181888227)).
+
 ## 1. Kodierung / Encoding
 
 `BS-M016-T093-V004-E005`
