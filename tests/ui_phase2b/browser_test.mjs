@@ -42,9 +42,9 @@ try{
  await cdp("Page.enable");await cdp("Runtime.enable");
  await nav("inspector");
  const state=await api("/api/state");const catalog=await api("/api/catalog");
- assert(state.coverage.fields===1819&&state.coverage.tables===170&&state.coverage.error_types===17);
- assert(state.coverage.renderable_combinations===(1819+170+1)*17);
- const fields=Object.keys(catalog.fields);assert(fields.length===1819);
+ assert(state.coverage.fields===1870&&state.coverage.tables===175&&state.coverage.error_types===17);
+ assert(state.coverage.renderable_combinations===(1870+175+1)*17);
+ const fields=Object.keys(catalog.fields);assert(fields.length===1870);
  for(const code of Object.keys(catalog.errors)){await set("field",fields[0]);await set("error-type",code);await click("preview-help");await helpContains(fields[0]+"-"+code)}
  const scenarios={required:"E003",null:"E004",type:"E005",long:"E006",unknown:"E002",duplicate:"E010",reference:"E009",range:"E007",date:"E008",check:"E011",guard:"E001",permission:"E012",conflict:"E009",partial:"E014",generated:"E015",drift:"E013",unclassified:"E016"};
  for(const [name,type] of Object.entries(scenarios)){
@@ -70,6 +70,32 @@ try{
  await nav("entry");await click("approve");await until(async()=> (await text("approval-result")).includes("bestätigt"));
  s=await api("/api/state");assert(s.current["person.given_name"].value==="Nora Alex"&&s.current["person.given_name"].rev===2);assert(s.old["person.given_name"].value==="Alex");assert(s.current["address.street"].value==="Teststraße");assert(!s.pending);
  await nav("pdf");await testPdf("ha","Nora Alex");await nav("pdf");await testPdf("wba","Nora Alex");
+ await nav("signature");
+ await click("sig-capture");await until(async()=> (await text("sig-asset")).includes("hinterlegt"));
+ await click("sig-request");await until(async()=> (await text("sig-request-result")).includes("Freigabe angefordert"));
+ let sig=await api("/api/signature/state");assert(sig.request.decision==="pending");
+ const before=await evaluate("fetch('/api/signature/output?id="+sig.request.id+"').then(r=>r.status)");assert(before===403);
+ await click("sig-apply");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V004-E012"));
+ await evaluate("document.querySelector('#sig-use-result .diagnostic button').click()");await helpContains("BS-M026-T175-V004-E012");
+ await click("sig-wrong-actor");await until(async()=> (await text("sig-decision-result")).includes("BS-M026-T174-V008-E012"));
+ await evaluate("document.querySelector('#sig-decision-result .diagnostic button').click()");await helpContains("BS-M026-T174-V008-E012");
+ await evaluate("document.getElementById('sig-reviewed').checked=true");await click("sig-approve");await until(async()=> (await text("sig-decision-result")).includes("Freigabe erteilt"));
+ await click("sig-change");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V005-E012"));
+ await click("sig-purpose-change");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V006-E012"));
+ await click("sig-recipient-change");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V007-E012"));
+ await click("sig-apply");await until(async()=> (await text("sig-use-result")).includes("Einmalig freigegebenes"));
+ sig=await api("/api/signature/state");assert(sig.request.used);
+ const pdfraw=await evaluate("(async()=>{const r=await fetch('/api/signature/output?id="+sig.request.id+"');const b=new Uint8Array(await r.arrayBuffer());return new TextDecoder('latin1').decode(b)})()");
+ assert(pdfraw.includes("/Subtype /Image")&&pdfraw.includes("KEINE UNTERSCHRIFT"));
+ await click("sig-apply");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V004-E010"));
+ await set("sig-purpose","privacy_consent");await click("sig-request");await until(async()=> (await text("sig-state")).includes("Fiktive Stelle"));
+ await click("sig-decline");await until(async()=> (await text("sig-decision-result")).includes("verweigert"));
+ await click("sig-apply");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V004-E012"));
+ await click("sig-request");await until(async()=> (await text("sig-state")).includes("pending"));
+ await evaluate("document.getElementById('sig-reviewed').checked=true");await click("sig-approve");await until(async()=> (await text("sig-decision-result")).includes("erteilt"));
+ await click("sig-revoke");await until(async()=> (await text("sig-decision-result")).includes("widerrufen"));
+ await click("sig-apply");await until(async()=> (await text("sig-use-result")).includes("BS-M026-T175-V004-E012"));
+ log("PASS_SIGNATURE_BROWSER",{approved:true,wrongActorBlocked:true,unapprovedBlocked:true,modifiedBlocked:true,purposeBlocked:true,recipientBlocked:true,reuseBlocked:true,declinedBlocked:true,revokedBlocked:true,pdfImageMarker:true});
  await nav("inspector");await click("check");await until(async()=> (await text("check-result")).includes("PASS"));
  log("PASS",{helpCombinations:s.coverage.renderable_combinations,realScenarios:Object.keys(scenarios).length,previewTypes:Object.keys(catalog.errors).length,pdfForms:2,historicalRevision:1,newRevision:2});
 }finally{socket?.close();chrome.kill();await delay(500);rmSync(profile,{recursive:true,force:true})}

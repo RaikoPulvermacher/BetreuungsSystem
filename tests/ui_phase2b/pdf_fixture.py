@@ -1,10 +1,10 @@
 """Dependency-free, deliberately fictitious one-page AcroForm template + filled PDF.
-Never represents an original authority form or renders a signature.
+Never represents an original authority form or renders a real signature.
 """
 def esc(s):
     return str(s).encode("cp1252",errors="strict").replace(b"\\",b"\\\\").replace(b"(",b"\\(").replace(b")",b"\\)").replace(b"\r",b" ").replace(b"\n",b" ")
 
-def render(title, mapping, values):
+def render(title, mapping, values, marker=None):
     # Mapping is a DB-owned list (field_code,pdf_field_name,label, data_key).
     # All fields have a real PDF widget, /V and a visible appearance stream.
     objs = []
@@ -29,10 +29,18 @@ def render(title, mapping, values):
         widgets.append(obj(f"<< /Type /Annot /Subtype /Widget /FT /Tx /T (".encode()+esc(pdf_name)+b") /V ("+val+
                            f") /Rect [48 {y} 538 {y+20}] /P 3 0 R /F 4 /DA (/F1 12 Tf 0 g) /AP << /N {appearance} 0 R >> >>".encode()))
     refs=" ".join(f"{n} 0 R" for n in widgets)
+    image_resources=""
+    if marker is not None:
+        # Fixed fictitious raster marker only; no real autograph passed to this renderer.
+        import zlib
+        w,h,rgb=marker
+        img=obj(stream(zlib.compress(rgb),f"/Type /XObject /Subtype /Image /Width {w} /Height {h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode".encode()))
+        image_resources=f"/XObject << /Mark {img} 0 R >>"
+        text+=b"BT /F1 11 Tf 48 350 Td (TESTMARKIERUNG - KEINE UNTERSCHRIFT) Tj ET\nq 180 0 0 48 48 290 cm /Mark Do Q\n"
     content=obj(stream(text))
     objs[0]=f"<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [{refs}] /DR << /Font << /F1 {font} 0 R >> >> /DA (/F1 12 Tf 0 g) /NeedAppearances false >> >>".encode()
     objs[1]=b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"
-    objs[2]=f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 {font} 0 R >> >> /Contents {content} 0 R /Annots [{refs}] >>".encode()
+    objs[2]=f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 {font} 0 R >> {image_resources} >> /Contents {content} 0 R /Annots [{refs}] >>".encode()
     out=bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n"); offsets=[0]
     for i,o in enumerate(objs,1):
         offsets.append(len(out)); out+=f"{i} 0 obj\n".encode()+o+b"\nendobj\n"

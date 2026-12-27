@@ -11,8 +11,10 @@ from db_preflight import mysql, literal
 from legal_emergency_preview import source_lookup, propose
 from help_catalog import make_catalog, explain, PATTERN
 from pdf_fixture import render
+from signature_demo import SignatureDemo
 DB=os.environ.get("MYSQL_DATABASE","")
-assert DB=="ui_phase2b_test" and os.environ.get("MYSQL_HOST")=="127.0.0.1", "Only the isolated UI test DB is accepted"
+CONTAINER=os.environ.get("UI_PHASE2B_CONTAINER")=="1"
+assert DB=="ui_phase2b_test" and os.environ.get("MYSQL_HOST")==("db" if CONTAINER else "127.0.0.1"), "Only the isolated UI test DB is accepted"
 LOCK=threading.RLock()
 pending=None
 def log(event, **data):
@@ -195,6 +197,19 @@ class Handler(BaseHTTPRequestHandler):
                 n=int(self.headers.get("Content-Length","0")); assert 0<n<65536
                 data=json.loads(self.rfile.read(n))
             with LOCK:
+                if path.path=="/api/signature/state" and not post:return self.send(SIG.state())
+                if path.path=="/api/signature/capture" and post:return self.send(SIG.capture())
+                if path.path=="/api/signature/request" and post:return self.send(SIG.request(data["purpose"],data.get("method","graphical")))
+                if path.path=="/api/signature/decide" and post:return self.send(SIG.decide(data["decision"],data["hash"],bool(data.get("wrong_actor"))))
+                if path.path=="/api/signature/apply" and post:return self.send(SIG.apply(bool(data.get("change")),bool(data.get("purpose_change")),bool(data.get("recipient_change"))))
+                if path.path=="/api/signature/preview" and not post:
+                    rid=args.get("id",[""])[0]
+                    if rid in SIG.docs:return self.send(SIG.docs[rid][3],typ="application/pdf")
+                    return self.send({"error":"Kein Testdokument."},404)
+                if path.path=="/api/signature/output" and not post:
+                    rid=args.get("id",[""])[0]
+                    if rid in SIG.outputs:return self.send(SIG.outputs[rid],typ="application/pdf")
+                    return self.send({"error":"Keine dokumentierte Verwendung."},403)
                 if path.path=="/api/state" and not post:
                     return self.send({"current":facts(),"old":facts(BEFORE),"pending":pending,"coverage":COVERAGE})
                 if path.path=="/api/catalog" and not post:return self.send(CATALOG)
@@ -227,7 +242,7 @@ class Handler(BaseHTTPRequestHandler):
                     log("legal-preview",priority=result["priority"],automatic_submission=result["automatic_submission"],tasks=len(result["tasks"]))
                     return self.send(result)
                 if not post:
-                    filename={"/":"inspector.html","/inspector.html":"inspector.html","/entry.html":"entry.html","/pdf.html":"pdf.html","/app.js":"app.js","/style.css":"style.css"}.get(path.path)
+                    filename={"/":"inspector.html","/inspector.html":"inspector.html","/entry.html":"entry.html","/pdf.html":"pdf.html","/signature.html":"signature.html","/app.js":"app.js","/style.css":"style.css"}.get(path.path)
                     if filename:
                         f=Path(__file__).parent/"static"/filename
                         return self.send(f.read_bytes(),typ={"html":"text/html; charset=utf-8","js":"application/javascript; charset=utf-8","css":"text/css; charset=utf-8"}[filename.rsplit(".",1)[-1]])
@@ -239,4 +254,6 @@ if __name__=="__main__":
     COVERAGE=coverage();log("help-coverage",**COVERAGE)
     assert check()["ok"]
     seed()
-    ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()
+    SIG=SignatureDemo(q,rows,literal,native,log,ORG,CASE,CLIENT,ACTOR,READER)
+    SIG.seed()
+    ThreadingHTTPServer(("0.0.0.0" if CONTAINER else "127.0.0.1",8765),Handler).serve_forever()

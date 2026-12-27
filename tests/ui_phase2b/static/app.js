@@ -48,4 +48,26 @@ async function pdf(){
   if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(await r.blob());$("pdf-frame").src=pdfUrl;$("pdf-frame").hidden=false;$("download").href=pdfUrl;$("download").hidden=false;message($("pdf-result"),"PDF aus bestätigten Daten erzeugt und in MySQL protokolliert.",true)
  })
 }
-document.addEventListener("DOMContentLoaded",async()=>{try{const page=document.body.dataset.page;document.querySelector("nav a[href='/"+page+".html']").setAttribute("aria-current","page");await ({inspector,entry,pdf})[page]();document.body.dataset.ready="true"}catch(e){document.body.prepend(h("p","Initialisierung fehlgeschlagen: "+e.message,"status error"));document.body.dataset.ready="error"}})
+async function signature(){
+ let current=null;
+ async function update(){
+  const s=await api("/api/signature/state");if(s.error)throw Error(s.error);current=s.request;
+  $("sig-asset").replaceChildren(h("p",s.asset?"Testgrafik hinterlegt (nicht abrufbar).":"Noch keine Testgrafik.","status "+(s.asset?"ok":"")));
+  $("sig-capture").disabled=s.asset;
+  $("sig-state").replaceChildren(h("p",current?current.recipient+" · "+current.reason+"\nStatus: "+(current.used?"verwendet":current.expired?"abgelaufen":current.decision):"Keine Anfrage.","status"));
+  $("sig-preview").hidden=!current;$("sig-download").hidden=!current?.used;
+  if(current){$("sig-state").append(h("code","Dokument-SHA256: "+current.hash));$("sig-preview").href="/api/signature/preview?id="+current.id;$("sig-download").href="/api/signature/output?id="+current.id}
+ }
+ async function action(target,url,data){const r=await api(url,data);if(r.diagnostics)diagnostics(target,r);else message(target,r.message||r.error,r.ok);await update();return r}
+ await update();
+ guarded($("sig-capture"),$("sig-asset"),async()=>action($("sig-asset"),"/api/signature/capture",{}));
+ guarded($("sig-request"),$("sig-request-result"),async()=>{const r=await action($("sig-request-result"),"/api/signature/request",{purpose:$("sig-purpose").value,method:$("sig-method").value});if(r.ok){$("sig-reviewed").checked=false;$("sig-decision-result").replaceChildren();$("sig-use-result").replaceChildren()}});
+ for(const [id,decision,wrong] of [["sig-approve","approved",false],["sig-decline","declined",false],["sig-revoke","revoked",false],["sig-wrong-actor","approved",true]])guarded($(id),$("sig-decision-result"),async()=>{
+  if(!current){message($("sig-decision-result"),"Keine Anfrage.",false);return}
+  if(decision==="approved"&&!wrong&&!$("sig-reviewed").checked){message($("sig-decision-result"),"Bitte zuerst die konkrete Dokumentversion prüfen.",false);return}
+  await action($("sig-decision-result"),"/api/signature/decide",{decision,hash:current.hash,wrong_actor:wrong})
+ });
+ for(const [id,data] of [["sig-apply",{}],["sig-change",{change:true}],["sig-purpose-change",{purpose_change:true}],["sig-recipient-change",{recipient_change:true}]])guarded($(id),$("sig-use-result"),async()=>action($("sig-use-result"),"/api/signature/apply",data));
+}
+
+document.addEventListener("DOMContentLoaded",async()=>{try{const page=document.body.dataset.page;document.querySelector("nav a[href='/"+page+".html']").setAttribute("aria-current","page");await ({inspector,entry,pdf,signature})[page]();document.body.dataset.ready="true"}catch(e){document.body.prepend(h("p","Initialisierung fehlgeschlagen: "+e.message,"status error"));document.body.dataset.ready="error"}})

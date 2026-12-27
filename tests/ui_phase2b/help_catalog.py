@@ -427,6 +427,7 @@ def field_label(column):
     parts=column.split("_")
     return " · ".join(WORDS.get(p,p) for p in parts), "derived" if all(p in WORDS for p in parts) else "technical"
 
+LABELS.update({"asset_id":"Hinterlegte Signaturgrafik","asset_sha256":"Prüfsumme der Grafik","capture_evidence_document_id":"Nachweis der persönlichen Hinterlegung","request_id":"Einzelfreigabe","document_sha256":"Dokumentprüfsumme","purpose_detail":"Konkreter Verwendungszweck","recipient_label":"Empfänger","signature_method":"Signaturverfahren","policy_evidence_document_id":"Nachweis der Signaturformprüfung","requested_by":"Anfordernder Betreuer","requested_at":"Angefordert am","decided_by":"Freigebende Person","actual_document_sha256":"Prüfsumme des tatsächlichen Dokuments","output_document_id":"Erzeugtes Dokument","output_sha256":"Prüfsumme der Ausgabe","used_by":"Verwendet durch","revoked_by":"Widerrufen durch","decision":"Freigabeentscheidung"})
 PATTERN = re.compile(r"BS-M\d{3}-T\d{3}-V\d{3}-E\d{3}")
 
 def make_catalog(query):

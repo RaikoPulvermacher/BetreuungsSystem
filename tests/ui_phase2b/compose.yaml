@@ -1,0 +1,32 @@
+# TEST ONLY: new isolated data, no existing database, no real data, local browser only.
+name: betreuung-signatur-test
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ui_fixture_only
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: ui_phase2b_test
+    tmpfs:
+      - /var/lib/mysql:size=1g
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  app:
+    build:
+      context: ../..
+      dockerfile: tests/ui_phase2b/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_USER: root
+      MYSQL_PWD: ui_fixture_only
+      MYSQL_DATABASE: ui_phase2b_test
+      UI_PHASE2B_CONTAINER: "1"
+    ports:
+      - "127.0.0.1:8765:8765"
