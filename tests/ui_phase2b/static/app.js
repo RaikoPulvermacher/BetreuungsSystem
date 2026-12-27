@@ -7,7 +7,7 @@ async function api(url,data){const options=data===undefined?{}:{method:"POST",he
 function message(target,text,ok){target.replaceChildren(h("div",text,"status "+(ok?"ok":"error")))}
 function showHelp(d){
  const target=$("help-content");target.replaceChildren(h("h2",d.title),h("p",d.action),h("p","Originalkennung: "+d.code,"meta"));
- if(d.field){target.append(h("p", "Tabelle: "+d.field.table+" · Feld: "+d.field.column+" · Typ: "+d.field.type,"meta"))}
+ if(d.field){if(d.field.label_kind!=="friendly")target.append(h("p","Automatisch abgeleitete Feldbezeichnung; fachliche Benennung noch zu bestätigen.","muted"));target.append(h("p", "Tabelle: "+d.field.table+" · Feld: "+d.field.column+" · Typ: "+d.field.type,"meta"))}
  if(d.severity==="PREVIEW")target.append(h("div","Katalogvorschau – kein tatsächlich aufgetretener Fehler.","status"));
  if(d.related?.length){target.append(h("h3","Weitere Felder derselben Regel"));let ul=h("ul");for(const x of d.related)ul.append(h("li",x.field.label+" ("+x.code+")"));target.append(ul)}
  if(d.detail){let details=h("details");details.append(h("summary","Technische Originaldiagnose"),h("pre",d.detail));target.append(details)}

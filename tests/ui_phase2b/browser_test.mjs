@@ -27,11 +27,11 @@ async function testPdf(id,expected){
  const pdf=Buffer.from(data,"base64"),raw=pdf.toString("latin1");
  assert(raw.startsWith("%PDF-1.4"));assert(raw.includes("/AcroForm"));assert(raw.includes("/T ("+id+"_person_given_name) /V ("+expected+")"));assert(raw.includes("/T ("+id+"_person_family_name) /V (Muster)"));assert(raw.includes("/T ("+id+"_address_postal_code) /V (12345)"));assert(raw.includes("/T ("+id+"_address_street) /V (Teststraße)"));assert(raw.includes("NICHT AMTLICH"));
  const file=join(profile,id+".pdf");writeFileSync(file,pdf);
- try{
-  execFileSync("sh",["-c","command -v pdftotext >/dev/null"]);
+ let pdftotext=true;try{execFileSync("sh",["-c","command -v pdftotext >/dev/null"])}catch{pdftotext=false}
+ if(pdftotext){
   const visible=execFileSync("pdftotext",[file,"-"],{encoding:"utf8"});assert(visible.includes(expected),visible);assert(visible.includes("Musterort"),visible);
   log("pdf-visible-text",{id,expected});
- }catch(e){if(e.status===1&&e.cmd?.startsWith("sh "))log("pdftotext-not-installed",{id});else throw e}
+ }else log("pdftotext-not-installed",{id})
  log("pdf-acroform-values",{id,expected,bytes:pdf.length});
 }
 try{
@@ -46,7 +46,7 @@ try{
  assert(state.coverage.renderable_combinations===(1819+170+1)*17);
  const fields=Object.keys(catalog.fields);assert(fields.length===1819);
  for(const code of Object.keys(catalog.errors)){await set("field",fields[0]);await set("error-type",code);await click("preview-help");await helpContains(fields[0]+"-"+code)}
- const scenarios={required:"E003",null:"E004",type:"E005",long:"E006",unknown:"E002",duplicate:"E010",reference:"E009",range:"E007",date:"E008",check:"E011",guard:"E001",permission:"E012",conflict:"E009"};
+ const scenarios={required:"E003",null:"E004",type:"E005",long:"E006",unknown:"E002",duplicate:"E010",reference:"E009",range:"E007",date:"E008",check:"E011",guard:"E001",permission:"E012",conflict:"E009",partial:"E014",generated:"E015",drift:"E013",unclassified:"E016"};
  for(const [name,type] of Object.entries(scenarios)){
   await evaluate("document.getElementById('scenario-result').replaceChildren()");
   await set("scenario",name);await click("run-scenario");
@@ -60,7 +60,7 @@ try{
  await click("legal");await until(async()=> (await text("legal-result")).includes("sealed_candidates"));
  assert((await text("legal-result")).includes("Kein automatischer Versand"));
  await nav("pdf");await testPdf("ha","Alex");
- await nav("entry");await set("given-name","x".repeat(220));await click("proposal").catch(()=>{});await evaluate("document.getElementById('proposal').requestSubmit()");
+ await nav("entry");await set("given-name","x".repeat(220));await evaluate("document.getElementById('proposal').requestSubmit()");
  await until(async()=> (await text("proposal-result")).includes("E006"));
  await evaluate("document.querySelector('#proposal-result .diagnostic button').click()");await helpContains("BS-M001-T004-V003-E006");
  await set("given-name","Nora Alex");await evaluate("document.getElementById('proposal').requestSubmit()");

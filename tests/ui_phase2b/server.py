@@ -81,7 +81,11 @@ def candidate(table,operation,values):
     for line in p.stdout.splitlines():
         bits=line.split("\t")
         if len(bits)>=5 and PATTERN.fullmatch(bits[1]):
-            diagnostics.append(explain(bits[1],CATALOG,detail=bits[4],severity=bits[0]))
+            kind=bits[1].rsplit("-",1)[1]
+            constraint=bits[4].split(":",1)[0]
+            associated=CATALOG["constraints"].get(bits[2],{}).get(constraint,[]) if kind in {"E009","E010","E011","E014"} else []
+            diagnostics.append(explain(bits[1],CATALOG,detail=bits[4],severity=bits[0],
+                                       related=[c+"-"+kind for c in associated]))
     for code in PATTERN.findall(p.stderr):
         diagnostics.append(explain(code,CATALOG,detail=p.stderr.strip()))
     if p.returncode and not diagnostics: raise RuntimeError(p.stderr or p.stdout or "candidate failed without diagnosis")
@@ -117,6 +121,25 @@ def scenarios(name):
         if name=="date":data["period_from"]="2026-02-31"
         if name=="check":data["schema_version"]=0
         return candidate("applications","insert",data)
+    if name=="partial":
+        return candidate("cases","update",{"client_id":CLIENT})
+    if name=="generated":
+        return candidate("client_fact_series","update",{"case_key":CASE})
+    if name=="drift":
+        # Reversible DDL only inside the disposable test DB: prove schema drift
+        # is reported, then restore and check before letting any domain writes run.
+        q("ALTER TABLE organizations ADD COLUMN bs_ui_unregistered INT NULL")
+        try:
+            result=check()
+            assert not result["ok"] and any(d["code"].endswith("-E013") for d in result["diagnostics"])
+        finally:
+            q("ALTER TABLE organizations DROP COLUMN bs_ui_unregistered")
+        assert check()["ok"]
+        return result
+    if name=="unclassified":
+        p=q("SELECT bs_ui_nonexistent FROM organizations",True)
+        assert p.returncode
+        return {"ok":False,"diagnostics":native(p,"organizations")}
     if name=="guard":
         p=q(f"SET FOREIGN_KEY_CHECKS=0; INSERT INTO organizations VALUES ('{u(99)}','MUST NOT WRITE');",True)
         assert p.returncode
@@ -156,7 +179,7 @@ def coverage():
             assert d["verified"] and d["action"] and d["title"]
             count+=1
     assert not explain("BS-M999-T999-V999-E999",CATALOG)["verified"]
-    return {"fields":len(field_codes),"tables":len(CATALOG["tables"]),"error_types":len(CATALOG["errors"]),"renderable_combinations":count}
+    return {"fields":len(field_codes),"tables":len(CATALOG["tables"]),"error_types":len(CATALOG["errors"]),"renderable_combinations":count,"friendly_labels":sum(f["label_kind"]=="friendly" for f in CATALOG["fields"].values()),"derived_labels":sum(f["label_kind"]=="derived" for f in CATALOG["fields"].values()),"technical_labels":sum(f["label_kind"]=="technical" for f in CATALOG["fields"].values())}
 class Handler(BaseHTTPRequestHandler):
     def send(self,data,status=200,typ="application/json; charset=utf-8"):
         if not isinstance(data,bytes):data=json.dumps(data,ensure_ascii=False).encode()

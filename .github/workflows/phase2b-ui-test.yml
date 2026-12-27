@@ -63,8 +63,9 @@ jobs:
       - name: Discard test database
         if: always()
         run: |
+          set -o pipefail
           mkdir -p ui-test-results
-          mysql --host="$MYSQL_HOST" --user="$MYSQL_USER" -e 'DROP DATABASE IF EXISTS ui_phase2b_test;' 2>&1 | tee ui-test-results/cleanup.log
+          mysql --host="$MYSQL_HOST" --user="$MYSQL_USER" -e 'DROP DATABASE IF EXISTS ui_phase2b_test; SELECT COUNT(*) AS remaining_test_database FROM information_schema.SCHEMATA WHERE SCHEMA_NAME="ui_phase2b_test";' 2>&1 | tee ui-test-results/cleanup.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
