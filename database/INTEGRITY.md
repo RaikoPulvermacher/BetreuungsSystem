@@ -100,3 +100,8 @@ python3 scripts/db_preflight.py apply-test database/migrations/025_example.sql
 ## 4. English summary
 
 The migration establishes persistent per-column identifiers, a bilingual error-kind catalog, schema signatures and automatic session guards. The read-only self-check and candidate preflight provide deterministic diagnostics, including complete composite constraints. Actual MySQL writes still enforce authoritative native constraints and business triggers. The CLI checks strict session mode and can fail a disposable test migration before execution or after intentional manifest changes. Runtime slot/actor identity and full production security acceptance remain separate work.
+
+
+## 5. Migration 025 – Rechtsdaten / Legal data
+
+[025](migrations/025_legal_xml_foundation.sql) erweitert ausschließlich den festen Katalog um T161–T170 (73 neue Feldcodes; Ziel 1.819), 30 Guards und die neuen Diagnoseobjekte. Vorherige Signaturen unverändert, Vor-/Nachprüfung verpflichtend. [Rechtsdaten-Diagnosen und Importjournal](LEGAL_XML.md#fehlerdiagnostik--error-diagnostics). Die Rechtsdiagnose unterscheidet technische Fehler und fachlich zu prüfende Warnungen. / Extend the explicit 024 manifest without rebaselining existing objects; candidate status until MySQL CI.

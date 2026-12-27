@@ -4,6 +4,9 @@ on:
     paths:
       - 'database/**'
       - 'tests/mysql/**'
+      - 'tests/test_legal_xml.py'
+      - 'scripts/import_legal_xml.py'
+      - 'scripts/legal_emergency_preview.py'
       - '.github/workflows/mysql-test.yml'
   workflow_dispatch:
 permissions:
@@ -85,3 +88,38 @@ jobs:
           mysql --default-character-set=utf8mb4 -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" "$MYSQL_DATABASE" < database/migrations/024_integrity_self_check.sql
           python3 tests/mysql/test_self_check.py
           python3 scripts/db_preflight.py check --deep
+      - name: Legal XML parser and anonymized emergency preview / Rechtsdaten-Parser
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          python3 tests/test_legal_xml.py 2>&1 | tee legal-ci-logs/parser.log
+      - name: Apply 025 and test additive legal foundation / Rechtsdatenfundament
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          python3 scripts/db_preflight.py apply-test database/migrations/025_legal_xml_foundation.sql 2>&1 | tee legal-ci-logs/migration-025.log
+          python3 tests/mysql/test_legal_xml.py 2>&1 | tee legal-ci-logs/mysql-025.log
+          python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-025.log
+      - name: Probe real federal XML / Originalquellen
+        timeout-minutes: 6
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          # Network availability is not a schema test. Preserve the actual error and status.
+          for entry in gg:gg sgb1:sgb_1 sgb2:sgb_2 sgb10:sgb_10 sgg:sgg; do
+            law="${entry%%:*}"; directory="${entry#*:}"
+            if python3 scripts/import_legal_xml.py --source gii --source-url "https://www.gesetze-im-internet.de/$directory/xml.zip" --law-code "$law" --download --apply --log legal-ci-logs/official-import.jsonl 2>&1 | tee "legal-ci-logs/official-$law.log"; then
+              echo "PASS: actual official XML ($law) imported into isolated CI database"
+            else
+              echo "::warning::Official XML probe failed ($law); see official-import.jsonl and log. No source-import success claimed."
+            fi
+          done
+          printf '%s\n' '{"application_pending":true,"communication_gap":true,"payment_missing":true,"basic_needs_at_risk":true,"benefit_sgb2":true}' > "$RUNNER_TEMP/emergency-test.json"
+          python3 scripts/legal_emergency_preview.py "$RUNNER_TEMP/emergency-test.json" --database "$MYSQL_DATABASE" | tee legal-ci-logs/emergency-preview.json
+      - name: Preserve legal diagnostics / Fehlerprotokolle sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legal-xml-diagnostics
+          path: legal-ci-logs/
+          if-no-files-found: warn

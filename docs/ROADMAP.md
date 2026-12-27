@@ -222,6 +222,8 @@ DB-01 bis DB-11 sind Arbeitspakete, keine reservierten Migrationsnummern. DB-05 
 
 ### DB-10 – Normenkatalog und Rechtsstand / Norm catalog and legal versions
 
+**27.12.2026 – Implementierungskandidat 025 / Implementation candidate:** [Rechtsdatenfundament](../database/LEGAL_XML.md) mit 10 additiven Tabellen, 73 zusätzlichen Feldcodes, GiI- und LegalDocML-Parser, versionierten Rohdaten, Norm-/Formular-/Regelverknüpfung, Diagnosejournal und anonymisiertem Notfall-Entwurf. Original-GG-XML lokal verarbeitet, sechs weitere Abrufe mit Timeout. MySQL-CI und fachliche Abnahme separat nachweisen; DB-10 bleibt teilweise umgesetzt, DB-11 offen. / Additive candidate, real GG XML parsed; source retries, MySQL CI and domain review tracked separately. [Testprotokoll / Verification](../database/LEGAL_XML_TESTLOG.md).
+
 **Bestand / Existing:** Migration 008 enthält 27 Gesetzes-/Rechtsreferenztags (`legal_basis_catalog`, `form_family_legal_bases`); 023 enthält versionierte regionale, zu prüfende Regelpakete (`practice_rule_packages`, `practice_rule_package_reviews`, `practice_rule_items`); 024 liefert stabile SQL-Feldcodes und technische Selbstprüfung. Das ist keine vollständige Paragraphendatenbank, keine Rechtsprüfung und kein Nachweis vollständiger Rechtskonformität. / Existing law tags, reviewed versioned rule packages and technical self-check provide starting points; they are not a complete provision catalog or proof of legal compliance.
 
 **Erforderliche Normordnung / Required legal order:**
