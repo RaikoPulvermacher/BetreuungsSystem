@@ -1,10 +1,10 @@
 # Datenbank / Database – Phase 2
 
-**Stand / Status:** 26.12.2026 · 24 Migrationen, 160 Tabellen, 15 MySQL-Testgruppen bestanden; nicht produktionsreif / 24 migrations, 160 tables, 15 MySQL test groups passed; not production-ready.
+**Stand / Status:** 27.12.2026 · 25 Migrationen, 170 Tabellen, 1.819 Feldkennungen; 15 bisherige Testgruppen und 2 neue Rechtsdaten-Teststufen bestanden ([CI #117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366)); nicht produktionsreif / 25 migrations, 170 tables, 1,819 field codes; existing 15 groups and two legal-data stages passed; not production-ready.
 
 **Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](INTEGRITY.md) · [Feldcodes / Field codes](FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
 
-**Migration 025 (Entwurf / candidate, 27.12.2026):** [Rechtsdatenfundament und XML-Import](LEGAL_XML.md); additiv 10 Tabellen, 73 Feldcodes (Zielbestand 170 Tabellen/1.819 Codes), lokaler Parser-/Notfalltest, 7 Originalquellen (3.988 Datensätze) und MySQL-CI #116 für 025 erfolgreich; Originaldaten-Replay/fachliche Abnahme und DB-10/11 offen. / Additive legal-source candidate; prior verified 024 baseline remains unchanged.
+**Migration 025 (technisch getestet / tested, 27.12.2026):** [Rechtsdatenfundament und XML-Import](LEGAL_XML.md); additiv 10 Tabellen, 73 Feldcodes (170 Tabellen/1.819 Codes), lokaler Parser-/Notfalltest, 7 Originalquellen (3.988 Datensätze) und MySQL-CI #116 und #117 inklusive tatsächlichem Originaldaten-Replay erfolgreich; fachliche Abnahme und DB-10/11 offen. / Tested legal-source foundation; prior verified 024 baseline remains unchanged.
 
 [Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651)
 

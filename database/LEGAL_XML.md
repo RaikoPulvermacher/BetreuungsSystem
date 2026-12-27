@@ -1,6 +1,6 @@
 # Rechtsdaten / Legal XML foundation — DB-10, Migration 025
 
-**Stand / Status:** 27.12.2026 · Phase 2B. Additiver Implementierungsentwurf; lokaler Parser-/Vorschautest und MySQL-CI #116 für 025 bestanden; zusätzlicher Originaldaten-Replay und fachliche Abnahme gesondert nachweisen. Keine produktive Rechtsentscheidung. / Additive implementation candidate; local parser, preview and MySQL CI #116 for 025 passed; original-source replay and domain acceptance tracked separately. No production decision.
+**Stand / Status:** 27.12.2026 · Phase 2B. Additive Implementierung; Parser, MySQL-CI #116 und #117 inklusive 7 Originalquellen/3.988 Datensätzen bestanden. Fachliche Abnahme offen. Keine produktive Rechtsentscheidung. / Additive implementation; MySQL CI #116 and #117 including 7 original sources/3,988 records passed. Domain acceptance pending. No production decision. [CI #117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366).
 
 ## Architektur / Architecture
 

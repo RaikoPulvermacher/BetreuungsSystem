@@ -58,7 +58,7 @@ Weitere erwartete Negativeinträge aus dem tatsächlichen Lauf (SQLSTATE):
 
 ## Original-XML replay / Offline source replay
 
-Verified public GiI ZIPs are now stored unchanged in [legal_sources/2026-12-27](legal_sources/2026-12-27/README.md) with manifest hashes and source IDs. Local check-only replay passed for all seven: 3,988 identified nodes including Art 1 GG, § 42 SGB I, § 41a SGB II, § 37 SGB X, § 86b SGG, § 41 SGB XII and § 1821 BGB. CI replay runs the actual importer against these originals without a live network dependency. This second CI is to be verified separately; synthetic sources are isolated from actual source lookup.
+Verified public GiI ZIPs are now stored unchanged in [legal_sources/2026-12-27](legal_sources/2026-12-27/README.md) with manifest hashes and source IDs. Local check-only replay passed for all seven: 3,988 identified nodes including Art 1 GG, § 42 SGB I, § 41a SGB II, § 37 SGB X, § 86b SGG, § 41 SGB XII and § 1821 BGB. CI replay runs the actual importer against these originals without a live network dependency. This second CI passed (see result below); synthetic sources are isolated from actual source lookup.
 
 ## NeuRIS – observed API mismatch and adaptation
 
@@ -68,3 +68,15 @@ Verified public GiI ZIPs are now stored unchanged in [legal_sources/2026-12-27](
    - [Court decision](https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KORE313282026/KORE313282026.xml): document number KORE313282026, ECLI from metadata ECLI:DE:BGH:2026:171226UIZR5.26.0, 130 identified nodes, XML SHA-256 `e3d54150b3924c0036c80aada227568422470dbe51237d30a2360e584ce9e753`.
    - [LegalDocML.de norm](https://testphase.rechtsinformationen.bund.de/v1/legislation/eli/bund/bgbl-1/2026/409-6/2026-12-21/1/deu/2026-12-22/regelungstext-1.xml): 19 identified nodes, XML SHA-256 `43f1f8ed173da1dbdbaad078c450cebb3e9cc0fb6cd845494abab525b9ada383`.
    - No real NeuRIS database writing or republication authorized here; the sources remain disabled, until reuse/format review completes. Local parser regression suite passed again. These examples verify real formats, not automated interpretation or complete court coverage.
+
+
+## GitHub CI #117 — vollständig bestanden / passed
+
+[Run 52143887366](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366), commit `44ac309996ebe95cec523bbfa82d56ba4f8ebe30`. Existing SQL migration and regression tests, 025, parser and original-source replay completed successfully. All seven original ZIPs imported into the isolated MySQL 8.4 database, each with `new XML version sealed`. 3,988 authentic portal-source norm/structure records; all source hashes agree.
+
+- Art. 1 GG, § 42 SGB I, § 41a SGB II, § 37 SGB X, § 86b SGG, § 41 SGB XII and § 1821 BGB were matched to their sealed versions. The four emergency-draft references resolved exclusively to actual GiI snapshots, never the synthetic test source.
+- Emergency preview automatic draft generated with priority urgent, authority review required, no submission and no finding of entitlement.
+- Expected negative errors from run #116 were reproducibly rejected; additionally the source-specific namespace and invalid mismatching case-law file URL are tested. Full actual logs (including expected negative errors) in the run and its [legal-xml-diagnostics artifact](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366/artifacts/17989961167).
+- Final MySQL deep integrity: `PASS\t170\t1819\t0` (0 errors). No production data. Live network probe intentionally skipped for push; historical initial failures remain above, offline replay now successful. GitHub repeated the Node.js 20 deprecation warning for checkout@v4 and upload-artifact@v4; no product failure.
+
+**Result:** DB-10 legal-source SQL/XML technical baseline is tested. Subject-matter review, law coverage, legal version validity, real inbox-to-workflow automation, further sources and permissions are still open; DB-11 remains open. No source marked as automatically applicable.
