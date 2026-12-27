@@ -33,7 +33,7 @@ assert q("SELECT COUNT(*) FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=
 assert "PASS\t170\t1819\t0" in q("CALL db_self_check(TRUE)")
 assert q("SELECT COUNT(*) FROM legal_document_versions")=="0"
 with (ROOT/"database/FIELD_CODES.csv").open(newline="",encoding="utf-8") as f:
-    rows=list(csv.DictReader(f))
+    rows=[r for r in csv.DictReader(f) if int(r['field_migration'])<=25]
 assert len(rows)==1819 and len({r["field_code"] for r in rows})==1819
 registered=q("SELECT field_code FROM db_integrity_fields ORDER BY field_code").splitlines()
 assert sorted(r["field_code"] for r in rows)==registered

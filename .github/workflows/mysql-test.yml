@@ -107,6 +107,13 @@ jobs:
           mkdir -p legal-ci-logs
           python3 tests/mysql/test_legal_snapshots.py --log legal-ci-logs/official-offline.jsonl 2>&1 | tee legal-ci-logs/official-offline.log
           python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-official.log
+      - name: Apply 026 and test purpose-bound signature release / Unterschriftsfreigabe
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          python3 scripts/db_preflight.py apply-test database/migrations/026_signature_release.sql 2>&1 | tee legal-ci-logs/migration-026.log
+          python3 tests/mysql/test_signature_release.py 2>&1 | tee legal-ci-logs/mysql-026.log
+          python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-026.log
       - name: Probe real federal XML / Originalquellen
         if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 6
