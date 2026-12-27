@@ -7,7 +7,11 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 **Entwicklerin:** Destiny Rai-Ko Pulvermacher  
 **Lizenz:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Entwicklungsmethodik:** Bottom-up  
-**Stand:** 26.12.2026 – Phase 2B um 016–024 erweitert; SQL-Basis der Betreuungspraxis implementiert, weitere Arbeit und fachliche Abnahme offen. Keine produktive Anwendung.
+**Stand:** 27.12.2026, 18:30:27 MEZ – Phase 2B, 001–025; SQL-Basis der Betreuungspraxis und juristische XML-Grundlage technisch getestet; DB-10 teilweise umgesetzt, DB-11 und fachliche Abnahme offen. Keine produktive Anwendung.
+
+**Rollen:** Destiny Rai-Ko Pulvermacher verantwortet Architekturentscheidungen, Anforderungen und Entwicklungsprioritäten; **ChatGPT wird als KI-Programmierer** für technische Umsetzung, Codeerstellung, Tests, Fehleranalyse, Korrekturen und Dokumentationspflege eingesetzt. Keine unabhängige fachliche, juristische oder sicherheitstechnische Abnahme.
+
+[Entwicklungschronik mit Datum und Uhrzeit, Commits, Fehlern und Nachtests](ENTWICKLUNGSHISTORIE.md). Projektbeginn: 22.12.2026, 12:50:07 MEZ; erste Datenbankmigration: 13:03:39 MEZ. Stand 27.12.2026: 119 Workflow-Run-IDs (106 erfolgreich, 13 fehlgeschlagen im jeweils letzten Versuch).
 
 [Projektstatus](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Anforderungsmatrix](ANFORDERUNGEN.md) · [MySQL-Integrationstest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -50,11 +54,14 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 
 | Kennzahl | Stand |
 | --- | ---: |
-| SQL-Migrationen | 24 |
-| Datenbanktabellen | 160 |
-| Trigger | 799 |
-| Gespeicherte Prozeduren | 22 |
+| SQL-Migrationen | 25 |
+| Datenbanktabellen | 170 |
+| Trigger (statisches SQL-Inventar) | 829 |
+| Gespeicherte Prozeduren | 23 |
 | SQL-Funktionen | 4 |
+| Views | 10 |
+| Registrierte Feldcodes | 1.819 |
+| Rechtsoriginale / Norm- und Gliederungsdatensätze | 7 / 3.988 |
 | Institutionstypen | 43 |
 | Gerichtliche Aufgabenkategorien | 17 |
 | Module im Katalog | 25 |
@@ -64,9 +71,9 @@ Die physische Servertrennung, produktive Authentifizierung, API, geschützte Dok
 | Erfasste PDF-Felder | 1.341 |
 | Erste Mapping-Kandidaten | 64 |
 | OpenAPI-Pfade / Operationen (Entwurf) | 24 / 26 |
-| Erfolgreiche MySQL-Testgruppen | 15 |
+| Bisherige MySQL-Testgruppen + Rechtsdaten-Teststufen | 15 + 2 |
 
-Alle 14 Migrationen und zwölf Testgruppen wurden im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die Testdaten sind ausschließlich fiktiv. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
+Die historische Ausbaustufe 014 (14 Migrationen und zwölf Testgruppen) wurde im [dokumentierten MySQL-8.4-Integrationslauf](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) erfolgreich ausgeführt. Die damaligen Testfälle sind ausschließlich fiktiv. Aktuell: [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) bestand am 27.12.2026, 18:29:16 MEZ die abschließende MySQL-Tiefenprüfung (`PASS 170 1819 0`), einschließlich sieben tatsächlicher Rechtsquellen und vier verknüpfter Normreferenzen; die Falldaten bleiben fiktiv. Die zusätzlichen SQL-Objektzahlen sind statisch aus den Migrationen 001–025 ermittelt. Die fachliche, betriebliche, rechtliche und sicherheitstechnische Abnahme der Gesamtanwendung steht aus.
 
 ### Test- und Fehlerhistorie
 
@@ -104,6 +111,7 @@ Die Tabellenzahlen in dieser Übersicht bezeichnen die jeweilige kumulative Ausb
 | [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
 | [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
 | [24](../database/migrations/024_integrity_self_check.sql) | Selbstprüfung und Feldcodes | 160 |
+| [25](../database/migrations/025_legal_xml_foundation.sql) | Rechtsquellen, versionierte Original-XML, Normbezüge, Fehlerjournal | 170 |
 
 Gerichtliche Aufgabenbereiche, praktische Unterstützung, Modulaktivierung und technische Berechtigungen bleiben getrennt. Konfigurierbare Institutionen und Formularfelder können nach Umsetzung der generischen API/Oberfläche erweitert werden; neue fachliche Funktionen können weiterhin eigene Logik benötigen. Die Antragshistorie verwendet eine bestätigte Vorgängerkette; wiederverwendbare Fakten haben eine eigene fachlich datierte Historie. Ungeprüfte rückwirkende oder konkurrierende Korrekturen werden nicht automatisch zusammengeführt.
 
@@ -154,7 +162,7 @@ Betreute Personen sollen keine direkte MySQL-Verbindung erhalten. QR-Datenfreiga
 | 8 | Getrennte Server, Netz, Backup, Datenschutz und Systemprüfung | Geplant |
 | 9 | Kontrollierte Pilot- und Freigabeentscheidung | Geplant |
 
-Die Phase 2B enthält elf Arbeitspakete (DB-01 bis DB-11): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen sowie den aktuellen Entwicklungsschwerpunkt DB-10 (Grundrechte, Rechtsnormen, Fassungen, Geltungsbereich, Rechtsquellen) und DB-11 (reale Formularfeldanalyse aus allen relevanten Zuständigkeitsebenen und sozialen Trägern). Die verbindliche Abnahme der definierten Rechts- und Formularabdeckung liegt vor Phase 3. Die neuen Pakete sind offen; keine neue Migration oder fachliche Rechtsabnahme. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
+Die Phase 2B enthält elf Arbeitspakete (DB-01 bis DB-11): Identität und Rechte, Historisierung, Kontextbezug, Änderungsanträge, dynamische Sprachen, Authentifizierungsmetadaten, Audit/Archiv, weitere QR-/Benachrichtigungsziele und abschließende Prüfungen sowie den aktuellen Entwicklungsschwerpunkt DB-10 (Grundrechte, Rechtsnormen, Fassungen, Geltungsbereich, Rechtsquellen) und DB-11 (reale Formularfeldanalyse aus allen relevanten Zuständigkeitsebenen und sozialen Trägern). Die verbindliche Abnahme der definierten Rechts- und Formularabdeckung liegt vor Phase 3. DB-10 ist mit Migration 025 teilweise technisch umgesetzt und getestet, DB-11 offen; keine fachjuristische Abnahme oder automatische Rechtsentscheidung. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
 
 [Roadmap und Arbeitspakete](ROADMAP.md) · [Entwicklungsplan](ENTWICKLUNGSPLAN.md) · [Programmablaufplan (PAP)](PAP.md)
 

@@ -1,10 +1,10 @@
 # Roadmap – BetreuungsSystem
 
-Stand: 27.12.2026 · Phase 2B: 25 Migrationen, 170 Tabellen, 1.819 Feldkennungen; 15 bisherige MySQL-Testgruppen und 2 Rechtsdaten-Teststufen bestanden ([CI #117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366)). Betreuungspraxis-Datenbasis 016–023; DB-10 teilweise umgesetzt (025), DB-11 und fachliche Abnahme offen / Phase 2B: tested additive legal XML foundation, domain review pending.
+Stand: 27.12.2026 · Phase 2B: 25 Migrationen, 170 Tabellen, 1.819 Feldkennungen; 15 bisherige MySQL-Testgruppen und 2 Rechtsdaten-Teststufen bestanden ([CI #117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366), [CI #119 – main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603), 27.12.2026 18:29:16 MEZ). Betreuungspraxis-Datenbasis 016–023; DB-10 teilweise umgesetzt (025), DB-11 und fachliche Abnahme offen / Phase 2B: tested additive legal XML foundation, domain review pending.
 
 **Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](../database/INTEGRITY.md) · [Feldcodes / Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
 
-[Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Architektur / Architecture](ARCHITEKTUR.md)
+[Verbindliche Statusübersicht / Current project status](PROJEKTSTATUS.md) · [Entwicklungschronik / Timestamped development history](ENTWICKLUNGSHISTORIE.md) · [Architektur / Architecture](ARCHITEKTUR.md)
 
 **Separate Roadmap 2 / Companion roadmap:** [Betreuungspraxis und Systemintegration](ROADMAP_BETREUUNGSPRAXIS.md) – Ist-Soll-Abgleich und implementierte SQL-Erweiterung 016–023; 19 Bereiche mit vorhandener Datenbasis. / Practice requirements and implemented SQL foundations; see [Datenbank / database](../database/PRACTICE.md).
 

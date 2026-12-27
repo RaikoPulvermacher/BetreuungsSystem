@@ -80,3 +80,13 @@ Verified public GiI ZIPs are now stored unchanged in [legal_sources/2026-12-27](
 - Final MySQL deep integrity: `PASS\t170\t1819\t0` (0 errors). No production data. Live network probe intentionally skipped for push; historical initial failures remain above, offline replay now successful. GitHub repeated the Node.js 20 deprecation warning for checkout@v4 and upload-artifact@v4; no product failure.
 
 **Result:** DB-10 legal-source SQL/XML technical baseline is tested. Subject-matter review, law coverage, legal version validity, real inbox-to-workflow automation, further sources and permissions are still open; DB-11 remains open. No source marked as automatically applicable.
+
+## Hauptzweig-Kontrolllauf / Main-branch retest #119 (27.12.2026)
+
+- 18:26:01 MEZ (17:26:01 UTC): Merge `6c612eb20009f45444151301251211d37e03caf9`, vorherige Migrationen 001–024 bytegleich.
+- [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) startete 18:26:04 MEZ; GitHub-Status `completed/success`, letzte Aktualisierung 18:29:20 MEZ. Original-Joblog `161241968282` geprüft.
+- 18:29:14 MEZ: sieben echte unveränderte Rechtsoriginalarchive erneut erfolgreich in MySQL importiert; 3.988 Norm-/Gliederungsdatensätze, vier echte Normreferenzen zu versiegelten Datensätzen aufgelöst. Anonymisierte regelbasierte Notfallvorschau ohne Versand oder Anspruchsfeststellung.
+- 18:29:16 MEZ: abschließender tiefgehender Selbsttest `PASS 170 1819 0`. Frühere Negativtests weiterhin dokumentiert. Live-Quellenprobe in diesem Push-Lauf absichtlich übersprungen; automatische Online-Synchronisation nicht nachgewiesen.
+- [CI #118](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144808559) ebenfalls erfolgreich, letzte Aktualisierung 18:30:27 MEZ.
+
+English: Main merge, successful CI with original archive replay and final deep integrity check verified at the listed CET times; live probe intentionally skipped. Not a production or legal applicability acceptance. [Development history](../docs/ENTWICKLUNGSHISTORIE.md).

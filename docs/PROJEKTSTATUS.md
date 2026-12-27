@@ -1,6 +1,6 @@
 # Projektstatus / Project status
 
-Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
+Stand / Snapshot: 27.12.2026, 18:30:27 MEZ (CET) · Datenbankphase 2B / Database phase 2B · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
 
 **Deutsch:** Eigenständiges Bottom-up-Projekt für rechtliche Betreuung. Ziel ist eine zentrale, organisationsbezogene Datenhaltung mit individuellen Fallrechten und verständlicher Beteiligung betreuter Personen. Die Datenbank ist bereits implementiert und integriert getestet; die Anwendung als Ganzes ist noch nicht betriebsfähig. Nur die freigegebene HTML-Grundfassung 2.0 ist seit dem 26.12.2026 separat archiviert; übriges Testpaket bleibt privat. [Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md).
 
@@ -12,20 +12,26 @@ Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 
 **Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](../database/INTEGRITY.md) · [Feldcodes / Field codes](../database/FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
 
-**Aktueller Entwicklungsschwerpunkt Phase 2B / Current development priority (26.12.2026):** DB-10 – Grundrechte, Normenhierarchie, versionierte Gesetze/Paragraphen und rechtsgrundlagenbezogene Prüfung; DB-11 – reale bundesweite, regionale, kommunale und trägerspezifische Formularfelder samt Norm- und Datenfeldzuordnung. Beide sind offen und vor Phase 3 im definierten Umfang fachlich und technisch abzunehmen. Keine automatische Rechtsentscheidung, kein neuer SQL-Bestand. / DB-10 covers fundamental rights, legal hierarchy, versioned laws/provisions and source-grounded checks; DB-11 covers real national, regional, municipal and provider form fields mapped to norms and data fields. Both remain pending, requiring defined-scope domain and technical acceptance before phase 3. No automated legal determination or new SQL implementation. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
+**Aktueller Entwicklungsschwerpunkt Phase 2B / Current development priority (26.12.2026):** DB-10 – Grundrechte, Normenhierarchie, versionierte Gesetze/Paragraphen und rechtsgrundlagenbezogene Prüfung; DB-11 – reale bundesweite, regionale, kommunale und trägerspezifische Formularfelder samt Norm- und Datenfeldzuordnung. DB-10 ist mit 025 teilweise technisch umgesetzt und getestet; DB-11 bleibt offen. Beide bedürfen der fachlichen und technischen Abnahme im definierten Umfang vor Phase 3. Keine automatische Rechtsentscheidung. / DB-10 covers fundamental rights, legal hierarchy, versioned laws/provisions and source-grounded checks; DB-11 covers real national, regional, municipal and provider form fields mapped to norms and data fields. DB-10 has a tested partial technical implementation (025); DB-11 remains pending. Both require defined-scope domain and technical acceptance before phase 3. No automated legal determination. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
+
+**Architektur und Entwicklung / Architecture and development:** Destiny Rai-Ko Pulvermacher – Initiatorin, Architekturentscheidungen und Anforderungen; **ChatGPT – als KI-Programmierer eingesetzt** für technische Umsetzung, Codeerstellung, Tests, Fehleranalyse, Korrekturen und Dokumentation. / Destiny Rai-Ko Pulvermacher – initiator, architectural decisions and requirements; **ChatGPT – used as an AI programmer** for implementation, code generation, testing, error analysis, fixes and documentation. Keine unabhängige Abnahme / No independent acceptance.
+
+**Update 27.12.2026 / 27 December 2026:** Migration 025 um 18:08:29 MEZ committed, 18:26:01 in main integriert; 18:29:16 MEZ erfolgreicher Hauptzweig-Selbsttest (`PASS 170 1819 0`), [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603). Sieben Original-XML-Archive, 3.988 Norm-/Gliederungsdatensätze, vier echte Normreferenzen für die regelbasierte Notfallvorschau. / Seven actual XML archives, 3,988 norm/structure records, four actual source references for the rule-based draft. Automatische Aktualisierung, fachliche Rechtsprüfung und DB-11 offen. / Live synchronization, domain legal review and DB-11 pending. [Rechtsdaten](../database/LEGAL_XML.md) · [Fehlerlog](../database/LEGAL_XML_TESTLOG.md) · [Chronik / timestamped history](ENTWICKLUNGSHISTORIE.md).
 
 ## Bestandszahlen / Inventory
 
 | Kennzahl / Metric | Stand / Current snapshot |
 | --- | ---: |
-| SQL-Migrationen / SQL migrations | 24 |
-| Tabellen / Tables | 160 |
-| Trigger / Triggers | 799 |
-| Gespeicherte Prozeduren / Stored procedures | 22 |
+| SQL-Migrationen / SQL migrations | 25 |
+| Tabellen / Tables | 170 |
+| Trigger / Triggers (SQL-Objektinventar / SQL inventory) | 829 |
+| Gespeicherte Prozeduren / Stored procedures | 23 |
 | SQL-Funktionen / SQL functions | 4 |
-| Views / Views | 9 |
-| Stabile Feldcodes / Stable field codes | 1,746 |
+| Views / Views | 10 |
+| Stabile Feldcodes / Stable field codes | 1,819 |
 | Fehlerarten / Error kinds | 17 |
+| Rechtsoriginale / Original legal archives | 7 |
+| Norm-/Gliederungsdatensätze / Norm and structure nodes | 3,988 |
 | Institutionstypen / Institution types | 43 |
 | Gerichtliche Aufgabenkategorien / Court duty categories | 17 |
 | Module im Katalog / Catalog modules | 25 |
@@ -37,13 +43,15 @@ Stand / Snapshot: 26.12.2026 · Datenbankphase 2 / Database phase 2 · Entwickle
 | Erste Mapping-Kandidaten / Initial mapping candidates | 64 |
 | OpenAPI-Pfade / OpenAPI paths (draft) | 24 |
 | OpenAPI-Operationen / OpenAPI operations (draft) | 26 |
-| MySQL-Testgruppen im erfolgreichen Integrationslauf / MySQL test groups in successful integration run | 15 |
+| Bisherige MySQL-Testgruppen + Rechtsdaten-Teststufen / Prior MySQL groups + legal-data stages | 15 + 2 |
 | Sprachvarianten im Systemkatalog / System catalog locales | 3 |
 | Systembegriffe pro Sprache / System labels per locale | 35 |
 
-Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Kein produktiver Datenbestand / no production deployment.
+Referenz / Evidence: [Migrations](../database/migrations), [tests](../tests/mysql), [OpenAPI draft](../api/openapi.json), [PDF manifest](../forms/ba_2026_10_manifest.json), [MySQL 8.4 CI run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049), tested commit `f0bcc5a22bd99ae89dd57578e8f442258d7ae860`. Historischer Nachweis bis 014; aktueller Nachweis bis 015: [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856). Aktueller Nachweis / current evidence: [CI #119, main](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) – 25 Migrationen, 170 Tabellen und 1.819 Feldcodes. Objektzahlen (829 Trigger, 23 Prozeduren, 4 Funktionen, 10 Views) aus statischer Auswertung der CREATE-/DROP-Definitionen 001–025; separate Laufzeitprüfung bestätigt 510 Schreibguards und den Feldkatalog. Kein produktiver Datenbestand / no production deployment.
 
 ## Historische Testbilanz / Historical test record
+
+Stand 27.12.2026, 18:30:27 MEZ: 119 Workflow-Run-IDs, 106 erfolgreich, 13 fehlgeschlagen (jeweils letzter Versuch). Vollständige Zeitliste und Korrekturen: [Entwicklungschronik](ENTWICKLUNGSHISTORIE.md). Historische Auswertungen darunter bleiben erhalten. / 119 unique run IDs, 106 successful and 13 failed on their latest attempts; earlier snapshots retained below.
 
 Siehe [neue Testhistorie](TESTHISTORIE.md) für Lauf #110 und den korrigierten Nachtest. / See test history for failed first practice run and corrected repeat.
 

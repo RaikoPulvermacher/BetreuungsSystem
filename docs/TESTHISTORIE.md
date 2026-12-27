@@ -2,6 +2,8 @@
 
 Stand der Auswertung / Review snapshot: **23.12.2026**. Erfasster Zeitraum / Recorded period: 22.12.2026. Entwickler / Developer: Destiny Rai-Ko Pulvermacher.
 
+**Ergänzende aktuelle Zeitübersicht / Updated timestamped index (27.12.2026, 18:30:27 MEZ):** [Entwicklungschronik](ENTWICKLUNGSHISTORIE.md) – alle 119 Run-IDs mit Zeit der Erstellung, Start des letzten Versuchs, letzter Aktualisierung, Ergebnis und Nachweis. 106 erfolgreich, 13 fehlgeschlagen (letzter Versuch); historische Auswertung unten unverändert erhalten. / 119 unique run IDs, 106 successful and 13 failed latest attempts. Historical snapshot preserved below.
+
 ## Gesamtübersicht / Overview
 
 | Kennzahl / Metric | Anzahl / Count |
@@ -173,3 +175,10 @@ English: #110 applied all migrations and passed the previous 13 groups, but the 
 - [CI #113](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52005990183) (21:43–21:44 MEZ): Migrationen 001–023 und alle 14 bisherigen Testgruppen erfolgreich, 024 DDL angewendet. Fehler in neuer Selbstprüfroutine: MySQL 1137 (`Can't reopen table 'bs_integrity_findings'`). MySQL erlaubt hier keine doppelte Referenz auf dieselbe temporäre Tabelle in einer Abfrage. / Previous migrations and tests passed; the new diagnostic check failed on two references to one temporary table.
 - Korrektur / Fix: Ergebnissumme mit nur einer Referenz auf die temporäre Tabelle berechnen; zusätzliche vollständige CHECK-Vorabprüfung und Operator-CLI. / Single reference for the summary, complete CHECK preflight and operator CLI.
 - [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651) (21:46–21:48 MEZ, Commit `ce837f1608307ab158c360346f5d84192d4a91ab`): **successful**. 24 Migrationen, 15 Testgruppen, 160 Tabellen, 1.746 Feldcodes. Originallog bestätigt: tiefer Fremdschlüsselscan, Feldcodes und Vorabfehler, Session-Guards, native Fehlerzuordnung sowie absichtlich erzeugte und wieder behobene Schemaabweichung. Abschließender Status `PASS 160 1746 0`. Ausschließlich fiktive Daten; kein produktiver Rollout. / All tests passed, including deliberate schema drift and recovery; synthetic data only.
+
+## Kontrolllauf nach Merge / Main-branch retest – 27.12.2026
+
+- 18:26:01 MEZ: Merge der Rechtsdatenmigration 025 in `main` (`6c612eb20009f45444151301251211d37e03caf9`).
+- [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) 18:26:04–18:29:20 MEZ (GitHub-Workflow-Metadaten); **18:29:16 MEZ** tatsächliche abschließende Ausgabe `PASS 170 1819 0`. Alle erforderlichen Stufen einschließlich Originaldaten-Replay erfolgreich; Live-Netzwerkprobe absichtlich übersprungen (nicht als bestanden gewertet). / Main original source replay and all required stages passed; live network probe skipped.
+- [CI #118](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144808559) 18:25:40–18:30:27 MEZ ebenfalls erfolgreich (letzte Aktualisierung). / Also successful.
+- Einzelheiten, erwartete Negativfehler und frühere Quellenfehlschläge: [LEGAL_XML_TESTLOG.md](../database/LEGAL_XML_TESTLOG.md). Vollständige zeitliche Zuordnung: [ENTWICKLUNGSHISTORIE.md](ENTWICKLUNGSHISTORIE.md).

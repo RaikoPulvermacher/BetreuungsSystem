@@ -7,7 +7,11 @@ Modular, database-driven software supporting legal guardianship in Germany. The 
 **Developer:** Destiny Rai-Ko Pulvermacher  
 **License:** [Pulvermacher Open Research License (PORL 1.0)](../LICENSE)  
 **Development methodology:** Bottom-up  
-**Status:** 26 December 2026 – phase 2B extended with 016–024; practice SQL foundation implemented, further work and domain acceptance pending. Not a production application.
+**Status:** 27 December 2026, 18:30:27 CET – phase 2B, migrations 001–025; practice SQL and legal XML foundation technically tested. DB-10 partially implemented; DB-11 and domain acceptance pending. Not a production application.
+
+**Roles:** Destiny Rai-Ko Pulvermacher is responsible for architectural decisions, requirements and development priorities; **ChatGPT is used as an AI programmer** for technical implementation, code generation, testing, error analysis, fixes and documentation. No independent domain, legal or security acceptance.
+
+[Timestamped development history, commits, failures and retests](ENTWICKLUNGSHISTORIE.md). Project started 22 Dec 2026 at 12:50:07 CET; first database migration at 13:03:39 CET. Snapshot: 119 workflow run IDs, 106 successful and 13 failed on their latest attempts.
 
 [Project status](PROJEKTSTATUS.md) · [Roadmap](ROADMAP.md) · [Requirements matrix](ANFORDERUNGEN.md) · [MySQL integration test](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049)
 
@@ -50,11 +54,14 @@ Physical server separation, production authentication, API, protected document s
 
 | Metric | Current inventory |
 | --- | ---: |
-| SQL migrations | 24 |
-| Database tables | 160 |
-| Triggers | 799 |
-| Stored procedures | 22 |
+| SQL migrations | 25 |
+| Database tables | 170 |
+| Triggers (static SQL inventory) | 829 |
+| Stored procedures | 23 |
 | SQL functions | 4 |
+| Views | 10 |
+| Registered field codes | 1,819 |
+| Original legal archives / norm and structure records | 7 / 3,988 |
 | Institution types | 43 |
 | Court duty categories | 17 |
 | Catalog modules | 25 |
@@ -64,9 +71,9 @@ Physical server separation, production authentication, API, protected document s
 | PDF fields recorded | 1,341 |
 | Initial mapping candidates | 64 |
 | OpenAPI paths / operations (draft) | 24 / 26 |
-| Successful MySQL test groups | 15 |
+| Prior MySQL test groups + legal-data stages | 15 + 2 |
 
-All 14 migrations and twelve test groups were successfully executed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). Test data are exclusively fictional. Domain, operational, legal and security acceptance of the complete application remains pending.
+The historical 014 baseline (14 migrations and twelve test groups) passed in the [documented MySQL 8.4 integration run](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049). The case fixtures remain fictional. Current evidence: [CI #119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) passed the deep MySQL check on 27 Dec 2026 at 18:29:16 CET (`PASS 170 1819 0`), including seven actual law archives and four emergency-draft norm references. Additional SQL-object totals are derived statically from migrations 001–025. Domain, operational, legal and security acceptance of the complete application remains pending.
 
 ### Test and failure history
 
@@ -104,6 +111,7 @@ Counts in this table describe cumulative schema increments, not separate databas
 | [22](../database/migrations/022_practice_participation_documentation.sql) | Participation/documentation | 144 |
 | [23](../database/migrations/023_practice_rules_integrations.sql) | Rules/integrations | 155 |
 | [24](../database/migrations/024_integrity_self_check.sql) | Self-check and field codes | 160 |
+| [25](../database/migrations/025_legal_xml_foundation.sql) | Legal sources, versioned original XML, norm references and error journal | 170 |
 
 Court duties, practical support, module activation and technical permissions remain separate. Configurable institutions and form fields can be extended once the generic API/UI is implemented; new domain functionality may still require dedicated logic. Application history uses a confirmed predecessor chain; reusable facts have their own effective-date history. Unreviewed retroactive or competing corrections are not automatically merged.
 
@@ -154,7 +162,7 @@ Clients must not receive direct MySQL access. QR data sharing should disclose on
 | 8 | Separate servers, networking, backup, privacy and system tests | Planned |
 | 9 | Controlled pilot and release decision | Planned |
 
-Phase 2B contains eleven work packages (DB-01 through DB-11): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks, plus the current development focus DB-10 (fundamental rights, legal norms, versions, applicability and verified legal sources) and DB-11 (real form field analysis across relevant jurisdictions and social providers). Defined legal and form coverage must be reviewed before phase 3. The new packages are pending; no new migration or legal-domain acceptance. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
+Phase 2B contains eleven work packages (DB-01 through DB-11): identity and rights, history, context, amendment requests, dynamic locales, authentication metadata, audit/archive, additional QR/notification targets and final checks, plus the current development focus DB-10 (fundamental rights, legal norms, versions, applicability and verified legal sources) and DB-11 (real form field analysis across relevant jurisdictions and social providers). Defined legal and form coverage must be reviewed before phase 3. DB-10 is partly implemented and technically tested through migration 025; DB-11 remains pending. No legal domain acceptance or automatic legal determination. [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields).
 
 [Roadmap and work packages](ROADMAP.md) · [Development plan](ENTWICKLUNGSPLAN.md) · [Program flowcharts (PAP)](PAP.md)
 
