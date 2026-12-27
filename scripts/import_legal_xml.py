@@ -26,6 +26,7 @@ MAX_DEPTH = 100
 MAX_ELEMENTS = 150_000
 MAX_NODES = 15_000
 AKN = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
+AKN_DE = "http://rechtsinformationen.bund.de/schema/norm/0.1"
 SOURCES = {
     "gii": ("www.gesetze-im-internet.de", "gii_xml"),
     "neuris_norm": ("testphase.rechtsinformationen.bund.de", "legaldocml_de"),
@@ -82,7 +83,7 @@ def checked_url(source, url):
         fail("url", "Expected an official law XML ZIP URL")
     if source == "neuris_norm" and not (p.path.startswith("/v1/legislation/") and p.path.endswith(".xml")):
         fail("url", "Expected a NeuRIS legislation XML endpoint")
-    if source == "neuris_case" and not re.fullmatch(r"/v1/rechtsprechung/[A-Za-z0-9_-]+\.xml", p.path):
+    if source == "neuris_case" and not re.fullmatch(r"/v1/rechtsprechung/([A-Za-z0-9_-]+)(?:/\1)?\.xml", p.path):
         fail("url", "Expected a NeuRIS case-law XML endpoint")
     return url
 
@@ -223,8 +224,9 @@ def read_document(raw, source):
             # Abbreviation is still sourced from the XML; never invent a legal title.
             title = text(first(root, "jurabk"))
     else:
-        if root.tag != "{" + AKN + "}akomaNtoso":
-            fail("xml", "Expected a LegalDocML akomaNtoso root in the official namespace")
+        namespace = AKN_DE if source == "neuris_norm" else AKN
+        if root.tag != "{" + namespace + "}akomaNtoso":
+            fail("xml", "Expected the source-specific LegalDocML akomaNtoso namespace")
         doc = next((el for el in root if name(el) in ("act", "judgment", "doc", "bill")), None)
         if doc is None or sum(name(el) in ("act", "judgment", "doc", "bill") for el in root) != 1:
             fail("xml", "Expected one LegalDocML work; multi-document packages are not yet imported")
@@ -410,6 +412,8 @@ def main():
     rc = 0
     try:
         url = checked_url(args.source, args.source_url)
+        event["source_url"] = url
+        event["law_code"] = args.law_code
         if args.law_code and not re.fullmatch(r"[a-z0-9_-]{1,60}", args.law_code):
             fail("law", "Invalid law_code")
         if args.file:
@@ -422,6 +426,8 @@ def main():
         doc = read_document(raw, args.source)
         event["document_id"] = digest(args.source + "\0" + doc["external_id"])
         event["nodes"] = len(doc["nodes"])
+        event["external_id"] = doc["external_id"]
+        event["source_version"] = doc["source_version"]
         if args.apply:
             _, _, event["detail"] = apply_document(args.database, args.source, url,
                                                     "local_file" if args.file else "download",

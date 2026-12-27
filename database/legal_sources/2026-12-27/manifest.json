@@ -1,0 +1,86 @@
+[
+  {
+    "law_code": "gg",
+    "source_url": "https://www.gesetze-im-internet.de/gg/xml.zip",
+    "file": "gg.zip",
+    "retrieved_at": "2026-12-27T17:15:08.133386+00:00",
+    "archive_sha256": "b0dbbb71c7d04ed323f16c1926d1826e640103a531458dd52892864b7705fc37",
+    "xml_sha256": "68b3a55f7d63d0315d5f6e41a6236088c1129c356b32235ba63baeb3b10ad42c",
+    "external_id": "BJNR000010949",
+    "source_version": "20260506174650",
+    "nodes": 220,
+    "archive_bytes": 55976
+  },
+  {
+    "law_code": "sgb1",
+    "source_url": "https://www.gesetze-im-internet.de/sgb_1/xml.zip",
+    "file": "sgb1.zip",
+    "retrieved_at": "2026-12-27T17:15:11.810463+00:00",
+    "archive_sha256": "4cc0fd9277d169acc4e0f847ca693429c57c0d21b8e6e90aa3fb88664f4cbeb2",
+    "xml_sha256": "e06bfe9ffbab424a9683c7aedb7d6d058f2630dda50da7f9c382df6d145f3931",
+    "external_id": "BJNR030150975",
+    "source_version": "20260728215525",
+    "nodes": 94,
+    "archive_bytes": 22735
+  },
+  {
+    "law_code": "sgb2",
+    "source_url": "https://www.gesetze-im-internet.de/sgb_2/xml.zip",
+    "file": "sgb2.zip",
+    "retrieved_at": "2026-12-27T17:15:17.294734+00:00",
+    "archive_sha256": "63753e00d3d1605b9aa77b01b73c90bf630e1b46fdc189966c60858f59e53bdf",
+    "xml_sha256": "700e63bc57ce7ffa5ca7cec1fe651fd70456bb66bb37cb26151ffd94bb839695",
+    "external_id": "BJNR295500003",
+    "source_version": "20261223215542",
+    "nodes": 179,
+    "archive_bytes": 76391
+  },
+  {
+    "law_code": "sgb10",
+    "source_url": "https://www.gesetze-im-internet.de/sgb_10/xml.zip",
+    "file": "sgb10.zip",
+    "retrieved_at": "2026-12-27T17:15:20.534581+00:00",
+    "archive_sha256": "c8e1d4e8408936d3ffde744e764eca8eb5046b82dbcb116ec5420c7c01e8c79f",
+    "xml_sha256": "4313200955faada52202101ef0a1d0f0b317ac7016598c7cccd32565620faf67",
+    "external_id": "BJNR114690980",
+    "source_version": "20261223215524",
+    "nodes": 163,
+    "archive_bytes": 61154
+  },
+  {
+    "law_code": "sgg",
+    "source_url": "https://www.gesetze-im-internet.de/sgg/xml.zip",
+    "file": "sgg.zip",
+    "retrieved_at": "2026-12-27T17:15:23.647247+00:00",
+    "archive_sha256": "03a83fd9506a7ea5c6ab6c8d033c87af3edd3a6c12ee73aa5bf71de7ad7c374f",
+    "xml_sha256": "62b61ccdb07cb692fdc741660184ea65e252383e0de5c6e2e7fb5187d3757463",
+    "external_id": "BJNR012390953",
+    "source_version": "20261223215509",
+    "nodes": 252,
+    "archive_bytes": 52543
+  },
+  {
+    "law_code": "sgb12",
+    "source_url": "https://www.gesetze-im-internet.de/sgb_12/xml.zip",
+    "file": "sgb12.zip",
+    "retrieved_at": "2026-12-27T17:15:27.066068+00:00",
+    "archive_sha256": "d2fa8e26010ce6116b5397c8310a67af921931d79ba663dcc95c6e699b7c26b3",
+    "xml_sha256": "29a223deedd48ecbc11d04435afac287825ec1791c336440a514c4c92ed0c212",
+    "external_id": "BJNR302300003",
+    "source_version": "20261221215542",
+    "nodes": 241,
+    "archive_bytes": 85134
+  },
+  {
+    "law_code": "bgb",
+    "source_url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+    "file": "bgb.zip",
+    "retrieved_at": "2026-12-27T17:15:31.253116+00:00",
+    "archive_sha256": "d8e2eecc9e37a7548088de866399cd9e1775c29f4b48f596559d8017cc84a855",
+    "xml_sha256": "3ad14cc923e726f594dec554a0429c3226ec3c8bd6e21111626f72559be6ad20",
+    "external_id": "BJNR001950896",
+    "source_version": "20261222215511",
+    "nodes": 2839,
+    "archive_bytes": 469647
+  }
+]

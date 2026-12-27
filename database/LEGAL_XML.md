@@ -1,6 +1,6 @@
 # Rechtsdaten / Legal XML foundation — DB-10, Migration 025
 
-**Stand / Status:** 27.12.2026 · Phase 2B. Additiver Implementierungsentwurf; lokaler Parser- und Vorschautest bestanden, MySQL-CI und fachliche Abnahme gesondert nachweisen. Keine produktive Rechtsentscheidung. / Additive implementation candidate; local parser and preview tested, actual MySQL CI and domain acceptance tracked separately. No production decision.
+**Stand / Status:** 27.12.2026 · Phase 2B. Additiver Implementierungsentwurf; lokaler Parser-/Vorschautest und MySQL-CI #116 für 025 bestanden; zusätzlicher Originaldaten-Replay und fachliche Abnahme gesondert nachweisen. Keine produktive Rechtsentscheidung. / Additive implementation candidate; local parser, preview and MySQL CI #116 for 025 passed; original-source replay and domain acceptance tracked separately. No production decision.
 
 ## Architektur / Architecture
 
@@ -26,9 +26,13 @@ The new schema keeps the 024 manifest intact, adds explicit identifiers, foreign
 ## Quellen und Grenzen / Sources and limits
 
 - [Gesetze im Internet](https://www.gesetze-im-internet.de/hinweise.html): offizieller XML-Katalog und DTD, konsolidierte Bundesgesetze. Implementierter GiI-Parser; externe DTD wird niemals geladen, interne DTD-Subsets/Entitäten sind gesperrt. GiI-`norm` ist die erste Granularität; Absatz-/Satz-/Nummerngliederung und explizite historische Normidentität sind noch auszuarbeiten.
-- [NeuRIS API](https://docs.rechtsinformationen.bund.de/standards/): LegalDocML.de für Normen, LegalDocML für Rechtsprechung. Der generische Akoma-Ntoso-Parser verarbeitet identifizierbare Elemente und FRBR-IDs; komplexe Mehrdateigesetze, Anhänge, vollständige ELI/ECLI-Abbildung und schema-spezifische Validierung sind offen. Testphase, unvollständiges Angebot, Nutzungsbedingungen noch in Klärung; diese Quellen sind standardmäßig **nicht** für DB-Import freigegeben. Keine Behauptung, alle Dokumente seien kompatibel.
+- [NeuRIS API](https://docs.rechtsinformationen.bund.de/standards/): LegalDocML.de für Normen, LegalDocML für Rechtsprechung. Der Parser verarbeitet die real beobachteten unterschiedlichen XML-Namensräume von LegalDocML und LegalDocML.de, identifizierbare Elemente und FRBR-IDs. Ein Original je Format erfolgreich gelesen; komplexe Mehrdateigesetze, Anhänge, vollständige ELI/ECLI-Abbildung und schema-spezifische Validierung sind offen. Testphase, unvollständiges Angebot, Nutzungsbedingungen noch in Klärung; diese Quellen sind standardmäßig **nicht** für DB-Import freigegeben. Keine Behauptung, alle Dokumente seien kompatibel.
 - [EUR-Lex](https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html?locale=de): Formex als weiterer Adapter vorgemerkt, nicht implementiert.
 - Landes-, kommunale und Trägervorschriften, Gerichtsentscheidungen aus weiteren Quellen, kontrollierte Versionszuordnung, echte fachliche Normbeziehungen, vollständiger Konflikt-/Zyklusabgleich, regelmäßiger Quellabgleich und Rechtsprüfung bleiben DB-10 offen. DB-11 ist separat offen.
+
+## Originalquellen: offline reproduzierbar / Reproducible originals
+
+[Sieben amtlich bereitgestellte XML-ZIP-Originale und Hashmanifest](legal_sources/2026-12-27/README.md) (GG, SGB I/II/X/XII, SGG, BGB; 3.988 Norm-/Gliederungsdatensätze) wurden unverändert gesichert. Der Offline-CI-Test prüft Archiv- und XML-Hash einzeln, importiert reale Quellen in die isolierte Testdatenbank und löst die Rechtsnormen der Notfallvorschau aus versiegelten Datensätzen auf. Synthetische Testquellen werden vom tatsächlichen Quell-Lookup ausgeschlossen. Live-Abfragen bleiben als bewusster Workflow-Dispatch-Test verfügbar, damit temporär nicht erreichbare Quellen die Offline-Reproduzierbarkeit nicht beeinflussen.
 
 ## Bedienung / Operator usage
 

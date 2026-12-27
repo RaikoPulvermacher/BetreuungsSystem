@@ -100,7 +100,15 @@ jobs:
           python3 scripts/db_preflight.py apply-test database/migrations/025_legal_xml_foundation.sql 2>&1 | tee legal-ci-logs/migration-025.log
           python3 tests/mysql/test_legal_xml.py 2>&1 | tee legal-ci-logs/mysql-025.log
           python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-025.log
+      - name: Replay verified official originals / Reale Originalquellen offline
+        timeout-minutes: 10
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          python3 tests/mysql/test_legal_snapshots.py --log legal-ci-logs/official-offline.jsonl 2>&1 | tee legal-ci-logs/official-offline.log
+          python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-official.log
       - name: Probe real federal XML / Originalquellen
+        if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 6
         run: |
           set -o pipefail

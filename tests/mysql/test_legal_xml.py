@@ -40,19 +40,20 @@ assert sorted(r["field_code"] for r in rows)==registered
 assert q("SELECT COUNT(*) FROM legal_basis_catalog WHERE law_code='gg'")=="1"
 
 # Fixture has fake content by design, restricted to integration test DB; never production law.
-url="https://www.gesetze-im-internet.de/sgb_1/xml.zip"
+url="https://fixture.invalid/test.xml"
+q("INSERT INTO legal_sources VALUES ('gii_test_fixture','gii_xml','https://fixture.invalid/','TEST','other',TRUE)")
 doc=read_document(GII_FIXTURE,"gii")
-doc_id,sha,detail=apply_document(DB,"gii",url,"local_file",GII_FIXTURE,doc,"sgb1")
+doc_id,sha,detail=apply_document(DB,"gii_test_fixture",url,"local_file",GII_FIXTURE,doc,"sgb1")
 version=digest(doc_id+"\0"+sha)
 key=digest(doc_id+"\0TEST-42")
 assert detail=="new XML version sealed"
 assert q("SELECT node_count FROM legal_version_seals WHERE version_id="+literal(version))=="2"
 assert q("SELECT COUNT(*) FROM legal_nodes WHERE version_id="+literal(version))=="2"
-assert apply_document(DB,"gii",url,"local_file",GII_FIXTURE,doc,"sgb1")[2].startswith("identical")
+assert apply_document(DB,"gii_test_fixture",url,"local_file",GII_FIXTURE,doc,"sgb1")[2].startswith("identical")
 assert q("SELECT COUNT(*) FROM legal_document_versions")=="1"
 raw2=GII_FIXTURE.replace(b"Fixture only.",b"Fixture changed.")
 doc2=read_document(raw2,"gii")
-_,sha2,_=apply_document(DB,"gii",url,"local_file",raw2,doc2,"sgb1")
+_,sha2,_=apply_document(DB,"gii_test_fixture",url,"local_file",raw2,doc2,"sgb1")
 version2=digest(doc_id+"\0"+sha2)
 assert q("SELECT COUNT(*) FROM legal_document_versions")== "2"
 assert q("SELECT COUNT(*) FROM legal_nodes WHERE node_key="+literal(key))=="2"
@@ -98,17 +99,18 @@ finally:
 q("CALL db_assert_integrity(TRUE)")
 # Preview obtains a linked version/node only from sealed records, but still requires review.
 result=propose({"application_pending":True,"communication_gap":True,"payment_missing":True,
-                "basic_needs_at_risk":True,"benefit_sgb2":True},source_lookup(DB))
+                "basic_needs_at_risk":True,"benefit_sgb2":True},source_lookup(DB,include_test_sources=True))
 assert not result["automatic_submission"] and result["priority"]=="urgent"
 advance=next(t for t in result["tasks"] if t["key"]=="advance")
 assert advance["source"]["snapshot_status"]=="sealed_candidates"
 assert advance["source"]["applicability_review_required"]
+assert source_lookup(DB)("sgb1","§ 42")==[]
 print("ANONYMIZED_MYSQL_PREVIEW",json.dumps(result,ensure_ascii=False))
 # Failure is persisted independently in JSONL and in DB if available.
 with tempfile.TemporaryDirectory() as temp:
     bad=Path(temp)/"bad.xml"; bad.write_text("<broken>",encoding="utf-8")
     log=Path(temp)/"events.jsonl"
-    run=subprocess.run([sys.executable,str(ROOT/"scripts/import_legal_xml.py"),"--source","gii","--source-url",url,
+    run=subprocess.run([sys.executable,str(ROOT/"scripts/import_legal_xml.py"),"--source","gii","--source-url","https://www.gesetze-im-internet.de/sgb_1/xml.zip",
                         "--law-code","sgb1","--file",str(bad),"--apply","--database",DB,"--log",str(log)],
                        text=True,capture_output=True)
     assert run.returncode==2 and "BS-M025-T163-V009-E008" in run.stderr,run.stderr

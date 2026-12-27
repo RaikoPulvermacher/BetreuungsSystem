@@ -24,20 +24,22 @@ FACTS = {
 }
 
 
-def source_lookup(database):
+def source_lookup(database, *, include_test_sources=False):
     """Look up sealed source snapshots, not legal applicability or an approved rule."""
     if not re.fullmatch(r"[A-Za-z0-9_]+_test", database):
         raise ValueError("Phase 2B preview only supports an isolated *_test database")
     def lookup(law, label):
         sql = ("CALL db_assert_integrity(FALSE); CALL legal_assert_integrity(); "
-               "SELECT v.version_id,n.node_key,v.retrieval_method,v.source_url FROM legal_documents d "
+               "SELECT v.version_id,n.node_key,v.retrieval_method,v.source_url,d.source_code FROM legal_documents d "
                "JOIN legal_document_versions v USING(document_id) JOIN legal_version_seals s USING(version_id) "
                "JOIN legal_nodes n USING(version_id) WHERE d.law_code=" + literal(law)
-               + " AND n.citation_label=" + literal(label) + " ORDER BY v.recorded_at DESC,v.version_id,n.node_key")
+               + " AND n.citation_label=" + literal(label)
+               + ("" if include_test_sources else " AND d.source_code IN ('gii','neuris_norm','neuris_case')")
+               + " ORDER BY v.recorded_at DESC,v.version_id,n.node_key")
         r = mysql(database, sql)
         if r.returncode:
             raise RuntimeError("Read-only legal source lookup failed: " + r.stderr.strip()[:300])
-        return [dict(zip(("version_id", "node_key", "retrieval_method", "source_url"), row.split("\t"))) for row in r.stdout.splitlines() if row]
+        return [dict(zip(("version_id", "node_key", "retrieval_method", "source_url", "source_code"), row.split("\t"))) for row in r.stdout.splitlines() if row]
     return lookup
 
 

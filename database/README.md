@@ -4,7 +4,7 @@
 
 **Datenbank-Selbstprüfung 024 / Database self-check:** 1.746 eindeutige Feldcodes / 1,746 stable field codes, 17 Fehlerarten / error types, fünf Diagnosetabellen / diagnostic tables, automatische Schreibguards, Vorabprüfung und Schemaabgleich / automatic write guards, candidate preflight and schema checks. [Details](INTEGRITY.md) · [Feldcodes / Field codes](FIELD_CODES.csv) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651). Kein produktiver Rollout / No production deployment.
 
-**Migration 025 (Entwurf / candidate, 27.12.2026):** [Rechtsdatenfundament und XML-Import](LEGAL_XML.md); additiv 10 Tabellen, 73 Feldcodes (Zielbestand 170 Tabellen/1.819 Codes), lokaler Parser-/Notfalltest und GG-Quellabruf erfolgreich; MySQL-CI/fachliche Abnahme und DB-10/11 offen. / Additive legal-source candidate; prior verified 024 baseline remains unchanged.
+**Migration 025 (Entwurf / candidate, 27.12.2026):** [Rechtsdatenfundament und XML-Import](LEGAL_XML.md); additiv 10 Tabellen, 73 Feldcodes (Zielbestand 170 Tabellen/1.819 Codes), lokaler Parser-/Notfalltest, 7 Originalquellen (3.988 Datensätze) und MySQL-CI #116 für 025 erfolgreich; Originaldaten-Replay/fachliche Abnahme und DB-10/11 offen. / Additive legal-source candidate; prior verified 024 baseline remains unchanged.
 
 [Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md) · [CI #114 – 024](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52006386651)
 

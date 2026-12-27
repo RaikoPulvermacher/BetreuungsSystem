@@ -19,13 +19,13 @@ GII_FIXTURE = b'''<?xml version="1.0" encoding="UTF-8"?>
  <norm doknr="TEST-42"><metadaten><jurabk>TEST</jurabk><enbez>&#167; 42</enbez><titel>Test node</titel></metadaten>
  <textdaten><text format="XML"><Content><P>Fixture only.</P></Content></text></textdaten></norm>
 </dokumente>'''
-AKN_FIXTURE = b'''<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">
+AKN_FIXTURE = b'''<akomaNtoso xmlns="http://rechtsinformationen.bund.de/schema/norm/0.1">
 <act><meta><identification><FRBRWork><FRBRthis value="/test/work"/></FRBRWork>
 <FRBRExpression><FRBRthis value="/test/version"/></FRBRExpression></identification></meta>
 <body><article eId="a1"><num>Test article</num><heading>Not a legal text</heading>
 <paragraph eId="a1-p1"><num>1</num><content><p>Fixture only.</p></content></paragraph>
 </article></body></act></akomaNtoso>'''
-JUDGMENT_FIXTURE = AKN_FIXTURE.replace(b"<act>",b"<judgment>").replace(b"</act>",b"</judgment>")
+JUDGMENT_FIXTURE = AKN_FIXTURE.replace(b"http://rechtsinformationen.bund.de/schema/norm/0.1", b"http://docs.oasis-open.org/legaldocml/ns/akn/3.0").replace(b"<act>",b"<judgment>").replace(b"</act>",b"</judgment>")
 
 
 class ParserTests(unittest.TestCase):
@@ -47,6 +47,8 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(doc["source_version"], "/test/version")
         self.assertEqual(doc["nodes"][1]["parent_node_id"], "a1")
         self.assertEqual(read_document(JUDGMENT_FIXTURE, "neuris_case")["document_kind"], "judgment")
+        self.assertEqual(checked_url("neuris_case","https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/KORE313282026/KORE313282026.xml").rsplit("/",1)[1],"KORE313282026.xml")
+        self.assert_code("url", checked_url, "neuris_case", "https://testphase.rechtsinformationen.bund.de/v1/rechtsprechung/DOC/OTHER.xml")
         self.assert_code("xml", read_document, JUDGMENT_FIXTURE, "neuris_norm")
 
     def test_xxe_duplicate_bad_xml(self):
