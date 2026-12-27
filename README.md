@@ -208,3 +208,11 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 
 
 [MySQL 8.4 – 14 Migrationen und 12 Testgruppen erfolgreich / 14 migrations and 12 test groups passed](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51072989049) (22.12.2026). Fiktive Testdaten; noch keine produktive API/App oder Sicherheitsabnahme. / Fictional test data only; no production API/app or security acceptance yet.
+
+
+## Phase 2B – Temporärer HTML-/MySQL-Fehlerhilfetest / Disposable browser diagnostic test (27.12.2026, 20:43–20:51 CET)
+
+**Programmierung / Programming:** ChatGPT; Architektur und Anforderungen / architecture and requirements: Raiko Pulvermacher. Separater [Testbranch](https://github.com/RaikoPulvermacher/BetreuungsSystem/tree/test/phase2b-html-20261227/tests/ui_phase2b), keine produktive Phase 3 und keine Änderung der 25 SQL-Migrationen. 3 HTML-Testseiten, 170 Tabellen, 1.819 Feldkennungen und 17 Fehlerarten; 33.830 Hilfetext-Kombinationen als dynamische Vorschau, davon keine pauschale Behauptung tatsächlicher Fehler. Echte MySQL-8.4-/Chrome-Prüfung mit 17 Negativszenarien, 17 Fehlerart-Vorschauen, versioniertem fiktivem Änderungsfall und 2 synthetischen PDF-Vorlagen. / Real MySQL and Chrome test; generated diagnostic help coverage, no production deployment.
+
+- 20:45:40 CET: [Erster Lauf fehlgeschlagen](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161519619) – fehlendes optionales PDF-Prüfwerkzeug, MySQL und Fehler-Popups bis dahin erfolgreich.
+- 20:51:04 CET: [Zweiter Lauf erfolgreich abgeschlossen](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161927468); temporäre Datenbank nachweislich gelöscht (0 übrig). Fehlerprotokoll, Einschränkungen, Feldhilfekonzept und lokale Original-PDF-Prüfung: [PHASE2B_UI_TEST.md](docs/PHASE2B_UI_TEST.md). / Second run success; temporary database discarded, detailed evidence in documentation.
