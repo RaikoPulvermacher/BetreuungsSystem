@@ -406,3 +406,16 @@ Start = GitHub `run_started_at` des letzten Versuchs; aktualisiert = `updated_at
 Bei jeder Erweiterung Datum und Uhrzeit mit Zeitzone, Architekturentscheidung, Dateien/Migrationen/Commits, Teststatus (gestartet, fehlgeschlagen, übersprungen, bestanden), echte Fehlermeldung samt Code, Korrektur und Nachtest dokumentieren. Dokumentationszeit und Ausführungszeit trennen; erst der abgeschlossene, verifizierte Lauf begründet eine Erfolgsmeldung. README kurz aktualisieren, diese Chronik und die zuständigen Fach-/Testdokumentationen ergänzen. Unbekannte Zeiten als unbekannt kennzeichnen; keine produktiven Daten oder privaten Inhalte veröffentlichen.
 
 For every addition record the timestamp and timezone, architectural decision, changed files/migration/commit, actual test outcome, real errors, fix and verified retest. Distinguish documentation time from event time; report success only once verified. Keep README concise, extend this history and the relevant domain/test documentation. Mark missing times as unknown and do not publish production or private data.
+
+## Nachträge nach dem ursprünglichen Nachweisstand / Later evidence after the original snapshot
+
+Die vorherigen 217 Commit- und 119 Workflow-Einträge bilden weiterhin den ausdrücklich bezeichneten historischen Nachweisstand; folgende nachfolgende Ereignisse sind belegt. / Previous full registers preserve the original snapshot.
+
+| Zeit MEZ / CET | Entwicklung / Development | Nachweis / Evidence |
+| --- | --- | --- |
+| 27.12.2026 19:43:21 | Veröffentlichung der Zeit-Chronik und ChatGPT-Programmierer-Rolle, 9 Markdown-Dateien / Timestamped history and AI programmer attribution, documentation only | [26b09e91](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/26b09e916cdf6d4b4f48f0785ed1ad2562c472da) |
+| 27.12.2026 19:43:28–19:46:49 | Vollständiger Kontrollworkflow #120 erfolgreich / main control workflow passed | [#120](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52154331692) |
+| 27.12.2026 20:21:57–20:23:29 | Eigenständiger Trigger-Benchmark #1, 829 gegen 0 Trigger, sieben Messrunden, Sicherheitskontrollen bestanden / isolated trigger performance comparison; different security behavior measured | [Benchmark #1](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369) · [Bericht / report](TRIGGER_BENCHMARK.md) |
+| 27.12.2026 20:23:26 | Abschluss der geschützten Testdatenbank: `PASS 170 1819 0` / guarded schema deep check passed | [Original-Joblog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369/job/161287318676) |
+
+Benchmark #1 is a distinct workflow (not MySQL integration CI #1 or #121). No production data. No database or application code changed on main by this report.

@@ -30,6 +30,8 @@ Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreu
 
 **Neu / New (26.12.2026):** Adrians unveränderte [SGB-XII-Grundfassung 2.0 mit dokumentierter E-Mail-Freigabe](baseline/sozialhilfe-assistent-2.0/README.md) · [Problembeschreibung / Problem statement](docs/PROBLEMBESCHREIBUNG.md) · [Roadmap-Abgleich / Roadmap alignment](docs/ROADMAP.md#integration-der-sozialhilfemanager-roadmap--social-assistance-manager-roadmap-integration) · [Datenstruktur / Data structure](database/SOCIAL_ASSISTANCE.md). SQL-Bestand unverändert / SQL baseline unchanged.
 
+**Trigger-Leistungsbenchmark / Trigger performance benchmark (27.12.2026, 20:21:57–20:23:29 MEZ):** [Workflow #1](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369) erfolgreich. Identische isolierte MySQL-8.4.13-Schemas mit 829 bzw. 0 Triggern, sieben Messrunden; bei 2.000 Stammdaten-INSERTs 14,712 vs. 11,806 ms, bei 2.000 Kontobuchungen 127,171 vs. 68,249 ms. Negativkontrollen belegen unterschiedliche Schutzwirkung; kein Vergleich mit gleichwertiger Backend-Autorisierung. / Measured actual elapsed times; no production or equivalent-security architecture claim. [Vollständiger Bericht und Rohmesswerte / Full report](docs/TRIGGER_BENCHMARK.md).
+
 ## Entwicklungschronik / Development history
 
 **Projektbeginn / Project start: 22.12.2026, 12:50:07 MEZ (CET, UTC+01:00).** Nachweisstand / evidence snapshot: 27.12.2026, 18:30:27 MEZ. Zeitangaben stammen aus GitHub-Commits, Workflow-Metadaten und Originalprotokollen; keine gemessenen Arbeitsstunden. / Times are verified commit, workflow or job-log timestamps, not working hours.
