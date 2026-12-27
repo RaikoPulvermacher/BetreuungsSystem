@@ -1,0 +1,72 @@
+name: Phase 2B disposable UI integration / Temporärer UI-Test
+on:
+  push:
+    branches: ['test/phase2b-html-20261227']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ui_fixture_only
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: ui_phase2b_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: '3306'
+      MYSQL_USER: root
+      MYSQL_PWD: ui_fixture_only
+      MYSQL_DATABASE: ui_phase2b_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply unmodified migrations to ephemeral database
+        run: |
+          set -o pipefail
+          mkdir -p ui-test-results
+          for i in database/migrations/*.sql; do
+            echo "Applying $i" | tee -a ui-test-results/migrations.log
+            if [[ "$i" == *025_* ]]; then
+              python3 scripts/db_preflight.py apply-test "$i" 2>&1 | tee -a ui-test-results/migrations.log
+            else
+              mysql --default-character-set=utf8mb4 --host="$MYSQL_HOST" --user="$MYSQL_USER" "$MYSQL_DATABASE" < "$i" 2>&1 | tee -a ui-test-results/migrations.log
+            fi
+          done
+          python3 scripts/db_preflight.py check --deep 2>&1 | tee -a ui-test-results/migrations.log
+      - name: Replay existing original-law snapshots and verify emergency preview
+        run: |
+          set -o pipefail
+          python3 tests/mysql/test_legal_snapshots.py --log ui-test-results/legal-import.jsonl 2>&1 | tee ui-test-results/legal.log
+      - name: Run real browser/MySQL integration
+        run: |
+          set -o pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          python3 -u tests/ui_phase2b/server.py >ui-test-results/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 180); do
+            if curl -fsS http://127.0.0.1:8765/inspector.html >/dev/null 2>&1; then break; fi
+            if ! kill -0 "$server" 2>/dev/null; then cat ui-test-results/server.log; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/inspector.html >/dev/null
+          node --experimental-websocket tests/ui_phase2b/browser_test.mjs 2>&1 | tee ui-test-results/browser.log
+      - name: Discard test database
+        if: always()
+        run: |
+          mkdir -p ui-test-results
+          mysql --host="$MYSQL_HOST" --user="$MYSQL_USER" -e 'DROP DATABASE IF EXISTS ui_phase2b_test;' 2>&1 | tee ui-test-results/cleanup.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2b-ui-test-logs
+          path: ui-test-results/
