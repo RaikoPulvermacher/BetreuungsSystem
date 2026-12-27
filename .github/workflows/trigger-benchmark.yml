@@ -1,0 +1,44 @@
+name: Trigger benchmark / Trigger-Leistungsvergleich
+on:
+  push:
+    branches: ['benchmark/trigger-performance-20261227']
+    paths:
+      - '.github/workflows/trigger-benchmark.yml'
+      - 'benchmarks/mysql_trigger_benchmark.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: benchmark_test_only
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_PORT: '3306'
+      MYSQL_USER: root
+      MYSQL_PWD: benchmark_test_only
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run controlled benchmark / Kontrollierter Leistungsvergleich
+        run: |
+          set -o pipefail
+          mkdir -p benchmark-results
+          until mysql --protocol=TCP -h "$MYSQL_HOST" -P "$MYSQL_PORT" -u "$MYSQL_USER" -e 'SELECT 1'; do sleep 2; done
+          python3 benchmarks/mysql_trigger_benchmark.py 2>&1 | tee benchmark-results/run.log
+          cat benchmark-results/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mysql-trigger-benchmark
+          path: benchmark-results/
