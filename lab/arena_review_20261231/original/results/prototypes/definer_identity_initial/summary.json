@@ -1,0 +1,35 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "database": "arena_definer_prototype_20261231_test",
+  "records": [
+    {
+      "id": "DEFINER-HARNESS",
+      "recorded_at": "2026-12-31T11:56:14.846577+00:00",
+      "status": "BLOCKED",
+      "expected": "semantics probe completes",
+      "actual": {
+        "error": "ProgrammingError(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'current_user, SESSION_USER() AS session_user, USER() AS login_user;\\n            ' at line 4\")"
+      },
+      "note": "",
+      "database": "arena_definer_prototype_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false
+    },
+    {
+      "id": "DEFINER-CLEANUP",
+      "recorded_at": "2026-12-31T11:56:14.851378+00:00",
+      "status": "PASS",
+      "expected": "disposable objects removed",
+      "actual": {
+        "database": "arena_definer_prototype_20261231_test",
+        "test_user_removed": true
+      },
+      "note": "",
+      "database": "arena_definer_prototype_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false
+    }
+  ],
+  "production_release": false,
+  "limitations": "Isolated MySQL semantics probe only; no production roles, application identity provider, physical hardware or security acceptance."
+}

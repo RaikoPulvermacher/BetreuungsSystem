@@ -1,5 +1,7 @@
 # Projektstatus / Project status
 
+**Zweite externe Tiefenprüfung / Second external deep review (31.12.2026):** [EXT-20261231-002](ARENA_TIEFENPRUEFUNG_20261231.md). Arena current-main: 61 PASS; schema drift 58/58; core smoke 32/32; actor and privileged audit DDL findings remain open. Offline countercheck 4/4 + 9/9; archive verified. Phase 2B remains active; no production acceptance. / Phase 2B bleibt offen, keine Produktivfreigabe.
+
 ## Gemeinsamer Entwicklungsstand / Combined development state – 31.12.2026
 
 PRs #2–#4 sind in diesem Integrationsstand zusammengeführt; 27 Migrationen, Quellenkandidaten weiterhin nicht freigegeben, Labor experimentell. [Integrationsprotokoll und CI-Nachweise](INTEGRATION_ARENA_20261231.md). / This snapshot combines PRs #2–#4; see integration record for CI and merge evidence. No production acceptance.

@@ -1,0 +1,190 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "database": "arena_main_20261231_test",
+  "mysql_version": "8.4.13",
+  "queries": {
+    "tables": {
+      "rows": 185,
+      "columns": [
+        "TABLE_NAME",
+        "TABLE_TYPE",
+        "ENGINE",
+        "TABLE_COLLATION",
+        "TABLE_ROWS",
+        "CREATE_OPTIONS"
+      ]
+    },
+    "columns": {
+      "rows": 1967,
+      "columns": [
+        "TABLE_NAME",
+        "COLUMN_NAME",
+        "ORDINAL_POSITION",
+        "COLUMN_DEFAULT",
+        "IS_NULLABLE",
+        "DATA_TYPE",
+        "CHARACTER_MAXIMUM_LENGTH",
+        "NUMERIC_PRECISION",
+        "NUMERIC_SCALE",
+        "COLUMN_TYPE",
+        "COLUMN_KEY",
+        "EXTRA",
+        "GENERATION_EXPRESSION"
+      ]
+    },
+    "table_constraints": {
+      "rows": 999,
+      "columns": [
+        "TABLE_NAME",
+        "CONSTRAINT_NAME",
+        "CONSTRAINT_TYPE",
+        "ENFORCED"
+      ]
+    },
+    "key_columns": {
+      "rows": 2282,
+      "columns": [
+        "TABLE_NAME",
+        "CONSTRAINT_NAME",
+        "ORDINAL_POSITION",
+        "COLUMN_NAME",
+        "REFERENCED_TABLE_NAME",
+        "REFERENCED_COLUMN_NAME"
+      ]
+    },
+    "referential_constraints": {
+      "rows": 526,
+      "columns": [
+        "CONSTRAINT_NAME",
+        "UNIQUE_CONSTRAINT_NAME",
+        "MATCH_OPTION",
+        "UPDATE_RULE",
+        "DELETE_RULE",
+        "TABLE_NAME",
+        "REFERENCED_TABLE_NAME"
+      ]
+    },
+    "indexes": {
+      "rows": 1872,
+      "columns": [
+        "TABLE_NAME",
+        "INDEX_NAME",
+        "NON_UNIQUE",
+        "SEQ_IN_INDEX",
+        "COLUMN_NAME",
+        "SUB_PART",
+        "NULLABLE",
+        "INDEX_TYPE"
+      ]
+    },
+    "triggers": {
+      "rows": 846,
+      "columns": [
+        "TRIGGER_NAME",
+        "EVENT_MANIPULATION",
+        "EVENT_OBJECT_TABLE",
+        "ACTION_TIMING",
+        "ACTION_STATEMENT",
+        "ACTION_ORIENTATION",
+        "SQL_MODE",
+        "DEFINER",
+        "CHARACTER_SET_CLIENT",
+        "COLLATION_CONNECTION",
+        "DATABASE_COLLATION"
+      ]
+    },
+    "routines": {
+      "rows": 27,
+      "columns": [
+        "ROUTINE_NAME",
+        "ROUTINE_TYPE",
+        "DATA_TYPE",
+        "ROUTINE_DEFINITION",
+        "IS_DETERMINISTIC",
+        "SQL_DATA_ACCESS",
+        "SECURITY_TYPE",
+        "CREATED",
+        "LAST_ALTERED",
+        "DEFINER",
+        "CHARACTER_SET_CLIENT",
+        "COLLATION_CONNECTION",
+        "DATABASE_COLLATION"
+      ]
+    },
+    "views": {
+      "rows": 10,
+      "columns": [
+        "TABLE_NAME",
+        "VIEW_DEFINITION",
+        "CHECK_OPTION",
+        "IS_UPDATABLE",
+        "DEFINER",
+        "SECURITY_TYPE"
+      ]
+    },
+    "integrity_tables": {
+      "rows": 175,
+      "columns": [
+        "table_id",
+        "table_migration",
+        "table_name",
+        "table_code"
+      ]
+    },
+    "integrity_fields": {
+      "rows": 1870,
+      "columns": [
+        "table_id",
+        "field_id",
+        "field_migration",
+        "column_name",
+        "field_code",
+        "definition_hash",
+        "data_type",
+        "column_type",
+        "char_length",
+        "numeric_precision",
+        "numeric_scale",
+        "datetime_precision",
+        "nullable_flag",
+        "required_on_insert",
+        "generated_flag"
+      ]
+    },
+    "integrity_objects": {
+      "rows": 6358,
+      "columns": [
+        "object_kind",
+        "object_scope",
+        "object_name",
+        "definition_hash"
+      ]
+    }
+  },
+  "counts": {
+    "table_types": [
+      {
+        "TABLE_TYPE": "BASE TABLE",
+        "n": 175
+      },
+      {
+        "TABLE_TYPE": "VIEW",
+        "n": 10
+      }
+    ],
+    "routine_types": [
+      {
+        "ROUTINE_TYPE": "FUNCTION",
+        "n": 4
+      },
+      {
+        "ROUTINE_TYPE": "PROCEDURE",
+        "n": 23
+      }
+    ],
+    "triggers": 846,
+    "registered_tables": 175,
+    "registered_fields": 1870,
+    "registered_objects": 6358
+  }
+}

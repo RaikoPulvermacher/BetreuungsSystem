@@ -1,0 +1,61 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "records": [
+    {
+      "id": "ACTOR-PROTO-001-SPOOF",
+      "recorded_at": "2026-12-31T11:52:19.680967+00:00",
+      "status": "PASS",
+      "expected": "foreign actor rejected",
+      "actual": {
+        "outcome": "rejected",
+        "reason": "ACTOR_SESSION_MISMATCH",
+        "events": 0
+      },
+      "fictional_data_only": true,
+      "sql_integration_test": "NOT_RUN",
+      "physical_hardware_test": "NOT_RUN"
+    },
+    {
+      "id": "ACTOR-PROTO-002-VALID",
+      "recorded_at": "2026-12-31T11:52:19.685060+00:00",
+      "status": "PASS",
+      "expected": "session actor recorded",
+      "actual": {
+        "recorded_by": "member-g1",
+        "device_id": "dev-g1"
+      },
+      "fictional_data_only": true,
+      "sql_integration_test": "NOT_RUN",
+      "physical_hardware_test": "NOT_RUN"
+    },
+    {
+      "id": "ACTOR-PROTO-003-REVOKED",
+      "recorded_at": "2026-12-31T11:52:19.687484+00:00",
+      "status": "PASS",
+      "expected": "revoked session rejected",
+      "actual": {
+        "outcome": "rejected",
+        "reason": "SESSION_REVOKED"
+      },
+      "fictional_data_only": true,
+      "sql_integration_test": "NOT_RUN",
+      "physical_hardware_test": "NOT_RUN"
+    },
+    {
+      "id": "ACTOR-PROTO-004-INVALID-TOKEN",
+      "recorded_at": "2026-12-31T11:52:19.689502+00:00",
+      "status": "PASS",
+      "expected": "invalid token rejected",
+      "actual": {
+        "outcome": "rejected",
+        "reason": "INVALID_SESSION"
+      },
+      "fictional_data_only": true,
+      "sql_integration_test": "NOT_RUN",
+      "physical_hardware_test": "NOT_RUN"
+    }
+  ],
+  "production_release": false,
+  "sql_integration_test": "NOT_RUN",
+  "limitations": "In-memory session simulation only. A production SQL implementation needs a trusted backend, service roles and explicit actor propagation; CURRENT_USER() in a DEFINER routine is not an application actor binding."
+}

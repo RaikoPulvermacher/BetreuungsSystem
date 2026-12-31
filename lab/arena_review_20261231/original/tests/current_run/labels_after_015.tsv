@@ -1,0 +1,70 @@
+application_status	closed	de	Abgeschlossen
+application_status	closed	en	Closed
+application_status	draft	de	Entwurf
+application_status	draft	en	Draft
+application_status	query_open	de	Rückfrage offen
+application_status	query_open	en	Query open
+application_status	ready_for_review	de	Bereit zur Prüfung
+application_status	ready_for_review	en	Ready for review
+application_status	released	de	Freigegeben
+application_status	released	en	Released
+application_status	sent	de	Versandt
+application_status	sent	en	Sent
+application_type	change_notice	de	Veränderungsmitteilung
+application_type	change_notice	en	Change notification
+application_type	initial	de	Erstantrag
+application_type	initial	en	Initial application
+application_type	renewal	de	Weiterbewilligungsantrag
+application_type	renewal	en	Renewal application
+authority_type	employment_agency	de	Arbeitsagentur
+authority_type	employment_agency	en	Employment agency
+authority_type	jobcenter	de	Jobcenter
+authority_type	jobcenter	en	Jobcenter
+authority_type	local_government	de	Kommunalverwaltung
+authority_type	local_government	en	Local government
+authority_type	other	de	Sonstige Behörde
+authority_type	other	en	Other authority
+authority_type	social_welfare_office	de	Sozialamt / Sozialleistungsstelle
+authority_type	social_welfare_office	en	Social welfare office
+case_status	closed	de	Abgeschlossen
+case_status	closed	en	Closed
+case_status	open	de	Offen
+case_status	open	en	Open
+contact_channel	email	de	E-Mail-Adresse
+contact_channel	email	en	Email address
+contact_channel	mobile	de	Handynummer
+contact_channel	mobile	en	Mobile phone
+contact_channel	telephone	de	Telefonnummer
+contact_channel	telephone	en	Telephone
+funds_status	approved	de	Genehmigt
+funds_status	approved	en	Approved
+funds_status	inquiry	de	Rückfrage
+funds_status	inquiry	en	Inquiry
+funds_status	payment_confirmed	de	Auszahlung bestätigt
+funds_status	payment_confirmed	en	Payment confirmed
+funds_status	rejected	de	Abgelehnt
+funds_status	rejected	en	Rejected
+funds_status	submitted	de	Eingereicht
+funds_status	submitted	en	Submitted
+funds_status	under_review	de	In Prüfung
+funds_status	under_review	en	Under review
+funds_status	withdrawn	de	Zurückgezogen
+funds_status	withdrawn	en	Withdrawn
+import_outcome	accepted	de	Angenommen
+import_outcome	accepted	en	Accepted
+import_outcome	conflict	de	Konflikt
+import_outcome	conflict	en	Conflict
+import_outcome	duplicate	de	Duplikat
+import_outcome	duplicate	en	Duplicate
+import_outcome	pending	de	Wartend
+import_outcome	pending	en	Pending
+import_outcome	rejected	de	Abgelehnt
+import_outcome	rejected	en	Rejected
+region_type	country	de	Staat
+region_type	country	en	Country
+region_type	district	de	Landkreis / kreisfreie Stadt
+region_type	district	en	District / independent city
+region_type	municipality	de	Gemeinde
+region_type	municipality	en	Municipality
+region_type	state	de	Bundesland
+region_type	state	en	State

@@ -1,0 +1,2 @@
+BLOCKED DEFINER-HARNESS {"error": "ProgrammingError(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'current_user, SESSION_USER() AS session_user, USER() AS login_user;\\n            ' at line 4\")"}
+PASS DEFINER-CLEANUP {"database": "arena_definer_prototype_20261231_test", "test_user_removed": true}

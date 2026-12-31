@@ -1,0 +1,26 @@
+id,category,status,evidence,scope_or_limitation,roadmap
+CURRENT-MAIN-DEEP-FINAL,current-main harness,PASS,tests/current_run/summary.json,61 isolated records; 0 FAIL/BLOCKED/NOT_RUN in this harness,DB-04/06/07; phases 2B/8
+MIGRATIONS-001-027,current-main migrations,PASS,tests/current_run/results.jsonl; results/prototypes/schema_drift/results.jsonl,27/27 in the final drift run; separate runs not added,DB-04/DB-10
+PREFLIGHT-SHALLOW-026,current-main preflight,PASS,tests/current_run/results.jsonl,Historical BLOCKED entry remains historical; this run passed,DB-07
+PREFLIGHT-DEEP-027,current-main deep preflight,PASS,tests/current_run/results.jsonl,Resource-limited isolated scan; not full semantic verification,DB-07
+STATIC-TRIGGER-ANALYSIS,offline trigger metadata analysis,PASS,analysis/integrity/trigger_analysis.json,846 triggers; heuristic candidates are not a vulnerability list,DB-07
+BASELINE-HTML-STATIC,seven static HTML checks,PASS,analysis/security/baseline_html_review.json,7/7 static evidence checks; runtime tests NOT_RUN,F4/F18; phase 5/6
+DRIFT-FINAL,reversible schema drift prototype,PASS,results/prototypes/schema_drift/results.jsonl,"58/58 records; table, column, trigger, view, procedure, index, constraint and cleanup",DB-07
+ACTOR-PROTO-OFFLINE,actor/session in-memory prototype,PASS,results/prototypes/actor_binding/results.jsonl,4/4; not SQL integration,DB-06; R-01
+HW-CHAIN-OFFLINE,hardware write-release simulation,PASS,results/prototypes/hardware_chain/results.jsonl,9/9; physical hardware NOT_RUN,DB-04/DB-06; R-01/F16
+AUDIT-PRIVILEGE-PROTO,least-privilege audit writer prototype,PASS,results/prototypes/audit_privilege/results.jsonl,6/6; isolated MySQL role prototype,DB-06/DB-07; requirement 16
+DEFINER-IDENTITY-PROTO,DEFINER/INVOKER semantics prototype,PASS,results/prototypes/definer_identity/results.jsonl,"4/4; semantics only, no application actor binding",DB-06; requirement 16
+SQL-CONCURRENCY-SMOKE,transaction/concurrency smoke,PASS,results/prototypes/sql_concurrency/results.jsonl,3/3; limited four-client scenarios,DB-04/DB-07; requirement 11
+SQL-ACTOR-BINDING-PROBE,isolated SQL actor binding probe,FAIL,results/prototypes/sql_actor_binding/results.jsonl,Confirmed isolated actor-binding gap; no remote exploit claim,DB-06; LAB-20261231-001; requirement 16
+DYNAMIC-CORE-SMOKE,bounded full-schema core smoke,PASS,results/prototypes/sql_dynamic_core/results.jsonl,32/32; 40 applications/4 workers; not full load,DB-04/DB-07; requirement 28
+DYNAMIC-STATUS-EVENTS-DML,status_events DML observation,PASS,results/prototypes/sql_dynamic_core/results.jsonl,UPDATE/DELETE observed allowed; immutability decision remains open,DB-07; architecture decision
+DYNAMIC-CHANGES-IMMUTABILITY,confirmed history DML control,PASS,results/prototypes/sql_dynamic_core/results.jsonl,UPDATE/DELETE blocked with 1644 IMMUTABLE_HISTORY,DB-07
+CURRENT-PRIVILEGED-TRUNCATE,privileged audit DDL probe,FAIL,results/prototypes/privileged_cleanup/results.jsonl,Disposable current-main DB: 44 -> 0 rows; separate privileged threat layer,DB-07; LAB-20261231-003
+HISTORICAL-ORDINARY-AUDIT-DML,ordinary audit DML control,PASS,test_history/previous_review/tests/current_run/security_probe_results.json,Historical same-commit isolated probe; UPDATE/DELETE blocked with 1644,DB-07
+BROWSER-RENDERER-CRYPTO,browser/PDF/XSS/crypto runtime tests,NOT_RUN,analysis/security/BASELINE_HTML_REVIEW.md,No browser/renderer/crypto acceptance,F4/F18; phases 5/6/8
+PHYSICAL-HARDWARE,physical token/non-exportability/tamper tests,NOT_RUN,prototypes/hardware_chain_simulation.py,In-memory simulation only,DB-06; R-01/F16/SEC-19–22
+FULL-LOAD-SOAK,realistic full-core load/soak/failover,NOT_RUN,results/test_matrix.csv,Only bounded smoke tests; no production benchmark,DB-07; requirement 28/phase 8
+PRODUCTION-ROLES-DEPLOYMENT,production roles/deployment/network,NOT_RUN,analysis/live_objects/,No production rights or deployment acceptance,S1/F18; phases 3–4/8
+CRASH-POWER-ENCRYPTED-RECOVERY,crash/power/encrypted backup recovery,NOT_RUN,test_history/historical_lab/results/recovery_results.json,Historical plain-text simulation is not this test,DB-07; SEC-19–22/phase 8
+LIVE-LEGAL-NETWORK,live external legal-source retrieval,NOT_RUN,tests/current_run/official-offline.jsonl,Offline snapshots passed; live network import not run,DB-10/DB-11
+ALL-846-TRIGGERS-SEMANTIC,full semantic verification of all triggers,NOT_RUN,analysis/integrity/trigger_analysis.md,Static heuristic only; no complete semantic proof,DB-07

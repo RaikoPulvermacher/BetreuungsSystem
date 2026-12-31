@@ -1,0 +1,26 @@
+{
+  "table_types": [
+    {
+      "TABLE_TYPE": "BASE TABLE",
+      "n": 175
+    },
+    {
+      "TABLE_TYPE": "VIEW",
+      "n": 10
+    }
+  ],
+  "routine_types": [
+    {
+      "ROUTINE_TYPE": "FUNCTION",
+      "n": 4
+    },
+    {
+      "ROUTINE_TYPE": "PROCEDURE",
+      "n": 23
+    }
+  ],
+  "triggers": 846,
+  "registered_tables": 175,
+  "registered_fields": 1870,
+  "registered_objects": 6358
+}

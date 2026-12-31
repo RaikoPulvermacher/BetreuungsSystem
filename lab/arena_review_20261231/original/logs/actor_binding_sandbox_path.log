@@ -1,0 +1,4 @@
+PASS ACTOR-PROTO-001-SPOOF {"outcome": "rejected", "reason": "ACTOR_SESSION_MISMATCH", "events": 0}
+PASS ACTOR-PROTO-002-VALID {"recorded_by": "member-g1", "device_id": "dev-g1"}
+PASS ACTOR-PROTO-003-REVOKED {"outcome": "rejected", "reason": "SESSION_REVOKED"}
+PASS ACTOR-PROTO-004-INVALID-TOKEN {"outcome": "rejected", "reason": "INVALID_SESSION"}

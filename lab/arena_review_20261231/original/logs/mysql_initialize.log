@@ -1,0 +1,9 @@
+2026-12-31T11:46:33.089252Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-12-31T11:46:33.090878Z 0 [System] [MY-013169] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld (mysqld 8.4.13) initializing of server in progress as process 11563
+2026-12-31T11:46:33.090880Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+2026-12-31T11:46:33.100933Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-31T11:46:33.227593Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-31T11:46:33.771917Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-12-31T11:46:33.995541Z 0 [Warning] [MY-014084] [InnoDB] Threads are unable to reserve space in redo log which can't be reclaimed due to the 'log_checkpointer' consumer still lagging behind at LSN = 2399391. Consider increasing innodb_redo_log_capacity.
+2026-12-31T11:46:35.011570Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+initialization_exit=0 datadir=/tmp/bs-arena-mysql-data

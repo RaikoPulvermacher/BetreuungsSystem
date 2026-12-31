@@ -1,0 +1,739 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "database": "arena_drift_20261231_test",
+  "records": [
+    {
+      "id": "DRIFT-MIGRATION-001",
+      "recorded_at": "2026-12-31T11:54:30.473826+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.149
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-002",
+      "recorded_at": "2026-12-31T11:54:30.511806+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.035
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-003",
+      "recorded_at": "2026-12-31T11:54:30.567830+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.054
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-004",
+      "recorded_at": "2026-12-31T11:54:30.647265+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.077
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-005",
+      "recorded_at": "2026-12-31T11:54:30.796733+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.148
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-006",
+      "recorded_at": "2026-12-31T11:54:30.958295+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.159
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-007",
+      "recorded_at": "2026-12-31T11:54:31.082162+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.121
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-008",
+      "recorded_at": "2026-12-31T11:54:31.190591+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.107
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-009",
+      "recorded_at": "2026-12-31T11:54:31.215829+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.023
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-010",
+      "recorded_at": "2026-12-31T11:54:31.289964+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.071
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-011",
+      "recorded_at": "2026-12-31T11:54:31.615265+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.323
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-012",
+      "recorded_at": "2026-12-31T11:54:31.711738+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.094
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-013",
+      "recorded_at": "2026-12-31T11:54:31.833727+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.12
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-014",
+      "recorded_at": "2026-12-31T11:54:31.962312+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.127
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-015",
+      "recorded_at": "2026-12-31T11:54:32.014600+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.049
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-016",
+      "recorded_at": "2026-12-31T11:54:32.171839+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.155
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-017",
+      "recorded_at": "2026-12-31T11:54:32.427244+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.253
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-018",
+      "recorded_at": "2026-12-31T11:54:32.705173+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.276
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-019",
+      "recorded_at": "2026-12-31T11:54:32.915278+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.207
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-020",
+      "recorded_at": "2026-12-31T11:54:33.120316+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.203
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-021",
+      "recorded_at": "2026-12-31T11:54:33.252431+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.13
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-022",
+      "recorded_at": "2026-12-31T11:54:33.517079+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.262
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-023",
+      "recorded_at": "2026-12-31T11:54:33.774110+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 0.255
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-024",
+      "recorded_at": "2026-12-31T11:54:40.579540+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 6.802
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-025",
+      "recorded_at": "2026-12-31T11:54:49.423087+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 8.84
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-026",
+      "recorded_at": "2026-12-31T11:55:00.106994+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 10.681
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-MIGRATION-027",
+      "recorded_at": "2026-12-31T11:55:09.315229+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "runtime_seconds": 9.205
+      },
+      "error": "",
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-BASELINE",
+      "recorded_at": "2026-12-31T11:55:13.757425+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.438
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-COLUMN-DDL",
+      "recorded_at": "2026-12-31T11:55:13.778763+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "ALTER TABLE labels ADD COLUMN arena_drift_col VARCHAR(32) NULL"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-COLUMN-DETECT",
+      "recorded_at": "2026-12-31T11:55:17.970472+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 1,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.188
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-COLUMN-CLEANUP",
+      "recorded_at": "2026-12-31T11:55:17.997945+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "ALTER TABLE labels DROP COLUMN arena_drift_col"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-COLUMN-RESTORED",
+      "recorded_at": "2026-12-31T11:55:22.132443+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.132
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-TRIGGER-DDL",
+      "recorded_at": "2026-12-31T11:55:22.153372+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "CREATE TRIGGER arena_drift_trigger BEFORE INSERT ON labels FOR EACH ROW BEGIN SET @arena_drift_trigger = 1; END"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-TRIGGER-DETECT",
+      "recorded_at": "2026-12-31T11:55:26.248986+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 1,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.093
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-TRIGGER-CLEANUP",
+      "recorded_at": "2026-12-31T11:55:26.267424+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "DROP TRIGGER arena_drift_trigger"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-TRIGGER-RESTORED",
+      "recorded_at": "2026-12-31T11:55:30.551368+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.282
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-VIEW-DDL",
+      "recorded_at": "2026-12-31T11:55:30.569870+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "CREATE VIEW arena_drift_view AS SELECT domain_code,item_code FROM labels"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-VIEW-DETECT",
+      "recorded_at": "2026-12-31T11:55:34.943652+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 1,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.252
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-VIEW-CLEANUP",
+      "recorded_at": "2026-12-31T11:55:34.958957+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "DROP VIEW arena_drift_view"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-VIEW-RESTORED",
+      "recorded_at": "2026-12-31T11:55:39.239021+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.277
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-PROCEDURE-DDL",
+      "recorded_at": "2026-12-31T11:55:39.255497+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "CREATE PROCEDURE arena_drift_procedure() SQL SECURITY INVOKER BEGIN SELECT 1 AS arena_drift; END"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-PROCEDURE-DETECT",
+      "recorded_at": "2026-12-31T11:55:43.434245+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 1,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.176
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-PROCEDURE-CLEANUP",
+      "recorded_at": "2026-12-31T11:55:43.455341+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "DROP PROCEDURE arena_drift_procedure"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-PROCEDURE-RESTORED",
+      "recorded_at": "2026-12-31T11:55:47.755044+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.297
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-INDEX-DDL",
+      "recorded_at": "2026-12-31T11:55:47.792084+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "CREATE INDEX arena_drift_idx ON labels(domain_code,item_code)"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-INDEX-DETECT",
+      "recorded_at": "2026-12-31T11:55:52.066844+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 2,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.272
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-INDEX-CLEANUP",
+      "recorded_at": "2026-12-31T11:55:52.085323+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "ALTER TABLE labels DROP INDEX arena_drift_idx"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-INDEX-RESTORED",
+      "recorded_at": "2026-12-31T11:55:56.319245+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.232
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-CONSTRAINT-DDL",
+      "recorded_at": "2026-12-31T11:55:56.359590+00:00",
+      "status": "PASS",
+      "expected": "DDL succeeds",
+      "actual": {
+        "statement": "ALTER TABLE labels ADD CONSTRAINT arena_drift_check CHECK (domain_code <> '')"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-CONSTRAINT-DETECT",
+      "recorded_at": "2026-12-31T11:56:00.712375+00:00",
+      "status": "PASS",
+      "expected": "self-check FAIL with drift error (expected detection)",
+      "actual": {
+        "self_check_status": "FAIL",
+        "error_count": 1,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.35
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-CONSTRAINT-CLEANUP",
+      "recorded_at": "2026-12-31T11:56:00.733843+00:00",
+      "status": "PASS",
+      "expected": "cleanup succeeds",
+      "actual": {
+        "statement": "ALTER TABLE labels DROP CONSTRAINT arena_drift_check"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-CONSTRAINT-RESTORED",
+      "recorded_at": "2026-12-31T11:56:04.996176+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.26
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-FINAL",
+      "recorded_at": "2026-12-31T11:56:09.122093+00:00",
+      "status": "PASS",
+      "expected": "self-check PASS with zero errors",
+      "actual": {
+        "self_check_status": "PASS",
+        "error_count": 0,
+        "registered_tables": 175,
+        "registered_fields": 1870,
+        "runtime_seconds": 4.121
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    },
+    {
+      "id": "DRIFT-DATABASE-CLEANUP",
+      "recorded_at": "2026-12-31T11:56:10.727729+00:00",
+      "status": "PASS",
+      "expected": "disposable database removed",
+      "actual": {
+        "database": "arena_drift_20261231_test"
+      },
+      "error": null,
+      "database": "arena_drift_20261231_test",
+      "fictional_data_only": true
+    }
+  ],
+  "production_release": false,
+  "limitations": "Disposable MySQL schema only; DDL implicitly commits; no production data or physical hardware."
+}

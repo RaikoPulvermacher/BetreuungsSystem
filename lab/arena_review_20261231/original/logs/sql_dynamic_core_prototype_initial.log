@@ -1,0 +1,32 @@
+PASS DYNAMIC-MIGRATION-001 {"returncode": 0, "migration": "001_initial_schema.sql", "runtime_seconds": 0.102}
+PASS DYNAMIC-MIGRATION-002 {"returncode": 0, "migration": "002_confirmed_history.sql", "runtime_seconds": 0.037}
+PASS DYNAMIC-MIGRATION-003 {"returncode": 0, "migration": "003_financial_requests.sql", "runtime_seconds": 0.05}
+PASS DYNAMIC-MIGRATION-004 {"returncode": 0, "migration": "004_contacts_regions_authorities.sql", "runtime_seconds": 0.057}
+PASS DYNAMIC-MIGRATION-005 {"returncode": 0, "migration": "005_configurable_institutions.sql", "runtime_seconds": 0.092}
+PASS DYNAMIC-MIGRATION-006 {"returncode": 0, "migration": "006_guardianship_modules.sql", "runtime_seconds": 0.114}
+PASS DYNAMIC-MIGRATION-007 {"returncode": 0, "migration": "007_official_pdf_forms.sql", "runtime_seconds": 0.105}
+PASS DYNAMIC-MIGRATION-008 {"returncode": 0, "migration": "008_open_administration_tax.sql", "runtime_seconds": 0.091}
+PASS DYNAMIC-MIGRATION-009 {"returncode": 0, "migration": "009_ba_form_families.sql", "runtime_seconds": 0.021}
+PASS DYNAMIC-MIGRATION-010 {"returncode": 0, "migration": "010_reusable_client_facts.sql", "runtime_seconds": 0.066}
+PASS DYNAMIC-MIGRATION-011 {"returncode": 0, "migration": "011_client_profile_operations.sql", "runtime_seconds": 0.302}
+PASS DYNAMIC-MIGRATION-012 {"returncode": 0, "migration": "012_guardianship_intake.sql", "runtime_seconds": 0.099}
+PASS DYNAMIC-MIGRATION-013 {"returncode": 0, "migration": "013_privacy_and_transfer_consistency.sql", "runtime_seconds": 0.114}
+PASS DYNAMIC-MIGRATION-014 {"returncode": 0, "migration": "014_qr_reference_addresses.sql", "runtime_seconds": 0.111}
+PASS DYNAMIC-MIGRATION-015 {"returncode": 0, "migration": "015_dynamic_locales.sql", "runtime_seconds": 0.048}
+PASS DYNAMIC-MIGRATION-016 {"returncode": 0, "migration": "016_practice_initiatives.sql", "runtime_seconds": 0.155}
+PASS DYNAMIC-MIGRATION-017 {"returncode": 0, "migration": "017_practice_initiative_links.sql", "runtime_seconds": 0.261}
+PASS DYNAMIC-MIGRATION-018 {"returncode": 0, "migration": "018_practice_inbox_workflows.sql", "runtime_seconds": 0.335}
+PASS DYNAMIC-MIGRATION-019 {"returncode": 0, "migration": "019_practice_profile_timeline.sql", "runtime_seconds": 0.208}
+PASS DYNAMIC-MIGRATION-020 {"returncode": 0, "migration": "020_practice_client_accounting.sql", "runtime_seconds": 0.18}
+PASS DYNAMIC-MIGRATION-021 {"returncode": 0, "migration": "021_practice_office_remuneration.sql", "runtime_seconds": 0.115}
+PASS DYNAMIC-MIGRATION-022 {"returncode": 0, "migration": "022_practice_participation_documentation.sql", "runtime_seconds": 0.255}
+PASS DYNAMIC-MIGRATION-023 {"returncode": 0, "migration": "023_practice_rules_integrations.sql", "runtime_seconds": 0.246}
+PASS DYNAMIC-MIGRATION-024 {"returncode": 0, "migration": "024_integrity_self_check.sql", "runtime_seconds": 6.701}
+PASS DYNAMIC-MIGRATION-025 {"returncode": 0, "migration": "025_legal_xml_foundation.sql", "runtime_seconds": 8.921}
+PASS DYNAMIC-MIGRATION-026 {"returncode": 0, "migration": "026_signature_release.sql", "runtime_seconds": 9.262}
+PASS DYNAMIC-MIGRATION-027 {"returncode": 0, "migration": "027_audit_append_only.sql", "runtime_seconds": 8.757}
+PASS DYNAMIC-FIXTURE {"synthetic_applications": 40}
+PASS DYNAMIC-LOAD-40x4 {"workers": 4, "applications": 40, "accepted": 40, "errors": [], "elapsed_seconds": 0.329, "counts": {"changes": 40, "versions": 40, "audit_append": 40}, "latencies_seconds": {"min": 0.001687, "max": 0.015425}}
+PASS DYNAMIC-STATUS-EVENTS-DML {"results": {"UPDATE": {"outcome": "allowed", "error": null}, "DELETE": {"outcome": "allowed", "error": null}}, "rows_after": [{"status_event_id": "362f3826-5854-4e58-8ac3-cf1a07e0ec81", "status_code": "fictional.changed"}]}
+FAIL DYNAMIC-CHANGES-IMMUTABILITY {"results": {"UPDATE": {"outcome": "blocked", "error": "(1143, \"SELECT command denied to user 'arena_dml_195a3258'@'localhost' for column 'change_id' in table 'changes'\")", "error_number": 1143}, "DELETE": {"outcome": "blocked", "error": "(1143, \"SELECT command denied to user 'arena_dml_195a3258'@'localhost' for column 'change_id' in table 'changes'\")", "error_number": 1143}}}
+PASS DYNAMIC-CLEANUP {"database": "arena_dynamic_20261231_test", "test_users_removed": true}

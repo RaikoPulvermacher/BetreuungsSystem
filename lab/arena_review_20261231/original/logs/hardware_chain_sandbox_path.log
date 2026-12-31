@@ -1,0 +1,9 @@
+PASS HW-CHAIN-001-SUBMIT {"status": "pending", "base_revision": "rev-1"}
+PASS HW-CHAIN-002-NO-RELEASE {"allowed": false, "reason": "WRITE_RELEASE_REQUIRED"}
+PASS HW-CHAIN-003-OFFICE-DECISION {"status": "approved_pending_hardware"}
+PASS HW-CHAIN-004-APPLY {"value": "Fiktivweg 2", "revision": "rev-2-fictional"}
+PASS HW-CHAIN-005-REPLAY {"outcome": "rejected", "reason": "RELEASE_REPLAY_OR_REVOKED"}
+PASS HW-CHAIN-006-SCOPE {"outcome": "rejected", "reason": "RELEASE_SCOPE_DOES_NOT_MATCH_PROPOSAL"}
+PASS HW-CHAIN-007-STALE {"outcome": "rejected", "reason": "STALE_BASE_REVISION"}
+PASS HW-CHAIN-008-PARALLEL {"outcomes": [true, false], "winners": 1}
+PASS HW-CHAIN-009-REVOKED-SESSION {"allowed": false, "reason": "SESSION_REVOKED"}

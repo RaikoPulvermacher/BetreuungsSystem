@@ -1,0 +1,14 @@
+2026-12-31T11:59:30.689396Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-31T11:59:30.810787Z 0 [System] [MY-010116] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld (mysqld 8.4.13) starting as process 26124
+2026-12-31T11:59:30.810789Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+2026-12-31T11:59:30.822346Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-31T11:59:30.968142Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-31T11:59:31.128150Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-31T11:59:31.128379Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-31T11:59:31.129693Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/tmp' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-31T11:59:31.140373Z 0 [System] [MY-010931] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: ready for connections. Version: '8.4.13'  socket: '/tmp/bs-arena-mysql.sock'  port: 3308  MySQL Community Server - GPL.
+2026-12-31T11:59:37.379311Z 0 [Warning] [MY-014084] [InnoDB] Threads are unable to reserve space in redo log which can't be reclaimed due to the 'log_checkpointer' consumer still lagging behind at LSN = 170827903. Consider increasing innodb_redo_log_capacity.
+2026-12-31T12:00:25.417282Z 0 [Warning] [MY-014084] [InnoDB] Threads are unable to reserve space in redo log which can't be reclaimed due to the 'log_checkpointer' consumer still lagging behind at LSN = 207636857. Consider increasing innodb_redo_log_capacity.
+2026-12-31T12:01:20.795040Z 153 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.4.13).
+2026-12-31T12:01:21.590237Z 0 [System] [MY-010910] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+2026-12-31T12:01:21.590399Z 0 [System] [MY-015016] [Server] MySQL Server - end.

@@ -1,0 +1,145 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "classification": "isolated_review_not_production_acceptance",
+  "run_register": {
+    "path": "results/run_register.json",
+    "entries": 18,
+    "final_current_entries": 10,
+    "non_final_entries": 8,
+    "aggregation": "SEPARATE_RUNS_DO_NOT_ADD"
+  },
+  "inventory": {
+    "path": "inventory/inventory.json",
+    "scope": "project checkout, not review package",
+    "non_git_files": 223,
+    "bytes": 5188326,
+    "migrations": 27
+  },
+  "findings": [
+    {
+      "id": "B-01",
+      "type": "CONFIRMED_ISOLATED_ACTOR_BINDING_GAP",
+      "status": "FAIL",
+      "source": [
+        "development_history/project_reference/database/migrations/002_confirmed_history.sql:30-37",
+        "development_history/project_reference/database/migrations/002_confirmed_history.sql:76-82"
+      ],
+      "evidence": [
+        "results/prototypes/sql_actor_binding/results.jsonl:SQL-ACTOR-002-FOREIGN-ACTOR",
+        "test_history/previous_review/tests/current_run/security_probe_results.json:SEC-ACTOR-BINDING"
+      ],
+      "counterevidence": [
+        "SQL-ACTOR-001-OWN-ACTOR-NEGATIVE PASS (FORBIDDEN)",
+        "SQL-ACTOR-003-DIRECT-DML PASS (error 1142)",
+        "ACTOR-PROTO-OFFLINE 4/4 PASS (in-memory only)"
+      ],
+      "roadmap": ["DB-06", "LAB-20261231-001", "requirement-16", "requirement-19", "requirement-24/F16"],
+      "limitation": "No remote exploit or production API/role claim; not fixed."
+    },
+    {
+      "id": "B-02",
+      "type": "CONFIRMED_PRIVILEGED_DDL_PATH",
+      "status": "FAIL",
+      "source": [
+        "development_history/project_reference/database/migrations/027_audit_append_only.sql:1-3",
+        "development_history/project_reference/database/migrations/027_audit_append_only.sql:9-18"
+      ],
+      "evidence": [
+        "results/prototypes/privileged_cleanup/results.jsonl:CURRENT-PRIVILEGED-TRUNCATE"
+      ],
+      "counterevidence": [
+        "DYNAMIC-CHANGES-IMMUTABILITY PASS with 1644 IMMUTABLE_HISTORY",
+        "historical ordinary audit UPDATE/DELETE blocked with 1644"
+      ],
+      "roadmap": ["DB-07", "LAB-20261231-003", "requirement-26"],
+      "limitation": "Disposable synthetic DB only; separate privileged threat layer, not ordinary DML bypass."
+    },
+    {
+      "id": "S-01",
+      "type": "CONFIRMED_DEFINER_DEPLOYMENT_CONFIGURATION_RISK",
+      "status": "OPEN_ARCHITECTURE_DECISION",
+      "source": [
+        "analysis/live_objects/routines.json",
+        "analysis/live_objects/views.json",
+        "analysis/live_objects/triggers.json"
+      ],
+      "evidence": [
+        "results/prototypes/definer_identity/results.jsonl"
+      ],
+      "counterevidence": [
+        "No explicit DEFINER=user@host clauses found in migrations; SQL SECURITY DEFINER occurrences are distinct"
+      ],
+      "roadmap": ["DB-06", "DB-07", "S1", "requirement-16"],
+      "limitation": "27 routines, 846 triggers and 10 views use root@localhost in the test; no production exploit claim."
+    },
+    {
+      "id": "S-02",
+      "type": "STATIC_BASELINE_HTML_REVIEW_RUNTIME_NOT_RUN",
+      "status": "STATIC_REVIEW_COMPLETE_RUNTIME_NOT_RUN",
+      "source": [
+        "analysis/security/BASELINE_HTML_REVIEW.md",
+        "analysis/security/baseline_html_review.json"
+      ],
+      "evidence": [
+        "7/7 static evidence checks verified",
+        "BASE-HTML-001 external disclosed AI data flow",
+        "BASE-HTML-004/006 inline script and CSP unsafe-inline",
+        "BASE-HTML-005 plaintext license URL"
+      ],
+      "counterevidence": [
+        "CSP restrictions including default-src none and connect-src none",
+        "local blob creation and revoke",
+        "PBKDF2-SHA-256 600000 iterations with random salt/IV and AES-GCM-256"
+      ],
+      "roadmap": ["F4", "F18", "phases-5/6/8"],
+      "limitation": "No browser, PDF renderer, XSS, crypto runtime or production acceptance; baseline file unchanged."
+    },
+    {
+      "id": "A-01",
+      "type": "OPEN_STATUS_HISTORY_IMMUTABILITY_DECISION",
+      "status": "OBSERVED_ALLOWED_ARCHITECTURE_DECISION_OPEN",
+      "source": [
+        "development_history/project_reference/database/migrations/024_integrity_self_check.sql:2981-2993",
+        "development_history/project_reference/database/migrations/001_initial_schema.sql:155",
+        "development_history/project_reference/DATENMODELL.md"
+      ],
+      "evidence": [
+        "results/prototypes/sql_dynamic_core/results.jsonl:DYNAMIC-STATUS-EVENTS-DML"
+      ],
+      "counterevidence": [
+        "DYNAMIC-CHANGES-IMMUTABILITY PASS with 1644 IMMUTABLE_HISTORY"
+      ],
+      "roadmap": ["DB-07"],
+      "limitation": "Observation with explicit synthetic DML grants; not automatically a confirmed vulnerability."
+    },
+    {
+      "id": "A-02",
+      "type": "HEURISTIC_TRIGGER_CANDIDATES_NOT_ERRORS",
+      "status": "OPEN_SEMANTIC_REVIEW",
+      "source": ["analysis/integrity/trigger_analysis.json"],
+      "evidence": [
+        "846 triggers",
+        "525 generic session guards",
+        "252 recognized immutability guard groups",
+        "98 heuristic UPDATE/DELETE candidates"
+      ],
+      "counterevidence": [
+        "0 exact duplicate action-body groups after whitespace normalization"
+      ],
+      "roadmap": ["DB-07"],
+      "limitation": "No complete semantic verification of all 846 triggers; NOT_RUN."
+    }
+  ],
+  "not_run": [
+    "browser renderer PDF XSS crypto runtime tests",
+    "physical hardware and WebAuthn acceptance",
+    "full-core realistic load soak failover",
+    "production roles deployment network acceptance",
+    "crash power loss encrypted backup recovery",
+    "live external legal source retrieval",
+    "full semantic verification of all 846 triggers"
+  ],
+  "production_release": false,
+  "repository_changed": false,
+  "original_project_checkouts_changed": false
+}

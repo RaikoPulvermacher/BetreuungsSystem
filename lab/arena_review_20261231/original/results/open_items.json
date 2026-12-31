@@ -1,0 +1,77 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "items": [
+    {
+      "id": "SQL-ACTOR-BINDING-PROBE",
+      "status": "FAIL",
+      "category": "isolated SQL actor binding probe",
+      "evidence": "results/prototypes/sql_actor_binding/results.jsonl",
+      "scope_or_limitation": "Confirmed isolated actor-binding gap; no remote exploit claim",
+      "roadmap": "DB-06; LAB-20261231-001; requirement 16"
+    },
+    {
+      "id": "CURRENT-PRIVILEGED-TRUNCATE",
+      "status": "FAIL",
+      "category": "privileged audit DDL probe",
+      "evidence": "results/prototypes/privileged_cleanup/results.jsonl",
+      "scope_or_limitation": "Disposable current-main DB: 44 -> 0 rows; separate privileged threat layer",
+      "roadmap": "DB-07; LAB-20261231-003"
+    },
+    {
+      "id": "BROWSER-RENDERER-CRYPTO",
+      "status": "NOT_RUN",
+      "category": "browser/PDF/XSS/crypto runtime tests",
+      "evidence": "analysis/security/BASELINE_HTML_REVIEW.md",
+      "scope_or_limitation": "No browser/renderer/crypto acceptance",
+      "roadmap": "F4/F18; phases 5/6/8"
+    },
+    {
+      "id": "PHYSICAL-HARDWARE",
+      "status": "NOT_RUN",
+      "category": "physical token/non-exportability/tamper tests",
+      "evidence": "prototypes/hardware_chain_simulation.py",
+      "scope_or_limitation": "In-memory simulation only",
+      "roadmap": "DB-06; R-01/F16/SEC-19–22"
+    },
+    {
+      "id": "FULL-LOAD-SOAK",
+      "status": "NOT_RUN",
+      "category": "realistic full-core load/soak/failover",
+      "evidence": "results/test_matrix.csv",
+      "scope_or_limitation": "Only bounded smoke tests; no production benchmark",
+      "roadmap": "DB-07; requirement 28/phase 8"
+    },
+    {
+      "id": "PRODUCTION-ROLES-DEPLOYMENT",
+      "status": "NOT_RUN",
+      "category": "production roles/deployment/network",
+      "evidence": "analysis/live_objects/",
+      "scope_or_limitation": "No production rights or deployment acceptance",
+      "roadmap": "S1/F18; phases 3–4/8"
+    },
+    {
+      "id": "CRASH-POWER-ENCRYPTED-RECOVERY",
+      "status": "NOT_RUN",
+      "category": "crash/power/encrypted backup recovery",
+      "evidence": "test_history/historical_lab/results/recovery_results.json",
+      "scope_or_limitation": "Historical plain-text simulation is not this test",
+      "roadmap": "DB-07; SEC-19–22/phase 8"
+    },
+    {
+      "id": "LIVE-LEGAL-NETWORK",
+      "status": "NOT_RUN",
+      "category": "live external legal-source retrieval",
+      "evidence": "tests/current_run/official-offline.jsonl",
+      "scope_or_limitation": "Offline snapshots passed; live network import not run",
+      "roadmap": "DB-10/DB-11"
+    },
+    {
+      "id": "ALL-846-TRIGGERS-SEMANTIC",
+      "status": "NOT_RUN",
+      "category": "full semantic verification of all triggers",
+      "evidence": "analysis/integrity/trigger_analysis.md",
+      "scope_or_limitation": "Static heuristic only; no complete semantic proof",
+      "roadmap": "DB-07"
+    }
+  ]
+}
