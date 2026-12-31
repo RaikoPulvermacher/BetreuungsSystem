@@ -1,5 +1,7 @@
 # BetreuungsSystem – English documentation
 
+**Update 31 Dec 2026:** The following counts are historical snapshots. Baseline 026 is evidenced in project status; additive migration 027 adds audit protection on the correction branch, not production-approved. [Review](REVIEW_ARENA_20261231.md) · [Status](PROJEKTSTATUS.md)
+
 [Back to README](../README.md) · [Deutsch](DOKUMENTATION_DE.md) · **English**
 
 Modular, database-driven software supporting legal guardianship in Germany. The project combines case management with transparency and participation for people under guardianship.

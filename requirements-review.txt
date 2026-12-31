@@ -1,0 +1,2 @@
+# REV-20261231-006: explicitly pinned test/import dependency.
+pypdf==6.21.4

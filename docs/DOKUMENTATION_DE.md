@@ -1,5 +1,7 @@
 # BetreuungsSystem – Deutsche Dokumentation
 
+**Ergänzung 31.12.2026:** Die folgenden Kennzahlen sind historische Momentaufnahmen. Der Ausgangsstand 026 ist im Projektstatus belegt; Migration 027 ist im Korrekturzweig als additiver Audit-Schutz ergänzt, noch keine Produktivfreigabe. [Review](REVIEW_ARENA_20261231.md) · [Status](PROJEKTSTATUS.md)
+
 [Zurück zur README](../README.md) · **Deutsch** · [English](DOCUMENTATION_EN.md)
 
 Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung in Deutschland. Das Projekt verbindet die Verwaltung von Betreuungsfällen mit der Transparenz und den Mitwirkungsmöglichkeiten betreuter Personen.

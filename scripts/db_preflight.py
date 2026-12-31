@@ -30,6 +30,19 @@ def show(result):
         print(result.stderr, end="", file=sys.stderr)
     return result.returncode
 
+# REV-20261231-001: successful CLI transport is not proof of a result.
+def diagnostic_result(result, *, schema_check=False):
+    rc = show(result)
+    if rc:
+        return rc
+    lines = result.stdout.strip().splitlines()
+    if not lines:
+        print("BS-M024-T000-V000-E016: missing diagnostic result", file=sys.stderr)
+        return 2
+    passed = lines[-1].startswith("PASS\t") if schema_check else lines[-1] == "PASS"
+    return 0 if passed else 2
+
+
 def preflight_session(database):
     r = mysql(database, "SELECT @@SESSION.foreign_key_checks,@@SESSION.unique_checks,@@SESSION.sql_mode;")
     if r.returncode:
@@ -67,8 +80,7 @@ def main():
         if rc:return rc
     if args.action=="check":
         result=mysql(args.database,f"CALL db_self_check({int(args.deep)});")
-        rc=show(result)
-        return rc or (0 if result.stdout.strip().splitlines()[-1].startswith("PASS\t") else 2)
+        return diagnostic_result(result, schema_check=True)
     if args.action=="candidate":
         try:
             values=json.loads(args.json_file.read_text(encoding="utf-8"))
@@ -79,8 +91,7 @@ def main():
             return 2
         # A schema check in the same SQL session precedes validation. No domain write.
         result=mysql(args.database,f"CALL db_assert_integrity(FALSE); CALL db_validate_candidate({literal(args.table)},{literal(args.operation)},{literal(encoded)});")
-        rc=show(result)
-        return rc or (0 if result.stdout.strip().splitlines()[-1]=="PASS" else 2)
+        return diagnostic_result(result)
     if args.action=="resolve":
         return show(mysql(args.database,f"CALL db_resolve_error({literal(args.table)},{literal(args.column)},{literal(args.constraint)},{args.errno});"))
     if args.action=="apply-test":

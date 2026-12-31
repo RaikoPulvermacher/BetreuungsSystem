@@ -429,3 +429,9 @@ Alle absichtlich ausgelösten SQL-Ablehnungen sind dokumentiert: [026](../databa
 
 
 **Hauptzweig-Nachtest / Main-branch retest, 27.12.2026:** Migration 026 in Hauptzweig `3c928ed2a8d1ef3eacccf8b1959c6759e2f7ea4e` integriert. 23:45:09 MEZ: `PASS 175 1870 0`, 23:45:13 MEZ Workflow erfolgreich abgeschlossen ([CI #122](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384)); sämtliche bisherigen Testgruppen, Rechtsdaten-Replay und Signaturfreigabe-Tests einschließlich konkurrierender Verwendung bestanden. [Originalprotokolle](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384/artifacts/18003619279). Keine produktive Abnahme. / All integration stages passed on main; no production acceptance.
+
+## 31.12.2026 – Externes Review und Korrekturzweig / External review and corrective branch
+
+**Basis / Baseline:** `fc092442fc0afa9067932e00f6bff37176a62a07`. Arena.ai-Review durch Destiny Rai-Ko Pulvermacher bereitgestellt; ChatGPT prüfte, reproduzierte und implementierte Korrekturen unter REV-20261231-001–007. Neue additive Migration 027 (zwei Audit-Trigger, keine neue Tabelle oder Feldkennung); frühere Migrationen und historische Baseline unverändert. / Review supplied by Destiny; ChatGPT counter-reviewed, reproduced and implemented fixes REV-20261231-001–007. Additive migration 027 introduces two audit triggers, no new table or field code; historical migrations and baseline preserved. 
+
+[Zweisprachiges Review, Fehlerkennungen, Gegenbeweise und offene Entscheidungen / bilingual review, issue IDs, counter-evidence and pending decisions](REVIEW_ARENA_20261231.md). Lokale Python-Tests: 11/11 neu plus 5/5 bestehend; MySQL-CI noch nicht bestätigt, kein Merge in main. / Local Python tests: 11/11 new plus 5/5 existing; MySQL CI not yet verified, no main merge. Historische Zahlen und Zeitpunkte bleiben unverändert. / Historical counts and timestamps preserved.

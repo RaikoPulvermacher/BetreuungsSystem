@@ -3,9 +3,10 @@
 No network access, no template approvals, no patient records, no overwrite of existing PDFs.
 Run after migration 009. Only use blank templates acquired from official sources.
 """
-import argparse, hashlib, json, os, re, shutil, uuid
+import argparse, hashlib, io, json, os, re, uuid
 from pathlib import Path
 from pypdf import PdfReader
+from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject
 
 def sqlstr(s):
     # Hex expression avoids SQL mode-dependent quoting and untrusted text injection.
@@ -13,22 +14,57 @@ def sqlstr(s):
         return "NULL"
     return "CONVERT(UNHEX('%s') USING utf8mb4)" % str(s).encode("utf-8").hex()
 
-def inspect_pdf(path, entry):
-    blob=path.read_bytes()
+# REV-20261231-005: walk reachable object dictionaries, not only top-level annotations.
+# This is a conservative screening step, NOT a PDF sanitizer or approval.
+def has_blocked_content(root):
+    stack = [root]
+    seen_refs = set()
+    seen_objects = set()
+    forbidden_keys = {"/AA", "/OpenAction", "/JS", "/JavaScript", "/EmbeddedFiles",
+                      "/EF", "/AF", "/XFA", "/RichMediaContent", "/RichMediaSettings",
+                      "/Movie", "/Sound", "/3D", "/Launch"}
+    dangerous_actions = {"/JavaScript", "/Launch", "/SubmitForm", "/ImportData", "/GoToR",
+                         "/GoToE", "/Rendition", "/Movie", "/Sound", "/RichMediaExecute",
+                         "/SetOCGState", "/Hide", "/ResetForm", "/Named", "/Thread"}
+    while stack:
+        obj = stack.pop()
+        if isinstance(obj, IndirectObject):
+            token = (obj.idnum, obj.generation)
+            if token in seen_refs:
+                continue
+            seen_refs.add(token)
+            obj = obj.get_object()
+        if not isinstance(obj, (DictionaryObject, ArrayObject)):
+            continue
+        if id(obj) in seen_objects:
+            continue
+        seen_objects.add(id(obj))
+        if len(seen_objects) > 100_000:
+            raise ValueError("PDF object screening limit exceeded")
+        if isinstance(obj, DictionaryObject):
+            if forbidden_keys.intersection(obj.keys()) or str(obj.get("/S")) in dangerous_actions:
+                return True
+            if str(obj.get("/Subtype")) in {"/FileAttachment", "/RichMedia", "/3D", "/Screen", "/Movie", "/Sound"}:
+                return True
+            stack.extend(obj.values())
+        else:
+            stack.extend(obj)
+    return False
+
+
+def inspect_pdf(path, entry, *, blob=None):
+    if blob is None:
+        blob=path.read_bytes()
     if len(blob)!=entry["bytes"] or hashlib.sha256(blob).hexdigest()!=entry["sha256"]:
         raise ValueError(f"{path.name}: official bytes changed; inspect and version a new manifest first")
     if not blob.startswith(b"%PDF-"):
         raise ValueError(f"{path.name}: not PDF")
-    r=PdfReader(path,strict=False)
+    r=PdfReader(io.BytesIO(blob),strict=False)
     if r.is_encrypted:
         raise ValueError("encrypted PDF")
     fields=r.get_fields() or {}
     root=r.trailer["/Root"]
-    acro=root.get("/AcroForm")
-    acro=acro.get_object() if acro else {}
-    names=root.get("/Names")
-    names=names.get_object() if names else {}
-    blocked=bool(root.get("/OpenAction") or root.get("/AA") or names.get("/JavaScript") or names.get("/EmbeddedFiles") or acro.get("/XFA"))
+    blocked=has_blocked_content(root)
     widgets={}
     count=0
     for page_no,page in enumerate(r.pages,1):
@@ -93,7 +129,8 @@ def main():
         if Path(fn).name!=fn or not re.fullmatch(r"[A-Za-z0-9_-]+\.pdf",fn):
             raise ValueError("unsafe filename")
         src=args.input_dir/fn
-        inventory=inspect_pdf(src,e)
+        blob=src.read_bytes()
+        inventory=inspect_pdf(src,e,blob=blob)
         template_id=str(uuid.uuid5(uuid.NAMESPACE_URL,e["source_pdf_url"]+"#"+e["sha256"]+":mapping1"))
         dest=target/"templates"/fn
         values=[template_id,e["form_code"],e["version_label"],e["source_pdf_url"],str(dest)]
@@ -103,12 +140,14 @@ def main():
             vals=[template_id,f"f{idx:03d}","acroform",m["data_key"],m["data_type"],m["label_de"],m["label_en"],"applicant",m["pdf_field_name"]]
             statements.append("INSERT INTO form_template_fields(template_id,field_code,render_mode,data_key,data_type,label_de,label_en,field_owner,pdf_field_name) VALUES ("+",".join(map(sqlstr,vals))+");")
         reports.append({"template_id":template_id,"form_code":e["form_code"],"sha256":e["sha256"],"blocked":e["render_mode"]=="unsupported","all_fields":inventory,"candidate_mappings":e["mappings"],"approved":False})
-        verified.append((src,dest))
+        verified.append((blob,dest))
     statements.append("COMMIT;")
     target.mkdir(mode=0o700,parents=True,exist_ok=False)
     (target/"templates").mkdir(mode=0o700)
-    for src,dest in verified:
-        shutil.copyfile(src,dest)
+    for blob,dest in verified:
+        # REV-20261231-005: persist exactly the bytes inspected and hashed.
+        with dest.open("xb") as output:
+            output.write(blob)
         os.chmod(dest,0o600)
     (target/"import.sql").write_text("\n".join(statements)+"\n",encoding="utf-8")
     (target/"inventory.json").write_text(json.dumps(reports,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
