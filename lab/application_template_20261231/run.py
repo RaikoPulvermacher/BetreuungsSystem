@@ -20,7 +20,14 @@ def demo():
     o.call('decide',proposal_id=p['proposal_id'],decision='approved')
     t=g.call('issue',proposal_id=p['proposal_id'],key_id='key-g1')
     applied=g.call('apply',proposal_id=p['proposal_id'],release_id=t['release_id'],confirm='SIMULATED_HARDWARE_CONFIRM',reason='fictional demo')
-    print(json.dumps({'before':r,'after':applied,'assistant':g.call('assistant',topic='amendment'),'audit':g.call('audit_status')},ensure_ascii=False,indent=2))
+    qr=c.call('qr_request',case_id='case-f1',fields=['address'],confirm='SIMULATED_DISCLOSURE_CONSENT')
+    grant=o.call('qr_approve',request_id=qr['request_id'])
+    redeemed=c.call('qr_redeem',grant_id=grant['grant_id'],raw_reference=grant['raw_reference'])
+    print(json.dumps({'before':r,'after':applied,'qr':{'fields':redeemed['fields'],'synthetic':True},
+                      'finance':g.call('finance',case_id='case-f1'),
+                      'forms':g.call('forms',case_id='case-f1'),
+                      'office':o.call('office_overview',case_id='case-f1'),
+                      'assistant':g.call('assistant',topic='amendment'),'audit':g.call('audit_status')},ensure_ascii=False,indent=2))
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

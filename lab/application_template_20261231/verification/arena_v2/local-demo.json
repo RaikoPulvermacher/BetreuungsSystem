@@ -1,0 +1,74 @@
+{
+  "before": {
+    "case_id": "case-f1",
+    "field": "address",
+    "value": "Fiktivstraße 1",
+    "revision": "rev-1",
+    "synthetic": true
+  },
+  "after": {
+    "case_id": "case-f1",
+    "revision": "rev-2-fictional",
+    "value": "Fiktivstraße 2",
+    "status": "applied",
+    "actor_membership_id": "member-g1",
+    "synthetic": true,
+    "sql_written": false
+  },
+  "qr": {
+    "fields": [
+      "address"
+    ],
+    "synthetic": true
+  },
+  "finance": {
+    "case_id": "case-f1",
+    "entries": [
+      {
+        "entry_id": "finance-f1",
+        "case_id": "case-f1",
+        "amount_cents": 12345,
+        "currency": "EUR",
+        "source_label": "Fiktiver Kontoauszug"
+      }
+    ],
+    "synthetic": true,
+    "sql_written": false
+  },
+  "forms": {
+    "case_id": "case-f1",
+    "entries": [
+      {
+        "form_family": "sgb12_basic",
+        "schema_version": 1,
+        "source": "Fiktive Normquelle",
+        "fields": [
+          "address"
+        ]
+      }
+    ],
+    "synthetic": true,
+    "sql_written": false
+  },
+  "office": {
+    "case_id": "case-f1",
+    "modules": [
+      "guardianship",
+      "finance",
+      "forms"
+    ],
+    "synthetic": true,
+    "sql_written": false
+  },
+  "assistant": {
+    "mode": "rules",
+    "advisory_text": "Submit an amendment, review the base revision, obtain human approval and a separate write release.",
+    "canonical": false,
+    "database_written": false,
+    "data_scope": "fixed_generic_synthetic_topic_only"
+  },
+  "audit": {
+    "chain_valid": true,
+    "scope": "in_memory_lab_only"
+  }
+}

@@ -591,3 +591,12 @@ Neue Institutionen, Formularfamilien, Module, Sprachen und Adapter möglichst ü
 **31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
 
 Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freigabe; reale Provider und Hardware NOT_RUN. / SQL adapter with actor binding and atomic release; live providers and physical hardware NOT_RUN.
+
+
+## 31.12.2026 – APP-V2-20261231 / Parallel experimental integration
+
+**31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen.
+
+**31 Dec 2026 – APP-V2-20261231:** Phase 2B remains open; phases 3, 4 and initial parts of phase 5 proceed experimentally in parallel. [Standalone handover](UEBERGABE_20261231.md) with setup, interface contract, module status and acceptance gates. Arena v2 archive preserved byte-for-byte; QR read release, office/finance/form metadata integrated in the shared template. 19/19 template tests PASS. Unsafe SQL mirror excluded; SQL atomicity, actual hardware and QR device acceptance remain open.
+
+APP-V2-001: revoked registration defect reproduced; no register route in shared lab. APP-V2-002: SQL failure/memory inconsistency reproduced; unsafe mirror excluded, SQL fix OPEN. APP-V2-003: one grant per request selected, replay/revocation tested. APP-V2-004: preview-only login kept out of shared service. Independent original checks 9/9 HTTP, 7/7 offline E2E + 1 NOT_RUN, 29/29 lab; integrated 19/19. Separate evidence, not summed. Historical migrations, baseline and original archives unchanged.

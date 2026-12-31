@@ -8,6 +8,7 @@ import threading
 from security_lab.audit import AuditLog
 from security_lab.lifecycle import KeyLifecycleService, CredentialState
 from .assistant import Assistant
+from .modules import Modules, MODULE_ACTIONS
 
 class Denied(PermissionError):
     pass
@@ -28,6 +29,7 @@ class MasterService:
         self.handles = {}
         self.tickets = {}
         self.drafts = {}
+        self.modules = Modules(self)
 
     @staticmethod
     def _text(data,key,limit=300):
@@ -40,7 +42,7 @@ class MasterService:
         # Role-select is a test harness, NOT an identity provider.
         if not isinstance(code,str) or not secrets.compare_digest(code,self.lab_code):
             raise Denied('LAB_ACCESS_DENIED')
-        if role not in self.fixture.sessions:
+        if not isinstance(role,str) or role not in self.fixture.sessions:
             raise Denied('UNKNOWN_LAB_ROLE')
         raw = self.fixture.sessions[role].raw_token
         session = self.auth.session_from_token(raw)
@@ -102,6 +104,8 @@ class MasterService:
 
     def _dispatch(self, raw, s, principal, handle, action, d):
         if action not in ACTIONS: raise ValueError('UNKNOWN_ACTION')
+        if action in MODULE_ACTIONS:
+            return self.modules.dispatch(raw,s,principal,action,d)
         if action=='logout':
             self.handles.pop(handle,None); return {'logged_out':True}
         if action=='read':
@@ -147,6 +151,8 @@ class MasterService:
             # provide its own independently signed proof; this route is NOT production.
             signature=self.releases.sign(ticket,self.fixture.hardware,self.fixture.pin,
                                          self._text(d,'reason'))
+            # APP-V2-002: no SQL mirror; do not enable persistence until the
+            # release, revision and audit can commit atomically in one transaction.
             r=self.amendments.apply(p.proposal_id,raw,signature)
             self.tickets.pop(release_id,None)
             return {'case_id':r.case_id,'revision':r.revision,'value':r.value,'status':'applied',
@@ -174,4 +180,4 @@ class MasterService:
             return {'chain_valid':self.audit.verify_chain(),'scope':'in_memory_lab_only'}
         raise ValueError('UNKNOWN_ACTION')
 
-ACTIONS={'logout','read','propose','decide','issue','apply','key_status','key_loss','save_draft','list_drafts','audit_status'}
+ACTIONS=MODULE_ACTIONS | {'logout','read','propose','decide','issue','apply','key_status','key_loss','save_draft','list_drafts','audit_status'}

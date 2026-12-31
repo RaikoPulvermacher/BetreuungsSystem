@@ -1,0 +1,63 @@
+test_client_cannot_read_guardian_local_notes (__main__.HttpApiTest.test_client_cannot_read_guardian_local_notes) ... HTTP POST /api/lab/login 200
+HTTP POST /api/ai/local-note 201
+HTTP POST /api/lab/login 200
+HTTP GET /api/ai/local-notes 403
+ok
+test_client_reads_own_case_but_cannot_write_or_use_assistant (__main__.HttpApiTest.test_client_reads_own_case_but_cannot_write_or_use_assistant) ... HTTP POST /api/lab/login 200
+HTTP GET /api/case 200
+HTTP GET /api/finance 403
+HTTP POST /api/chat 403
+HTTP POST /api/guardian/apply 403
+HTTP POST /api/proposals 201
+HTTP GET /api/proposals 200
+ok
+test_cross_case_and_unknown_case_are_denied (__main__.HttpApiTest.test_cross_case_and_unknown_case_are_denied) ... HTTP POST /api/lab/login 200
+HTTP GET /api/case 403
+HTTP GET /api/case 403
+ok
+test_guardian_chat_saves_only_local_note (__main__.HttpApiTest.test_guardian_chat_saves_only_local_note) ... HTTP POST /api/lab/login 200
+HTTP POST /api/chat 200
+HTTP GET /api/ai/local-notes 200
+ok
+test_guardian_key_registration_is_simulated_and_role_bound (__main__.HttpApiTest.test_guardian_key_registration_is_simulated_and_role_bound) ... HTTP POST /api/lab/login 200
+HTTP POST /api/keys/register 201
+HTTP POST /api/lab/login 200
+HTTP POST /api/keys/register 403
+ok
+test_health_and_login_are_explicit_lab_boundaries (__main__.HttpApiTest.test_health_and_login_are_explicit_lab_boundaries) ... HTTP GET /api/health 200
+HTTP GET /api/lab/session 401
+HTTP POST /api/lab/login 200
+ok
+test_office_review_and_guardian_dongle_write (__main__.HttpApiTest.test_office_review_and_guardian_dongle_write) ... HTTP POST /api/lab/login 200
+HTTP POST /api/proposals 201
+HTTP POST /api/lab/login 200
+HTTP POST /api/office/decisions 200
+HTTP POST /api/guardian/apply 403
+HTTP POST /api/lab/login 200
+HTTP POST /api/guardian/apply 200
+ok
+test_qr_case_and_role_boundaries (__main__.HttpApiTest.test_qr_case_and_role_boundaries) ... HTTP POST /api/lab/login 200
+HTTP POST /api/qr/requests 404
+HTTP POST /api/qr/requests 400
+HTTP POST /api/lab/login 200
+HTTP POST /api/qr/requests 403
+HTTP POST /api/qr/approvals 404
+HTTP POST /api/lab/login 200
+HTTP POST /api/qr/requests 403
+ok
+test_synthetic_qr_grant_flow_and_replay_protection (__main__.HttpApiTest.test_synthetic_qr_grant_flow_and_replay_protection) ... HTTP POST /api/lab/login 200
+HTTP POST /api/qr/requests 201
+HTTP POST /api/qr/approvals 403
+HTTP POST /api/lab/login 200
+HTTP POST /api/qr/approvals 200
+HTTP POST /api/qr/redeem 403
+HTTP POST /api/lab/login 200
+HTTP POST /api/qr/redeem 403
+HTTP POST /api/qr/redeem 200
+HTTP POST /api/qr/redeem 403
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.056s
+
+OK

@@ -54,6 +54,8 @@ PR #4 importiert die unabhängigen Prototypen und Nachweise ohne Produktionsverb
 
 **31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
 
+**31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen.
+
 ## English
 
 The owner prioritizes central security. Independent application prototypes may be developed in parallel using synthetic data, simulated keys and sandbox adapters; no production connection before central authorization is implemented and accepted. This supplements the bottom-up roadmap without waiving release gates. The architecture uses one authoritative database, a versioned API and a shared identity/session/organization/case/module/object/field/operation authorization chain, deny by default. No direct SQL access from end users, browsers, app or AI. Authorized reads do not need a hardware write approval; canonical mutations require a specific cryptographic approval and applicable domain authorization. Narrowly scoped suggestion/message/audit services remain separate. Existing offline Python simulations are not a production API/DB guard. Hardware standard and least-privilege/service-role decisions are still open.
@@ -62,3 +64,6 @@ APP-P01 key management: lifecycle model tested, UI planned. APP-P02 guardian por
 
 
 **31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
+
+
+**31 Dec 2026 – APP-V2-20261231:** Phase 2B remains open; phases 3, 4 and initial parts of phase 5 proceed experimentally in parallel. [Standalone handover](UEBERGABE_20261231.md) with setup, interface contract, module status and acceptance gates. Arena v2 archive preserved byte-for-byte; QR read release, office/finance/form metadata integrated in the shared template. 19/19 template tests PASS. Unsafe SQL mirror excluded; SQL atomicity, actual hardware and QR device acceptance remain open.
