@@ -466,3 +466,8 @@ Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow
 - Neue Planung [APP-P01–06](ANWENDUNGSMODULE_20261231.md): getrennte isolierte Anwendungsprototypen; keine neue UI in diesem Dokumentationsstand. Zentrales Sicherheitsfundament hat Vorrang. Formale Phase 2B bleibt offen. Main unverändert, alle PRs Entwürfe, kein Merge.
 
 English: timestamps are actual completed workflow updates from GitHub (CET); no working hours inferred. Original prior history preserved. Independent Arena evidence and ChatGPT reproduction distinguished; prototypes not production security. Current planning enables parallel synthetic application prototypes without waiving core/API/hardware gates.
+
+
+## Nachtrag 31.12.2026 – Physischer Datenträgerschutz / Physical storage protection
+
+**DEC-20261231-DP-001 / F18-DP:** Anforderung Destiny Rai-Ko Pulvermacher, Ausarbeitung ChatGPT; standardisierte Datenträger- und Backupverschlüsselung mit getrennter Server-/Recovery-Schlüsselverwaltung als zusätzliche Schicht. [Roadmap und SEC-19–22](DATENTRAEGERSCHUTZ_20261231.md). Phase 2B Entwurf, Phase 8 verbindliche Abnahme; alle vier neuen Tests NOT_RUN. Keine SQL-/Programmänderung, keine produktive Einrichtung oder neue Hardwareprüfung. / Design addition only; no code or SQL change, deployment or new hardware testing. No phase advancement.

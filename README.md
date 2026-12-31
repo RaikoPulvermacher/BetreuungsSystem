@@ -246,6 +246,10 @@ Migrationen 016–023 ergänzen 68 Tabellen, Initiativen, Büro-Posteingang, Arb
 
 <a name="finanzmodul-und-ki-api--financial-module-and-llm-api"></a>
 
+#### 31.12.2026 – Geplanter physischer Datenträgerschutz
+
+F18-DP / DEC-20261231-DP-001: zusätzliche standardisierte Datenträger- und Backupverschlüsselung, getrennte Server-/Recovery-Schlüssel statt persönlicher Betreuer-Dongles; Phase 2B Entwurf, Phase 8 Abnahme SEC-19–22 (alle NOT_RUN). [Detailroadmap](docs/DATENTRAEGERSCHUTZ_20261231.md). Keine Implementierung oder Produktivfreigabe.
+
 ### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
 
 FastAPI, zentrale Resolver, API-Verträge, Schreibtransaktionen und autorisierte Modul-Dienste. Keine produktive API. [OpenAPI-Vertrag](api/openapi.json) · [KI-Auskunft als optionales Lesemodul](docs/KI_API.md).
@@ -270,7 +274,7 @@ Betreuer- und Betreutenportal, Finanzen, Fallstatus, Termine, Dokumente, Änderu
 
 ### Phase 8 – System-, Sicherheits- und Betriebsabnahme (offen)
 
-Reale getrennte Server, Netz, TLS, Daten- und Schlüsselschutz, Rechte, physische Hardware, Backup/Restore, Last, Barrierefreiheit, Datenschutz und vollständige Anwendungstests. Simulationsergebnisse sind keine Abnahme.
+Reale getrennte Server, Netz, TLS, Daten- und Schlüsselschutz, Rechte, physische Hardware, Backup/Restore, Last, Barrierefreiheit, Datenschutz und vollständige Anwendungstests. Simulationsergebnisse sind keine Abnahme. [F18-DP / SEC-19–22: physischer Datenträgerschutz](docs/DATENTRAEGERSCHUTZ_20261231.md).
 
 ### Phase 9 – Kontrollierte Pilotfreigabe (offen)
 
@@ -282,7 +286,7 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 
 #### Entwicklungschronik (22.–31.12.2026)
 
-**Projektbeginn: 22.12.2026, 12:50:07 MEZ (UTC+01:00).** Nachweisstand: 31.12.2026, 10:45:31 MEZ. Zeitangaben stammen aus GitHub-Commits, Workflow-Metadaten und Originalprotokollen; keine gemessenen Arbeitsstunden.
+**Projektbeginn: 22.12.2026, 12:50:07 MEZ (UTC+01:00).** Nachweisstand: 31.12.2026 (einschließlich nachfolgender Planungsentscheidung). Zeitangaben stammen aus GitHub-Commits, Workflow-Metadaten und Originalprotokollen; keine gemessenen Arbeitsstunden.
 
 | Datum/Uhrzeit (MEZ) | Entwicklung | Nachweis |
 | --- | --- | --- |
@@ -315,6 +319,7 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 | 31.12.2026 10:38:16 | Gemeinsamer geprüfter Stand in main übernommen; 28 historische und 99 Labor-Blobs unverändert | [Merge](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/2d829d5c76ab5b02fce9c7a560fd77e009a937ec) |
 | 31.12.2026 10:43:58 | Alle drei automatischen Hauptzweig-Nachtests erfolgreich abgeschlossen | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
 | 31.12.2026 10:45:31 | README in aufsteigender Phasenfolge (DE/EN) neu strukturiert, Programmcode unverändert | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
+| 31.12.2026 (Entwurf) | F18-DP: Datenträger-/Backupverschlüsselung als Roadmap-Anforderung ergänzt; SEC-19–22 NOT_RUN | [Entwurf](docs/DATENTRAEGERSCHUTZ_20261231.md) |
 
 **Vollständiges Register:** [Entwicklungschronik mit Commit- und Workflow-Nachweisen](docs/ENTWICKLUNGSHISTORIE.md) · [Test- und Fehlerhistorie](docs/TESTHISTORIE.md). Historischer Zählstand vom 27.12.2026: 217 erreichbare Commits, 119 Workflow-Läufe (106 erfolgreich, 13 fehlgeschlagen, jeweils letzter Versuch); auch ältere Fehlversuche, Korrekturen und Nachtests bleiben dokumentiert. Für jede weitere Erweiterung werden Zeit, Commit, Teststatus, Fehler, Korrektur und Nachtest nachgetragen. Ausführliche Nachweise der aktuellen Meilensteine stehen innerhalb der jeweiligen Phase; die Chronik wird zusätzlich fortgeschrieben.
 
@@ -578,6 +583,10 @@ Migrations 016–023 add 68 tables, initiative links, office intake, workflows, 
 
 **Current development snapshot:** 27 additive SQL migrations. No new table or field code in 027; last documented inventory 175 tables and 1,870 field codes (026). Database and laboratory tests do not establish production acceptance. LAB-20261231-001 (trusted actor binding), DB-06/07, DB-09, DB-10/11 and other acceptance decisions remain open. [Project status](docs/PROJEKTSTATUS.md) · [Test history](docs/TESTHISTORIE.md). Separate experimental applications ([APP-P01–06](docs/ANWENDUNGSMODULE_20261231.md)) may be prepared without waiving phase gates.
 
+#### 31 December 2026 – Planned physical storage protection
+
+F18-DP / DEC-20261231-DP-001: standard storage and backup encryption with server/recovery keys separated from guardian tokens; phase 2B design, phase 8 acceptance SEC-19–22 (all NOT_RUN). [Detailed roadmap](docs/DATENTRAEGERSCHUTZ_20261231.md). Not implemented or production-approved.
+
 ### Phase 3 – Backend and data resolver (experimentally prepared)
 
 FastAPI, canonical resolvers, API contracts, write transactions and authorized module services. No production API. [OpenAPI contract](api/openapi.json) · [Optional read-only AI assistant](docs/KI_API.md).
@@ -600,7 +609,7 @@ Guardian/client portals, finance, case status, appointments, documents, amendmen
 
 ### Phase 8 – System, security and operational acceptance (pending)
 
-Real separate hosts, network/TLS, data and key protection, permissions, physical hardware, backups/restoration, load, accessibility, privacy and complete application tests. Simulation is not acceptance.
+Real separate hosts, network/TLS, data and key protection, permissions, physical hardware, backups/restoration, load, accessibility, privacy and complete application tests. Simulation is not acceptance. [F18-DP / SEC-19–22: physical storage protection](docs/DATENTRAEGERSCHUTZ_20261231.md).
 
 ### Phase 9 – Controlled pilot release (pending)
 
@@ -610,7 +619,7 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 
 #### Development history (22–31 December 2026)
 
-**Project start: 22 December 2026, 12:50:07 CET (UTC+01:00).** Evidence snapshot: 31 December 2026, 10:45:31 CET. Times are taken from GitHub commits, workflow metadata and original logs; they are not measured working hours.
+**Project start: 22 December 2026, 12:50:07 CET (UTC+01:00).** Evidence snapshot: 31 December 2026 (including subsequent design decision). Times are taken from GitHub commits, workflow metadata and original logs; they are not measured working hours.
 
 | Date/time (CET, DD.MM.YYYY) | Development | Evidence |
 | --- | --- | --- |
@@ -643,6 +652,7 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 | 31.12.2026 10:38:16 | Verified combined snapshot merged into main; 28 historical and 99 lab blobs unchanged | [Merge](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/2d829d5c76ab5b02fce9c7a560fd77e009a937ec) |
 | 31.12.2026 10:43:58 | All three automated main-branch retests passed | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
 | 31.12.2026 10:45:31 | README restructured in ascending phase order (DE/EN), source code unchanged | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
+| 31.12.2026 (design) | F18-DP: physical storage/backup encryption added to roadmap; SEC-19–22 NOT_RUN | [Design](docs/DATENTRAEGERSCHUTZ_20261231.md) |
 
 **Full register:** [Development history with commit and workflow evidence](docs/ENTWICKLUNGSHISTORIE.md) · [Test and failure history](docs/TESTHISTORIE.md). Historical count on 27 December 2026: 217 reachable commits, 119 workflow runs (106 successful and 13 failed, latest attempt each); earlier failures, fixes and retests remain documented. Future extensions record timestamp, commit, test status, errors, fix and retest. Further evidence remains within the corresponding phase; this chronology is also maintained.
 

@@ -4,6 +4,8 @@
 
 PRs #2–#4 sind in diesem Integrationsstand zusammengeführt; 27 Migrationen, Quellenkandidaten weiterhin nicht freigegeben, Labor experimentell. [Integrationsprotokoll und CI-Nachweise](INTEGRATION_ARENA_20261231.md). / This snapshot combines PRs #2–#4; see integration record for CI and merge evidence. No production acceptance.
 
+**Planungsnachtrag 31.12.2026:** [F18-DP / DEC-20261231-DP-001](DATENTRAEGERSCHUTZ_20261231.md): eigenständiger physischer Datenträger- und Backupschutz, separate Server-/Recovery-Schlüssel, SEC-19–22 geplant (NOT_RUN). Phase 2B Entwurf, Phase 8 Abnahme. / Additional physical storage and backup protection; planned only, no code, hardware or production acceptance.
+
 ## Historische Einzelzweige vor Integration / Historical separate branch snapshots before integration – 31.12.2026
 
 | Teilstand / State | Nachweis / Evidence | Grenze / Boundary |
