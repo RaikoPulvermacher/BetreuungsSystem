@@ -52,3 +52,8 @@ The template uses synthetic memory records and simulated hardware, not MySQL, ge
 APP-TPL-001: both original Arena app versions returned active on re-registering a lost key although registry status was revoked. New template reads authoritative status and exposes no re-registration route; regression verifies revocation and prevents re-login. Full replacement API is pending. APP-TPL-002: common service uses server-side session identity, tested locally and over HTTP; not a fix of SQL LAB001. First demo call failed due to wrong decision literal; corrected rerun passed. First original-test invocation had four import errors due to path; corrected invocation passed without modifying the lab.
 
 Actual results: T-APP-TPL-01 12/12 PASS (1.115 s); T-APP-TPL-02 29/29 PASS (2.223 s); T-APP-TPL-03 demo PASS. Logs linked above. NOT_RUN: paid OpenAI call, live local model, interactive browser use, MySQL adapter, physical hardware, actual identity and production/privacy acceptance. No API cost. Official technical sources and integrity evidence above. No absolute security claim.
+
+
+### CI-Nachtrag / CI follow-up (31.12.2026)
+
+[Actions 53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071), Commit `33c5095291c8e0b9ecd917977bdc7c6a9dedadaf`: **SUCCESS**. Job template: Abhängigkeiten installiert, 12 neue Tests, lokaler Demoaufruf und beide Archiv-SHA-256-Prüfungen erfolgreich (Schritte 4–7). 128 geschützte Git-Blobs unverändert. / Dependency setup, 12 tests, demo and both archive hash checks successful; 128 protected Git blobs unchanged. Documentation-only follow-up; no new SQL, hardware, provider or production test, draft PR #12 remains unmerged.
