@@ -525,3 +525,9 @@ Merged after successful PR CI and repeated successful main push CI. Exact tested
 ## 31.12.2026 – Community-Standards / Community standards
 
 Projektleitung beauftragt zweisprachigen Verhaltenskodex, Beitragsleitfaden, Sicherheitsrichtlinie, Issue- und Pull-Request-Vorlagen. Reine Dokumentation/Repository-Vorlagen; keine Änderung an Lizenz, Core, Migrationen oder Abnahmegrenzen. Sicherheitsbefunde vertraulich, keine produktiven Daten. / Project owner requested bilingual conduct, contribution, security and issue/PR templates. Documentation only; no license, core, migration or acceptance-gate changes. Confidential reporting and synthetic data only.
+
+## 31.12.2026 – PORL 1.1 / License transition
+
+Die Rechteinhaberin hat die kumulative PORL 1.1 für eigene Projektbestandteile freigegeben; Punkte 1–6 bleiben wörtlich erhalten, Punkte 7–16 ergänzt. Offizielle Lizenzfreigabe: [PORL PR #1](https://github.com/RaikoPulvermacher/PORL/pull/1), Commit `7e1662018e62ffa392f266c872e9c18d92cfa788`. [Lizenzzuordnung](../LICENSE-SCOPE.md), [historische PORL 1.0](../licenses/PORL-1.0.md) und Beitragsregeln dokumentiert. Keine Änderung an Software, SQL, Originalarchiven, Adrians Baseline oder Phasenstatus. Zenodo/DOI ausstehend.
+
+The rights holder adopted cumulative PORL 1.1 for own project components. Provisions 1–6 are verbatim, 7–16 appended. [Official release PR](https://github.com/RaikoPulvermacher/PORL/pull/1); [license scope](../LICENSE-SCOPE.md) and [historical PORL 1.0](../licenses/PORL-1.0.md). No change to code, SQL, original archives, Adrian's baseline or phase status. Zenodo/DOI pending.
