@@ -1,5 +1,7 @@
 # Projektstatus / Project status
 
+**RES-20261231-001 – Ressourcenlage / Resource boundary (31.12.2026):** Eigenständig geführte KI-unterstützte Einzelentwicklung ohne verfügbares Projektbudget für eine eigene physische Test-/Produktionsinfrastruktur, nach Angabe der Projektleitung. Praktische SQL-Nachweise und Simulationen sind vorhanden; reale Hardware-, Netz-, Datenträger-, Betriebs- und unabhängige Sicherheitsabnahmen bleiben ressourcenabhängig und offen. Die Bewertung muss implementiert/getestet, simuliert, geplant, FAIL und NOT_RUN getrennt halten. Keine Herabsetzung der Sicherheitsanforderungen; Phase 2B bleibt aktiv. / Independently led AI-assisted solo development without an available dedicated infrastructure budget, as stated by the project owner. Practical SQL evidence and simulations exist; physical hardware, networking, storage, operations and independent acceptance remain resource-dependent and pending. Distinguish implemented/tested, simulated, planned, FAIL and NOT_RUN. All safety gates remain mandatory. [Roadmap](ROADMAP.md).
+
 **Zweite externe Tiefenprüfung / Second external deep review (31.12.2026):** [EXT-20261231-002](ARENA_TIEFENPRUEFUNG_20261231.md). Arena current-main: 61 PASS; schema drift 58/58; core smoke 32/32; actor and privileged audit DDL findings remain open. Offline countercheck 4/4 + 9/9; archive verified. Phase 2B remains active; no production acceptance. / Phase 2B bleibt offen, keine Produktivfreigabe.
 
 ## Gemeinsamer Entwicklungsstand / Combined development state – 31.12.2026
