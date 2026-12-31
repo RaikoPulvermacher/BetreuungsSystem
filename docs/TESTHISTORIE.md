@@ -247,3 +247,10 @@ Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freiga
 ### CI-Nachtrag / CI follow-up (31.12.2026)
 
 [Actions 53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071), Commit `33c5095291c8e0b9ecd917977bdc7c6a9dedadaf`: **SUCCESS**. Job template: Abhängigkeiten installiert, 12 neue Tests, lokaler Demoaufruf und beide Archiv-SHA-256-Prüfungen erfolgreich (Schritte 4–7). 128 geschützte Git-Blobs unverändert. / Dependency setup, 12 tests, demo and both archive hash checks successful; 128 protected Git blobs unchanged. Documentation-only follow-up; no new SQL, hardware, provider or production test, draft PR #12 remains unmerged.
+
+
+### 31.12.2026 – Integration in main / Main integration (APP-TPL-20261231)
+
+[Pull Request #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12) nach zwei erfolgreichen CI-Läufen zusammengeführt: [53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071) und [53000125830](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830). Geprüfter Head `8d8a39c08bb68a2a3d043491166e312183a3b2fe`, Merge `8eb3a3bc518f7c929218df4c5c08fb2bc9938aa5`. Git-Tree des Merge-Commits exakt identisch zum geprüften Head; 128/128 geschützte Dateien und beide Arena-ZIP-Blobs unverändert. CI-Nachweis: 12 neue Tests, lokaler Demoaufruf und Archiv-Hashprüfung erfolgreich. Kein separater Push-Testlauf auf diesem Merge-Commit beobachtet. Dieser Nachtrag ändert ausschließlich Dokumentation. SQL-Anbindung, echte Hardware und produktive Abnahme weiterhin NOT_RUN.
+
+Merged after both successful CI runs; exact merge tree equals tested PR head, 128/128 protected files and both Arena ZIP blobs unchanged. The 12 new tests, local demo and archive hash checks passed. No separate post-merge push test observed. This follow-up changes documentation only; SQL adapter, physical hardware and production acceptance remain NOT_RUN.

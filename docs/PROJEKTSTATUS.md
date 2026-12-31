@@ -178,3 +178,10 @@ Fehlschläge und übersprungene Tests bleiben einschließlich Ursachen, Korrektu
 **31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
 
 Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freigabe; reale Provider und Hardware NOT_RUN. / SQL adapter with actor binding and atomic release; live providers and physical hardware NOT_RUN.
+
+
+### 31.12.2026 – Integration in main / Main integration (APP-TPL-20261231)
+
+[Pull Request #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12) nach zwei erfolgreichen CI-Läufen zusammengeführt: [53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071) und [53000125830](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830). Geprüfter Head `8d8a39c08bb68a2a3d043491166e312183a3b2fe`, Merge `8eb3a3bc518f7c929218df4c5c08fb2bc9938aa5`. Git-Tree des Merge-Commits exakt identisch zum geprüften Head; 128/128 geschützte Dateien und beide Arena-ZIP-Blobs unverändert. CI-Nachweis: 12 neue Tests, lokaler Demoaufruf und Archiv-Hashprüfung erfolgreich. Kein separater Push-Testlauf auf diesem Merge-Commit beobachtet. Dieser Nachtrag ändert ausschließlich Dokumentation. SQL-Anbindung, echte Hardware und produktive Abnahme weiterhin NOT_RUN.
+
+Merged after both successful CI runs; exact merge tree equals tested PR head, 128/128 protected files and both Arena ZIP blobs unchanged. The 12 new tests, local demo and archive hash checks passed. No separate post-merge push test observed. This follow-up changes documentation only; SQL adapter, physical hardware and production acceptance remain NOT_RUN.

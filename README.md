@@ -269,7 +269,7 @@ Das BetreuungsSystem ist ein eigenständig geführtes, KI-unterstütztes Entwick
 
 [Prüfnachweise](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Datenträgerschutz](docs/DATENTRAEGERSCHUTZ_20261231.md)
 
-**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](docs/ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
+**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](docs/ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten. In `main` integriert ([PR #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12), [CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830)).
 
 ### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
 
@@ -630,7 +630,7 @@ BetreuungsSystem is an independently led, AI-assisted solo development project w
 
 [Evidence](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Physical storage protection](docs/DATENTRAEGERSCHUTZ_20261231.md)
 
-**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](docs/ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
+**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](docs/ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved. Merged into `main` ([PR #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12), [CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830)).
 
 ### Phase 3 – Backend and data resolver (experimentally prepared)
 
