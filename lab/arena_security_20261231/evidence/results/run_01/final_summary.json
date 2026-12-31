@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-31",
+  "timezone": "Europe/Berlin",
+  "scope": "isolated simulations and synthetic MySQL tests with fictional data only",
+  "main_repository": {
+    "path": "/home/user/BetreuungsSystem",
+    "branch": "main",
+    "commit": "fc092442fc0afa9067932e00f6bff37176a62a07",
+    "clean": true,
+    "push_or_merge": false
+  },
+  "lab_unit_tests": {
+    "status": "OK",
+    "tests": 29,
+    "log": "results/lifecycle_tests_final.log"
+  },
+  "project_runs": {
+    "initial": {
+      "counts": {
+        "BLOCKED": 4,
+        "NOT_RUN": 1,
+        "PASS": 47
+      },
+      "summary": "results/project_regression_summary.json",
+      "note": "four entries blocked by memory guard; legal snapshots not run"
+    },
+    "pr_followup": {
+      "counts": {
+        "PASS": 33
+      },
+      "summary": "results/remaining_regression_summary.json",
+      "note": "separate fresh disposable database run; do not add counts to initial run"
+    }
+  },
+  "office_simulation": {
+    "status": "PASS_SIMULATION_ONLY",
+    "fixture": {
+      "guardians": 5,
+      "office_staff": 3,
+      "fictional_persons": 100,
+      "fictional_cases": 100,
+      "real_personal_data": false
+    },
+    "workflow": {
+      "read": {
+        "operations": 100,
+        "duration_seconds": 0.001091,
+        "operations_per_second": 91636.015
+      },
+      "proposal": {
+        "operations": 100,
+        "duration_seconds": 0.002319,
+        "operations_per_second": 43113.279
+      },
+      "office_decision": {
+        "operations": 100,
+        "duration_seconds": 0.001595,
+        "operations_per_second": 62709.921
+      },
+      "qr_release": {
+        "operations": 100,
+        "duration_seconds": 0.026565,
+        "operations_per_second": 3764.396
+      }
+    },
+    "representative_hardware_write_simulations": 1,
+    "approved_but_not_written": 99,
+    "negative_checks": {
+      "cross_case_read": true,
+      "client_cannot_decide": true,
+      "write_without_release": true,
+      "deadline_remains_pending": true
+    },
+    "audit_events": 100,
+    "audit_chain_valid": true,
+    "duration_seconds": 0.321472,
+    "memory": {
+      "process_rss_mib": 32.57,
+      "available_mib": 615.83
+    },
+    "limitations": "In-memory test model only; no API, SQL, physical hardware, production security or scalability guarantee."
+  },
+  "sql_load_stages": [
+    {
+      "status": "PASS",
+      "target_persons": 10,
+      "workers": 2,
+      "seed": {
+        "persons": 10,
+        "cases": 10,
+        "amendments": 10
+      },
+      "workload_coverage": {
+        "expected_persons": 10,
+        "processed_operations": 10,
+        "unique_person_ids": 10,
+        "all_once": true
+      },
+      "operations": 34,
+      "workload_duration_seconds": 0.023,
+      "latency_seconds": {
+        "p50": 0.000235,
+        "p95": 0.000381,
+        "max": 0.000464
+      },
+      "privilege_checks": {
+        "delete": "BLOCKED",
+        "truncate": "BLOCKED",
+        "drop": "BLOCKED",
+        "create": "BLOCKED",
+        "grant": "BLOCKED"
+      },
+      "worker_errors": []
+    },
+    {
+      "status": "PASS",
+      "target_persons": 100,
+      "workers": 2,
+      "seed": {
+        "persons": 100,
+        "cases": 100,
+        "amendments": 100
+      },
+      "workload_coverage": {
+        "expected_persons": 100,
+        "processed_operations": 100,
+        "unique_person_ids": 100,
+        "all_once": true
+      },
+      "operations": 334,
+      "workload_duration_seconds": 0.059,
+      "latency_seconds": {
+        "p50": 0.000213,
+        "p95": 0.000516,
+        "max": 0.000927
+      },
+      "privilege_checks": {
+        "delete": "BLOCKED",
+        "truncate": "BLOCKED",
+        "drop": "BLOCKED",
+        "create": "BLOCKED",
+        "grant": "BLOCKED"
+      },
+      "worker_errors": []
+    },
+    {
+      "status": "PASS",
+      "target_persons": 1000,
+      "workers": 4,
+      "seed": {
+        "persons": 1000,
+        "cases": 1000,
+        "amendments": 1000
+      },
+      "workload_coverage": {
+        "expected_persons": 1000,
+        "processed_operations": 1000,
+        "unique_person_ids": 1000,
+        "all_once": true
+      },
+      "operations": 3336,
+      "workload_duration_seconds": 0.414,
+      "latency_seconds": {
+        "p50": 0.000342,
+        "p95": 0.001064,
+        "max": 0.008732
+      },
+      "privilege_checks": {
+        "delete": "BLOCKED",
+        "truncate": "BLOCKED",
+        "drop": "BLOCKED",
+        "create": "BLOCKED",
+        "grant": "BLOCKED"
+      },
+      "worker_errors": []
+    },
+    {
+      "status": "PASS",
+      "target_persons": 10000,
+      "workers": 4,
+      "seed": {
+        "persons": 10000,
+        "cases": 10000,
+        "amendments": 10000
+      },
+      "workload_coverage": {
+        "expected_persons": 10000,
+        "processed_operations": 10000,
+        "unique_person_ids": 10000,
+        "all_once": true
+      },
+      "operations": 33336,
+      "workload_duration_seconds": 3.431,
+      "latency_seconds": {
+        "p50": 0.0003,
+        "p95": 0.00094,
+        "max": 0.009796
+      },
+      "privilege_checks": {
+        "delete": "BLOCKED",
+        "truncate": "BLOCKED",
+        "drop": "BLOCKED",
+        "create": "BLOCKED",
+        "grant": "BLOCKED"
+      },
+      "worker_errors": []
+    }
+  ],
+  "recovery_simulation": {
+    "status": "PASS_SIMULATION_ONLY",
+    "real_personal_data": false,
+    "databases": [
+      "lab_recovery_source_test",
+      "lab_recovery_restore_test",
+      "lab_recovery_latest_test"
+    ],
+    "limitations": "Plaintext fictional dump; no encryption, crash/power-loss, physical backup or production recovery guarantee.",
+    "old_restore": {
+      "persons": 100,
+      "cases": 100,
+      "audits": 1,
+      "marker": "Fiktivstraße 1"
+    },
+    "latest_restore": {
+      "persons": 100,
+      "cases": 100,
+      "audits": 2,
+      "marker": "Fiktivstraße 2"
+    },
+    "old_restore_repeat": {
+      "persons": 100,
+      "cases": 100,
+      "audits": 1,
+      "marker": "Fiktivstraße 1"
+    },
+    "dump_files": {
+      "/home/user/BetreuungsSystem_Sicherheitslabor_20261231/results/recovery_dump_old.sql": {
+        "bytes": 9814,
+        "sha256": "f30e4453abeb73520f217828286b0cec7c11efa5e2f38862605a68854beb4d6c"
+      },
+      "/home/user/BetreuungsSystem_Sicherheitslabor_20261231/results/recovery_dump_latest.sql": {
+        "bytes": 9834,
+        "sha256": "2e89655bfcda7ee51383527204e65113b3d7dc1efa2b3adfbc7059fab6b48543"
+      }
+    },
+    "duration_seconds": 8.68,
+    "memory_after": {
+      "process_rss_mib": 35.02,
+      "available_mib": 563.0
+    }
+  },
+  "sql_security_probe": {
+    "status": "CONFIRMED_ISOLATED_FINDINGS",
+    "instance": "isolated MySQL 8.4.13, disposable database only",
+    "database": "lab_security_probe_test",
+    "real_personal_data": false,
+    "findings": {
+      "procedure_actor_binding": {
+        "status": "CONFIRMED_WEAKNESS_IN_ISOLATED_PROCEDURE",
+        "outcome": {
+          "outcome": "accepted"
+        },
+        "supplied_p_actor": "86a0a6ef-037b-4cb3-86fa-25fbed843e91",
+        "recorded_by": "86a0a6ef-037b-4cb3-86fa-25fbed843e91",
+        "sql_current_user": "lab_actor@127.0.0.1",
+        "interpretation": "EXECUTE-only SQL login supplied an unrelated actor; no session binding or hardware proof."
+      },
+      "procedure_direct_dml": "BLOCKED:1142",
+      "ordinary_audit_dml": {
+        "results": {
+          "update": "BLOCKED:1644",
+          "delete": "BLOCKED:1644"
+        },
+        "rows_after": [
+          {
+            "action_code": "probe.before"
+          },
+          {
+            "action_code": "application.append"
+          }
+        ],
+        "interpretation": "Migration 027 trigger behavior in this disposable instance."
+      },
+      "privileged_truncate": {
+        "before": 2,
+        "after": 0,
+        "status": "CONFIRMED_PRIVILEGED_PATH",
+        "interpretation": "Privileged TRUNCATE is not stopped by ordinary UPDATE/DELETE triggers."
+      }
+    },
+    "limitations": "Local SQL simulation; no remote exploit, production rights or hardware acceptance."
+  },
+  "mysql_cleanup": {
+    "instance_stopped": true,
+    "remaining_lab_databases": [],
+    "remaining_lab_users": []
+  },
+  "open_items": [
+    "deep preflight not run",
+    "external legal snapshots not run",
+    "physical hardware/server/device/API acceptance not done",
+    "encrypted backup and physical disaster recovery not proven"
+  ],
+  "production_release": false,
+  "report": "LABOR_ERGEBNISSE_20261231.md"
+}

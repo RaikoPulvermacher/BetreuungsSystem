@@ -1,0 +1,13 @@
+# Arena.ai – separates Sicherheitslabor / separate security laboratory (2026-12-31)
+
+## Deutsch
+
+Experimenteller, vom Projekt getrennt entwickelter Quellcode aus dem von Destiny Rai-Ko Pulvermacher bereitgestellten Arena.ai-Paket. Die neun Python-Module und sechs Testdateien sind bytegetreu importiert; Herkunft und Hashes stehen in `IMPORT_MANIFEST.json`. Quellcode, historische Versuche und Messwerte sind keine produktive Implementierung. Keine der Simulationen wird durch die normale Projekt-API oder SQL-Migrationen geladen.
+
+**Nur Offline-Unit-Tests ausführen:** Python 3.12, `cryptography==50.0.0` (lokal beobachtete Testversion). Aus diesem Ordner: `PYTHONPATH=src:. python -m unittest discover -s tests -t . -v`. Keine Netz- oder Datenbankverbindung dafür erforderlich. Die sechs externen SQL-/Bürosimulationsskripte in `scripts/` bleiben unveränderte Forschungsnachweise. Nicht ungeprüft ausführen: sie enthalten ursprüngliche absolute Laborpfade, lokale Root-/Wegwerf-DB-Annahmen und löschen Testdatenbanken. Vor neuer Ausführung müssen Konfiguration, isolierte Instanz, privilegierte Prüfungen und Bereinigung gesondert geprüft werden. Keine Produktivdaten.
+
+Die Archivberichte stehen unter `evidence/`; deren interne Pfade beziehen sich auf das ursprüngliche ZIP. Das duplizierte Projekt-Snapshot und synthetische SQL-Recovery-Dumps werden nicht in GitHub gespiegelt; das Originalpaket bleibt die vollständige Referenz. Die Herkunft der Prototypen ist Arena.ai, die Architektur Destiny, die Integration/Gegenprüfung ChatGPT. Eine separate Lizenzangabe für das Labor war im Paket nicht vorhanden; Rechte und Drittanbieterabhängigkeiten vor Weiterverwendung/Freigabe klären.
+
+## English
+
+Experimental code from the Arena.ai bundle supplied by the project owner. The nine Python modules and six test files are imported byte-for-byte; provenance and hashes are in `IMPORT_MANIFEST.json`. No production API or migration loads this lab. Run only the offline unit tests with Python 3.12 / `cryptography==50.0.0`: `PYTHONPATH=src:. python -m unittest discover -s tests -t . -v`. Original SQL/office scripts under `scripts/` are retained as evidence, not automatically executed: review hard-coded lab paths, local root assumptions, disposable database setup and cleanup before any isolated rerun. No production data. Evidence paths refer to the original ZIP; redundant project snapshot and fictional recovery dumps are not mirrored. Separate lab licensing was not supplied; verify rights/dependencies before release. See `../../docs/SICHERHEITSLABOR_20261231.md` for review findings and roadmap status.

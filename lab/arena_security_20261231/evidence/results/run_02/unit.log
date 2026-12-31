@@ -1,0 +1,34 @@
+test_audit_is_sanitized_append_only_and_chain_consistent (tests.test_identity_audit.IdentityAuditTest.test_audit_is_sanitized_append_only_and_chain_consistent) ... ok
+test_consent_exact_scope_and_revocation (tests.test_identity_audit.IdentityAuditTest.test_consent_exact_scope_and_revocation) ... ok
+test_expired_invitation_and_throttle (tests.test_identity_audit.IdentityAuditTest.test_expired_invitation_and_throttle) ... ok
+test_invitation_activates_only_intended_account_once (tests.test_identity_audit.IdentityAuditTest.test_invitation_activates_only_intended_account_once) ... ok
+test_both_keys_lost_is_not_bypassed (tests.test_lifecycle.LifecycleTest.test_both_keys_lost_is_not_bypassed) ... ok
+test_loss_preserves_backup_then_recovery_revokes_old_identities (tests.test_lifecycle.LifecycleTest.test_loss_preserves_backup_then_recovery_revokes_old_identities) ... ok
+test_reason_is_mandatory (tests.test_lifecycle.LifecycleTest.test_reason_is_mandatory) ... ok
+test_rotation_revokes_both_old_identities (tests.test_lifecycle.LifecycleTest.test_rotation_revokes_both_old_identities) ... ok
+test_wrong_backup_pin_does_not_rotate (tests.test_lifecycle.LifecycleTest.test_wrong_backup_pin_does_not_rotate) ... ok
+test_amendment_rejects_wrong_release_scope (tests.test_qr_amendments.QRAndAmendmentTest.test_amendment_rejects_wrong_release_scope) ... ok
+test_amendment_requires_hardware_and_creates_revision (tests.test_qr_amendments.QRAndAmendmentTest.test_amendment_requires_hardware_and_creates_revision) ... ok
+test_qr_expiry_and_revocation (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_expiry_and_revocation) ... ok
+test_qr_forwarding_and_wrong_device_are_rejected (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_forwarding_and_wrong_device_are_rejected) ... ok
+test_qr_login_expiry (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_login_expiry) ... ok
+test_qr_login_is_separate_and_challenge_bound (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_login_is_separate_and_challenge_bound) ... ok
+test_qr_release_is_bound_single_use_and_minimal (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_release_is_bound_single_use_and_minimal) ... ok
+test_qr_requires_current_consent (tests.test_qr_amendments.QRAndAmendmentTest.test_qr_requires_current_consent) ... ok
+test_seven_day_deadline_does_not_auto_approve_or_delete (tests.test_qr_amendments.QRAndAmendmentTest.test_seven_day_deadline_does_not_auto_approve_or_delete) ... ok
+test_stale_base_revision_is_rejected (tests.test_qr_amendments.QRAndAmendmentTest.test_stale_base_revision_is_rejected) ... ok
+test_challenge_is_single_use_and_bound (tests.test_security_chain.SecurityChainTest.test_challenge_is_single_use_and_bound) ... ok
+test_full_chain_and_isolation (tests.test_security_chain.SecurityChainTest.test_full_chain_and_isolation) ... ok
+test_parallel_release_consumption_has_one_winner (tests.test_security_chain.SecurityChainTest.test_parallel_release_consumption_has_one_winner) ... ok
+test_permission_revocation_applies_to_existing_session (tests.test_security_chain.SecurityChainTest.test_permission_revocation_applies_to_existing_session) ... ok
+test_release_consumption_replay_and_stale_revision (tests.test_security_chain.SecurityChainTest.test_release_consumption_replay_and_stale_revision) ... ok
+test_release_requires_pin_and_reason (tests.test_security_chain.SecurityChainTest.test_release_requires_pin_and_reason) ... ok
+test_release_scope_tampering_and_expiry (tests.test_security_chain.SecurityChainTest.test_release_scope_tampering_and_expiry) ... ok
+test_session_expiry_and_device_revocation (tests.test_security_chain.SecurityChainTest.test_session_expiry_and_device_revocation) ... ok
+test_software_usb_is_not_hardware (tests.test_security_chain.SecurityChainTest.test_software_usb_is_not_hardware) ... ok
+test_wrong_account_device_proof_is_rejected (tests.test_security_chain.SecurityChainTest.test_wrong_account_device_proof_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.544s
+
+OK

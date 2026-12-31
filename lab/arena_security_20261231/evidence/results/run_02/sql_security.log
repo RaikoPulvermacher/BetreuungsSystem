@@ -1,0 +1,41 @@
+{
+  "status": "CONFIRMED_ISOLATED_FINDINGS",
+  "instance": "isolated MySQL 8.4.13, disposable database only",
+  "database": "lab_security_probe_test",
+  "real_personal_data": false,
+  "findings": {
+    "procedure_actor_binding": {
+      "status": "CONFIRMED_WEAKNESS_IN_ISOLATED_PROCEDURE",
+      "outcome": {
+        "outcome": "accepted"
+      },
+      "supplied_p_actor": "b590ab8a-3b5e-48d8-92c7-4914d2e897af",
+      "recorded_by": "b590ab8a-3b5e-48d8-92c7-4914d2e897af",
+      "sql_current_user": "lab_actor@127.0.0.1",
+      "interpretation": "EXECUTE-only SQL login supplied an unrelated actor; no session binding or hardware proof."
+    },
+    "procedure_direct_dml": "BLOCKED:1142",
+    "ordinary_audit_dml": {
+      "results": {
+        "update": "BLOCKED:1644",
+        "delete": "BLOCKED:1644"
+      },
+      "rows_after": [
+        {
+          "action_code": "probe.before"
+        },
+        {
+          "action_code": "application.append"
+        }
+      ],
+      "interpretation": "Migration 027 trigger behavior in this disposable instance."
+    },
+    "privileged_truncate": {
+      "before": 2,
+      "after": 0,
+      "status": "CONFIRMED_PRIVILEGED_PATH",
+      "interpretation": "Privileged TRUNCATE is not stopped by ordinary UPDATE/DELETE triggers."
+    }
+  },
+  "limitations": "Local SQL simulation; no remote exploit, production rights or hardware acceptance."
+}

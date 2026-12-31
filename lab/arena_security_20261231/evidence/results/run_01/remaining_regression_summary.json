@@ -1,0 +1,274 @@
+{
+  "database": "lab_pr_remaining_test",
+  "records": [
+    {
+      "id": "SQL SETUP",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.021,
+      "recorded_at": "2026-12-31T08:35:22.787869+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-001",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.113,
+      "recorded_at": "2026-12-31T08:35:22.904058+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-002",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.031,
+      "recorded_at": "2026-12-31T08:35:22.937342+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-003",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.05,
+      "recorded_at": "2026-12-31T08:35:22.989418+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-004",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.062,
+      "recorded_at": "2026-12-31T08:35:23.053766+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-005",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.109,
+      "recorded_at": "2026-12-31T08:35:23.165586+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-006",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.119,
+      "recorded_at": "2026-12-31T08:35:23.287481+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-007",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.115,
+      "recorded_at": "2026-12-31T08:35:23.405535+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-008",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.094,
+      "recorded_at": "2026-12-31T08:35:23.502149+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-009",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.02,
+      "recorded_at": "2026-12-31T08:35:23.524058+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-010",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.059,
+      "recorded_at": "2026-12-31T08:35:23.584593+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-011",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.311,
+      "recorded_at": "2026-12-31T08:35:23.898020+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-012",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.093,
+      "recorded_at": "2026-12-31T08:35:23.994801+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-013",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.135,
+      "recorded_at": "2026-12-31T08:35:24.131944+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-014",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.122,
+      "recorded_at": "2026-12-31T08:35:24.257555+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-015",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.051,
+      "recorded_at": "2026-12-31T08:35:24.310750+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-016",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.145,
+      "recorded_at": "2026-12-31T08:35:24.457588+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-017",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.246,
+      "recorded_at": "2026-12-31T08:35:24.710682+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-018",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.306,
+      "recorded_at": "2026-12-31T08:35:25.019524+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-019",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.231,
+      "recorded_at": "2026-12-31T08:35:25.262836+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-020",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.189,
+      "recorded_at": "2026-12-31T08:35:25.461667+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-021",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.109,
+      "recorded_at": "2026-12-31T08:35:25.574572+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-022",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.244,
+      "recorded_at": "2026-12-31T08:35:25.821387+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-023",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.243,
+      "recorded_at": "2026-12-31T08:35:26.066487+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-024",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 8.806,
+      "recorded_at": "2026-12-31T08:35:34.876299+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-025",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 16.031,
+      "recorded_at": "2026-12-31T08:35:50.909950+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-026",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 17.271,
+      "recorded_at": "2026-12-31T08:36:08.184761+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "MIGRATION-027",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 14.546,
+      "recorded_at": "2026-12-31T08:36:22.734783+00:00",
+      "output_tail": ""
+    },
+    {
+      "id": "TEST-SIGNATURE-RELEASE",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 9.129,
+      "recorded_at": "2026-12-31T08:36:31.866674+00:00",
+      "output_tail": "EXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T171-V008-E012: only verified client may register asset\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T173-V014-E012: request needs authorized guardian actor\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T173-V011-E012: graphical method requires reviewed policy evidence\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T173-V013-E008: expiry outside permitted interval\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: no active client approval\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T174-V008-E012: only verified client may decide\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T174-V008-E012: only verified client may decide\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T174-V007-E012: document version changed\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V010-E012: only assigned authorized guardian may use release\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V005-E012: document changed; new approval required\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V006-E012: purpose differs from release\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V007-E012: recipient differs from release\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E010: release already used\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: no active client approval\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T174-V006-E012: decision is not permitted in this state\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: no active client approval\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: graphical signature not authorized for form\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: release expired\nPASS: parallel consumption exactly one succeeds; other: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E010: release already used\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T175-V004-E012: signature asset revoked or missing\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T173-V005-E012: signature asset unavailable\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T173-V004-E012: immutable signature history\nEXPECTED REJECTION: ERROR 1644 (45000) at line 2: BS-M026-T174-V004-E012: immutable signature history\nPASS: signature protection, purpose, recipient, actual document hash, client-only approval, expiry, refusal, revocation, one-use concurrency and immutable history\n"
+    },
+    {
+      "id": "TEST-REVIEW-AUDIT-PR2",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 3.429,
+      "recorded_at": "2026-12-31T08:36:35.299234+00:00",
+      "output_tail": "PASS REV-20261231-003: insert accepted; update/delete rejected; old record and registered schema intact\n"
+    },
+    {
+      "id": "TEST-REVIEW-REGRESSIONS-OFFLINE",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.262,
+      "recorded_at": "2026-12-31T08:36:35.564447+00:00",
+      "output_tail": "test_check_result_and_native_error (__main__.ReviewRegressions.test_check_result_and_native_error) ... ok\ntest_empty_candidate (__main__.ReviewRegressions.test_empty_candidate) ... ok\ntest_empty_check (__main__.ReviewRegressions.test_empty_check) ... ok\ntest_known_non_emergency (__main__.ReviewRegressions.test_known_non_emergency) ... ok\ntest_pdf_clean_and_hash_mismatch (__main__.ReviewRegressions.test_pdf_clean_and_hash_mismatch) ... ok\ntest_pdf_nested_action_and_attachment (__main__.ReviewRegressions.test_pdf_nested_action_and_attachment) ... ok\ntest_unknown_emergency_fact (__main__.ReviewRegressions.test_unknown_emergency_fact) ... ok\ntest_unknown_facts_are_not_an_all_clear (__main__.ReviewRegressions.test_unknown_facts_are_not_an_all_clear) ... ok\ntest_urgent_missing_context (__main__.ReviewRegressions.test_urgent_missing_context) ... ok\ntest_xml_early_text_budget (__main__.ReviewRegressions.test_xml_early_text_budget) ... ok\ntest_xml_hash_pin (__main__.ReviewRegressions.test_xml_hash_pin) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "id": "TEST-SGB-CATALOG-OFFLINE-PR3",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.065,
+      "recorded_at": "2026-12-31T08:36:35.632516+00:00",
+      "output_tail": "test_existing_ba_manifest_untouched (__main__.SourceCatalogTests.test_existing_ba_manifest_untouched) ... ok\ntest_inventory (__main__.SourceCatalogTests.test_inventory) ... ok\ntest_missing_legal_books_separate (__main__.SourceCatalogTests.test_missing_legal_books_separate) ... ok\ntest_non_government_templates (__main__.SourceCatalogTests.test_non_government_templates) ... ok\ntest_nonapproval (__main__.SourceCatalogTests.test_nonapproval) ... ok\ntest_pdf_vs_portal (__main__.SourceCatalogTests.test_pdf_vs_portal) ... ok\ntest_region_coverage (__main__.SourceCatalogTests.test_region_coverage) ... ok\ntest_source_links (__main__.SourceCatalogTests.test_source_links) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "id": "SQL SETUP",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 1.511,
+      "recorded_at": "2026-12-31T08:36:37.145452+00:00",
+      "output_tail": ""
+    }
+  ],
+  "counts": {
+    "PASS": 33
+  },
+  "scope": "remaining PR #2/#3 checks only; prior 47 PASS and exclusions remain separate",
+  "production_release": false
+}

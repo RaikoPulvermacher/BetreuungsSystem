@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SIMULATION_ONLY",
+  "real_personal_data": false,
+  "databases": [
+    "lab_recovery_source_test",
+    "lab_recovery_restore_test",
+    "lab_recovery_latest_test"
+  ],
+  "limitations": "Plaintext fictional dump; no encryption, crash/power-loss, physical backup or production recovery guarantee.",
+  "old_restore": {
+    "persons": 100,
+    "cases": 100,
+    "audits": 1,
+    "marker": "Fiktivstraße 1"
+  },
+  "latest_restore": {
+    "persons": 100,
+    "cases": 100,
+    "audits": 2,
+    "marker": "Fiktivstraße 2"
+  },
+  "old_restore_repeat": {
+    "persons": 100,
+    "cases": 100,
+    "audits": 1,
+    "marker": "Fiktivstraße 1"
+  },
+  "dump_files": {
+    "/home/user/BetreuungsSystem_Sicherheitslabor_20261231/results/recovery_dump_old.sql": {
+      "bytes": 9814,
+      "sha256": "f30e4453abeb73520f217828286b0cec7c11efa5e2f38862605a68854beb4d6c"
+    },
+    "/home/user/BetreuungsSystem_Sicherheitslabor_20261231/results/recovery_dump_latest.sql": {
+      "bytes": 9834,
+      "sha256": "2e89655bfcda7ee51383527204e65113b3d7dc1efa2b3adfbc7059fab6b48543"
+    }
+  },
+  "duration_seconds": 8.68,
+  "memory_after": {
+    "process_rss_mib": 35.02,
+    "available_mib": 563.0
+  }
+}

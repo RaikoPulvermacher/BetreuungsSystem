@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "target_persons": 100,
+  "workers": 2,
+  "database": "lab_load_100_test",
+  "real_personal_data": false,
+  "resource_guard": {
+    "available_mib": 820.36
+  },
+  "privilege_checks": {
+    "delete": "BLOCKED",
+    "truncate": "BLOCKED",
+    "drop": "BLOCKED",
+    "create": "BLOCKED",
+    "grant": "BLOCKED"
+  },
+  "limitations": "Synthetic SQL load only; not a production benchmark or security acceptance.",
+  "seed": {
+    "persons": 100,
+    "cases": 100,
+    "amendments": 100
+  },
+  "workload_coverage": {
+    "expected_persons": 100,
+    "processed_operations": 100,
+    "unique_person_ids": 100,
+    "all_once": true
+  },
+  "setup_duration_seconds": 0.065,
+  "workload_duration_seconds": 0.069,
+  "operations": 334,
+  "latency_seconds": {
+    "p50": 0.000273,
+    "p95": 0.000504,
+    "max": 0.001294
+  },
+  "worker_errors": [],
+  "total_duration_seconds": 0.134,
+  "memory_after": {
+    "process_rss_mib": 38.12,
+    "available_mib": 820.37
+  }
+}
