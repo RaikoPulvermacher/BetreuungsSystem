@@ -24,6 +24,16 @@ und getrennt bestätigen. Bei Rollenwechsel Laborcode erneut eingeben. Keine
 echten Daten eingeben. Das UI bietet eine Referenz für APP-P01–P06, implementiert
 aber nicht deren vollständigen Umfang. Der Server bindet ausschließlich an Loopback.
 
+### Arena v2 – integrierte Module
+
+Seit 31.12.2026: Finanz-/Formular-Metadaten, Büroübersicht und QR-Lesefreigabe
+sind in derselben Service-/HTTP-Schicht verfügbar. Für QR: als betreute Person
+Einwilligung und Antrag erstellen, als Büro genau einmal genehmigen, als
+betreute Person die opake Referenz genau einmal einlösen oder widerrufen.
+Gerätebeweis simuliert, kein QR-Bild. Ausführbarer lokaler und HTTP-Test; kein
+SQL-Schreibadapter. Original-ZIP und Gegenprüfung siehe
+[Übergabe](../../docs/UEBERGABE_20261231.md). Alle alten Labortests bleiben erhalten.
+
 ### Optionale KI unabhängig vom Anwendungszugriff
 
 Standard `rules`: keine KI-Kosten/Modellverbindung. `off`: keine Assistenz.
@@ -64,4 +74,8 @@ loopback model (Ollama/LM Studio) and explicitly opted-in OpenAI Responses API.
 Only fixed generic topics cross the provider boundary. No automatic paid
 fallback; never place API keys or real records in this lab. The external
 provider contracts were tested with fake responses, not live API calls.
+Arena v2 integration: finance/form metadata, office overview and a single-grant
+QR read-release flow share the service. Explicit fictional consent, office
+approval, single redemption, consent revocation; no actual QR image or device
+possession proof. See [standalone handover](../../docs/UEBERGABE_20261231.md).
 See [project evidence and roadmap](../../docs/ANWENDUNGSSCHABLONE_20261231.md).

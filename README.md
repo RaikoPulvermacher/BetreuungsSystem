@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+**31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](docs/UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen.
+
 Eigenständiges Bottom-up-Projekt für die rechtliche Betreuung. Projektbeginn: **22.12.2026, 12:50:07 MEZ**. Die Dokumentation folgt der tatsächlichen Entwicklungsfolge, nicht dem letzten Änderungsdatum. Aktive Phase: **2B**. [Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md) · [Roadmap](docs/ROADMAP.md).
 
 **Phase 0 – Projektgrundlage (abgeschlossen):** Repository, Lizenz, Bestandsanalyse und Projektplanung. [Initialer Commit](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/3c62aef07feafb40f6a61b8c2d0f0bf7d644df06) · [Bestandsanalyse](docs/BESTANDSANALYSE.md).
@@ -271,17 +273,17 @@ Das BetreuungsSystem ist ein eigenständig geführtes, KI-unterstütztes Entwick
 
 **31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](docs/ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten. In `main` integriert ([PR #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12), [CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830)).
 
-### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
+### Phase 3 – Backend und Datenresolver (parallel experimentell in Umsetzung)
 
 FastAPI, zentrale Resolver, API-Verträge, Schreibtransaktionen und autorisierte Modul-Dienste. Keine produktive API. [OpenAPI-Vertrag](api/openapi.json) · [KI-Auskunft als optionales Lesemodul](docs/KI_API.md).
 
 <a name="sicherheit--security"></a>
 
-### Phase 4 – Authentifizierung und Autorisierung (experimentell vorbereitet)
+### Phase 4 – Authentifizierung und Autorisierung (parallel experimentell in Umsetzung)
 
 Geschlossene Kontoanlage, Rollen-/Fallrechte, Hardware-Schlüssel, Sitzungen, QR-Anmeldung, Widerruf und Wiederherstellung. Python-Simulationsmodelle sind Entwurfsgrundlage, keine echte Hardwareabnahme. [Sicherheitsarchitektur](docs/SICHERHEIT.md) · [Implementierungsplan des Labors](lab/arena_security_20261231/evidence/implementation/IMPLEMENTIERUNGSPLAN.md).
 
-### Phase 5 – Eigenständige HTML-Anwendungen (geplant; isolierte Prototypen möglich)
+### Phase 5 – Eigenständige HTML-Anwendungen (erste isolierte Prototypen)
 
 Modulare Anwendungen, wiederverwendbare Oberflächenbausteine und kontrollierte API-Nutzung. [APP-P01–06](docs/ANWENDUNGSMODULE_20261231.md). Kein direkter SQL-Zugriff aus dem Browser.
 
@@ -387,6 +389,8 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 ---
 
 ## English
+
+**31 Dec 2026 – APP-V2-20261231:** Phase 2B remains open; phases 3, 4 and initial parts of phase 5 proceed experimentally in parallel. [Standalone handover](docs/UEBERGABE_20261231.md) with setup, interface contract, module status and acceptance gates. Arena v2 archive preserved byte-for-byte; QR read release, office/finance/form metadata integrated in the shared template. 19/19 template tests PASS. Unsafe SQL mirror excluded; SQL atomicity, actual hardware and QR device acceptance remain open.
 
 <a name="english-project-overview"></a>
 
@@ -632,15 +636,15 @@ BetreuungsSystem is an independently led, AI-assisted solo development project w
 
 **31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](docs/ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved. Merged into `main` ([PR #12](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/12), [CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000125830)).
 
-### Phase 3 – Backend and data resolver (experimentally prepared)
+### Phase 3 – Backend and data resolver (parallel experimental implementation)
 
 FastAPI, canonical resolvers, API contracts, write transactions and authorized module services. No production API. [OpenAPI contract](api/openapi.json) · [Optional read-only AI assistant](docs/KI_API.md).
 
-### Phase 4 – Authentication and authorization (experimentally prepared)
+### Phase 4 – Authentication and authorization (parallel experimental implementation)
 
 Closed enrollment, role/case permissions, hardware keys, sessions, QR login, revocation and recovery. Python simulation models inform the design but do not constitute hardware acceptance. [Security architecture](docs/SICHERHEIT.md) · [Lab implementation plan](lab/arena_security_20261231/evidence/implementation/IMPLEMENTIERUNGSPLAN.md).
 
-### Phase 5 – Independent HTML applications (planned; isolated prototypes possible)
+### Phase 5 – Independent HTML applications (initial isolated prototypes)
 
 Modular applications, shared UI components and controlled API access. [APP-P01–06](docs/ANWENDUNGSMODULE_20261231.md). No direct browser-to-SQL access.
 

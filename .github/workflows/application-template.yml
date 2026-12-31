@@ -5,6 +5,12 @@ on:
       - 'lab/application_template_20261231/**'
       - 'lab/arena_security_20261231/**'
       - '.github/workflows/application-template.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lab/application_template_20261231/**'
+      - 'lab/arena_security_20261231/**'
+      - '.github/workflows/application-template.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +32,5 @@ jobs:
           cd lab/application_template_20261231/original
           echo '043605628f963d587e01749047fff6ea7c40516d81a3b3179a6a24ebd5f9a3c7  BetreuungsSystem_App_Prototypes_20261231.zip' | sha256sum -c
           echo 'b077da36b0238e26402b7855752564302a051f1f5ce9f4404b361015a6be197b  BetreuungsSystem_App_Prototypes_API_20261231.zip' | sha256sum -c
+      - run: python lab/application_template_20261231/verification/arena_v2/verify_archive.py
+      - run: python lab/application_template_20261231/verification/arena_v2/countercheck_original.py

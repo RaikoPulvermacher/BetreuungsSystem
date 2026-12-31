@@ -1,0 +1,24 @@
+test_http_module_and_qr_flow (test_arena_v2.ArenaV2Tests.test_http_module_and_qr_flow) ... ok
+test_local_module_and_qr_flow (test_arena_v2.ArenaV2Tests.test_local_module_and_qr_flow) ... ok
+test_no_sql_action (test_arena_v2.ArenaV2Tests.test_no_sql_action) ... ok
+test_qr_consent_revocation_with_other_consent (test_arena_v2.ArenaV2Tests.test_qr_consent_revocation_with_other_consent) ... ok
+test_qr_revoked_before_approval (test_arena_v2.ArenaV2Tests.test_qr_revoked_before_approval) ... ok
+test_qr_scope_rejected_before_consent (test_arena_v2.ArenaV2Tests.test_qr_scope_rejected_before_consent) ... ok
+test_register_route_not_exposed (test_arena_v2.ArenaV2Tests.test_register_route_not_exposed) ... ok
+test_assistant_no_case_payload (test_template.TemplateTests.test_assistant_no_case_payload) ... ok
+test_drafts_isolated (test_template.TemplateTests.test_drafts_isolated) ... ok
+test_expired_release_denied (test_template.TemplateTests.test_expired_release_denied) ... ok
+test_http_complete_flow (test_template.TemplateTests.test_http_complete_flow) ... ok
+test_key_loss_cannot_reactivate (test_template.TemplateTests.test_key_loss_cannot_reactivate) ... ok
+test_lab_code (test_template.TemplateTests.test_lab_code) ... ok
+test_local_ai_contract_fake (test_template.TemplateTests.test_local_ai_contract_fake) ... ok
+test_local_complete_flow (test_template.TemplateTests.test_local_complete_flow) ... ok
+test_no_ai (test_template.TemplateTests.test_no_ai) ... ok
+test_openai_contract_fake (test_template.TemplateTests.test_openai_contract_fake) ... ok
+test_provider_failure_no_fallback (test_template.TemplateTests.test_provider_failure_no_fallback) ... ok
+test_provider_opt_in (test_template.TemplateTests.test_provider_opt_in) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.013s
+
+OK

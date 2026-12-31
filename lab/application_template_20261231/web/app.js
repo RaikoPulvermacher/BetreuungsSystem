@@ -28,3 +28,11 @@ el('status').onclick=()=>call('key_status',{key_id:val('key')});
 el('loss').onclick=()=>{if(confirm('Verlust simulieren und Testsitzung sperren?'))call('key_loss',{key_id:val('key'),reason:'fictional browser test'});};
 el('audit').onclick=()=>call('audit_status');
 el('assistant').onclick=()=>call('assistant',{topic:val('topic')});
+
+el('finance').onclick=()=>call('finance',{case_id:val('case')});
+el('forms').onclick=()=>call('forms',{case_id:val('case')});
+el('office').onclick=()=>call('office_overview',{case_id:val('case')});
+el('qr-create').onclick=async()=>{if(!confirm('Fiktive Einwilligung für diese Lesefreigabe erteilen?'))return;const body=await call('qr_request',{case_id:val('case'),fields:[val('qr-field')],confirm:'SIMULATED_DISCLOSURE_CONSENT'});if(body){el('qr-request').value=body.request_id;el('qr-grant').value='';el('qr-ref').value='';}};
+el('qr-approve').onclick=async()=>{const body=await call('qr_approve',{request_id:val('qr-request')});if(body){el('qr-grant').value=body.grant_id;el('qr-ref').value=body.raw_reference;}};
+el('qr-redeem').onclick=async()=>{const body=await call('qr_redeem',{grant_id:val('qr-grant'),raw_reference:val('qr-ref')});if(body)el('qr-ref').value='';};
+el('qr-revoke').onclick=()=>call('qr_revoke',{request_id:val('qr-request')});

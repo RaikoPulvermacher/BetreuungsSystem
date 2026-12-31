@@ -1,0 +1,102 @@
+{
+  "suite": "separate_application_prototypes_e2e",
+  "mode": "in_memory_only",
+  "synthetic_data_only": true,
+  "physical_hardware_tested": false,
+  "production_release": false,
+  "checks": [
+    {
+      "check": "E2E-POSITIVE-AUTHORIZED-WORKFLOW",
+      "status": "PASS",
+      "detail": {
+        "key_id": "key-g1",
+        "key_status": "active",
+        "proposal_status": "applied",
+        "confirmed_revision": "rev-2-fictional",
+        "confirmed_value": "Fiktive neue Adresse",
+        "finance_rows": 1,
+        "form_families": 1,
+        "office_case": "case-f1",
+        "mysql": null,
+        "audit_chain_valid": true,
+        "simulated_hardware": true,
+        "physical_hardware_test": "NOT_RUN"
+      }
+    },
+    {
+      "check": "E2E-QR-CONSENT-AND-SINGLE-USE",
+      "status": "PASS",
+      "detail": {
+        "fields": [
+          "address"
+        ],
+        "payload": {
+          "fixture": "fictional-only"
+        },
+        "replay": "DENIED",
+        "consent_enforced": true
+      }
+    },
+    {
+      "check": "E2E-NEGATIVE-ROLE-AND-ACTOR-ISOLATION",
+      "status": "PASS",
+      "detail": {
+        "client:finance": "ROLE_DENIED",
+        "client:guardian": "ROLE_DENIED",
+        "client:forms": "ROLE_DENIED"
+      }
+    },
+    {
+      "check": "E2E-NEGATIVE-CROSS-CASE-ISOLATION",
+      "status": "PASS",
+      "detail": {
+        "foreign_case": "DENIED",
+        "reason": "ORG_ISOLATION",
+        "unknown_case": "UNKNOWN_CASE"
+      }
+    },
+    {
+      "check": "E2E-SQL-IDEMPOTENCY-AND-PERMISSION",
+      "status": "NOT_RUN",
+      "detail": {
+        "reason": "SQL adapter disabled (--skip-mysql)"
+      }
+    },
+    {
+      "check": "E2E-NEGATIVE-KEY-LOSS-AND-REVOCATION",
+      "status": "PASS",
+      "detail": {
+        "key_revoked": true,
+        "device_revoked": true,
+        "outstanding_release": "SESSION_REVOKED",
+        "physical_hardware_test": "NOT_RUN"
+      }
+    },
+    {
+      "check": "E2E-NEGATIVE-REPLAY-AND-PERMISSION-REVOCATION",
+      "status": "PASS",
+      "detail": {
+        "release_replay": "RELEASE_REPLAY_OR_REVOKED",
+        "permission_revocation": "CASE_PERMISSION_DENIED",
+        "mode": "in_memory_only"
+      }
+    },
+    {
+      "check": "E2E-CONCURRENCY-SINGLE-RELEASE-CONSUMPTION",
+      "status": "PASS",
+      "detail": {
+        "outcomes": [
+          "CONSUMED",
+          "RELEASE_REPLAY_OR_REVOKED"
+        ],
+        "winner_count": 1,
+        "mode": "in_memory_only",
+        "mysql_load_test": "NOT_RUN"
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "not_run": 1,
+  "total": 8
+}

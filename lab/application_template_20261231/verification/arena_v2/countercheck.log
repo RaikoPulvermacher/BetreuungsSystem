@@ -1,0 +1,5 @@
+APP-V2-001 REPRODUCED: response/mock mirror active, original registry revoked
+STRICT POLICY CONTROL PASS: client/office no mock SQL writes
+APP-V2-002 REPRODUCED: simulated SQL failure, memory proposal applied
+APP-V2-003 REPRODUCED: one request, two separately redeemed grants
+Expected original behaviors reproduced; no actual MySQL or remote connection.
