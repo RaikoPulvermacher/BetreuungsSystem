@@ -2,7 +2,7 @@
 
 [Deutsch](#deutsch) · [English](#english)
 
-[Verhaltenskodex / Code of Conduct](CODE_OF_CONDUCT.md) · [Beiträge / Contributing](CONTRIBUTING.md) · [Sicherheit melden / Security Policy](SECURITY.md)
+[Verhaltenskodex / Code of Conduct](CODE_OF_CONDUCT.md) · [Beiträge / Contributing](CONTRIBUTING.md) · [Sicherheit melden / Security Policy](SECURITY.md) · [PORL 1.1](LICENSE) · [Lizenzzuordnung / License scope](LICENSE-SCOPE.md)
 
 ## Deutsch
 
@@ -380,7 +380,7 @@ Die geplante Gesamtanwendung trennt physisch Web- und Datenbankserver; der Zugri
 
 #### Lizenz
 
-Die neu erstellten Projektinhalte stehen unter der [Pulvermacher Open Research License (PORL), Version 1.0](LICENSE), unverändert aus dem [PORL-Repository](https://github.com/RaikoPulvermacher/PORL). Fremdmaterial und insbesondere Adrians bestehender Quellcode werden dadurch nicht neu lizenziert. Die PORL ist ursprünglich auf Forschungsinhalte ausgerichtet; die ausdrückliche Ausgestaltung für Software wird vor einer späteren Freigabe gemeinsam geklärt.
+Seit dem 31.12.2026 stehen die ausdrücklich zugeordneten eigenständigen Projektinhalte im Umfang der Rechte der Rechteinhaberin unter der [Pulvermacher Open Research License (PORL), Version 1.1](LICENSE). Die sechs ursprünglichen Grundbestimmungen der [PORL 1.0](licenses/PORL-1.0.md) sind wortgleich enthalten; die Punkte 7–16 ergänzen Software, Datenbanken, Forks, Beiträge und technische Anwendungen. Frühere Rechte bleiben erhalten. Adrians unveränderte HTML-Grundfassung, Arena.ai-Originalarchive, fremde Beiträge und Materialien ohne entsprechende Rechte werden nicht umlizenziert. [Genaue Lizenzzuordnung und Freigabeprotokoll](LICENSE-SCOPE.md) · [Offizielle PORL 1.1](https://github.com/RaikoPulvermacher/PORL/blob/main/PORL-1.1.md). Keine Produktionsfreigabe durch den Lizenzwechsel.
 
 Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine produktiven Datenbankdateien veröffentlichen.
 
@@ -735,7 +735,7 @@ The target application physically separates web and database hosts and uses an a
 
 #### License
 
-New project content is licensed under the [Pulvermacher Open Research License (PORL), version 1.0](LICENSE), adopted unchanged from the [PORL repository](https://github.com/RaikoPulvermacher/PORL). Third-party material, including Adrian's existing source code, is not relicensed by this license. PORL was originally designed for research content; its explicit adaptation for software will be clarified jointly before a later release.
+Since 31 December 2026, expressly designated independent project content is licensed under the [Pulvermacher Open Research License (PORL), version 1.1](LICENSE) to the extent of the rights held by the rights holder. The six original provisions of [PORL 1.0](licenses/PORL-1.0.md) are preserved verbatim; clauses 7–16 supplement them for software, databases, forks, contributions and technical applications. Existing grants remain valid. Adrian's unchanged HTML baseline, original Arena.ai archives, third-party contributions and materials without the necessary rights are not relicensed. [Precise license scope and release record](LICENSE-SCOPE.md) · [Official PORL 1.1](https://github.com/RaikoPulvermacher/PORL/blob/main/PORL-1.1.md). This license change is not production acceptance.
 
 Do not publish real social, health or bank-account data, credentials or production database files.
 

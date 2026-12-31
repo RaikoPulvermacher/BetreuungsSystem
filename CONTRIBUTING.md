@@ -21,7 +21,7 @@ SQL-Tests nur auf isolierten Wegwerf-Datenbanken nach [Datenbankdokumentation](d
 
 6. Relevante deutsche und englische Dokumentation, README-Phase, Roadmap, [Entwicklungshistorie](docs/ENTWICKLUNGSHISTORIE.md) und [Testhistorie](docs/TESTHISTORIE.md) gemeinsam aktualisieren. KI-Unterstützung und Prüfgrenzen offenlegen.
 7. Pull Request mit Vorlage erstellen; Merge erst nach erfolgreicher passender CI und Review. Sicherheitslücken nicht öffentlich melden: [SECURITY.md](SECURITY.md).
-8. [PORL 1.0](LICENSE) und Herkunft vorhandener Beiträge beachten; keine Lizenzänderung oder ungeklärte Drittmaterialübernahme. Die projektspezifische Softwarelizenzierung bleibt gemäß README klärungsbedürftig. Nur Material einreichen, für das die erforderlichen Rechte bestehen.
+8. [PORL 1.1](LICENSE) und [Lizenzzuordnung](LICENSE-SCOPE.md) beachten; keine ungeklärte Drittmaterialübernahme. Bei Pull Requests Herkunft und Lizenz offenlegen und die für Übernahme, Bearbeitung und Weitergabe unter der vorgesehenen Projektlizenz notwendigen Rechte ausdrücklich einräumen, soweit dazu berechtigt. Keine automatische Rechteabtretung. [Historische PORL 1.0](licenses/PORL-1.0.md) bleibt erhalten.
 
 ## English
 
@@ -31,4 +31,4 @@ Work in a fork or separate branch. Discuss major architecture decisions first. P
 
 Give each verified defect a traceable ID and reproduction, expected/actual result, correction and regression test. Distinguish architecture decisions, FAIL and NOT_RUN. Run relevant tests (commands above) and document actual outcomes in German and English, including development/test history, AI assistance and limitations. SQL tests only on disposable databases. Simulation is not hardware or production acceptance.
 
-Use the pull request template; merge after applicable CI and review. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Respect [PORL 1.0](LICENSE) and provenance; do not change licensing or submit third-party material without sufficient rights. Software-specific licensing remains to be clarified as described in README.
+Use the pull request template; merge after applicable CI and review. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Respect [PORL 1.1](LICENSE) and the [license scope](LICENSE-SCOPE.md); do not submit third-party material without sufficient rights. For pull requests disclose provenance and license, and expressly grant the permissions required for integration, modification and redistribution under the intended project license to the extent authorized. No automatic assignment of rights. [Historical PORL 1.0](licenses/PORL-1.0.md) remains available.

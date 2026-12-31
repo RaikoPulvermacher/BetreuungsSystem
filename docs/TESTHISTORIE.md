@@ -270,3 +270,15 @@ APP-V2-001: revoked registration defect reproduced; no register route in shared 
 [PR #13](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/13) nach CI [53007256537](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53007256537) SUCCESS zusammengeführt. Geprüfter Head `b43636fb3a2c2ee86408b74f62dc58dc61bb3491`, Merge `8fbabc4dc33a82191f97f28585437a682a758ebb`. Main-Nachtest [53007379509](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53007379509) SUCCESS. Merge-Tree exakt identisch mit geprüftem PR-Tree. 130/130 bisher geschützte Dateien und Originalarchive unverändert; neues Arena-v2-ZIP als Git-Blob `702c5add629b2ea40def1382aec0ecaa831b1f6b` identisch mit Upload. Beide CI-Läufe: 19 Schablonentests, Demo, Archivprüfung und Original-Gegenproben erfolgreich. Dieser Nachtrag ist reine Dokumentation. Keine neue MySQL-, Hardware-, Live-KI- oder Produktivabnahme.
 
 Merged after successful PR CI and repeated successful main push CI. Exact tested tree, 130 protected blobs unchanged, new archive byte-identical. Both runs passed template tests, demo, archive verification and original counterchecks. Documentation-only follow-up; no new SQL, hardware, live AI or production acceptance.
+
+## 31.12.2026 – PORL 1.1 / License transition verification
+
+| Kontrolle / Check | Ergebnis / Result |
+|---|---|
+| Offizieller PORL-1.1-Freigabetext aus main des PORL-Repositorys erneut gelesen und mit vorbereitetem Text verglichen / official release text re-fetched and compared | PASS – exakte Zeichenfolge / exact match |
+| Historische PORL 1.0 im offiziellen Volltext / historical 1.0 embedded in official full text | PASS – exakte Zeichenfolge / exact match |
+| Punkte 7–16 je einmal Deutsch/Englisch, unverändert seit Entwurf / clauses 7–16 once per language, unchanged since candidate | PASS |
+| MySQL-, API-, Hardware- und Produktivtests für reine Lizenz-/Dokumentationsänderung / runtime tests for license-only change | NOT_RUN – kein Funktionscode geändert / no runtime code changed |
+| Anwaltliche Endprüfung / professional legal sign-off | NOT_RUN – durch Rechteinhaberin abgelehnt / declined by rights holder |
+
+Siehe [Lizenzzuordnung](../LICENSE-SCOPE.md) und [offizielles Freigabeprotokoll](https://github.com/RaikoPulvermacher/PORL/blob/7e1662018e62ffa392f266c872e9c18d92cfa788/PORL-1.1-RELEASE-20261231.md). Keine Produktivfreigabe. / No production acceptance.
