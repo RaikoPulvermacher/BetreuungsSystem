@@ -1,0 +1,19 @@
+name: SGB source catalog / SGB-Quellenkatalog
+on:
+  push:
+    paths:
+      - 'forms/sgb_source_candidates_2026_12_31.json'
+      - 'forms/ba_2026_10_manifest.json'
+      - 'database/legal_sources/sgb_xml_candidates_2026_12_31.json'
+      - 'database/migrations/004_contacts_regions_authorities.sql'
+      - 'tests/test_sgb_source_catalog.py'
+      - '.github/workflows/sgb-source-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_sgb_source_catalog.py

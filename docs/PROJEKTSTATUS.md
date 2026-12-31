@@ -1,5 +1,23 @@
 # Projektstatus / Project status
 
+## Gemeinsamer Entwicklungsstand / Combined development state – 31.12.2026
+
+PRs #2–#4 sind in diesem Integrationsstand zusammengeführt; 27 Migrationen, Quellenkandidaten weiterhin nicht freigegeben, Labor experimentell. [Integrationsprotokoll und CI-Nachweise](INTEGRATION_ARENA_20261231.md). / This snapshot combines PRs #2–#4; see integration record for CI and merge evidence. No production acceptance.
+
+## Historische Einzelzweige vor Integration / Historical separate branch snapshots before integration – 31.12.2026
+
+| Teilstand / State | Nachweis / Evidence | Grenze / Boundary |
+|---|---|---|
+| Main / Hauptzweig | `fc092442` · 26 Migrationen, 175 Tabellen, 1.870 Feldkennungen; historische CI #122 bestanden | unverändert, keine Produktion |
+| [PR #2](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/2) | `a24d081` · 27 Migrationen einschließlich Audit-Schutz; [CI #123](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) erfolgreich für Code-Commit `c34b71e`; nur Doku danach | Entwurf, nicht gemergt |
+| [PR #3](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/3) | `d821b61` · 38 Formular- und 8 XML-Quellenkandidaten; 8/8 Katalogtests; [Katalog-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520321), [MySQL #124](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520154) bestanden | Kandidaten, 0 Freigaben, nicht gemergt |
+| [PR #4](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/4) | `e4cacba` · 96 Original-Labordateien, 29/29 Python-Simulationstests lokal und [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) bestanden | Getrenntes experimentelles Labor, keine SQL-/Hardware-/Produktivfreigabe |
+| Arena kombinierter Review | 27 Migrationen, 846 Trigger, unabhängige gezielte MySQL-Prüfungen; RUN-02 53 PASS-Einträge inkl. Migrationen/Setup, 1 NOT_RUN | Keine vollständige gemeinsame GitHub-CI/Deep-Preflight/Legal-Snapshot-Abnahme; synthetische Vier-Tabellen-Last nicht Vollcore |
+
+**Planung:** weiter Phase 2B (DB-04/06/07 Prototypgrundlagen, DB-10 teilweise, DB-11 Quellenprüfung/Feldzuordnung offen). Parallel sind getrennte Anwendungsprototypen mit fiktiven Daten zulässig, siehe [APP-P01–06](ANWENDUNGSMODULE_20261231.md). Phase 3/4 experimentell vorbereitet, Phase 5–7 prototypisch planbar, Phase 8/9 zwingende Abnahme; keine produktive Freigabe. Prioritäten: Akteur/Sitzung, minimale SQL-Dienstrechte, atomare revisionsgebundene Freigabe, Audit, Geräte-/Schlüsselrotation; anschließend Modul-API-Integration und reale Abnahmen.
+
+**English:** The table records separate snapshots, not a merged release. Main is unchanged; all three PRs remain open drafts. Phase 2B is still active, DB-04/06/07 gained prototypes, DB-10 partial, DB-11 pending. Separate synthetic application prototyping may proceed without waiving real API/SQL, authorization, hardware, network, recovery and domain/privacy gates. Actor/session binding, service grants and operation-bound approval remain open. No production release. Prior dated material below is historical evidence. [Originalnachweise zu lokaler MySQL-Umgebung, Experimenten, Recherche und Reproduktion / Original environment, experiment and source index](SICHERHEITSLABOR_20261231.md#originalnachweise--arenaai--original-evidence--arenaai-31122026).
+
 Stand / Snapshot: 27.12.2026, 23:45:13 MEZ (CET) · Datenbankphase 2B / Database phase 2B · Entwickler / Developer: Destiny Rai-Ko Pulvermacher · PORL 1.0.
 
 **Hauptzweig-Nachtest / Main-branch retest, 27.12.2026:** Migration 026 in Hauptzweig `3c928ed2a8d1ef3eacccf8b1959c6759e2f7ea4e` integriert. 23:45:09 MEZ: `PASS 175 1870 0`, 23:45:13 MEZ Workflow erfolgreich abgeschlossen ([CI #122](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384)); sämtliche bisherigen Testgruppen, Rechtsdaten-Replay und Signaturfreigabe-Tests einschließlich konkurrierender Verwendung bestanden. [Originalprotokolle](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384/artifacts/18003619279). Keine produktive Abnahme. / All integration stages passed on main; no production acceptance.

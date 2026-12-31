@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "instance": "isolated MySQL 8.4.13, disposable database only",
+  "database": "lab_security_probe_test",
+  "real_personal_data": false,
+  "findings": {},
+  "limitations": "Local SQL simulation; no remote exploit, production rights or hardware acceptance.",
+  "error": "(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'current_user' at line 1\")",
+  "error_audit": "(1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'current_user' at line 1\")"
+}

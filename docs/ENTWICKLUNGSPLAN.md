@@ -1,5 +1,7 @@
 # Entwicklungsplan / Development plan
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 Stand / Snapshot: 22.12.2026 · Phase 2 implemented and tested; fachliche Abnahme / domain acceptance pending.
 
 [Aktueller Stand / Current status](PROJEKTSTATUS.md). Die früheren Featurezahlen sind historische Ausbaustufen. / Earlier feature counts are historical milestones.
@@ -134,3 +136,8 @@ Migration 015 ist ein geprüfter DB-05-Teilschritt: `supported_locales` (eine ne
 Migration 015 is a tested partial DB-05 increment: `supported_locales` (one new table), locale foreign keys replacing DE/EN ENUMs in `labels` and `users.preferred_locale`, and the `localized_labels` view with German fallback. 35 Russian system labels extend the existing 35 German and 35 English entries (105 translations). The machine key and fictional case remain unchanged. Bulgarian was added as a temporary test record and rolled back. Remaining bilingual domain catalogs, full UI/API localization and professionally reviewed translations are pending. [Details](../database/LOCALES.md) · [CI #105](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/51318555856).
 
 **Nachtrag 26.12.2026 / Update:** [SA-DB-01–06](../database/SOCIAL_ASSISTANCE.md) vor SQL-Fachmigrationen mit dem Berufsbetreuer abstimmen. Optionaler Import-/Exportadapter in Phase 3/5/6, fachliche Module und UI nach verifizierter Datenbasis. / Clarify domain requirements before SQL changes; optional adapter in phases 3/5/6, modules/UI after validated data foundation.
+
+
+## 31.12.2026 – Sicherheitsorientierter paralleler Entwicklungsplan / Security-first parallel plan
+
+Zuerst verbindliche Actor-/Sitzungsbindung und minimale Rechte, anschließend revisionsgebundene Hardwarefreigaben, Audit, F15/F16, QR und API. Parallel isolierte Anwendungsprototypen APP-P01–06 nach [separatem Plan](ANWENDUNGSMODULE_20261231.md). Kein Phasenabschluss, keine Produktivfreigabe. / Prioritize actor/session binding, least privilege, operation/revision-bound releases, audit, F15/F16 and QR/API. Independent synthetic prototypes may proceed in parallel; no stage completion claimed.

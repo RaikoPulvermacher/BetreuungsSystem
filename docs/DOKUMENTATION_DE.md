@@ -1,6 +1,11 @@
 # BetreuungsSystem – Deutsche Dokumentation
 
+**Integrationsstand / Integration state (31.12.2026):** [Gemeinsame Integration / Combined integration](INTEGRATION_ARENA_20261231.md). Die nachstehenden Angaben sind historische Zweigstände / The figures below are historical branch snapshots.
+
 **Ergänzung 31.12.2026:** Die folgenden Kennzahlen sind historische Momentaufnahmen. Der Ausgangsstand 026 ist im Projektstatus belegt; Migration 027 ist im Korrekturzweig als additiver Audit-Schutz ergänzt, noch keine Produktivfreigabe. [Review](REVIEW_ARENA_20261231.md) · [Status](PROJEKTSTATUS.md)
+
+
+**Aktueller Stand – 31.12.2026 (Phase 2B):** Main: 26 Migrationen, 175 Tabellen, 1.870 Feldkennungen; PR #2: zusätzliche Migration 027 (Audit), 846 Trigger im extern installierten kombinierten Review-Stand; PR #3: 38 Quellenkandidaten, 8 XML-Quellenkandidaten, keine Freigabe; PR #4: getrenntes experimentelles Sicherheitslabor, 29/29 Offline-Tests lokal und GitHub CI bestanden. Alle drei PRs sind Entwürfe, nicht gemergt. Phase 3/4 und separate Anwendungsprototypen sind parallel vorbereitet, nicht produktiv implementiert. [Verbindlicher Status](PROJEKTSTATUS.md) · [Parallelentwicklung](ANWENDUNGSMODULE_20261231.md) · [Labor](SICHERHEITSLABOR_20261231.md).
 
 [Zurück zur README](../README.md) · **Deutsch** · [English](DOCUMENTATION_EN.md)
 

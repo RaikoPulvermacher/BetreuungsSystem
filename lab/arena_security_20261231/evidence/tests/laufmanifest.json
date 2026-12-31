@@ -1,0 +1,30 @@
+{
+  "run_id": "RUN-02",
+  "date": "2026-12-31",
+  "main_repository_commit": "fc092442fc0afa9067932e00f6bff37176a62a07",
+  "commands": [
+    "PYTHONPATH=src:. /tmp/bs-load-venv/bin/python -m unittest discover -s tests -t . -v",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/office_simulation.py",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/sql_load_stage.py --persons <10|100|1000|10000> --workers <2|4>",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/recovery_test.py",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/sql_security_probe.py",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/run_remaining_regressions.py",
+    "PYTHONPATH=src /tmp/bs-load-venv/bin/python scripts/run_project_regressions.py"
+  ],
+  "combined_project_result": {
+    "NOT_RUN": 1,
+    "PASS": 53
+  },
+  "followup_result": {
+    "PASS": 33
+  },
+  "unit_tests": "29 tests OK",
+  "cleanup": "lab_* databases dropped; final MySQL process stopped",
+  "limitations": [
+    "no real personal data",
+    "no production release",
+    "no physical hardware acceptance",
+    "deep preflight and external legal snapshots not run",
+    "individual unit-test durations not measured"
+  ]
+}

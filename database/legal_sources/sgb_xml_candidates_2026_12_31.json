@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-12-31",
+  "scope": "federal law XML discovery queue; not imported or byte-verified",
+  "base_commit": "fc092442fc0afa9067932e00f6bff37176a62a07",
+  "sources": [
+    {
+      "id": "SGB-XML-III",
+      "law_book": "III",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_3/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_3/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-IV",
+      "law_book": "IV",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_4/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_4/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-V",
+      "law_book": "V",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_5/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_5/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-VI",
+      "law_book": "VI",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_6/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_6/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-VII",
+      "law_book": "VII",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_7/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_7/xml.zip",
+      "index_observation": "indexed_search_result_only_direct_retrieval_failed",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-VIII",
+      "law_book": "VIII",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_8/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_8/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-IX",
+      "law_book": "IX",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_9_2018/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_9_2018/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    },
+    {
+      "id": "SGB-XML-XI",
+      "law_book": "XI",
+      "region_code": "DE",
+      "source_index": "https://www.gesetze-im-internet.de/sgb_11/index.html",
+      "xml_candidate": "https://www.gesetze-im-internet.de/sgb_11/xml.zip",
+      "index_observation": "xml_download_advertised_on_index",
+      "archive_status": "not_downloaded_not_verified",
+      "sha256": null,
+      "approved": false
+    }
+  ]
+}

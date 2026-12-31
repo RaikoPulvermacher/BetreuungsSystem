@@ -1,5 +1,7 @@
 # Architektur und Datenmodell / Architecture and data model
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 Stand / Snapshot: 22.12.2026. [Aktueller Stand / Current status](PROJEKTSTATUS.md) · [Datenbank / Database](../database/README.md) · [Sicherheit / Security](SICHERHEIT.md).
 
 ## Entwicklungsmethodik / Development methodology
@@ -82,3 +84,8 @@ Keine Produktivdaten, keine ungeklärten Fremddateien. Die Architektur erfordert
 ## Sozialhilfemanager – getrennte Systeme / Separate systems (26.12.2026)
 
 [Original-Grundfassung und Freigabe](../baseline/sozialhilfe-assistent-2.0/README.md) · [Problembeschreibung](PROBLEMBESCHREIBUNG.md) · [Datenstruktur](../database/SOCIAL_ASSISTANCE.md). Das eigenständige lokale HTML bleibt unverändert; es nutzt nicht automatisch die MySQL-Datenbank. Ein optionaler, autorisierter Adapter ist ein zukünftiges Arbeitspaket. Öffentliche Fachkataloge und personenbezogene Falldaten strikt trennen. / Local HTML remains unchanged and independent; no automatic SQL access. A future adapter must be explicitly authorized; separate public catalogs and private case data.
+
+
+## 31.12.2026 – Modularer Anwendungsaufbau / Modular application structure
+
+[APP-P01–06 und Schnittstellenprinzipien](ANWENDUNGSMODULE_20261231.md). Die zentrale Sicherheitslogik ist eine gemeinsam genutzte, serverseitig verbindliche Schicht; einzelne Oberflächen dürfen parallel in isolierten Testumgebungen entwickelt werden. Kein direkter SQL-Zugriff, keine simulierte Freigabe am Produktiv-Core. / Shared authorization must be enforced centrally on the server; separate sandbox application prototypes may proceed in parallel. No direct SQL or production use of simulated releases.

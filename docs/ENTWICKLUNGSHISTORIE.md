@@ -1,5 +1,7 @@
 # Entwicklungschronik / Development history
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 [README](../README.md) · [Projektstatus / status](PROJEKTSTATUS.md) · [Test- und Fehlerhistorie / failure history](TESTHISTORIE.md) · [Rechtsdaten-Testprotokoll / legal data test log](../database/LEGAL_XML_TESTLOG.md)
 
 **Zeitraum / Period:** 22.12.2026, 12:50:07 MEZ bis 27.12.2026, 23:45:13 MEZ (letzter erfasster GitHub-Workflow-Status / latest recorded GitHub workflow update). Nachweisstand: Hauptzweig `6c612eb20009f45444151301251211d37e03caf9`, Workflows #1–119 sowie Signatur-Testzweige (SQL und Browser). Alle nachfolgenden Zeitangaben sind Europe/Berlin (MEZ, UTC+01:00); Zeitpunkte der Committer-Metadaten bzw. GitHub-Workflow-API und einzelne Original-Joblogs werden ausdrücklich unterschieden. Das sind keine gemessenen Arbeitsstunden; Gesprächs- und Bearbeitungszeitpunkte ohne belastbaren Nachweis werden nicht nachträglich erfunden.
@@ -452,3 +454,15 @@ Alle absichtlich ausgelösten SQL-Ablehnungen sind dokumentiert: [026](../databa
 | 07:18:43 | Workflow beendet / job completed | SUCCESS |
 
 Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow_dispatch); keine neue Browser- oder Produktivabnahme. / Live-network probe was intentionally skipped (workflow_dispatch only); no new browser or production acceptance. Die vorher dokumentierten offenen CI-Status sind historische Zwischenstände, jetzt durch diesen Nachweis ersetzt. / Prior pending CI statuses are historical intermediate states now superseded by this evidence. Historische Migrationen 001–026 und beide Baseline-Dateien wurden anhand der Git-Blob-IDs byteidentisch verifiziert; main bleibt unverändert. / Historical migrations and both baseline files verified byte-identical by Git blob IDs; main remains unchanged. Dieser Nachtrag ändert ausschließlich Dokumentation. / This follow-up changes documentation only.
+
+
+
+## Nachtrag 31.12.2026 – Externe Gegenprüfung und Sicherheitslabor / Independent review and security lab
+
+- Projektverantwortung/Architektur: Destiny Rai-Ko Pulvermacher; Implementierung und Gegenprüfung: ChatGPT; externe Recherche, Prototypen und unabhängige MySQL-/Simulationsläufe: Arena.ai.
+- PR #2 korrigiert bestätigte REV-001–007 in separatem Zweig einschließlich additiver 027. [CI #123](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) abgeschlossen erfolgreich 07:18:45 MEZ für `c34b71e`; Dokumentations-Head `a24d081`.
+- PR #3 Quellenkatalog `d821b61`, 38 Kandidaten und 8 XML-Kandidaten, keine Freigabe. [Katalog-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520321) abgeschlossen erfolgreich 07:32:36 MEZ; [MySQL #124](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520154) 07:35:59 MEZ erfolgreich.
+- Unabhängiges ZIP-Labor: 218 Dateien, 217/217 Prüfsummen; 96 Originaldateien in getrenntem Labor übernommen, Commit `e4cacba`, [PR #4](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/4). Offline-Nachtests 29/29 in 2,004 s und 2,156 s; [Lab-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) abgeschlossen erfolgreich 10:13:46 MEZ.
+- Neue Planung [APP-P01–06](ANWENDUNGSMODULE_20261231.md): getrennte isolierte Anwendungsprototypen; keine neue UI in diesem Dokumentationsstand. Zentrales Sicherheitsfundament hat Vorrang. Formale Phase 2B bleibt offen. Main unverändert, alle PRs Entwürfe, kein Merge.
+
+English: timestamps are actual completed workflow updates from GitHub (CET); no working hours inferred. Original prior history preserved. Independent Arena evidence and ChatGPT reproduction distinguished; prototypes not production security. Current planning enables parallel synthetic application prototypes without waiving core/API/hardware gates.

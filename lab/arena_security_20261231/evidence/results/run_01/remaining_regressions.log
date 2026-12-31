@@ -1,0 +1,238 @@
+{
+  "counts": {
+    "PASS": 33
+  },
+  "records": [
+    {
+      "id": "SQL SETUP",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.021,
+      "recorded_at": "2026-12-31T08:35:22.787869+00:00"
+    },
+    {
+      "id": "MIGRATION-001",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.113,
+      "recorded_at": "2026-12-31T08:35:22.904058+00:00"
+    },
+    {
+      "id": "MIGRATION-002",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.031,
+      "recorded_at": "2026-12-31T08:35:22.937342+00:00"
+    },
+    {
+      "id": "MIGRATION-003",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.05,
+      "recorded_at": "2026-12-31T08:35:22.989418+00:00"
+    },
+    {
+      "id": "MIGRATION-004",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.062,
+      "recorded_at": "2026-12-31T08:35:23.053766+00:00"
+    },
+    {
+      "id": "MIGRATION-005",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.109,
+      "recorded_at": "2026-12-31T08:35:23.165586+00:00"
+    },
+    {
+      "id": "MIGRATION-006",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.119,
+      "recorded_at": "2026-12-31T08:35:23.287481+00:00"
+    },
+    {
+      "id": "MIGRATION-007",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.115,
+      "recorded_at": "2026-12-31T08:35:23.405535+00:00"
+    },
+    {
+      "id": "MIGRATION-008",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.094,
+      "recorded_at": "2026-12-31T08:35:23.502149+00:00"
+    },
+    {
+      "id": "MIGRATION-009",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.02,
+      "recorded_at": "2026-12-31T08:35:23.524058+00:00"
+    },
+    {
+      "id": "MIGRATION-010",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.059,
+      "recorded_at": "2026-12-31T08:35:23.584593+00:00"
+    },
+    {
+      "id": "MIGRATION-011",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.311,
+      "recorded_at": "2026-12-31T08:35:23.898020+00:00"
+    },
+    {
+      "id": "MIGRATION-012",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.093,
+      "recorded_at": "2026-12-31T08:35:23.994801+00:00"
+    },
+    {
+      "id": "MIGRATION-013",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.135,
+      "recorded_at": "2026-12-31T08:35:24.131944+00:00"
+    },
+    {
+      "id": "MIGRATION-014",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.122,
+      "recorded_at": "2026-12-31T08:35:24.257555+00:00"
+    },
+    {
+      "id": "MIGRATION-015",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.051,
+      "recorded_at": "2026-12-31T08:35:24.310750+00:00"
+    },
+    {
+      "id": "MIGRATION-016",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.145,
+      "recorded_at": "2026-12-31T08:35:24.457588+00:00"
+    },
+    {
+      "id": "MIGRATION-017",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.246,
+      "recorded_at": "2026-12-31T08:35:24.710682+00:00"
+    },
+    {
+      "id": "MIGRATION-018",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.306,
+      "recorded_at": "2026-12-31T08:35:25.019524+00:00"
+    },
+    {
+      "id": "MIGRATION-019",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.231,
+      "recorded_at": "2026-12-31T08:35:25.262836+00:00"
+    },
+    {
+      "id": "MIGRATION-020",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.189,
+      "recorded_at": "2026-12-31T08:35:25.461667+00:00"
+    },
+    {
+      "id": "MIGRATION-021",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.109,
+      "recorded_at": "2026-12-31T08:35:25.574572+00:00"
+    },
+    {
+      "id": "MIGRATION-022",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.244,
+      "recorded_at": "2026-12-31T08:35:25.821387+00:00"
+    },
+    {
+      "id": "MIGRATION-023",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.243,
+      "recorded_at": "2026-12-31T08:35:26.066487+00:00"
+    },
+    {
+      "id": "MIGRATION-024",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 8.806,
+      "recorded_at": "2026-12-31T08:35:34.876299+00:00"
+    },
+    {
+      "id": "MIGRATION-025",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 16.031,
+      "recorded_at": "2026-12-31T08:35:50.909950+00:00"
+    },
+    {
+      "id": "MIGRATION-026",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 17.271,
+      "recorded_at": "2026-12-31T08:36:08.184761+00:00"
+    },
+    {
+      "id": "MIGRATION-027",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 14.546,
+      "recorded_at": "2026-12-31T08:36:22.734783+00:00"
+    },
+    {
+      "id": "TEST-SIGNATURE-RELEASE",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 9.129,
+      "recorded_at": "2026-12-31T08:36:31.866674+00:00"
+    },
+    {
+      "id": "TEST-REVIEW-AUDIT-PR2",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 3.429,
+      "recorded_at": "2026-12-31T08:36:35.299234+00:00"
+    },
+    {
+      "id": "TEST-REVIEW-REGRESSIONS-OFFLINE",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.262,
+      "recorded_at": "2026-12-31T08:36:35.564447+00:00"
+    },
+    {
+      "id": "TEST-SGB-CATALOG-OFFLINE-PR3",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 0.065,
+      "recorded_at": "2026-12-31T08:36:35.632516+00:00"
+    },
+    {
+      "id": "SQL SETUP",
+      "status": "PASS",
+      "returncode": 0,
+      "duration_seconds": 1.511,
+      "recorded_at": "2026-12-31T08:36:37.145452+00:00"
+    }
+  ]
+}

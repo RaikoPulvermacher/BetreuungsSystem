@@ -1,0 +1,1468 @@
+{
+  "schema_version": 1,
+  "scope": "discovery-only: Arena.ai candidate links and separate legal ZIP queue",
+  "created_on": "2026-12-31",
+  "base_commit": "fc092442fc0afa9067932e00f6bff37176a62a07",
+  "source_count": 38,
+  "source_candidates": [
+    {
+      "id": "ARENA-20261231-001",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "I"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesportal",
+      "issuer_type": "public_portal",
+      "kind": "catalog_or_information",
+      "url": "https://verwaltung.bund.de/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "javascript_required",
+        "content_type_reported": "text/html",
+        "redirect_observed": "https://verwaltung.bund.de/portal/",
+        "title": "Bundesportal | start page",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "JavaScript required; no procedure verified."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-002",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II",
+        "III"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "catalog_or_information",
+      "url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Arbeitslos und Arbeit finden: Merkblätter und Formulare | Bundesagentur für Arbeit",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-003",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/anlagemeb_ba032955.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "MEB",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Anlage MEB",
+        "pages_reported": 4,
+        "crawl_reported": "today",
+        "version_as_printed": "10/2026",
+        "note": "Page count discrepancy: search preview 4, printed first page says 1 of 1; inspect original before manifest."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-004",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/anlageuf_ba032970.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "UF",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Anlage UF",
+        "pages_reported": 7,
+        "crawl_reported": "today",
+        "version_as_printed": "10/2026",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-005",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/anlagese_ba032975.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "SE",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Anlage SE",
+        "pages_reported": 3,
+        "crawl_reported": "today",
+        "version_as_printed": "10/2026",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-006",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/einkommensbescheinigung_ba032965.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "Einkommensbescheinigung",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Einkommensbescheinigung",
+        "pages_reported": 6,
+        "crawl_reported": "today",
+        "version_as_printed": "10/2026",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-007",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/dok_ba033945.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "Arbeitsbescheinigung SGB II",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Arbeitsbescheinigung SGB II",
+        "pages_reported": 6,
+        "crawl_reported": "today",
+        "version_as_printed": "04/2025",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-008",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/erklaerung-der-antragsruecknahme_ba053139.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "Antragsrücknahme",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Antragsrücknahme",
+        "pages_reported": 1,
+        "crawl_reported": "today",
+        "version_as_printed": "07/2026",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-009",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "II"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/anfrage-ortsabwesenheit_ba036205.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "ANE",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Anfrage zur Nichterreichbarkeit",
+        "pages_reported": 3,
+        "crawl_reported": "today",
+        "version_as_printed": "05/2026",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-010",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "III",
+        "X"
+      ],
+      "region_code": "DE-ST",
+      "locality": null,
+      "issuer": "Agentur für Arbeit Sachsen-Anhalt Nord",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/dok_ba031805.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "Regress-Unfallfragebogen SGB III",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Regress-Unfallfragebogen",
+        "pages_reported": 6,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Header names Agentur für Arbeit Sachsen-Anhalt Nord, not proven nationally applicable."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-011",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "III"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.arbeitsagentur.de/datei/regress-schweigepflichtentbindung_ba055593.pdf",
+      "source_catalog_url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/downloads-arbeitslos-arbeit-finden",
+      "form_code_candidate": "Regress-SPE",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Regress-Schweigepflichtentbindung",
+        "pages_reported": 3,
+        "crawl_reported": "today",
+        "version_as_printed": "11/2024",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-012",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "III"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Bundesagentur für Arbeit",
+      "issuer_type": "public_authority",
+      "kind": "catalog_or_information",
+      "url": "https://www.arbeitsagentur.de/unternehmen/arbeitsbescheinigung",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Arbeitsbescheinigung für die Agentur für Arbeit | Bundesagentur für Arbeit",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-013",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "IV"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Verband der Ersatzkassen (vdek)",
+      "issuer_type": "association",
+      "kind": "catalog_or_information",
+      "url": "https://www.vdek.com/vertragspartner/arbeitgeber/deuev.html",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Arbeitgeber-Informationen zur Datenerfassungs- und -übermittlungsverordnung (DEÜV)",
+        "pages_reported": null,
+        "crawl_reported": "yesterday",
+        "version_as_printed": null,
+        "note": "Association information, not an administrative form."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-014",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "IV"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Gesetze im Internet",
+      "issuer_type": "public_legal_portal",
+      "kind": "legal_index_candidate",
+      "url": "https://www.gesetze-im-internet.de/sgb_4/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "retrieval_failed",
+        "content_type_reported": null,
+        "redirect_observed": null,
+        "title": null,
+        "pages_reported": null,
+        "crawl_reported": null,
+        "version_as_printed": null,
+        "note": "Direct address not retrieved; official /index.html separately found in legal queue."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-015",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VI"
+      ],
+      "region_code": "DE-BY",
+      "locality": null,
+      "issuer": "Deutsche Rentenversicherung Nordbayern",
+      "issuer_type": "public_insurance",
+      "kind": "catalog_or_information",
+      "url": "https://www.deutsche-rentenversicherung.de/Nordbayern/DE/Services/Formulare-gesamt/R-formulare-table",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "maintenance_redirect",
+        "content_type_reported": "text/html",
+        "redirect_observed": "https://www.deutsche-rentenversicherung.de/error_path/maintenance.html",
+        "title": "www.deutsche-rentenversicherung.de",
+        "pages_reported": null,
+        "crawl_reported": "5 days ago",
+        "version_as_printed": null,
+        "note": "Redirect to maintenance; regional DRV portal is not statewide form coverage."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-016",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Rentenversicherung",
+      "issuer_type": "public_insurance",
+      "kind": "catalog_or_information",
+      "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/Formularpakete/01_versicherte/02_rente/_DRV_Paket_Rente_Versichertenrente.html",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "unrelated_redirect",
+        "content_type_reported": "text/html",
+        "redirect_observed": "https://www.deutsche-rentenversicherung.de/DRV/DE/Home",
+        "title": "Startseite | Deutsche Rentenversicherung",
+        "pages_reported": null,
+        "crawl_reported": "4 months ago",
+        "version_as_printed": null,
+        "note": "Redirect to generic DRV home; requested package not verified."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-017",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Rentenversicherung",
+      "issuer_type": "public_insurance",
+      "kind": "form_landing_candidate",
+      "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/R0100.html",
+      "source_catalog_url": null,
+      "form_code_candidate": "R0100",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "maintenance_redirect",
+        "content_type_reported": "text/html",
+        "redirect_observed": "https://www.deutsche-rentenversicherung.de/error_path/maintenance.html",
+        "title": "www.deutsche-rentenversicherung.de",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Redirect to maintenance, not a PDF."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-018",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Rentenversicherung",
+      "issuer_type": "public_insurance",
+      "kind": "form_landing_candidate",
+      "url": "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/R0210.html",
+      "source_catalog_url": null,
+      "form_code_candidate": "R0210",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "maintenance_redirect",
+        "content_type_reported": "text/html",
+        "redirect_observed": "https://www.deutsche-rentenversicherung.de/error_path/maintenance.html",
+        "title": "www.deutsche-rentenversicherung.de",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Redirect to maintenance, not a PDF."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-019",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "catalog_or_information",
+      "url": "https://www.dguv.de/formtexte/index.jsp",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "DGUV Formtexte Ärztinnen Ärzte Unternehmen",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-020",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "catalog_or_information",
+      "url": "https://www.dguv.de/formtexte/unternehmer/index.jsp",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "DGUV Formtexte Unternehmen",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-021",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "catalog_or_information",
+      "url": "https://www.dguv.de/formtexte/aerzte/index.jsp",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "DGUV Formtexte Ärztinnen Ärzte",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-022",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "pdf_candidate",
+      "url": "https://www.dguv.de/medien/formtexte/unternehmer/u_1000/u1000.pdf",
+      "source_catalog_url": "https://www.dguv.de/formtexte/unternehmer/index.jsp",
+      "form_code_candidate": "U1000",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "U1000",
+        "pages_reported": 3,
+        "crawl_reported": "today",
+        "version_as_printed": "05/2024",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-023",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "pdf_candidate",
+      "url": "https://www.dguv.de/medien/formtexte/aerzte/f_1050/f1050.pdf",
+      "source_catalog_url": "https://www.dguv.de/formtexte/aerzte/index.jsp",
+      "form_code_candidate": "F1050",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Microsoft Word - F1050",
+        "pages_reported": 2,
+        "crawl_reported": "today",
+        "version_as_printed": "07/2021",
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-024",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutsche Gesetzliche Unfallversicherung",
+      "issuer_type": "association",
+      "kind": "service_portal",
+      "url": "https://serviceportal-uv.dguv.de/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Serviceportal der gesetzlichen Unfallversicherung",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-025",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VIII",
+        "IX"
+      ],
+      "region_code": "DE-BE",
+      "locality": null,
+      "issuer": "Senatsverwaltung Berlin",
+      "issuer_type": "public_authority",
+      "kind": "catalog_or_information",
+      "url": "https://www.berlin.de/sen/jugend/familie-und-kinder/eingliederungshilfe/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Eingliederungshilfe für Kinder und Jugendliche mit Behinderungen - Berlin.de",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-026",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VIII",
+        "IX"
+      ],
+      "region_code": "DE-HE",
+      "locality": "Wiesbaden",
+      "issuer": "Landeshauptstadt Wiesbaden",
+      "issuer_type": "public_authority",
+      "kind": "pdf_candidate",
+      "url": "https://www.wiesbaden.de/medien/downloads/buergerinnen-buerger/Antrag-auf-Eingliederungshilfe-Kinder-und-Jugendliche.pdf",
+      "source_catalog_url": null,
+      "form_code_candidate": "Eingliederungshilfe Kinder und Jugendliche",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Antrag auf Eingliederungshilfe für Kinder und Jugendliche (gemäß § 35a SGB VIII in Verbindung mit SGB IX)",
+        "pages_reported": 18,
+        "crawl_reported": "5 days ago",
+        "version_as_printed": null,
+        "note": "Local Wiesbaden source, not statewide template."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-027",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "VIII",
+        "IX"
+      ],
+      "region_code": "DE-SH",
+      "locality": "Kreis Stormarn",
+      "issuer": "Kreis Stormarn",
+      "issuer_type": "public_authority",
+      "kind": "catalog_or_information",
+      "url": "https://www.kreis-stormarn.de/service/lvw/formulare/index.html?fb=7&fd=93",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Kreis Stormarn",
+        "pages_reported": null,
+        "crawl_reported": "last week",
+        "version_as_printed": null,
+        "note": "District source, not statewide template."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-028",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "IX"
+      ],
+      "region_code": "DE-NI",
+      "locality": null,
+      "issuer": "Niedersächsisches Landesamt für Soziales, Jugend und Familie",
+      "issuer_type": "public_authority",
+      "kind": "service_portal",
+      "url": "https://soziales.niedersachsen.de/startseite/menschen_mit_behinderung/behinderung_und_ausweis/ls_online/online-antragstellung-im-bereich-des-sozialgesetzbuches-neuntes-buch-rehabilitation-und-teilhabe-von-menschen-mit-behinderungen-sgb-ix-141.html",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Online Antragstellung im Bereich des Sozialgesetzbuches - Neuntes Buch - Rehabilitation und Teilhabe von Menschen mit Behinderungen (SGB IX) | Nds. Landesamt für Soziales, Jugend und Familie",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-029",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "AOK",
+      "issuer_type": "public_insurance",
+      "kind": "catalog_or_information",
+      "url": "https://www.aok.de/pk/formulare-antraege/leistungen-pflegeversicherung/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Antrag auf Leistungen der Pflegeversicherung | AOK",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Insurance-specific; regional selection may be needed."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-030",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Techniker Krankenkasse",
+      "issuer_type": "public_insurance",
+      "kind": "catalog_or_information",
+      "url": "https://www.tk.de/techniker/pflegeversicherung/antrag-pflegeversicherung-pflegegrad-ermitteln_2001224",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Antrag auf Pflegeleistungen & Pflegegrade - Die Techniker",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Insurance-specific; not all insurers."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-031",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Techniker Krankenkasse",
+      "issuer_type": "public_insurance",
+      "kind": "online_service",
+      "url": "https://www.tk.de/service/form/2077146/pflegeantrag.form",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Pflege-Antrag - Die Techniker",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Interactive online application, do not submit or automate."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-032",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XI"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "KNAPPSCHAFT",
+      "issuer_type": "public_insurance",
+      "kind": "catalog_or_information",
+      "url": "https://www.knappschaft.de/mitgliedschaft/antraege-broschueren/antraege-pflegeversicherung/antraege-pflegeversicherung",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "retrieval_failed",
+        "content_type_reported": null,
+        "redirect_observed": null,
+        "title": null,
+        "pages_reported": null,
+        "crawl_reported": null,
+        "version_as_printed": null,
+        "note": "Web retrieval failed, not proof of dead link."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-033",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutscher Verein für öffentliche und private Fürsorge e.V.",
+      "issuer_type": "non_government_association",
+      "kind": "catalog_or_information",
+      "url": "https://www.deutscher-verein.de/themen-des-deutschen-vereins/themenunterseite/grundsicherung-im-alter-und-bei-erwerbsminderung/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Antragsformulare Grundsicherung im Alter und bei Erwerbsminderung – Deutscher Verein",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Non-government association; verify rights and local acceptance."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-034",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutscher Verein für öffentliche und private Fürsorge e.V.",
+      "issuer_type": "non_government_association",
+      "kind": "pdf_candidate",
+      "url": "https://www.deutscher-verein.de/fileadmin/user_upload/dv/pdfs/Antraege/antragsformular_iv_kapitel_sgb_xii.pdf",
+      "source_catalog_url": "https://www.deutscher-verein.de/themen-des-deutschen-vereins/themenunterseite/grundsicherung-im-alter-und-bei-erwerbsminderung/",
+      "form_code_candidate": "Grundsicherung Erst-Antrag",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Antrag auf Grundsicherung SGB XII",
+        "pages_reported": 22,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Non-government template; verify rights and local acceptance."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-035",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XII"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Deutscher Verein für öffentliche und private Fürsorge e.V.",
+      "issuer_type": "non_government_association",
+      "kind": "pdf_candidate",
+      "url": "https://www.deutscher-verein.de/fileadmin/user_upload/dv/pdfs/Antraege/wba_sgb_xii_grundsicherung.pdf",
+      "source_catalog_url": "https://www.deutscher-verein.de/themen-des-deutschen-vereins/themenunterseite/grundsicherung-im-alter-und-bei-erwerbsminderung/",
+      "form_code_candidate": "Grundsicherung Weitergewährung",
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "pdf_preview_observed",
+        "content_type_reported": "application/pdf",
+        "redirect_observed": null,
+        "title": "Folge-Antrag auf Grundsicherung SGB XII",
+        "pages_reported": 4,
+        "crawl_reported": "3 days ago",
+        "version_as_printed": "27.04.2023",
+        "note": "Non-government template and older version label; verify current validity and local acceptance."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-036",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XII"
+      ],
+      "region_code": "DE-BE",
+      "locality": null,
+      "issuer": "Service Berlin",
+      "issuer_type": "public_authority",
+      "kind": "service_portal",
+      "url": "https://service.berlin.de/dienstleistung/324394/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Grundsicherung im Alter und bei Erwerbsminderung (Sozialhilfe) beantragen - Dienstleistungen - Service Berlin - Berlin.de",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": null
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-037",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "XII"
+      ],
+      "region_code": "DE-BY",
+      "locality": "München",
+      "issuer": "Landeshauptstadt München",
+      "issuer_type": "public_authority",
+      "kind": "service_portal",
+      "url": "https://stadt.muenchen.de/service/info/grundsicherung-im-alter-und-bei-erwerbsminderung/1073980/n0/",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "html_preview_observed",
+        "content_type_reported": "text/html",
+        "redirect_observed": null,
+        "title": "Grundsicherung im Alter und bei Erwerbsminderung – Landeshauptstadt München",
+        "pages_reported": null,
+        "crawl_reported": "today",
+        "version_as_printed": null,
+        "note": "Local municipal source, not statewide template."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    },
+    {
+      "id": "ARENA-20261231-038",
+      "origin": "Arena.ai source list 2026-12-31",
+      "law_books": [
+        "III"
+      ],
+      "region_code": "DE",
+      "locality": null,
+      "issuer": "Gesetze im Internet",
+      "issuer_type": "public_legal_portal",
+      "kind": "legal_xml_candidate",
+      "url": "https://www.gesetze-im-internet.de/sgb_3/xml.zip",
+      "source_catalog_url": null,
+      "form_code_candidate": null,
+      "web_observation": {
+        "date": "2026-12-31",
+        "status": "retrieval_failed",
+        "content_type_reported": null,
+        "redirect_observed": null,
+        "title": null,
+        "pages_reported": null,
+        "crawl_reported": null,
+        "version_as_printed": null,
+        "note": "ZIP retrieval not supported/failed; exact package bytes not verified."
+      },
+      "import_gate": {
+        "approved": false,
+        "bytes_verified": false,
+        "sha256": null,
+        "rights_status": "pending",
+        "validity_status": "pending",
+        "active_content_status": "not_inspected",
+        "field_mapping_status": "not_started"
+      }
+    }
+  ],
+  "region_coverage": [
+    {
+      "region_code": "DE-BW",
+      "name": "Baden-Württemberg",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-BY",
+      "name": "Bayern",
+      "regional_candidate_ids": [
+        "ARENA-20261231-015",
+        "ARENA-20261231-037"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-BE",
+      "name": "Berlin",
+      "regional_candidate_ids": [
+        "ARENA-20261231-025",
+        "ARENA-20261231-036"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-BB",
+      "name": "Brandenburg",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-HB",
+      "name": "Bremen",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-HH",
+      "name": "Hamburg",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-HE",
+      "name": "Hessen",
+      "regional_candidate_ids": [
+        "ARENA-20261231-026"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-MV",
+      "name": "Mecklenburg-Vorpommern",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-NI",
+      "name": "Niedersachsen",
+      "regional_candidate_ids": [
+        "ARENA-20261231-028"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-NW",
+      "name": "Nordrhein-Westfalen",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-RP",
+      "name": "Rheinland-Pfalz",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-SL",
+      "name": "Saarland",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-SN",
+      "name": "Sachsen",
+      "regional_candidate_ids": [],
+      "complete": false
+    },
+    {
+      "region_code": "DE-ST",
+      "name": "Sachsen-Anhalt",
+      "regional_candidate_ids": [
+        "ARENA-20261231-010"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-SH",
+      "name": "Schleswig-Holstein",
+      "regional_candidate_ids": [
+        "ARENA-20261231-027"
+      ],
+      "complete": false
+    },
+    {
+      "region_code": "DE-TH",
+      "name": "Thüringen",
+      "regional_candidate_ids": [],
+      "complete": false
+    }
+  ],
+  "gaps": [
+    "SGB V: no insurer-specific URLs supplied for health-insurance applications",
+    "SGB X: no authority-specific forms supplied; SGB III regression questionnaire references SGB X but is not a general SGB X catalog",
+    "No complete regional/municipal coverage; no separate comprehensive catalog for each insurer",
+    "All rights, actual PDF bytes, hashes, applicability, security screening and field mappings pending"
+  ],
+  "constraints": [
+    "No source PDF/ZIP binaries in repository",
+    "No SQL inserts, approved templates, network automation, or form submission",
+    "Web index/preview evidence is not HTTP header/byte verification and may be cached"
+  ],
+  "legal_xml_queue_path": "database/legal_sources/sgb_xml_candidates_2026_12_31.json"
+}
