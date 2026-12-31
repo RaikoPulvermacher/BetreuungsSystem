@@ -4,7 +4,7 @@
 
 ## Deutsch
 
-**31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](docs/UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen.
+**31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](docs/UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen. In `main` integriert ([PR #13](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/13), [Main-CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53007379509)).
 
 Eigenständiges Bottom-up-Projekt für die rechtliche Betreuung. Projektbeginn: **22.12.2026, 12:50:07 MEZ**. Die Dokumentation folgt der tatsächlichen Entwicklungsfolge, nicht dem letzten Änderungsdatum. Aktive Phase: **2B**. [Entwicklungsplan](docs/ENTWICKLUNGSPLAN.md) · [Roadmap](docs/ROADMAP.md).
 
@@ -390,7 +390,7 @@ Keine echten Sozial-, Gesundheits- oder Kontodaten, keine Zugangsdaten und keine
 
 ## English
 
-**31 Dec 2026 – APP-V2-20261231:** Phase 2B remains open; phases 3, 4 and initial parts of phase 5 proceed experimentally in parallel. [Standalone handover](docs/UEBERGABE_20261231.md) with setup, interface contract, module status and acceptance gates. Arena v2 archive preserved byte-for-byte; QR read release, office/finance/form metadata integrated in the shared template. 19/19 template tests PASS. Unsafe SQL mirror excluded; SQL atomicity, actual hardware and QR device acceptance remain open.
+**31 Dec 2026 – APP-V2-20261231:** Phase 2B remains open; phases 3, 4 and initial parts of phase 5 proceed experimentally in parallel. [Standalone handover](docs/UEBERGABE_20261231.md) with setup, interface contract, module status and acceptance gates. Arena v2 archive preserved byte-for-byte; QR read release, office/finance/form metadata integrated in the shared template. 19/19 template tests PASS. Unsafe SQL mirror excluded; SQL atomicity, actual hardware and QR device acceptance remain open. Integrated into `main` ([PR #13](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/13), [main CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53007379509)).
 
 <a name="english-project-overview"></a>
 
