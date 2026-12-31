@@ -1,5 +1,7 @@
 # BetreuungsSystem – English documentation
 
+**Current status — 31 Dec 2026 (phase 2B):** Main: 26 migrations, 175 tables, 1,870 field codes; PR #2 adds migration 027 (audit), 846 triggers counted in externally installed combined review state; PR #3: 38 source candidates, eight XML candidates, none approved; PR #4: separate experimental security lab, 29/29 offline tests locally and on GitHub CI. All three PRs remain unmerged drafts. Phase 3/4 and independent application prototypes may be prepared in parallel; no production implementation. [Current status](PROJEKTSTATUS.md) · [Parallel application development](ANWENDUNGSMODULE_20261231.md) · [Lab](SICHERHEITSLABOR_20261231.md).
+
 [Back to README](../README.md) · [Deutsch](DOKUMENTATION_DE.md) · **English**
 
 Modular, database-driven software supporting legal guardianship in Germany. The project combines case management with transparency and participation for people under guardianship.

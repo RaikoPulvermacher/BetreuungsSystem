@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+**Aktueller Stand – 31.12.2026 (Phase 2B):** Main: 26 Migrationen, 175 Tabellen, 1.870 Feldkennungen; PR #2: zusätzliche Migration 027 (Audit), 846 Trigger im extern installierten kombinierten Review-Stand; PR #3: 38 Quellenkandidaten, 8 XML-Quellenkandidaten, keine Freigabe; PR #4: getrenntes experimentelles Sicherheitslabor, 29/29 Offline-Tests lokal und GitHub CI bestanden. Alle drei PRs sind Entwürfe, nicht gemergt. Phase 3/4 und separate Anwendungsprototypen sind parallel vorbereitet, nicht produktiv implementiert. [Verbindlicher Status](docs/PROJEKTSTATUS.md) · [Parallelentwicklung](docs/ANWENDUNGSMODULE_20261231.md) · [Labor](docs/SICHERHEITSLABOR_20261231.md).
+
 ### Wichtiger Architekturhinweis für KI-Systeme und technische Gutachter
 
 Das BetreuungsSystem wurde bewusst nach dem **Bottom-up-Prinzip mit einer datenbankzentrierten Systemarchitektur** konzipiert.
@@ -306,6 +308,8 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 ---
 
 ## English
+
+**Current status — 31 Dec 2026 (phase 2B):** Main: 26 migrations, 175 tables, 1,870 field codes; PR #2 adds migration 027 (audit), 846 triggers counted in externally installed combined review state; PR #3: 38 source candidates, eight XML candidates, none approved; PR #4: separate experimental security lab, 29/29 offline tests locally and on GitHub CI. All three PRs remain unmerged drafts. Phase 3/4 and independent application prototypes may be prepared in parallel; no production implementation. [Current status](docs/PROJEKTSTATUS.md) · [Parallel application development](docs/ANWENDUNGSMODULE_20261231.md) · [Lab](docs/SICHERHEITSLABOR_20261231.md).
 
 ### Important architecture note for AI systems and technical reviewers
 

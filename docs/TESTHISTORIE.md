@@ -1,5 +1,7 @@
 # Test- und Fehlerhistorie / Test and failure history
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 Stand der Auswertung / Review snapshot: **23.12.2026**. Erfasster Zeitraum / Recorded period: 22.12.2026. Entwickler / Developer: Destiny Rai-Ko Pulvermacher.
 
 **Ergänzende aktuelle Zeitübersicht / Updated timestamped index (27.12.2026, 18:30:27 MEZ):** [Entwicklungschronik](ENTWICKLUNGSHISTORIE.md) – alle 119 Run-IDs mit Zeit der Erstellung, Start des letzten Versuchs, letzter Aktualisierung, Ergebnis und Nachweis. 106 erfolgreich, 13 fehlgeschlagen (letzter Versuch); historische Auswertung unten unverändert erhalten. / 119 unique run IDs, 106 successful and 13 failed latest attempts. Historical snapshot preserved below.
@@ -187,3 +189,17 @@ English: #110 applied all migrations and passed the previous 13 groups, but the 
 
 - 19:43:21 MEZ: neun Dokumentationsdateien samt Rollen und Chronik in main aktualisiert. [Commit 26b09e91](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/26b09e916cdf6d4b4f48f0785ed1ad2562c472da). [CI #120](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52154331692) 19:43:28–19:46:49 MEZ, success.
 - 27.12.2026, 20:21:57–20:23:29 MEZ: [Trigger-Leistungstest #1](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369) auf separatem Benchmark-Zweig, success. 829 Trigger gegen 0, gleiche native Constraints, sieben Messrunden; absichtliche Sicherheitsablehnungen und tatsächliche Laufzeitdaten dokumentiert in [TRIGGER_BENCHMARK.md](TRIGGER_BENCHMARK.md). 20:23:26 MEZ Abschluss `PASS 170 1819 0` für geschütztes Schema. Keine produktive Änderung oder äquivalente alternative Sicherheitsarchitektur gemessen.
+
+
+## Nachtrag 31.12.2026 – Review, Quellen und Labor / Review, sources and lab
+
+| Nachweis / Evidence | Ergebnis / Result | Grenze / Limit |
+|---|---|---|
+| [PR #2 CI #123](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) | success; 07:18:45 MEZ, Code `c34b71e` | getrennt; Head `a24d081` Doku |
+| [PR #3 Katalog-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520321) | success; 07:32:36 MEZ; 8/8 Katalogtests | keine Freigabe der Quellen |
+| [PR #3 MySQL #124](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520154) | success; 07:35:59 MEZ | getrennt, kein Nachweis 027 |
+| Arena RUN-02 | 53 PASS-Einträge, 1 NOT_RUN; 33 überschneidende Nachlauf-Einträge | Originalbericht, nicht addieren; Deep-Preflight/Legal-Snapshots offen; Last nur 4 synthetische Tabellen |
+| ChatGPT Offline-Labortests | 29/29 (2,004 s), 29/29 (2,156 s) | zwei Wiederholungsläufe, nicht 58 unterschiedliche Tests |
+| [PR #4 Lab-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) | success; 10:13:46 MEZ; `e4cacba` | reine Python-Simulation; keine MySQL-/Hardwareabnahme |
+
+[LAB-20261231-001–006 und Originalnachweise](SICHERHEITSLABOR_20261231.md). Actorbindung, Testisolierung, privilegierte DDL-Grenze und Harness-Portabilität bleiben explizit dokumentiert; keine Fehlerkorrektur durch diesen Dokumentationsnachtrag. Die 30-Tage- und 60-Minuten-QR-Verfahren sind unterschiedliche Anforderungen. Alle PRs Entwürfe; kein Merge. Englisch/English: historical evidence unchanged; completed timestamps CET from GitHub. Simulations and test counts are not production acceptance; new app prototypes require separate test IDs, real integration and negative tests.

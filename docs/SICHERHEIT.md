@@ -1,5 +1,7 @@
 # Verbindliches Sicherheitskonzept / Mandatory security architecture
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 Stand / Status: 22.12.2026 · Sicherheitsanforderungen und Abnahmekriterien, noch nicht vollständig implementiert / Security requirements and acceptance criteria, not fully implemented.
 
 [Aktueller Entwicklungsstand / Current development status](PROJEKTSTATUS.md). Datenbanktests sind keine Prüfung der Netzwerkinstallation oder produktiven Authentifizierung. / Database tests do not verify networking or production authentication.
@@ -132,3 +134,8 @@ Diese zusätzlichen Abnahmetests sind Anforderungen, keine bestandenen Produktiv
 | SEC-18 | Übermittlung mit fehlender/widerrufener erforderlicher Einwilligung gesperrt; falscher Zweck/Empfänger/Fall ebenso / Block disclosure lacking required consent or after revocation, and incorrect purpose/recipient/case |
 
 Diese Tests sind neu spezifiziert und noch nicht ausgeführt. / These tests are newly specified and not yet executed.
+
+
+## 31.12.2026 – Labor und verbindliche gemeinsame Autorisierung / Laboratory and mandatory shared authorization
+
+[LAB-20261231-001–006, Nachweise und Grenzen](SICHERHEITSLABOR_20261231.md). 29/29 Offline-Tests reproduziert; SEC-01–18 bleiben reale Abnahmeanforderungen. Der bestätigte Actor-Befund bleibt offen. Jedes separate Modul nutzt dieselbe zentrale Autorisierung, kein direktes SQL oder alternative Schreibwege. Test-Clients nur mit fiktiven Daten und ausdrücklich isolierter Simulationslogik; keine Gleichsetzung mit Hardware-/API-/Netzwerkfreigabe. / Offline lab tests passed, not SEC acceptance. Actor binding remains an open weakness. Every module uses shared authorization, never direct SQL or alternate write paths. Synthetic-only test clients; no production/hardware acceptance.

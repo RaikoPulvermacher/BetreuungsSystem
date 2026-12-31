@@ -1,5 +1,7 @@
 # BetreuungsSystem – Deutsche Dokumentation
 
+**Aktueller Stand – 31.12.2026 (Phase 2B):** Main: 26 Migrationen, 175 Tabellen, 1.870 Feldkennungen; PR #2: zusätzliche Migration 027 (Audit), 846 Trigger im extern installierten kombinierten Review-Stand; PR #3: 38 Quellenkandidaten, 8 XML-Quellenkandidaten, keine Freigabe; PR #4: getrenntes experimentelles Sicherheitslabor, 29/29 Offline-Tests lokal und GitHub CI bestanden. Alle drei PRs sind Entwürfe, nicht gemergt. Phase 3/4 und separate Anwendungsprototypen sind parallel vorbereitet, nicht produktiv implementiert. [Verbindlicher Status](PROJEKTSTATUS.md) · [Parallelentwicklung](ANWENDUNGSMODULE_20261231.md) · [Labor](SICHERHEITSLABOR_20261231.md).
+
 [Zurück zur README](../README.md) · **Deutsch** · [English](DOCUMENTATION_EN.md)
 
 Modulare, datenbankgestützte Software zur Unterstützung der rechtlichen Betreuung in Deutschland. Das Projekt verbindet die Verwaltung von Betreuungsfällen mit der Transparenz und den Mitwirkungsmöglichkeiten betreuter Personen.
