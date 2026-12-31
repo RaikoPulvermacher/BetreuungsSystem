@@ -1,6 +1,6 @@
-# Pulvermacher Open Research License (PORL) – Version 1.1
+# Pulvermacher Open Research License (PORL) – Version 1.1.1
 
-**Freigabe / Release: 31.12.2026**
+**Freigabe / Release: 31.12.2026 – Revision 1.1.1**
 
 Copyright (c) Raiko Pulvermacher
 
@@ -108,35 +108,53 @@ OSF: https://osf.io/py42t/
 
 ---
 
-# Pulvermacher Open Research License (PORL) – Version 1.1
+# Pulvermacher Open Research License (PORL) – Version 1.1.1
 
 **Ergänzung zur Version 1.0 / Supplement to Version 1.0**
 
 **Freigabedatum / Release date:** 31.12.2026
 
-**Status:** Kumulative, durch die Rechteinhaberin freigegebene Lizenzfassung; anwendbar auf ausdrücklich dieser Version zugeordnete Werke oder Bestandteile. Die PORL 1.0 bleibt unverändert erhalten. Eine DOI wurde noch nicht zugeteilt. / Cumulative license version released by the rights holder; applicable to works or components expressly designated under this version. PORL 1.0 remains unchanged. No DOI has yet been assigned.
+**Status:** Eigenständige Revision der PORL 1.1 mit Vorrang früherer Bestimmungen. Die PORL 1.1 bleibt unabhängig erhalten. Kumulative, durch die Rechteinhaberin freigegebene Lizenzfassung; anwendbar auf ausdrücklich dieser Version zugeordnete Werke oder Bestandteile. Die PORL 1.0 bleibt unverändert erhalten. Eine DOI wurde noch nicht zugeteilt. / Independent revision of PORL 1.1 establishing precedence of earlier provisions. PORL 1.1 remains separately available. Cumulative license version released by the rights holder; applicable to works or components expressly designated under this version. PORL 1.0 remains unchanged. No DOI has yet been assigned.
 
-## Deutsch – zusätzliche Lizenzbestimmungen der PORL 1.1
+## Deutsch – zusätzliche Lizenzbestimmungen der PORL 1.1.1
 
 ### 7. Verhältnis zur Version 1.0, Anwendungsbereich und Begriffe
 
-Nach ausdrücklicher Freigabe bildet die PORL 1.1 eine kumulative Fassung: Die vorstehenden sechs Grundbestimmungen der PORL 1.0 bleiben Bestandteil der Lizenz. Die nachfolgenden Bestimmungen ergänzen und konkretisieren sie. Bei einem Widerspruch gehen die spezielleren Bestimmungen 7–16 für ausdrücklich unter PORL 1.1 lizenzierte Bestandteile vor. Zwingendes Recht bleibt unberührt.
+Die PORL 1.1.1 bildet eine kumulative Fassung mit verbindlicher Rangordnung. Die vorstehenden sechs Grundbestimmungen der PORL 1.0 bleiben vollständig und unverändert Bestandteil dieser Lizenz. Innerhalb der gesamten Lizenz hat bei einem tatsächlichen, durch widerspruchsfreie gemeinsame Anwendung nicht auflösbaren Widerspruch die niedriger nummerierte Bestimmung Vorrang vor der höher nummerierten Bestimmung, ausschließlich im Umfang des Widerspruchs. Dies gilt auch zwischen den Punkten 7–16. Nachfolgende Bestimmungen dürfen frühere Bestimmungen ergänzen und konkretisieren, aber weder deren Rechtswirkungen einschränken oder aufheben noch deren Voraussetzungen, Verpflichtungen oder Schutzwirkung durch abweichende Regelungen umgehen. Der nicht widersprechende Teil bleibt anwendbar, soweit rechtlich zulässig. Keine höhere Nummer und keine spätere Position im Text begründet einen Vorrang. Zwingendes Recht sowie bereits wirksam eingeräumte Rechte gehen dieser internen Rangordnung vor. Die gesetzlichen Regeln der Auslegung und über unwirksame Bestimmungen bleiben unberührt. Für spätere kumulative Fassungen ist dieses Rangmodell als Gestaltungsgrundsatz vorgesehen; diese Fassung verändert andere Lizenzfassungen nicht rückwirkend.
 
-„Lizenzgeber“ ist die Person oder Stelle, die berechtigt ist, Rechte am jeweiligen Werk einzuräumen. „Lizenznehmer“ ist, wer diese Nutzungsrechte in Anspruch nimmt. „Lizenzierter Gegenstand“ ist der ausdrücklich unter PORL 1.1 bereitgestellte Gegenstand, soweit daran einschlägige Rechte bestehen und der Lizenzgeber darüber verfügen darf. Dazu gehören insbesondere Software, Quell- und Objektcode, Programm- und Datenbankentwürfe, Skripte, Migrationen, Schnittstellenbeschreibungen, technische Dokumentation, Testmaterial, Simulationen und Forschungsdaten. Nicht allein durch diese Lizenz geschützt werden abstrakte Ideen, Methoden, Algorithmen als solche, Tatsachen oder anderweitig gemeinfreie Inhalte.
+**Verbindliche Rangfolge / Anwendung je Nummer (ohne Änderung des historischen Wortlauts):**
+
+- Punkt 2 ist nur anwendbar, soweit die Anwendung Punkt 1 nicht verletzt.
+- Punkt 3 ist nur anwendbar, soweit die Anwendung die Punkte 1–2 nicht verletzt.
+- Punkt 4 ist nur anwendbar, soweit die Anwendung die Punkte 1–3 nicht verletzt.
+- Punkt 5 ist nur anwendbar, soweit die Anwendung die Punkte 1–4 nicht verletzt.
+- Punkt 6 ist nur anwendbar, soweit die Anwendung die Punkte 1–5 nicht verletzt.
+- Punkt 7 ist nur anwendbar, soweit die Anwendung die Punkte 1–6 nicht verletzt.
+- Punkt 8 ist nur anwendbar, soweit die Anwendung die Punkte 1–7 nicht verletzt.
+- Punkt 9 ist nur anwendbar, soweit die Anwendung die Punkte 1–8 nicht verletzt.
+- Punkt 10 ist nur anwendbar, soweit die Anwendung die Punkte 1–9 nicht verletzt.
+- Punkt 11 ist nur anwendbar, soweit die Anwendung die Punkte 1–10 nicht verletzt.
+- Punkt 12 ist nur anwendbar, soweit die Anwendung die Punkte 1–11 nicht verletzt.
+- Punkt 13 ist nur anwendbar, soweit die Anwendung die Punkte 1–12 nicht verletzt.
+- Punkt 14 ist nur anwendbar, soweit die Anwendung die Punkte 1–13 nicht verletzt.
+- Punkt 15 ist nur anwendbar, soweit die Anwendung die Punkte 1–14 nicht verletzt.
+- Punkt 16 ist nur anwendbar, soweit die Anwendung die Punkte 1–15 nicht verletzt.
+
+„Lizenzgeber“ ist die Person oder Stelle, die berechtigt ist, Rechte am jeweiligen Werk einzuräumen. „Lizenznehmer“ ist, wer diese Nutzungsrechte in Anspruch nimmt. „Lizenzierter Gegenstand“ ist der ausdrücklich unter PORL 1.1.1 bereitgestellte Gegenstand, soweit daran einschlägige Rechte bestehen und der Lizenzgeber darüber verfügen darf. Dazu gehören insbesondere Software, Quell- und Objektcode, Programm- und Datenbankentwürfe, Skripte, Migrationen, Schnittstellenbeschreibungen, technische Dokumentation, Testmaterial, Simulationen und Forschungsdaten. Nicht allein durch diese Lizenz geschützt werden abstrakte Ideen, Methoden, Algorithmen als solche, Tatsachen oder anderweitig gemeinfreie Inhalte.
 
 ### 8. Nutzungsrechte für Software und technische Systeme
 
 Der Lizenzgeber räumt dem Lizenznehmer im Umfang seiner verfügbaren Rechte ein einfaches (nicht ausschließliches), weltweites, grundsätzlich unentgeltliches Nutzungsrecht für die gesetzliche Schutzdauer ein, vorbehaltlich der Bedingungen dieser Lizenz. Es umfasst insbesondere die private, wissenschaftliche und gewerbliche Nutzung, Ausführung, Vervielfältigung, Bearbeitung, Übersetzung, Fehlerbehebung, Integration, Prüfung, Simulation, Verbreitung und öffentliche Zugänglichmachung des lizenzierten Gegenstands sowie die Weitergabe in Quell- oder Objektcodeform. Gesetzliche Schranken und unabdingbare Befugnisse bleiben erhalten.
 
-Die Lizenz begründet keine Pflicht zur kostenpflichtigen Nutzung, keinen Anspruch auf kostenlose Hardware, Hosting oder Support und keine Pflicht zur individuellen Genehmigung gewöhnlicher Softwareentwicklung. Lizenznehmer dürfen für eigene Leistungen und die rechtmäßige Verbreitung Entgelte verlangen; hierdurch dürfen die Rechte und Pflichten der PORL an den übernommenen Bestandteilen nicht aufgehoben werden. Für den bloßen Gebrauch oder interne Änderungen ist keine gesonderte Anzeige von Softwareänderungen erforderlich; Punkt 3 bleibt für Forschung und Publikationen nach Maßgabe von Punkt 11 anwendbar.
+Die Lizenz begründet keine Pflicht zur kostenpflichtigen Nutzung, keinen Anspruch auf kostenlose Hardware, Hosting oder Support und keine Pflicht zur individuellen Genehmigung gewöhnlicher Softwareentwicklung. Lizenznehmer dürfen für eigene Leistungen und die rechtmäßige Verbreitung Entgelte verlangen; hierdurch dürfen die Rechte und Pflichten der PORL an den übernommenen Bestandteilen nicht aufgehoben werden. Die Pflichten zur Namensnennung und Änderungskennzeichnung nach den Punkten 1 und 2 sowie die Information nach Punkt 3 bleiben auch bei Software uneingeschränkt nach ihrem jeweiligen Anwendungsbereich bestehen. Eine zusätzliche, über diese Grundbestimmungen hinausgehende Anzeige allein wegen einer gewöhnlichen Softwareänderung wird nicht eingeführt.
 
 ### 9. Forks, Änderungen, Weitergabe und modulare Entwicklung
 
-Forks, Clones, Entwicklungszweige, Patches, eigenständige Anwendungen und Erweiterungen sind zulässig, soweit die dafür erforderlichen Rechte eingeräumt werden. Bei Weitergabe eines lizenzierten Gegenstands oder seiner Bearbeitung sind die ursprünglichen Urheber- und Lizenzhinweise, die anwendbare Versionsnummer sowie die vollständige Lizenz in geeigneter Form beizufügen; Änderungen sind deutlich als solche zu kennzeichnen. Bei technischen Übersetzungen, Portierungen und Objektcode genügt für die Änderungskennzeichnung ein geeignetes Begleitdokument. Die Namensnennung nach Punkt 1 kann insbesondere in einer LICENSE-, NOTICE- oder AUTHORS-Datei beziehungsweise einer vergleichbar zugänglichen Dokumentation erfolgen, sofern die Herkunft klar sichtbar bleibt.
+Forks, Clones, Entwicklungszweige, Patches, eigenständige Anwendungen und Erweiterungen sind zulässig, soweit die dafür erforderlichen Rechte eingeräumt werden. Bei Weitergabe eines lizenzierten Gegenstands oder seiner Bearbeitung sind die ursprünglichen Urheber- und Lizenzhinweise, die anwendbare Versionsnummer sowie die vollständige Lizenz in geeigneter Form beizufügen; Änderungen sind deutlich als solche zu kennzeichnen. Bei technischen Übersetzungen, Portierungen und Objektcode genügt für die Änderungskennzeichnung ein geeignetes Begleitdokument. Die Namensnennung nach Punkt 1 kann insbesondere in einer LICENSE-, NOTICE- oder AUTHORS-Datei beziehungsweise einer vergleichbar zugänglichen Dokumentation erfolgen, sofern die Namensnennung bei der jeweiligen Nutzung klar und sichtbar im Sinne von Punkt 1 bleibt. Die Pflicht zur Kennzeichnung abgeleiteter Arbeiten nach Punkt 2 gilt auch außerhalb der Weitergabe.
 
-Für abgeleitete Arbeiten gilt Punkt 6: PORL 1.1 oder eine inhaltlich gleichwertige Lizenz. Eine gleichwertige Lizenz darf die übernommenen Rechte und Verpflichtungen nicht wesentlich verändern, abschwächen oder unterlaufen; sie muss Herkunft, Urheberhinweis, maßgebliche PORL-Fassung und, sofern vorhanden, DOI dauerhaft nachvollziehbar erhalten. Andernfalls ist eine gesonderte Erlaubnis der Berechtigten erforderlich. Diese Regelung behauptet keine automatische Kompatibilität mit anderen Lizenzen.
+Für abgeleitete Arbeiten gilt Punkt 6: PORL 1.1.1 oder eine inhaltlich gleichwertige Lizenz. Eine gleichwertige Lizenz darf die übernommenen Rechte und Verpflichtungen nicht wesentlich verändern, abschwächen oder unterlaufen; sie muss Herkunft, Urheberhinweis, maßgebliche PORL-Fassung und, sofern vorhanden, DOI dauerhaft nachvollziehbar erhalten. Andernfalls ist eine gesonderte Erlaubnis der Berechtigten erforderlich. Diese Regelung behauptet keine automatische Kompatibilität mit anderen Lizenzen.
 
-Rechtlich selbständige Module, eigenständige Programme, bloße Kommunikation über dokumentierte Schnittstellen und unabhängige Drittbestandteile werden nicht allein durch technische Verbindung unter PORL gestellt. Ob eine Bearbeitung oder ein eigenständiger Gegenstand vorliegt, richtet sich nach dem jeweils anwendbaren Recht und den tatsächlichen Umständen. Die Lizenz verpflichtet nicht zur Veröffentlichung unveröffentlichter interner Änderungen. Eine zusätzliche allgemeine Pflicht zur Quellcodebereitstellung bei Objektcodeweitergabe oder bloßem Netzwerkbetrieb wird durch PORL 1.1 nicht eingeführt; bestehende Pflichten anderer Lizenzen bleiben unberührt.
+Rechtlich selbständige Module, eigenständige Programme, bloße Kommunikation über dokumentierte Schnittstellen und unabhängige Drittbestandteile werden nicht allein durch technische Verbindung unter PORL gestellt. Ob eine Bearbeitung oder ein eigenständiger Gegenstand vorliegt, richtet sich nach dem jeweils anwendbaren Recht und den tatsächlichen Umständen. Die Lizenz verpflichtet nicht zur Veröffentlichung unveröffentlichter interner Änderungen. Eine zusätzliche allgemeine Pflicht zur Quellcodebereitstellung bei Objektcodeweitergabe oder bloßem Netzwerkbetrieb wird durch PORL 1.1.1 nicht eingeführt; bestehende Pflichten anderer Lizenzen bleiben unberührt.
 
 ### 10. Projektbeiträge und Zusammenführung
 
@@ -146,7 +164,7 @@ Die Urheberschaft und vorhandene Rechte der Beitragenden bleiben unberührt. Die
 
 ### 11. Forschung, Veröffentlichungen und wissenschaftliche Anerkennung
 
-Punkt 3 bleibt erhalten. Bei wissenschaftlicher Nutzung im dort bezeichneten Sinn ist der ursprüngliche Urheber vorab oder spätestens bei Veröffentlichung über die Nutzung zu informieren, soweit der jeweilige Lizenznehmer die Lizenz hierfür in Anspruch nimmt. Die Information ist keine Zustimmungsvoraussetzung für die gewöhnliche Nutzung, Bearbeitung, Fehlerbehebung, Erstellung eines Forks oder die nichtwissenschaftliche Softwareentwicklung.
+Punkt 3 bleibt unverändert und vorrangig anwendbar. Bei allen dort bezeichneten Nutzungsarten, einschließlich der dort genannten Experimente, Simulationen und Veröffentlichungen, ist die Informationspflicht entsprechend Punkt 3 einzuhalten, soweit der jeweilige Lizenznehmer die Lizenz hierfür in Anspruch nimmt. Diese Ergänzung führt keine Ausnahme allein wegen der Einordnung einer Nutzung als Softwareentwicklung, Test, Fork oder nichtwissenschaftliche Nutzung ein. Die nach Punkt 3 geschuldete Information ist keine zusätzliche Zustimmungsvoraussetzung oder ein Vetorecht.
 
 Die Erwartung einer Mitautorenschaft nach Punkt 3 ist nach tatsächlichem wissenschaftlichem Beitrag, anwendbaren gesetzlichen Maßstäben und den nachvollziehbaren Regeln der jeweiligen Publikation zu beurteilen. Sie begründet keinen Anspruch auf unzutreffende Autorennennung, kein Vetorecht über Forschungsergebnisse und keine automatische Mitautorenschaft; eine Autorennennung ist keine Gegenleistung für die bloße Erlaubnis zur Nutzung. Die Pflicht zur Herkunftskennzeichnung bleibt davon unabhängig. Gesetzlich gestattete Nutzungen, für die keine Lizenz benötigt wird, werden durch diese Bestimmung nicht eingeschränkt.
 
@@ -158,7 +176,7 @@ Bei KI-unterstützt erstellten Bestandteilen werden Rechte nur im tatsächlich b
 
 ### 13. Entwicklungsstand, Gewährleistung und Haftung
 
-Der wissenschaftliche Hinweis und die Haftungsaussage in Punkt 5 der Version 1.0 bleiben als historische Grundbestimmung erhalten. Für Software, formale Modelle und technische Systeme gilt der Hinweis auf die jeweilige Art und den dokumentierten Entwicklungsstand des lizenzierten Gegenstands. Er ist nicht als genereller Ausschluss solcher Werkarten zu verstehen.
+Punkt 5 bleibt unverändert und vorrangig. Seine Aussage über den Charakter der ursprünglichen Arbeit bleibt erhalten. Für zusätzlich nach Punkt 7 erfasste Software und technische Systeme gelten die Grundbestimmungen entsprechend ihrem jeweiligen Gegenstand; die Erweiterung stellt weder eine Garantie noch eine wissenschaftliche Verifikation oder Produktivfreigabe dar. Die folgenden Haftungsbestimmungen ergänzen Punkt 5 ausschließlich in den Grenzen des zwingenden Rechts und der Rangordnung nach Punkt 7.
 
 Der lizenzierte Gegenstand wird grundsätzlich in seinem jeweiligen Entwicklungsstand bereitgestellt. Ohne gesonderte ausdrückliche Garantie wird insbesondere keine Fehlerfreiheit, bestimmte Eignung, dauerhafte Verfügbarkeit, Sicherheitszertifizierung oder regulatorische Freigabe zugesichert. Die Gewährleistung richtet sich nach den anwendbaren gesetzlichen Vorschriften und etwaigen gesonderten wirksamen Vereinbarungen.
 
@@ -170,7 +188,7 @@ Die Nutzungsrechtseinräumung ist keine datenschutzrechtliche Erlaubnis, keine B
 
 ### 15. Versionsbindung, Bestandsschutz und Lizenzverstöße
 
-Maßgeblich ist die vom Berechtigten ausschließlich oder wahlweise ausdrücklich bezeichnete PORL-Fassung. Diese kumulative Version ersetzt nicht rückwirkend frühere Lizenzvergaben; bereits wirksam erworbene Rechte bleiben unberührt. Ein Versionswechsel für fremde Beiträge ist nur mit den erforderlichen Rechten beziehungsweise aufgrund einer wirksamen Lizenzbestimmung zulässig. Solange keine Rechte zur Nutzung nach PORL 1.1 erteilt wurden, entsteht kein Anspruch darauf durch die bloße Existenz dieses Textes.
+Maßgeblich ist die vom Berechtigten ausschließlich oder wahlweise ausdrücklich bezeichnete PORL-Fassung. Diese kumulative Version ersetzt nicht rückwirkend frühere Lizenzvergaben; bereits wirksam erworbene Rechte bleiben unberührt. Ein Versionswechsel für fremde Beiträge ist nur mit den erforderlichen Rechten beziehungsweise aufgrund einer wirksamen Lizenzbestimmung zulässig. Solange keine Rechte zur Nutzung nach PORL 1.1.1 erteilt wurden, entsteht kein Anspruch darauf durch die bloße Existenz dieses Textes.
 
 Bei Verletzung wirksam vereinbarter Lizenzbedingungen richten sich die Rechtsfolgen nach dem anwendbaren Recht. Eine pauschale rückwirkende Entziehung sämtlicher Rechte unbeteiligter Empfänger wird durch die Lizenz nicht angeordnet. Gesetzliche und bereits wirksam erteilte Rechte bleiben im jeweils geltenden Umfang unberührt.
 
@@ -182,27 +200,45 @@ Zwingendes Recht geht vor. Die Rechtsfolgen unwirksamer oder nicht einbezogener 
 
 ---
 
-## English – additional license provisions of PORL 1.1
+## English – additional license provisions of PORL 1.1.1
 
 ### 7. Relationship to version 1.0, scope and definitions
 
-Upon express release, PORL 1.1 is cumulative: the preceding six fundamental provisions of PORL 1.0 remain part of the license. The following provisions supplement and specify them. In case of conflict, the more specific provisions 7–16 prevail for components expressly licensed under PORL 1.1. Mandatory law remains unaffected.
+PORL 1.1.1 is cumulative and establishes a binding order of precedence. The preceding six fundamental provisions of PORL 1.0 remain fully and unchanged part of this license. Throughout the entire license, where an actual conflict cannot be reconciled by consistent application, the lower-numbered provision prevails over the higher-numbered provision solely to the extent of the conflict. This also applies among provisions 7–16. Subsequent provisions may supplement and specify earlier provisions but must not restrict or nullify their legal effects or circumvent their conditions, obligations or protective effect through conflicting terms. The non-conflicting portion remains applicable to the extent legally permissible. Neither a higher number nor a later position in the text establishes precedence. Mandatory law and previously validly granted rights take precedence over this internal hierarchy. Statutory interpretation and invalidity rules remain unaffected. This hierarchy is intended as a drafting principle for future cumulative versions; this version does not retroactively alter other versions.
 
-“Licensor” means the person or entity entitled to grant rights in the respective work. “Licensee” means a person exercising the licensed rights. “Licensed material” means material expressly made available under PORL 1.1, to the extent relevant rights exist and the licensor may grant them. It includes software, source and object code, program and database designs, scripts, migrations, interface specifications, technical documentation, test materials, simulations and research data. Abstract ideas, methods, algorithms as such, facts and otherwise public-domain material do not become protected solely by this license.
+**Binding order / application by number (without changing the historical wording):**
+
+- Provision 2 applies only to the extent its application does not violate provision 1.
+- Provision 3 applies only to the extent its application does not violate provisions 1–2.
+- Provision 4 applies only to the extent its application does not violate provisions 1–3.
+- Provision 5 applies only to the extent its application does not violate provisions 1–4.
+- Provision 6 applies only to the extent its application does not violate provisions 1–5.
+- Provision 7 applies only to the extent its application does not violate provisions 1–6.
+- Provision 8 applies only to the extent its application does not violate provisions 1–7.
+- Provision 9 applies only to the extent its application does not violate provisions 1–8.
+- Provision 10 applies only to the extent its application does not violate provisions 1–9.
+- Provision 11 applies only to the extent its application does not violate provisions 1–10.
+- Provision 12 applies only to the extent its application does not violate provisions 1–11.
+- Provision 13 applies only to the extent its application does not violate provisions 1–12.
+- Provision 14 applies only to the extent its application does not violate provisions 1–13.
+- Provision 15 applies only to the extent its application does not violate provisions 1–14.
+- Provision 16 applies only to the extent its application does not violate provisions 1–15.
+
+“Licensor” means the person or entity entitled to grant rights in the respective work. “Licensee” means a person exercising the licensed rights. “Licensed material” means material expressly made available under PORL 1.1.1, to the extent relevant rights exist and the licensor may grant them. It includes software, source and object code, program and database designs, scripts, migrations, interface specifications, technical documentation, test materials, simulations and research data. Abstract ideas, methods, algorithms as such, facts and otherwise public-domain material do not become protected solely by this license.
 
 ### 8. Permissions for software and technical systems
 
 To the extent of the rights available to the licensor, the licensor grants the licensee a non-exclusive, worldwide, generally royalty-free license for the statutory term of protection, subject to this license. It includes private, scientific and commercial use, execution, reproduction, modification, translation, bug fixing, integration, testing, simulation, distribution and making the licensed material publicly available, including redistribution in source or object code form. Statutory exceptions and non-waivable permissions remain unaffected.
 
-The license does not require payment for use, promise free hardware, hosting or support, or require individual approval for routine software development. Licensees may charge for their own services and lawful distribution; this must not remove PORL rights and obligations applicable to inherited components. Ordinary use or internal modifications do not require a separate notice of software changes; provision 3 remains applicable to research and publications as specified in provision 11.
+The license does not require payment for use, promise free hardware, hosting or support, or require individual approval for routine software development. Licensees may charge for their own services and lawful distribution; this must not remove PORL rights and obligations applicable to inherited components. The attribution and modification-identification duties under provisions 1 and 2 and notification under provision 3 remain in full force for software within their respective scope. No additional notification beyond those fundamental provisions is introduced solely because of an ordinary software modification.
 
 ### 9. Forks, modifications, redistribution and modular development
 
-Forks, clones, development branches, patches, independent applications and extensions are permitted to the extent the necessary rights are granted. When distributing licensed material or a modification of it, the original attribution and license notices, applicable version number and complete license must accompany the material in an appropriate manner; modifications must be clearly identified. For technical translations, ports and object code, an appropriate accompanying document is sufficient to identify modifications. Attribution under provision 1 may be provided in a LICENSE, NOTICE or AUTHORS file or comparably accessible documentation, provided the provenance remains clearly visible.
+Forks, clones, development branches, patches, independent applications and extensions are permitted to the extent the necessary rights are granted. When distributing licensed material or a modification of it, the original attribution and license notices, applicable version number and complete license must accompany the material in an appropriate manner; modifications must be clearly identified. For technical translations, ports and object code, an appropriate accompanying document is sufficient to identify modifications. Attribution under provision 1 may be provided in a LICENSE, NOTICE or AUTHORS file or comparably accessible documentation, provided the author is clearly and visibly credited for the respective use as required by provision 1. The derivative-work identification duty under provision 2 also applies outside redistribution.
 
-Provision 6 applies to derivative works: PORL 1.1 or a substantively equivalent license. An equivalent license must not materially change, weaken or circumvent the inherited rights and obligations; it must durably preserve provenance, attribution, the applicable PORL version and its DOI where available. Otherwise, separate permission from the relevant rights holders is required. This provision does not claim automatic compatibility with other licenses.
+Provision 6 applies to derivative works: PORL 1.1.1 or a substantively equivalent license. An equivalent license must not materially change, weaken or circumvent the inherited rights and obligations; it must durably preserve provenance, attribution, the applicable PORL version and its DOI where available. Otherwise, separate permission from the relevant rights holders is required. This provision does not claim automatic compatibility with other licenses.
 
-Legally independent modules, standalone programs, mere communication through documented interfaces and independent third-party components are not brought under PORL solely by technical connection. Whether a modification or independent material exists depends on applicable law and the actual circumstances. The license does not require publication of unpublished internal modifications. PORL 1.1 does not introduce an additional general source-delivery obligation for distribution of object code or mere network operation; obligations of other licenses remain unaffected.
+Legally independent modules, standalone programs, mere communication through documented interfaces and independent third-party components are not brought under PORL solely by technical connection. Whether a modification or independent material exists depends on applicable law and the actual circumstances. The license does not require publication of unpublished internal modifications. PORL 1.1.1 does not introduce an additional general source-delivery obligation for distribution of object code or mere network operation; obligations of other licenses remain unaffected.
 
 ### 10. Project contributions and integration
 
@@ -212,7 +248,7 @@ Contributors' authorship and existing rights remain unaffected. Mere use, review
 
 ### 11. Research, publications and scientific recognition
 
-Provision 3 remains in place. Where material is used scientifically in the sense defined there, the original author must be informed before or no later than publication to the extent the licensee relies on this license for such use. Notification is not a condition requiring approval for ordinary use, modification, bug fixing, forking or non-scientific software development.
+Provision 3 remains unchanged and takes precedence. For all uses defined there, including the experiments, simulations and publications listed there, the notification duty under provision 3 must be observed to the extent the licensee relies on this license for such use. This supplement introduces no exception solely because a use is classified as software development, testing, forking or non-scientific use. The notification required under provision 3 is not an additional approval requirement or veto right.
 
 The expectation of co-authorship under provision 3 must be assessed according to actual scientific contribution, applicable legal standards and the transparent rules of the respective publication. It creates no entitlement to inaccurate attribution, no veto over research outcomes and no automatic co-authorship; authorship credit is not consideration for mere permission to use the material. Provenance attribution remains independent. Statutorily permitted uses that require no license are not restricted by this provision.
 
@@ -224,7 +260,7 @@ For AI-assisted materials, rights are granted only to the extent they actually e
 
 ### 13. Development status, warranty and liability
 
-The scientific notice and liability statement in provision 5 of version 1.0 remain as historical fundamental provisions. For software, formal models and technical systems, the notice refers to the respective nature and documented development status of the licensed material. It is not to be understood as generally excluding such categories of works.
+Provision 5 remains unchanged and takes precedence. Its statement about the nature of the original work remains intact. For additional software and technical systems covered under provision 7, the fundamental provisions apply according to their respective subject matter; the extension constitutes neither a guarantee nor scientific verification or production approval. The following liability provisions supplement provision 5 only within the limits of mandatory law and the hierarchy in provision 7.
 
 The licensed material is generally provided in its current state of development. Without a separate express guarantee, no assurance of error-free operation, particular fitness, continued availability, security certification or regulatory approval is given. Warranty is governed by applicable statutory provisions and any separate valid agreements.
 
@@ -236,7 +272,7 @@ The grant of usage rights is not a legal basis for processing personal data, an 
 
 ### 15. Version binding, existing rights and license violations
 
-The PORL version expressly designated by the authorized rights holder as exclusively applicable or available as an option governs. This cumulative version does not retroactively replace earlier grants; validly acquired rights remain unaffected. A version change for third-party contributions requires the necessary rights or a valid license provision. Until rights under PORL 1.1 have been granted, the mere existence of this text creates no entitlement to such rights.
+The PORL version expressly designated by the authorized rights holder as exclusively applicable or available as an option governs. This cumulative version does not retroactively replace earlier grants; validly acquired rights remain unaffected. A version change for third-party contributions requires the necessary rights or a valid license provision. Until rights under PORL 1.1.1 have been granted, the mere existence of this text creates no entitlement to such rights.
 
 The consequences of violation of validly agreed license terms are governed by applicable law. This license does not provide for blanket retroactive withdrawal of all rights from uninvolved recipients. Statutory and previously validly granted rights remain unaffected to the extent applicable.
 
