@@ -435,3 +435,20 @@ Alle absichtlich ausgelösten SQL-Ablehnungen sind dokumentiert: [026](../databa
 **Basis / Baseline:** `fc092442fc0afa9067932e00f6bff37176a62a07`. Arena.ai-Review durch Destiny Rai-Ko Pulvermacher bereitgestellt; ChatGPT prüfte, reproduzierte und implementierte Korrekturen unter REV-20261231-001–007. Neue additive Migration 027 (zwei Audit-Trigger, keine neue Tabelle oder Feldkennung); frühere Migrationen und historische Baseline unverändert. / Review supplied by Destiny; ChatGPT counter-reviewed, reproduced and implemented fixes REV-20261231-001–007. Additive migration 027 introduces two audit triggers, no new table or field code; historical migrations and baseline preserved. 
 
 [Zweisprachiges Review, Fehlerkennungen, Gegenbeweise und offene Entscheidungen / bilingual review, issue IDs, counter-evidence and pending decisions](REVIEW_ARENA_20261231.md). Lokale Python-Tests: 11/11 neu plus 5/5 bestehend; MySQL-CI noch nicht bestätigt, kein Merge in main. / Local Python tests: 11/11 new plus 5/5 existing; MySQL CI not yet verified, no main merge. Historische Zahlen und Zeitpunkte bleiben unverändert. / Historical counts and timestamps preserved.
+
+## CI-Nachtrag / CI follow-up – 31.12.2026
+
+**Workflow #123: SUCCESS** — [Run 52914130139](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) · [Original-Joblog 163818380594](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139/job/163818380594) · getesteter Commit / tested commit [c34b71e](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/c34b71e484c53a75382e46a73b9edbd52314e560). MySQL 8.4.13; pypdf 6.21.4 in CI installiert / installed in CI. Zeiten / timestamps: Europe/Berlin (MEZ/CET, UTC+01:00).
+
+| Zeit / Time MEZ | Nachweis / Evidence | Ergebnis / Result |
+| --- | --- | --- |
+| 07:13:54 | 11 Review-Regressionstests / review regressions | PASS |
+| 07:14:00–07:14:56 | SQL 001–024, Konsistenz und Diagnostik / consistency and diagnostics; 5 XML-Tests | PASS |
+| 07:16:18 | Migration 025 und MySQL-Rechtsdaten-Tests / legal foundation | PASS |
+| 07:17:46 | Archivierte amtliche Originalquellen / archived originals replay | PASS |
+| 07:18:16 | Migration 026 und Signaturtests / signature tests | PASS |
+| 07:18:37 | REV-20261231-003: INSERT akzeptiert; UPDATE/DELETE abgelehnt; ursprünglicher Datensatz und registriertes Schema intakt / insert accepted; update/delete rejected; old record and registered schema intact | PASS |
+| 07:18:41 | Abschließende Tiefenprüfung / final deep check: `PASS 175 1870 0` | PASS |
+| 07:18:43 | Workflow beendet / job completed | SUCCESS |
+
+Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow_dispatch); keine neue Browser- oder Produktivabnahme. / Live-network probe was intentionally skipped (workflow_dispatch only); no new browser or production acceptance. Die vorher dokumentierten offenen CI-Status sind historische Zwischenstände, jetzt durch diesen Nachweis ersetzt. / Prior pending CI statuses are historical intermediate states now superseded by this evidence. Historische Migrationen 001–026 und beide Baseline-Dateien wurden anhand der Git-Blob-IDs byteidentisch verifiziert; main bleibt unverändert. / Historical migrations and both baseline files verified byte-identical by Git blob IDs; main remains unchanged. Dieser Nachtrag ändert ausschließlich Dokumentation. / This follow-up changes documentation only.

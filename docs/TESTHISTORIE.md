@@ -191,3 +191,20 @@ English: #110 applied all migrations and passed the previous 13 groups, but the 
 ## 31.12.2026 – Arena.ai Gegenprüfung / counter-review (REV-20261231)
 
 Vorher / before: 10 vorbereitete Tests auf dem unveränderten Ausgangscode: 3 PASS, 2 FAIL, 5 ERROR (einschließlich fehlender neuer Methoden). Konkrete Reproduktion: `check` und `candidate` IndexError, Notfall-Priorität normal trotz gemeldeter Versorgungslücke. / Baseline failures reproduced: check/candidate IndexError; emergency priority normal despite declared need. Nachher / after: **11/11** neue Regressionstests und **5/5** bestehende XML-Tests bestanden. Python 3.12.16, pypdf 6.21.4; synthetische PDF-Dokumente; Python-Kompilierung und YAML-Parse erfolgreich. Kein lokaler MySQL-Server. 027-Integrationstest zur CI hinzugefügt, Ergebnis ausstehend. / No local MySQL server; 027 test added to CI, result pending. [Details](REVIEW_ARENA_20261231.md).
+
+## CI-Nachtrag / CI follow-up – 31.12.2026
+
+**Workflow #123: SUCCESS** — [Run 52914130139](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) · [Original-Joblog 163818380594](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139/job/163818380594) · getesteter Commit / tested commit [c34b71e](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/c34b71e484c53a75382e46a73b9edbd52314e560). MySQL 8.4.13; pypdf 6.21.4 in CI installiert / installed in CI. Zeiten / timestamps: Europe/Berlin (MEZ/CET, UTC+01:00).
+
+| Zeit / Time MEZ | Nachweis / Evidence | Ergebnis / Result |
+| --- | --- | --- |
+| 07:13:54 | 11 Review-Regressionstests / review regressions | PASS |
+| 07:14:00–07:14:56 | SQL 001–024, Konsistenz und Diagnostik / consistency and diagnostics; 5 XML-Tests | PASS |
+| 07:16:18 | Migration 025 und MySQL-Rechtsdaten-Tests / legal foundation | PASS |
+| 07:17:46 | Archivierte amtliche Originalquellen / archived originals replay | PASS |
+| 07:18:16 | Migration 026 und Signaturtests / signature tests | PASS |
+| 07:18:37 | REV-20261231-003: INSERT akzeptiert; UPDATE/DELETE abgelehnt; ursprünglicher Datensatz und registriertes Schema intakt / insert accepted; update/delete rejected; old record and registered schema intact | PASS |
+| 07:18:41 | Abschließende Tiefenprüfung / final deep check: `PASS 175 1870 0` | PASS |
+| 07:18:43 | Workflow beendet / job completed | SUCCESS |
+
+Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow_dispatch); keine neue Browser- oder Produktivabnahme. / Live-network probe was intentionally skipped (workflow_dispatch only); no new browser or production acceptance. Die vorher dokumentierten offenen CI-Status sind historische Zwischenstände, jetzt durch diesen Nachweis ersetzt. / Prior pending CI statuses are historical intermediate states now superseded by this evidence. Historische Migrationen 001–026 und beide Baseline-Dateien wurden anhand der Git-Blob-IDs byteidentisch verifiziert; main bleibt unverändert. / Historical migrations and both baseline files verified byte-identical by Git blob IDs; main remains unchanged. Dieser Nachtrag ändert ausschließlich Dokumentation. / This follow-up changes documentation only.
