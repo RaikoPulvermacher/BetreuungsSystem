@@ -50,3 +50,28 @@ LAB-20261231-001 is the real caller-supplied actor weakness, still open; LAB-002
 ## CI-Nachtrag / CI evidence update 31.12.2026
 
 [GitHub Actions 52937644009](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009), Commit `e4cacba70fe6f6f667b849cdc007a92b928b441d`, abgeschlossen 10:13:46 MEZ: **success**, Offline-Labor mit 29/29 Tests, keine SQL-/Hardwareprüfung. [PR #4](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/4) bleibt Draft. [APP-P01–06](ANWENDUNGSMODULE_20261231.md) planen parallele getrennte Testanwendungen, keine Produktivfreigabe. / Dedicated offline lab CI passed; no SQL/hardware testing, no merge. Independent sandbox application prototypes planned.
+
+
+## Originalnachweise – Arena.ai / Original evidence – Arena.ai (31.12.2026)
+
+Die nachfolgenden Dateien sind unveränderte Originale aus dem bereitgestellten ZIP, nicht nachträglich als eigene ChatGPT-Ergebnisse ausgegeben. / The files below are unchanged originals supplied by Arena.ai via the owner, not represented as ChatGPT test results.
+
+| Nachweis / Evidence | Originaldatei / Original file |
+|---|---|
+| Lokale Testumgebung und Reproduktion / Local environment and reproduction | [REPRODUKTION.md](../lab/arena_security_20261231/evidence/REPRODUKTION.md) |
+| Sicherheitsspezifische Entwicklung mit EXP-Kennungen / Security development with experiment IDs | [ENTWICKLUNGSPROTOKOLL.md](../lab/arena_security_20261231/evidence/documentation/ENTWICKLUNGSPROTOKOLL.md) |
+| Externe Recherche mit Quellenkennungen, URLs, Abrufdatum, Version und Grenzen / External research register | [QUELLENREGISTER.md](../lab/arena_security_20261231/evidence/sources/QUELLENREGISTER.md) |
+| Variantenvergleich / Design alternatives | [VARIANTENVERGLEICH.md](../lab/arena_security_20261231/evidence/implementation/VARIANTENVERGLEICH.md) |
+| Additive Weiterentwicklung / Additive implementation plan | [IMPLEMENTIERUNGSPLAN.md](../lab/arena_security_20261231/evidence/implementation/IMPLEMENTIERUNGSPLAN.md) |
+| Tests, Historie, Status / Tests, history, status | [Testhistorie](../lab/arena_security_20261231/evidence/tests/testhistorie.json) · [Laufmanifest](../lab/arena_security_20261231/evidence/tests/laufmanifest.json) · [RUN-02 Rohprotokoll](../lab/arena_security_20261231/evidence/results/run_02/final_summary.json) |
+| SQL-Sicherheitsprüfung / SQL security probe | [Originalskript](../lab/arena_security_20261231/scripts/sql_security_probe.py) · [RUN-02 Ergebnisse](../lab/arena_security_20261231/evidence/results/run_02/sql_security_results.json) |
+| Python-Sicherheitsprototypen / Python security prototypes | [Quellcode](../lab/arena_security_20261231/src/security_lab/) · [Tests](../lab/arena_security_20261231/tests/) |
+| Ablaufdiagramme / Flow diagrams | [ABLAUFDIAGRAMME.md](../lab/arena_security_20261231/evidence/diagrams/ABLAUFDIAGRAMME.md) |
+| Grenzen und Korrekturen / Limitations and corrections | [Lücken](../lab/arena_security_20261231/evidence/documentation/LUECKEN_UND_OFFENE_NACHWEISE.md) · [Log-Korrekturen](../lab/arena_security_20261231/evidence/documentation/LOG_KORREKTUREN.md) |
+| Herkunft und Datei-Integrität / Provenance and checksums | [IMPORT_MANIFEST.json](../lab/arena_security_20261231/IMPORT_MANIFEST.json) |
+
+**Lokales Arena-MySQL-Labor (Originalangaben):** MySQL 8.4.13, localhost Port 3308, isolierte Wegwerfdatenbanken, 2 CPUs ca. 1,9 GiB RAM (Umgebungsangaben aus dem Review), nur fiktive Daten; ursprüngliche temporäre Python-Umgebungen und Pfade sind im Reproduktionsdokument vermerkt. Instanz nach den Läufen gestoppt. Das Labor wird getrennt vom Projekt betrieben; die produktive Serverinstallation ist nicht abgenommen.
+
+**Forschungs- und Entwicklungshistorie:** EXP-AUTH-001, EXP-HW-002, EXP-AMEND-003, EXP-QR-004, EXP-SQL-005, EXP-OFFICE-006, EXP-LOAD-007, EXP-REC-008, EXP-PROJ-009. Die Quellenverweise SRC-001–012 im Originalregister umfassen NIST, W3C, FIDO Alliance, MySQL, OWASP, BSI, Ubuntu, EU-Rechtsquelle und OASIS PKCS #11. Das Archiv dokumentiert Arena.ais Quellenrecherche vom 31.12.2026 einschließlich Grenzen und Status, keine vollständige unabhängige Verifizierung aller externen URLs, Versions- oder Lizenzangaben durch ChatGPT.
+
+**English:** Arena.ai reports a local MySQL 8.4.13 instance on port 3308, disposable databases, 2 CPUs and about 1.9 GiB RAM, synthetic data only. It stopped the instance after the runs. Reproduction paths, experiment IDs EXP-AUTH-001 through EXP-PROJ-009 and external source IDs SRC-001–012 remain directly linked above. The original source register includes URLs, access date, versions and limitations. ChatGPT verified the archive and offline tests, not every external source URL or claim, nor a real production deployment.
