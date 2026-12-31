@@ -282,3 +282,11 @@ Merged after successful PR CI and repeated successful main push CI. Exact tested
 | Anwaltliche Endprüfung / professional legal sign-off | NOT_RUN – durch Rechteinhaberin abgelehnt / declined by rights holder |
 
 Siehe [Lizenzzuordnung](../LICENSE-SCOPE.md) und [offizielles Freigabeprotokoll](https://github.com/RaikoPulvermacher/PORL/blob/7e1662018e62ffa392f266c872e9c18d92cfa788/PORL-1.1-RELEASE-20261231.md). Keine Produktivfreigabe. / No production acceptance.
+
+## 31.12.2026 – PORL 1.1.1 / hierarchy verification
+
+- PASS: Offizielle Revision nach Merge in PORL-main erneut gelesen; exakte Übereinstimmung mit vorbereitetem Text. Vorherige Fassung 1.1 und historische 1.0 geprüft (exakte Original-Blobs).
+- PASS: Rangfolgekette 2–16 in beiden Sprachen in offizieller Revision geprüft; gegenläufige Vorrangformel entfernt.
+- NOT_RUN: MySQL-, API- und Hardwaretests (Lizenz-/Dokumentationsänderung, kein Funktionscode); anwaltliche Endprüfung (verzichtet), DOI/Zenodo ausstehend.
+
+PASS: official revision re-fetched after merge and exactly matched; prior 1.1 and original 1.0 checked; explicit hierarchy 2–16 both languages, contrary clause removed. NOT_RUN runtime tests and professional legal review. No production acceptance. [Revisionsprotokoll / revision record](https://github.com/RaikoPulvermacher/PORL/blob/8d0d2918998d57ef42e0f660d774ad013da6b241/PORL-1.1.1-REVISION-20261231.md).
