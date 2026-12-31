@@ -1,0 +1,54 @@
+# APP-TPL-20261231 – Gemeinsame Anwendungsschablone / Shared application template
+
+## Deutsch
+
+**31.12.2026 · Phase 2B, experimentelle Vorbereitung der Phasen 3–5.** Basis `d34e6135502d81af6695dbed9c0d49828bce2290`. Eigenständiger Korrektur-/Entwicklungszweig. Keine Produktionsfreigabe.
+
+### Entwicklung und Provenienz
+- Nutzerin: zwei unabhängige Achsen (lokal ohne HTTP / HTTP; ohne KI / lokale KI / externe KI), ein gemeinsamer Sicherheitskern für mehrere Anwendungen.
+- Arena.ai: zwei App-Labore mit fiktiven Anwendungsprototypen und SQL/HTTP-Nachweisen; unveränderte ZIPs in [original](../lab/application_template_20261231/original/). SHA-256:
+  - `BetreuungsSystem_App_Prototypes_20261231.zip`: `043605628f963d587e01749047fff6ea7c40516d81a3b3179a6a24ebd5f9a3c7` (153/153 Manifestdateien; 154 ZIP-Einträge).
+  - `BetreuungsSystem_App_Prototypes_API_20261231.zip`: `b077da36b0238e26402b7855752564302a051f1f5ce9f4404b361015a6be197b` (170/170 Manifestdateien; 171 ZIP-Einträge).
+- Gegenprüfung: 15/15 tatsächlich importierte Python-Laborquellen und Tests sind als Git-Blobs identisch mit der Basis (keine Änderung). Arena berichtet 8/8 SQL-Proben im ersten Paket, 13/13 SQL-API-Smoke und 12/12 Live-Smoke im zweiten Paket. Das sind externe historische Nachweise, nicht erneut ausgeführte SQL-Tests. Beide Archive werden nur verwahrt, nicht automatisch ausgeführt.
+- ChatGPT: [ausführbare neue Vorlage](../lab/application_template_20261231/README.md), gemeinsamer Service, lokale direkte Aufrufe, Loopback-HTTP-Adapter, Browser-UI, kontrollierte KI-Adapter. Keine Übernahme des alten SQL-Schreibpfads.
+
+### Architektur und Sicherheitsgrenzen
+
+| Ebene | Implementierter Prototyp |
+|---|---|
+| Anwendungszugriff | Dieselbe Service-Instanz für lokale Aufrufe und HTTP; Autorisierung serverseitig |
+| Identität | Zufälliger Laborcode, synthetische Rollenauswahl; Session-Handle und erneute Sessionprüfung |
+| Falländerung | Änderungsantrag, Bürobeurteilung, separate ausdrückliche Betreuerbestätigung, simulierte revisionsgebundene Einmalfreigabe |
+| Assistenz | Aus, Offline-Regeln, Loopback-Modell oder optional OpenAI; niemals automatisch kostenpflichtiger Fallback |
+| Daten | Fiktive In-Memory-Fixture; keine SQL-Verbindung, Persistenz oder Echtfalldaten |
+| Module | Wiederverwendbare Vorlage für APP-P01–P06, keine Implementierungsbehauptung für die sechs vollständigen Anwendungen |
+
+Der tatsächliche MySQL-Core bleibt maßgebliches Ziel. SQL-Adapter erst nach geschlossener Actor-/Sitzungsbindung, minimalen Rollen, Definer-/Deployment-Konzept und atomarer Kopplung von Freigabeverbrauch, Revision und Audit. Browser und KI erhalten keinen direkten DB-Zugriff. Das Labor signiert mit einem simulierten Schlüssel in der Fixture; kein Ersatz für echte Hardware. Lokaler direkter Python-Zugriff ist eine vertrauenswürdige Entwicklungsumgebung, keine Sicherheitsgrenze gegen beliebigen Python-Code.
+
+### Befunde und Prüfungen
+- **APP-TPL-001:** Arena-App-Registrierung eines verlorenen Schlüssels meldet nach Verlust erneut `active`, obwohl das Register widerrufen bleibt (in beiden ursprünglichen Paketen reproduziert). Neue Vorlage liest Status nur aus autoritativem Register; erneute Registrierung ist bewusst nicht als Route angeboten. Regression `test_key_loss_cannot_reactivate`. Originalfehler bleibt im unveränderten Archiv sichtbar; vollständige Wiederherstellungs-/Registrierungs-API bleibt offen.
+- **APP-TPL-002:** Identität kommt aus serverseitigem Session-Handle, nicht aus Actor-Parametern; `test_local_complete_flow` und `test_http_complete_flow`. Dies behebt nicht den offenen SQL-Befund LAB001.
+- Privilegiertes DDL/TRUNCATE (LAB003) und SQL-Atomarität offen; Architektur- und Implementierungsaufgaben, kein neuer SQL-Fix.
+- Erster eigener Demoaufruf scheiterte mit `DECISION_INVALID` (falscher Parameter `approve` statt `approved`); neuer Demoaufruf PASS. Erstaufruf der Originaltests scheiterte wegen falschem Arbeitsverzeichnis/Python-Importpfad (4 Importfehler); mit identischem Originalcode im korrekten Verzeichnis 29/29 PASS. Kein Core-Fehler.
+- **T-APP-TPL-01:** 12/12 PASS (Python 3.12, cryptography 50.0.0, 1,115 s); lokale und echte Loopback-HTTP-Kette, Fallgrenze, fremde Identität, Rollen, Revision, Replay, getrennte Bestätigung, Freigabeablauf, Verlust, Entwurfsisolation, KI-Grenze und Adapterantworten.
+- **T-APP-TPL-02:** 29/29 Originaltests PASS, 2,223 s (unveränderte Laborquellen).
+- **T-APP-TPL-03:** lokaler Demoaufruf PASS; Revision rev-1 → rev-2-fictional.
+- **NOT_RUN:** echte OpenAI-Abrechnung/Antwort, laufendes Ollama/LM Studio, Browserinteraktion (HTML per HTTP geprüft), MySQL-Adapter, physische Hardware, echte Authentifizierung und Produktions-/Datenschutzabnahme. Keine API-Kosten.
+- Rohprotokolle: [verification](../lab/application_template_20261231/verification/). CI wird separat ausgewertet, kein PASS vor tatsächlich abgeschlossenem Lauf.
+
+### Offizielle technische Quellen (Gegenprüfung 31.12.2026)
+- [OpenAI API Quickstart](https://developers.openai.com/api/docs/quickstart) – Responses API, serverseitiger API-Schlüssel.
+- [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility) – kompatibler Chat-Completions-Endpunkt.
+- [LM Studio OpenAI compatibility](https://lmstudio.ai/docs/developer/openai-compat) – lokaler kompatibler Endpunkt.
+
+OpenAI-Option ist ein getrennt abrechenbarer Dienst, keine Voraussetzung für die Anwendung. Im Labor werden nur fest vorgegebene allgemeine Themen gesendet; `store:false` ersetzt keine Datenschutz-/Vertragsprüfung. Echte Betreuungsdaten dürfen nicht in diesen Versuchsaufbau gelangen.
+
+## English
+
+**31 December 2026 · Phase 2B, experimental preparation of phases 3–5.** Base commit above; separate development branch, no production approval. Two independent axes: local direct invocation or loopback HTTP; AI off, offline rules, local model or optional OpenAI. All use one application service; AI has no case data, tool calls or write rights. The model endpoint contracts use fixed generic topics only, explicit opt-in, no automatic paid fallback. The original Arena ZIPs remain byte-identical with SHA-256 and manifest counts above; 15/15 reused lab source/test Git blobs match the base. Arena SQL counts are historical external evidence, not new SQL runs.
+
+The template uses synthetic memory records and simulated hardware, not MySQL, genuine identity proofing or physical devices. Role selection is intentionally available through a random lab code. Arbitrary Python code in the trusted local process is outside its security boundary. APP-P01–P06 are future consumers, not six completed applications. The SQL adapter requires actor/session binding, minimal SQL roles, controlled definers and atomic release/revision/audit; LAB001/LAB003 remain open.
+
+APP-TPL-001: both original Arena app versions returned active on re-registering a lost key although registry status was revoked. New template reads authoritative status and exposes no re-registration route; regression verifies revocation and prevents re-login. Full replacement API is pending. APP-TPL-002: common service uses server-side session identity, tested locally and over HTTP; not a fix of SQL LAB001. First demo call failed due to wrong decision literal; corrected rerun passed. First original-test invocation had four import errors due to path; corrected invocation passed without modifying the lab.
+
+Actual results: T-APP-TPL-01 12/12 PASS (1.115 s); T-APP-TPL-02 29/29 PASS (2.223 s); T-APP-TPL-03 demo PASS. Logs linked above. NOT_RUN: paid OpenAI call, live local model, interactive browser use, MySQL adapter, physical hardware, actual identity and production/privacy acceptance. No API cost. Official technical sources and integrity evidence above. No absolute security claim.

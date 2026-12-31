@@ -269,6 +269,8 @@ Das BetreuungsSystem ist ein eigenständig geführtes, KI-unterstütztes Entwick
 
 [Prüfnachweise](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Datenträgerschutz](docs/DATENTRAEGERSCHUTZ_20261231.md)
 
+**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](docs/ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
+
 ### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
 
 FastAPI, zentrale Resolver, API-Verträge, Schreibtransaktionen und autorisierte Modul-Dienste. Keine produktive API. [OpenAPI-Vertrag](api/openapi.json) · [KI-Auskunft als optionales Lesemodul](docs/KI_API.md).
@@ -627,6 +629,8 @@ BetreuungsSystem is an independently led, AI-assisted solo development project w
 **Assessment rule:** Distinguish implemented and tested database protections, simulated prototypes, unimplemented features, confirmed open defects and unexecuted acceptance tests. Lack of funding is an implementation constraint, not evidence of an architectural defect; it does not turn an unexecuted test into PASS. LAB-20261231-001/-003, controlled definer/service-role deployment and other security requirements remain mandatory open items. Phase 2B remains active; no production approval. Simulation prepares and reduces later testing effort; it does not replace physical or production acceptance. Future collaboration, test infrastructure or funding could enable practical verification; no commitment or funding assumed.
 
 [Evidence](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Physical storage protection](docs/DATENTRAEGERSCHUTZ_20261231.md)
+
+**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](docs/ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
 
 ### Phase 3 – Backend and data resolver (experimentally prepared)
 

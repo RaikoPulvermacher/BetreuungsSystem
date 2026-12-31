@@ -1,0 +1,69 @@
+test_identity_audit (unittest.loader._FailedTest.test_identity_audit) ... ERROR
+test_lifecycle (unittest.loader._FailedTest.test_lifecycle) ... ERROR
+test_qr_amendments (unittest.loader._FailedTest.test_qr_amendments) ... ERROR
+test_security_chain (unittest.loader._FailedTest.test_security_chain) ... ERROR
+
+======================================================================
+ERROR: test_identity_audit (unittest.loader._FailedTest.test_identity_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_identity_audit
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/0d9ca7b8e8f1/app-api-review-20261231/security_lab/tests/test_identity_audit.py", line 13, in <module>
+    from tests.lab_fixture import LabFixture
+ModuleNotFoundError: No module named 'tests.lab_fixture'
+
+
+======================================================================
+ERROR: test_lifecycle (unittest.loader._FailedTest.test_lifecycle)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_lifecycle
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/0d9ca7b8e8f1/app-api-review-20261231/security_lab/tests/test_lifecycle.py", line 12, in <module>
+    from tests.lab_fixture import LabFixture
+ModuleNotFoundError: No module named 'tests.lab_fixture'
+
+
+======================================================================
+ERROR: test_qr_amendments (unittest.loader._FailedTest.test_qr_amendments)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_qr_amendments
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/0d9ca7b8e8f1/app-api-review-20261231/security_lab/tests/test_qr_amendments.py", line 12, in <module>
+    from tests.lab_fixture import LabFixture
+ModuleNotFoundError: No module named 'tests.lab_fixture'
+
+
+======================================================================
+ERROR: test_security_chain (unittest.loader._FailedTest.test_security_chain)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_security_chain
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/0d9ca7b8e8f1/app-api-review-20261231/security_lab/tests/test_security_chain.py", line 12, in <module>
+    from tests.lab_fixture import LabFixture
+ModuleNotFoundError: No module named 'tests.lab_fixture'
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (errors=4)
