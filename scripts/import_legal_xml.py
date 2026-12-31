@@ -25,6 +25,7 @@ MAX_XML = 8 * 1024 * 1024
 MAX_DEPTH = 100
 MAX_ELEMENTS = 150_000
 MAX_NODES = 15_000
+MAX_EXTRACTED_TEXT = 32 * 1024 * 1024  # REV-20261231-004
 AKN = "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
 AKN_DE = "http://rechtsinformationen.bund.de/schema/norm/0.1"
 SOURCES = {
@@ -66,6 +67,15 @@ def fail(code, message):
 
 def digest(value):
     return hashlib.sha256(value if isinstance(value, bytes) else value.encode("utf-8")).hexdigest()
+
+
+# REV-20261231-004: optional trusted pin of exact unwrapped XML bytes.
+def verify_expected_sha256(raw, expected):
+    if expected is None:
+        return False
+    if not re.fullmatch(r"[a-fA-F0-9]{64}", expected) or digest(raw) != expected.lower():
+        fail("xml", "XML SHA-256 does not match the supplied trusted pin")
+    return True
 
 
 def checked_url(source, url):
@@ -189,6 +199,7 @@ def read_document(raw, source):
     root = parse_xml(raw, source)
     nodes = []
     seen = set()
+    extracted_bytes = 0
 
     def node(source_id, parent, kind, label, heading, body):
         bounded(source_id, 255, "node", True)
@@ -196,6 +207,11 @@ def read_document(raw, source):
             fail("duplicate", "Duplicate XML node identity")
         if len(nodes) >= MAX_NODES:
             fail("size", "Too many legal nodes")
+        # REV-20261231-004: reject before retaining repeated nested text.
+        nonlocal extracted_bytes
+        extracted_bytes += len(body.encode("utf-8"))
+        if extracted_bytes > MAX_EXTRACTED_TEXT:
+            fail("data", "Extracted text exceeds 32 MiB")
         seen.add(source_id)
         nodes.append({
             "source_node_id": source_id, "parent_node_id": parent,
@@ -266,8 +282,6 @@ def read_document(raw, source):
     bounded(title, 1000, "title", True)
     if not nodes:
         fail("node", "No identifiable legal nodes found")
-    if sum(len(n["text_content"].encode("utf-8")) for n in nodes) > 32 * 1024 * 1024:
-        fail("data", "Extracted text exceeds 32 MiB")
     return {"external_id": ext, "source_version": version, "document_kind": kind, "title": title, "nodes": nodes}
 
 
@@ -404,6 +418,7 @@ def main():
     source.add_argument("--file", type=Path)
     source.add_argument("--download", action="store_true")
     parser.add_argument("--law-code")
+    parser.add_argument("--expected-xml-sha256", help="Trusted SHA-256 of exact unwrapped XML; mismatch rejects import")
     parser.add_argument("--apply", action="store_true", help="explicit write to isolated *_test DB; default is parse-only")
     parser.add_argument("--database", default=os.environ.get("MYSQL_DATABASE"))
     parser.add_argument("--log", type=Path, default=Path("legal-import-events.jsonl"))
@@ -423,6 +438,7 @@ def main():
             blob = download(args.source, url)
         raw = unwrap(blob)
         event["sha256"] = digest(raw)
+        event["trusted_pin_verified"] = verify_expected_sha256(raw, args.expected_xml_sha256)
         doc = read_document(raw, args.source)
         event["document_id"] = digest(args.source + "\0" + doc["external_id"])
         event["nodes"] = len(doc["nodes"])

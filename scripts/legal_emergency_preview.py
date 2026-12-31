@@ -48,10 +48,22 @@ def propose(facts, lookup=lambda law, label: []):
         raise ValueError("Only documented Boolean/unknown facts are accepted; no personal identifiers")
     f = lambda key: facts.get(key)
     out = {"mode": "review_required", "automatic_submission": False,
-           "legal_determination": False, "priority": "normal", "tasks": [], "draft": None}
-    if not (f("application_pending") and f("communication_gap")):
+           "legal_determination": False, "priority": "normal", "tasks": [], "draft": None,
+           "assessment_incomplete": any(f(k) is None for k in ("application_pending", "communication_gap", "payment_missing", "basic_needs_at_risk"))}
+    # REV-20261231-002: missing case context must not suppress a reported emergency.
+    emergency = f("payment_missing") is True and f("basic_needs_at_risk") is True
+    potential_emergency = (f("payment_missing") is not False and
+                           f("basic_needs_at_risk") is not False and
+                           (f("payment_missing") is True or f("basic_needs_at_risk") is True))
+    if not (f("application_pending") is True and f("communication_gap") is True):
+        if emergency or potential_emergency:
+            out["priority"] = "urgent" if emergency else "high"
+            out["tasks"].append({"key": "verify_emergency_context", "status": "conditions_unknown",
+                "text": "Versorgungslücke und Dringlichkeit unverzüglich menschlich prüfen; Antragsstatus und Kommunikationslage klären. Keine automatische Rechtsfolgerung."})
+        elif out["assessment_incomplete"]:
+            out["tasks"].append({"key": "verify_missing_facts", "status": "conditions_unknown",
+                "text": "Fehlende Angaben zur Dringlichkeit und zum Antragsstatus prüfen; normale Priorität ist keine Entwarnung."})
         return out
-    emergency = f("payment_missing") and f("basic_needs_at_risk")
     out["priority"] = "urgent" if emergency else "high"
     out["tasks"].append({"key": "verify_application", "text":
         "Antragseingang, Aktenstand, Empfänger, Übermittlungsnachweis und offene Unterlagen prüfen; betreute Person und zuständige Vertretung einbeziehen."})

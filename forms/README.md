@@ -1,5 +1,7 @@
 # F8 – Erste echte PDF-Integration / First actual PDF integration
 
+**31.12.2026 – DB-11 Quellenrecherche (Kandidaten, keine Freigabe) / source discovery (candidates, no approval):** [Quellenkatalog](sgb_source_candidates_2026_12_31.json) · [Prüfbericht / review](../docs/SGB_QUELLENPRUEFUNG_20261231.md) · [Separate Rechtsdaten-Warteschlange / separate legal data queue](../database/legal_sources/sgb_xml_candidates_2026_12_31.json). Die historischen BA-Ergebnisse unten bleiben unverändert. / Historical BA results below remain unchanged.
+
 [Aktueller Gesamtstand / Current project status](../docs/PROJEKTSTATUS.md). Migrations- und Testzahlen in dieser Fachbeschreibung bezeichnen historische Meilensteine, soweit nicht ausdrücklich als aktuell gekennzeichnet. / Migration and test counts in this domain document refer to historical milestones unless explicitly marked current.
 
 Stand / as of 22.12.2026.

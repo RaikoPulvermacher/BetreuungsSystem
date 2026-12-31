@@ -1,5 +1,7 @@
 # Anforderungen und Umsetzungsnachweis / Requirements and implementation traceability
 
+**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+
 Stand / Snapshot: 22.12.2026 · Grundlage: ausführliche Projektbeschreibung und unabhängige Bewertungsaufgaben von Destiny Rai-Ko Pulvermacher. / Source: the developer's extended project description and assessment brief.
 
 Diese Matrix erfasst die Anforderungen der Abschnitte 1–28 der Projektbeschreibung. Bewertungsfragen 29–30 sind keine zusätzlichen Funktionen, sondern Prüfkriterien. Keine neue Implementierung oder rechtliche/Sicherheitsabnahme wird behauptet. / This matrix covers project-description sections 1–28. Assessment questions 29–30 are evaluation criteria, not additional functionality. No new implementation or legal/security acceptance is claimed.
@@ -79,3 +81,8 @@ SA-01–SA-12 in der [Roadmap](ROADMAP.md#integration-der-sozialhilfemanager-roa
 | Reale Behörden-/Trägerformularfelder, Norm- und Feldzuordnung / Real authority and provider form fields, provision and field mapping | 007–010 Formularbasis; 15 BA-Originale, 64 Kandidaten / Form foundation, 15 BA originals, 64 candidates | Abdeckungsinventar, weitere Formulare/Online-Felder, Rechtsverknüpfung, additive DB-Felder und Selbstprüfungen / Coverage inventory, further forms/online fields, legal links, additive fields and self-checks | DB-11 (PLAN) |
 
 [DB-10 / DB-11](ROADMAP.md#phase-2b--rechtsgrundlagen-und-formularfelder--legal-foundation-and-form-fields) sind priorisierte offene Arbeitspakete in Phase 2B. / These are prioritized pending phase 2B work packages; existing numbering is unchanged.
+
+
+## 31.12.2026 – APP-P01–06 (Planung / planned)
+
+[Modulare Anwendungsprototypen](ANWENDUNGSMODULE_20261231.md): eigenständige Oberflächen bei gemeinsamer verbindlicher Autorisierung. Neue Schnittstellen und UI-Prototypen sind getrennt zu testen; keine F15/F16-, DB-04/06/07- oder SEC-Anforderung als vollständig erfüllt betrachten. / Separate applications may be developed in sandbox mode, central authorization and all acceptance requirements remain mandatory.

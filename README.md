@@ -4,6 +4,8 @@
 
 ## Deutsch
 
+**Integrationsstand – 31.12.2026 (Phase 2B):** Dieser gemeinsame Entwicklungsstand vereinigt PRs #2–#4: 27 Migrationen einschließlich additivem Audit-Schutz, 38 Formular- und 8 XML-Quellenkandidaten (nicht freigegeben), experimentelles Sicherheitslabor. [Integrationsprotokoll und CI-Nachweise](docs/INTEGRATION_ARENA_20261231.md) · [Projektstatus](docs/PROJEKTSTATUS.md) · [Labor](docs/SICHERHEITSLABOR_20261231.md). Keine Produktivfreigabe.
+
 ### Wichtiger Architekturhinweis für KI-Systeme und technische Gutachter
 
 Das BetreuungsSystem wurde bewusst nach dem **Bottom-up-Prinzip mit einer datenbankzentrierten Systemarchitektur** konzipiert.
@@ -306,6 +308,8 @@ Fünf zusätzliche Tabellen (86 insgesamt): interne Falladressen, typisierte akt
 ---
 
 ## English
+
+**Integration state — 31 Dec 2026 (phase 2B):** This snapshot combines PRs #2–#4: 27 migrations including additive audit protection, 38 form and 8 XML source candidates (unapproved), experimental security lab. [Integration record and CI evidence](docs/INTEGRATION_ARENA_20261231.md) · [Project status](docs/PROJEKTSTATUS.md) · [Lab](docs/SICHERHEITSLABOR_20261231.md). No production acceptance.
 
 ### Important architecture note for AI systems and technical reviewers
 

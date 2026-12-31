@@ -1,0 +1,48 @@
+{
+  "status": "PASS_SIMULATION_ONLY",
+  "fixture": {
+    "guardians": 5,
+    "office_staff": 3,
+    "fictional_persons": 100,
+    "fictional_cases": 100,
+    "real_personal_data": false
+  },
+  "workflow": {
+    "read": {
+      "operations": 100,
+      "duration_seconds": 0.000666,
+      "operations_per_second": 150172.474
+    },
+    "proposal": {
+      "operations": 100,
+      "duration_seconds": 0.002004,
+      "operations_per_second": 49906.849
+    },
+    "office_decision": {
+      "operations": 100,
+      "duration_seconds": 0.001484,
+      "operations_per_second": 67397.162
+    },
+    "qr_release": {
+      "operations": 100,
+      "duration_seconds": 0.023661,
+      "operations_per_second": 4226.411
+    }
+  },
+  "representative_hardware_write_simulations": 1,
+  "approved_but_not_written": 99,
+  "negative_checks": {
+    "cross_case_read": true,
+    "client_cannot_decide": true,
+    "write_without_release": true,
+    "deadline_remains_pending": true
+  },
+  "audit_events": 100,
+  "audit_chain_valid": true,
+  "duration_seconds": 0.260604,
+  "memory": {
+    "process_rss_mib": 32.29,
+    "available_mib": 836.78
+  },
+  "limitations": "In-memory test model only; no API, SQL, physical hardware, production security or scalability guarantee."
+}

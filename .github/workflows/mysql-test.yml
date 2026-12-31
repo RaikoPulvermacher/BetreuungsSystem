@@ -3,10 +3,13 @@ on:
   push:
     paths:
       - 'database/**'
-      - 'tests/mysql/**'
-      - 'tests/test_legal_xml.py'
-      - 'scripts/import_legal_xml.py'
-      - 'scripts/legal_emergency_preview.py'
+      # REV-20261231-006: changes to tested tools and contracts trigger CI.
+      - 'tests/**'
+      - 'scripts/**'
+      - 'requirements-review.txt'
+      - 'api/**'
+      - 'forms/**'
+      - 'baseline/**'
       - '.github/workflows/mysql-test.yml'
   workflow_dispatch:
 permissions:
@@ -31,9 +34,19 @@ jobs:
       MYSQL_PORT: '3306'
       MYSQL_USER: root
       MYSQL_DATABASE: betreuung_test
-      MYSQL_PWD: test_only_password
     steps:
       - uses: actions/checkout@v4
+      # REV-20261231-007: disposable CI credentials, not MYSQL_PWD.
+      - name: Configure disposable MySQL client
+        run: |
+          umask 077
+          printf '%s\n' '[client]' 'password=test_only_password' > "$HOME/.my.cnf"
+          chmod 600 "$HOME/.my.cnf"
+      - name: Review regression tests / Review-Regressionstests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/review-venv"
+          "$RUNNER_TEMP/review-venv/bin/python" -m pip install -r requirements-review.txt
+          "$RUNNER_TEMP/review-venv/bin/python" tests/test_review_regressions.py
       - name: Apply migrations / Migrationen anwenden
         run: |
           mysql --version
@@ -114,6 +127,13 @@ jobs:
           python3 scripts/db_preflight.py apply-test database/migrations/026_signature_release.sql 2>&1 | tee legal-ci-logs/migration-026.log
           python3 tests/mysql/test_signature_release.py 2>&1 | tee legal-ci-logs/mysql-026.log
           python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-026.log
+      - name: Apply 027 and test audit immutability / Audit-Schreibschutz
+        run: |
+          set -o pipefail
+          mkdir -p legal-ci-logs
+          python3 scripts/db_preflight.py apply-test database/migrations/027_audit_append_only.sql 2>&1 | tee legal-ci-logs/migration-027.log
+          python3 tests/mysql/test_review_audit.py 2>&1 | tee legal-ci-logs/mysql-027.log
+          python3 scripts/db_preflight.py check --deep 2>&1 | tee legal-ci-logs/preflight-027.log
       - name: Probe real federal XML / Originalquellen
         if: github.event_name == 'workflow_dispatch'
         timeout-minutes: 6

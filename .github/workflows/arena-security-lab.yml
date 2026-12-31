@@ -1,0 +1,27 @@
+name: Arena security lab (offline)
+on:
+  push:
+    paths:
+      - 'lab/arena_security_20261231/**'
+      - '.github/workflows/arena-security-lab.yml'
+  pull_request:
+    paths:
+      - 'lab/arena_security_20261231/**'
+      - '.github/workflows/arena-security-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: lab/arena_security_20261231
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: PYTHONPATH=src:. python -m unittest discover -s tests -t . -v
