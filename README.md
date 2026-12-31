@@ -253,6 +253,22 @@ F18-DP / DEC-20261231-DP-001: zusätzliche standardisierte Datenträger- und Bac
 **Zweite Arena-Tiefenprüfung (31.12.2026, Phase 2B):** [EXT-20261231-002 – Originalarchiv, Gegenprüfung und Befunde](docs/ARENA_TIEFENPRUEFUNG_20261231.md). Arena: 61 PASS im isolierten MySQL-Harness (inkl. Migrationen), Drift 58/58, Core-Smoke 32/32; Akteur-/privilegierte DDL-Befunde weiterhin FAIL. Eigene Offline-Wiederholung 4/4 + 9/9; 378/378 Archiv- und 139/139 Spiegelprüfsummen bestätigt. Keine Produktivfreigabe; keine neue SQL-Migration.
 
 
+#### Ressourcen-, Finanzierungs- und Realisierungsgrenze (RES-20261231-001)
+
+Das BetreuungsSystem ist ein eigenständig geführtes, KI-unterstütztes Entwicklungsprojekt einer Einzelperson ohne verfügbares Projektbudget für eine eigene physische Test- und Produktionsinfrastruktur (Angabe der Projektleitung, 31.12.2026). Eine Finanzierung oder Bereitstellung solcher Ressourcen ist bisher nicht gesichert. Diese Rahmenbedingung ist keine Aussage über die Qualität der Architektur und keine Entschuldigung für bestätigte technische Fehler.
+
+| Prüf- und Entwicklungsumfang | Stand / Voraussetzung |
+| --- | --- |
+| Konzeption, SQL, Dokumentation, statische Prüfung | Mit vorhandenen Mitteln möglich |
+| Isolierte MySQL-Integration und Regressionstests | Bereits praktisch durchgeführt, soweit Testumgebung und Ressourcen reichen |
+| Kryptografische Schlüssel-, Geräte-, Sitzungs- und Freigabeprototypen | Simuliert; keine physische Hardwareabnahme |
+| Reale getrennte Server, Netz, physische Token, Datenträger-/Backupverschlüsselung, realistische Betriebs- und Wiederherstellungstests | Ressourcen-/finanzierungsabhängig; tatsächlicher Aufbau bzw. geeigneter Zugang erforderlich |
+| Unabhängige professionelle Sicherheits- und Betriebsabnahme | Externe Fachkompetenz und geeignete Ressourcen erforderlich; offen |
+
+**Bewertungsregel:** Datenbankseitig bereits implementierte und getestete Schutzmechanismen, simulierte Prototypen, noch nicht implementierte Funktionen, bekannte offene Fehler und nicht ausgeführte Abnahmen sind getrennt zu bewerten. Fehlende Finanzierung ist eine Realisierungsgrenze, kein Nachweis eines Architekturfehlers; sie macht ein fehlendes Testergebnis aber nicht zu PASS. LAB-20261231-001/-003, kontrolliertes Definer-/Dienstrollen-Deployment und weitere Sicherheitsanforderungen bleiben verbindlich offen. Phase 2B bleibt aktiv; keine Produktivfreigabe. Die Simulation dient der Vorbereitung und Reduzierung des späteren Testaufwands, nicht als Ersatz für physische und produktive Abnahme. Eine spätere Kooperation, Testinfrastruktur oder Finanzierung kann die praktische Nachweisführung ermöglichen; keine Zusage oder Finanzierung unterstellt.
+
+[Prüfnachweise](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Datenträgerschutz](docs/DATENTRAEGERSCHUTZ_20261231.md)
+
 ### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
 
 FastAPI, zentrale Resolver, API-Verträge, Schreibtransaktionen und autorisierte Modul-Dienste. Keine produktive API. [OpenAPI-Vertrag](api/openapi.json) · [KI-Auskunft als optionales Lesemodul](docs/KI_API.md).
@@ -325,6 +341,7 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 | 31.12.2026 (Entwurf) | F18-DP: Datenträger-/Backupverschlüsselung als Roadmap-Anforderung ergänzt; SEC-19–22 NOT_RUN | [Entwurf](docs/DATENTRAEGERSCHUTZ_20261231.md) |
 | 31.12.2026 16:02 MEZ | Zweite Arena-Tiefenprüfung, Archivverifikation, Offline-Nachtests 4/4 und 9/9; zwei offene SQL-Befunde | [EXT-20261231-002](docs/ARENA_TIEFENPRUEFUNG_20261231.md) |
 | 31.12.2026 16:10:10 MEZ | Arena-Archiv integriert; Vormerge- und Hauptzweig-Archiv-CI bestanden | [PR #9](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/9) · [Vormerge-CI / Pre-merge CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987827826) · [Hauptzweig-Nachtest / Main retest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987944584) |
+| 31.12.2026 | RES-20261231-001: Ressourcen-/Finanzierungsgrenze und verbindliche Bewertungsregel dokumentiert; keine neue Abnahme | [Roadmap](docs/ROADMAP.md) |
 
 **Vollständiges Register:** [Entwicklungschronik mit Commit- und Workflow-Nachweisen](docs/ENTWICKLUNGSHISTORIE.md) · [Test- und Fehlerhistorie](docs/TESTHISTORIE.md). Historischer Zählstand vom 27.12.2026: 217 erreichbare Commits, 119 Workflow-Läufe (106 erfolgreich, 13 fehlgeschlagen, jeweils letzter Versuch); auch ältere Fehlversuche, Korrekturen und Nachtests bleiben dokumentiert. Für jede weitere Erweiterung werden Zeit, Commit, Teststatus, Fehler, Korrektur und Nachtest nachgetragen. Ausführliche Nachweise der aktuellen Meilensteine stehen innerhalb der jeweiligen Phase; die Chronik wird zusätzlich fortgeschrieben.
 
@@ -595,6 +612,22 @@ F18-DP / DEC-20261231-DP-001: standard storage and backup encryption with server
 **Second Arena deep review (31 December 2026, phase 2B):** [EXT-20261231-002 – original archive, countercheck and findings](docs/ARENA_TIEFENPRUEFUNG_20261231.md). Arena: 61 PASS in isolated MySQL harness (including migrations), drift 58/58, core smoke 32/32; actor/privileged DDL findings remain FAIL. Own offline reruns 4/4 + 9/9; 378/378 archive and 139/139 mirror checks verified. No production acceptance or SQL migration.
 
 
+#### Resource, funding and implementation boundary (RES-20261231-001)
+
+BetreuungsSystem is an independently led, AI-assisted solo development project without an available project budget for its own physical test and production infrastructure (project owner's statement, 31 December 2026). Funding or provision of such resources has not been secured. This constraint does not establish architectural quality and does not excuse confirmed technical defects.
+
+| Development and verification scope | Status / prerequisite |
+| --- | --- |
+| Design, SQL, documentation, static review | Feasible with available resources |
+| Isolated MySQL integration and regression tests | Already executed in practice within test-environment resource limits |
+| Cryptographic key, device, session and release prototypes | Simulated; no physical hardware acceptance |
+| Real separate servers, network, physical tokens, storage/backup encryption, realistic operational and recovery tests | Resource/funding dependent; actual equipment or suitable access required |
+| Independent professional security and operational acceptance | Requires external expertise and suitable resources; pending |
+
+**Assessment rule:** Distinguish implemented and tested database protections, simulated prototypes, unimplemented features, confirmed open defects and unexecuted acceptance tests. Lack of funding is an implementation constraint, not evidence of an architectural defect; it does not turn an unexecuted test into PASS. LAB-20261231-001/-003, controlled definer/service-role deployment and other security requirements remain mandatory open items. Phase 2B remains active; no production approval. Simulation prepares and reduces later testing effort; it does not replace physical or production acceptance. Future collaboration, test infrastructure or funding could enable practical verification; no commitment or funding assumed.
+
+[Evidence](docs/ARENA_TIEFENPRUEFUNG_20261231.md) · [Roadmap](docs/ROADMAP.md) · [Physical storage protection](docs/DATENTRAEGERSCHUTZ_20261231.md)
+
 ### Phase 3 – Backend and data resolver (experimentally prepared)
 
 FastAPI, canonical resolvers, API contracts, write transactions and authorized module services. No production API. [OpenAPI contract](api/openapi.json) · [Optional read-only AI assistant](docs/KI_API.md).
@@ -663,6 +696,7 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 | 31.12.2026 (design) | F18-DP: physical storage/backup encryption added to roadmap; SEC-19–22 NOT_RUN | [Design](docs/DATENTRAEGERSCHUTZ_20261231.md) |
 | 31.12.2026 16:02 CET | Second Arena deep review, archive verification, offline reruns 4/4 and 9/9; two open SQL findings | [EXT-20261231-002](docs/ARENA_TIEFENPRUEFUNG_20261231.md) |
 | 31.12.2026 16:10:10 CET | Arena archive integrated; pre-merge and main archival CI passed | [PR #9](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/9) · [Vormerge-CI / Pre-merge CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987827826) · [Hauptzweig-Nachtest / Main retest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987944584) |
+| 31.12.2026 | RES-20261231-001: resource/funding boundary and mandatory assessment rule documented; no new acceptance | [Roadmap](docs/ROADMAP.md) |
 
 **Full register:** [Development history with commit and workflow evidence](docs/ENTWICKLUNGSHISTORIE.md) · [Test and failure history](docs/TESTHISTORIE.md). Historical count on 27 December 2026: 217 reachable commits, 119 workflow runs (106 successful and 13 failed, latest attempt each); earlier failures, fixes and retests remain documented. Future extensions record timestamp, commit, test status, errors, fix and retest. Further evidence remains within the corresponding phase; this chronology is also maintained.
 
