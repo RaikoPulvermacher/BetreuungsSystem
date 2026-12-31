@@ -280,9 +280,9 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 
 <a name="entwicklungschronik--development-history"></a>
 
-#### Entwicklungschronik (historischer Auszug bis 27.12.2026)
+#### Entwicklungschronik (22.–31.12.2026)
 
-**Projektbeginn: 22.12.2026, 12:50:07 MEZ (UTC+01:00).** Historischer Nachweisstand: 27.12.2026, 18:30:27 MEZ. Zeitangaben stammen aus GitHub-Commits, Workflow-Metadaten und Originalprotokollen; keine gemessenen Arbeitsstunden.
+**Projektbeginn: 22.12.2026, 12:50:07 MEZ (UTC+01:00).** Nachweisstand: 31.12.2026, 10:45:31 MEZ. Zeitangaben stammen aus GitHub-Commits, Workflow-Metadaten und Originalprotokollen; keine gemessenen Arbeitsstunden.
 
 | Datum/Uhrzeit (MEZ) | Entwicklung | Nachweis |
 | --- | --- | --- |
@@ -299,8 +299,24 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 | 27.12.2026 18:18:21–18:23:49 | Originaldaten-Replay: sieben Gesetze, 3.988 Knoten, vier Normreferenzen | [44ac3099](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/44ac309996ebe95cec523bbfa82d56ba4f8ebe30) · [#117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366) |
 | 27.12.2026 18:25:37–18:26:01 | Testdokumentation und Merge in main | [b3bd81a8](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/b3bd81a8230aa2ba7bc39e1547979eaaa0ed403b) · [6c612eb2](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/6c612eb20009f45444151301251211d37e03caf9) |
 | 27.12.2026 18:29:16 | Abschließende MySQL-Tiefenprüfung: `PASS 170 1819 0` | [#119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) |
+| 27.12.2026 20:21:57–20:23:29 | Trigger-Leistungsbenchmark (829/0 Trigger, sieben Messrunden), bestanden; kein Produktivbenchmark | [CI #1](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369) · [Bericht / report](docs/TRIGGER_BENCHMARK.md) |
+| 27.12.2026 20:45:40 | HTML-/MySQL-Diagnosetest: erster Lauf wegen fehlendem PDF-Prüfwerkzeug fehlgeschlagen | [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161519619) |
+| 27.12.2026 20:51:04 | HTML-/MySQL-Diagnosetest nach Korrektur bestanden, Testdatenbank entfernt | [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161927468) · [Test](docs/PHASE2B_UI_TEST.md) |
+| 27.12.2026 23:33:29–23:38:07 | 026: MySQL-Tiefenprüfung und Browser-/MySQL-Signaturtests bestanden, Testdatenbank entfernt | [SQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432) · [Browser](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181888227) |
+| 27.12.2026 23:45:13 | Nachtest Hauptzweig 026 erfolgreich (175 Tabellen, 1.870 Feldkennungen) | [CI #122](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384) |
+| 29.12.2026 12:23:32 | README nach vollständigen deutschen und englischen Abschnitten getrennt | [fc092442](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/fc092442fc0afa9067932e00f6bff37176a62a07) |
+| 31.12.2026 07:18:45 | Arena.ai-Review gegengeprüft, REV-20261231-001–007 und additive Migration 027; MySQL-CI bestanden | [PR #2](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/2) · [CI #123](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) |
+| 31.12.2026 07:32:36–07:35:59 | SGB-Quellenkatalog: Katalog- und MySQL-CI bestanden, Quellen bleiben Kandidaten | [PR #3](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/3) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520321) · [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520154) |
+| 31.12.2026 (Originaldatum, Uhrzeit nicht verifiziert) | Arena.ai: isoliertes MySQL-Labor, Sicherheits-/Büro-/Last-/Recovery-Simulationen und Quellenrecherche | [Originalprotokolle / original evidence](lab/arena_security_20261231/evidence/README.md) |
+| 31.12.2026 10:13:27–10:13:46 | 96 originale Labordateien integriert; 29/29 Offline-Labortests in CI bestanden | [PR #4](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/4) · [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) |
+| 31.12.2026 10:25:49 | MySQL-CI des vorherigen separaten Laborzweigs erfolgreich | [CI #125](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52938641120) |
+| 31.12.2026 10:27:52 | Quellengegenprüfung: zwölf Kennungen, 15 URLs; zwei Abrufgrenzen und Standards präzisiert | [Commit](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/ba21b281b434e3e6e75d403877edbf25c48a2cd4) · [Quellenreview / source review](docs/QUELLENGEGENPRUEFUNG_20261231.md) |
+| 31.12.2026 10:37:28 | Gemeinsame Integration PR #2–4: alle drei Workflows bestanden | [PR #5](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/5) · [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52940473171) |
+| 31.12.2026 10:38:16 | Gemeinsamer geprüfter Stand in main übernommen; 28 historische und 99 Labor-Blobs unverändert | [Merge](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/2d829d5c76ab5b02fce9c7a560fd77e009a937ec) |
+| 31.12.2026 10:43:58 | Alle drei automatischen Hauptzweig-Nachtests erfolgreich abgeschlossen | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
+| 31.12.2026 10:45:31 | README in aufsteigender Phasenfolge (DE/EN) neu strukturiert, Programmcode unverändert | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
 
-**Vollständiges Register:** [Entwicklungschronik mit allen 217 erreichbaren Commits und 119 Workflow-Läufen](docs/ENTWICKLUNGSHISTORIE.md) · [Test- und Fehlerhistorie](docs/TESTHISTORIE.md). Historischer Stand: 106 Läufe erfolgreich, 13 fehlgeschlagen (jeweils letzter Versuch); auch ältere Fehlversuche, Korrekturen und Nachtests bleiben dokumentiert. Für jede weitere Erweiterung werden Zeit, Commit, Teststatus, Fehler, Korrektur und Nachtest nachgetragen. Der seitdem erreichte Stand einschließlich Migration 027 und der Integration vom 31.12.2026 ist oben in Phase 2B dokumentiert.
+**Vollständiges Register:** [Entwicklungschronik mit Commit- und Workflow-Nachweisen](docs/ENTWICKLUNGSHISTORIE.md) · [Test- und Fehlerhistorie](docs/TESTHISTORIE.md). Historischer Zählstand vom 27.12.2026: 217 erreichbare Commits, 119 Workflow-Läufe (106 erfolgreich, 13 fehlgeschlagen, jeweils letzter Versuch); auch ältere Fehlversuche, Korrekturen und Nachtests bleiben dokumentiert. Für jede weitere Erweiterung werden Zeit, Commit, Teststatus, Fehler, Korrektur und Nachtest nachgetragen. Ausführliche Nachweise der aktuellen Meilensteine stehen innerhalb der jeweiligen Phase; die Chronik wird zusätzlich fortgeschrieben.
 
 #### Historischer Funktionsumfang und Zielbild (Konzeptstand 23.–27.12.2026)
 
@@ -592,9 +608,9 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 
 ### Appendix – Development history, documentation and license
 
-#### Development history
+#### Development history (22–31 December 2026)
 
-**Project start: 22 December 2026, 12:50:07 CET (UTC+01:00).** Historical evidence snapshot: 27 December 2026, 18:30:27 CET. Times are taken from GitHub commits, workflow metadata and original logs; they are not measured working hours.
+**Project start: 22 December 2026, 12:50:07 CET (UTC+01:00).** Evidence snapshot: 31 December 2026, 10:45:31 CET. Times are taken from GitHub commits, workflow metadata and original logs; they are not measured working hours.
 
 | Date/time (CET, DD.MM.YYYY) | Development | Evidence |
 | --- | --- | --- |
@@ -611,8 +627,24 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 | 27.12.2026 18:18:21–18:23:49 | seven laws, 3,988 source nodes, four norm references | [44ac3099](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/44ac309996ebe95cec523bbfa82d56ba4f8ebe30) · [#117](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52143887366) |
 | 27.12.2026 18:25:37–18:26:01 | test documentation and merge into main | [b3bd81a8](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/b3bd81a8230aa2ba7bc39e1547979eaaa0ed403b) · [6c612eb2](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/6c612eb20009f45444151301251211d37e03caf9) |
 | 27.12.2026 18:29:16 | final deep check | [#119](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52144855603) |
+| 27.12.2026 20:21:57–20:23:29 | Trigger benchmark (829/0 triggers, seven rounds), passed; not production benchmark | [CI #1](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52159025369) · [Bericht / report](docs/TRIGGER_BENCHMARK.md) |
+| 27.12.2026 20:45:40 | Browser/MySQL diagnostics: first run failed due to missing PDF inspection tool | [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161519619) |
+| 27.12.2026 20:51:04 | Browser/MySQL diagnostic retest passed, temporary database removed | [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52161927468) · [Test](docs/PHASE2B_UI_TEST.md) |
+| 27.12.2026 23:33:29–23:38:07 | 026: deep MySQL check and browser/MySQL signature tests passed, temporary database removed | [SQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181412432) · [Browser](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52181888227) |
+| 27.12.2026 23:45:13 | Main retest 026 passed (175 tables, 1,870 field codes) | [CI #122](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52182635384) |
+| 29.12.2026 12:23:32 | README split into complete German and English sections | [fc092442](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/fc092442fc0afa9067932e00f6bff37176a62a07) |
+| 31.12.2026 07:18:45 | Arena.ai review counter-checked, REV-20261231-001–007 and additive migration 027; MySQL CI passed | [PR #2](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/2) · [CI #123](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52914130139) |
+| 31.12.2026 07:32:36–07:35:59 | SGB source catalog and MySQL CI passed; sources remain candidates | [PR #3](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/3) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520321) · [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52916520154) |
+| 31.12.2026 (original date, time unverified) | Arena.ai: isolated MySQL lab, security/office/load/recovery simulations and source research | [Originalprotokolle / original evidence](lab/arena_security_20261231/evidence/README.md) |
+| 31.12.2026 10:13:27–10:13:46 | 96 original lab files imported; all 29 offline lab tests passed in CI | [PR #4](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/4) · [CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) |
+| 31.12.2026 10:25:49 | MySQL CI of earlier separate lab branch passed | [CI #125](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52938641120) |
+| 31.12.2026 10:27:52 | Source counter-review: 12 IDs, 15 URLs; two retrieval limits and standards clarified | [Commit](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/ba21b281b434e3e6e75d403877edbf25c48a2cd4) · [Quellenreview / source review](docs/QUELLENGEGENPRUEFUNG_20261231.md) |
+| 31.12.2026 10:37:28 | Combined integration of PRs #2–4: all three workflows passed | [PR #5](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/5) · [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52940473171) |
+| 31.12.2026 10:38:16 | Verified combined snapshot merged into main; 28 historical and 99 lab blobs unchanged | [Merge](https://github.com/RaikoPulvermacher/BetreuungsSystem/commit/2d829d5c76ab5b02fce9c7a560fd77e009a937ec) |
+| 31.12.2026 10:43:58 | All three automated main-branch retests passed | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
+| 31.12.2026 10:45:31 | README restructured in ascending phase order (DE/EN), source code unchanged | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
 
-**Full register:** [Development history with all 217 reachable commits and 119 workflow runs](docs/ENTWICKLUNGSHISTORIE.md) · [Test and failure history](docs/TESTHISTORIE.md). Historical snapshot: 106 successful and 13 failed runs (latest attempt each); earlier failures, fixes and retests remain documented. Future extensions record timestamp, commit, test status, errors, fix and retest. Later development, including migration 027 and the 31 December integration, is documented in Phase 2B above.
+**Full register:** [Development history with commit and workflow evidence](docs/ENTWICKLUNGSHISTORIE.md) · [Test and failure history](docs/TESTHISTORIE.md). Historical count on 27 December 2026: 217 reachable commits, 119 workflow runs (106 successful and 13 failed, latest attempt each); earlier failures, fixes and retests remain documented. Future extensions record timestamp, commit, test status, errors, fix and retest. Further evidence remains within the corresponding phase; this chronology is also maintained.
 
 #### Historical scope and target architecture (23–27 December 2026 design snapshot)
 
