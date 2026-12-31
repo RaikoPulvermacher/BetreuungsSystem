@@ -1,0 +1,4 @@
+FAIL DEFINER-001-CONTEXT {"definer_registry": "root@localhost", "login": "arena_definer_90f0dda6@127.0.0.1", "result": {"current_user": "root@localhost", "session_user": "arena_definer_90f0dda6@localhost", "login_user": "arena_definer_90f0dda6@localhost"}}
+FAIL DEFINER-002-INVOKER {"login": "arena_definer_90f0dda6@127.0.0.1", "result": {"current_user": "arena_definer_90f0dda6@127.0.0.1", "session_user": "arena_definer_90f0dda6@localhost", "login_user": "arena_definer_90f0dda6@localhost"}}
+PASS DEFINER-003-NO-ACTOR-BINDING {"definer_current_user": "root@localhost", "login": "arena_definer_90f0dda6@127.0.0.1", "application_membership_supplied": false}
+PASS DEFINER-CLEANUP {"database": "arena_definer_prototype_20261231_test", "test_user_removed": true}

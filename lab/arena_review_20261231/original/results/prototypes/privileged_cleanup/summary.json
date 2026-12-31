@@ -1,0 +1,77 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "records": [
+    {
+      "id": "CURRENT-PRIVILEGED-TRUNCATE",
+      "recorded_at": "2026-12-31T12:01:16.124766+00:00",
+      "status": "FAIL",
+      "expected": "if audit immutability includes privileged DDL, TRUNCATE must be blocked",
+      "actual": {
+        "database": "arena_main_20261231_test",
+        "rows_before": 44,
+        "rows_after": 0,
+        "error": null
+      },
+      "error": null,
+      "fictional_data_only": true,
+      "production_release": false,
+      "security_result": "CONFIRMED_PRIVILEGED_PATH_SEPARATE_THREAT_LAYER"
+    },
+    {
+      "id": "CURRENT-TEST-INVENTORY-BEFORE-CLEANUP",
+      "recorded_at": "2026-12-31T12:01:16.141997+00:00",
+      "status": "PASS",
+      "expected": "only known disposable databases/accounts are considered for cleanup",
+      "actual": {
+        "databases": [
+          "arena_history_20261231_test",
+          "arena_main_20261231_test",
+          "information_schema",
+          "mysql",
+          "performance_schema",
+          "sys"
+        ],
+        "leftover_test_account_count": 0
+      },
+      "error": null,
+      "fictional_data_only": true,
+      "production_release": false,
+      "security_result": null
+    },
+    {
+      "id": "CURRENT-CLEANUP",
+      "recorded_at": "2026-12-31T12:01:18.165375+00:00",
+      "status": "PASS",
+      "expected": "all known disposable Arena test databases and accounts removed",
+      "actual": {
+        "dropped_test_databases": true,
+        "test_accounts_removed": true
+      },
+      "error": null,
+      "fictional_data_only": true,
+      "production_release": false,
+      "security_result": null
+    },
+    {
+      "id": "CURRENT-CLEANUP-VERIFY",
+      "recorded_at": "2026-12-31T12:01:18.170406+00:00",
+      "status": "PASS",
+      "expected": "no Arena test database or test account remains",
+      "actual": {
+        "remaining_databases": [
+          "information_schema",
+          "mysql",
+          "performance_schema",
+          "sys"
+        ],
+        "remaining_test_accounts": 0
+      },
+      "error": null,
+      "fictional_data_only": true,
+      "production_release": false,
+      "security_result": null
+    }
+  ],
+  "production_release": false,
+  "limitations": "Privileged TRUNCATE was tested only in the disposable current-main test DB. It is not an ordinary DML bypass or a production finding."
+}

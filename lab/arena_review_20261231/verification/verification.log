@@ -1,0 +1,6 @@
+PASS ARCHIVE-001: ZIP SHA-256, CRC, safe unique paths, 378/378 member checksums
+PASS ARCHIVE-002: 139/139 readable original mirrors byte-identical
+PASS EVIDENCE-001: 10 separate final-run counts; both FAIL findings retained
+PASS EVIDENCE-002: run registry (18; 10 final), nine open items
+PASS INVENTORY-001: actual exported JSON row counts, definers, project inventory
+Evidence consistency only; no new MySQL, hardware or production acceptance.

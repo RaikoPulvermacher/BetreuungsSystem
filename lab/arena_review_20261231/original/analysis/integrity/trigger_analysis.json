@@ -1,0 +1,1223 @@
+{
+  "method": "offline information_schema trigger metadata pattern analysis",
+  "source_trigger_export": "/home/user/BetreuungsSystem_Neubewertung_20261231/analysis/live_objects/triggers.json",
+  "trigger_count": 846,
+  "generic_session_guard_count": 525,
+  "exact_duplicate_action_groups": [],
+  "immutable_guard_group_count": 252,
+  "mutation_groups_without_recognized_immutable_guard": [
+    {
+      "table": "application_authorities",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t027_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3282"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "application_authorities",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t027_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3275"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "applications",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t008_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2883"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "applications",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t008_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2876"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "authorities",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t024_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3219"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "authorities",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t024_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3212"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "authority_regions",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t025_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3240"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "authority_regions",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t025_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3233"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "benefit_programs",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t057_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3912"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "benefit_programs",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t057_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3905"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_authorities",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t026_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3261"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_authorities",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t026_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3254"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_permissions",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t006_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2841"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_permissions",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t006_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2834"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_references",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t007_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2862"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "case_references",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t007_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2855"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "cases",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t005_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2820"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "cases",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t005_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2813"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_addresses",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t023_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3198"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_addresses",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t023_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3191"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_contacts",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t022_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3177"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_contacts",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t022_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3170"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_network_role_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t055_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3870"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "client_network_role_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t055_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3863"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "clients",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t004_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2799"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "clients",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t004_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2792"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_constraint_fields",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t160_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6075"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_constraint_fields",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t160_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6068"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_error_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t158_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6033"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_error_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t158_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6026"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_fields",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t157_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6012"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_fields",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t157_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6005"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_objects",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t159_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6054"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_objects",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t159_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:6047"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_tables",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t156_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:5991"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "db_integrity_tables",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t156_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:5984"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "disability_mark_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t058_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3933"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "disability_mark_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t058_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3926"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "documents",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t014_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3009"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "documents",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t014_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3002"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "employment_status_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t056_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3891"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "employment_status_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t056_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3884"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "financial_snapshots",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t018_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3093"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "financial_snapshots",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t018_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3086"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_catalog_sources",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t051_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3786"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_catalog_sources",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t051_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3779"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_data_fields",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t040_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3555"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_data_fields",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t040_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3548"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_domains",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t046_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3681"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_domains",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t046_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3674"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_families",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t039_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3534"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_families",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t039_bu",
+        "form_family_period_update"
+      ],
+      "source_references": [
+        "008_open_administration_tax.sql:458",
+        "024_integrity_self_check.sql:3527"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_domains",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t048_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3723"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_domains",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t048_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3716"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_institution_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t050_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3765"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_institution_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t050_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3758"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_legal_bases",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t049_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3744"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_family_legal_bases",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t049_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3737"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_reuse_policies",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t052_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3807"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "form_reuse_policies",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t052_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3800"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "guardianship_scope_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t032_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3387"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "guardianship_scope_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t032_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3380"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "import_items",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t012_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2967"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "import_items",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t012_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2960"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "imports",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t011_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2946"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "imports",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t011_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2939"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_field_definitions",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t029_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3324"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_field_definitions",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t029_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3317"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_field_options",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t030_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3345"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_field_options",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t030_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3338"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_types",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t028_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3303"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "institution_types",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t028_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3296"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "insurance_type_catalog",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t079_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4374"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "insurance_type_catalog",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t079_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4367"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "intake_question_catalog",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t073_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4248"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "intake_question_catalog",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t073_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4241"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "labels",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t017_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3072"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "labels",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t017_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3065"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "legal_basis_catalog",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t047_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3702"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "legal_basis_catalog",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t047_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3695"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "memberships",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t003_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2778"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "memberships",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t003_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2771"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "messages",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t015_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3030"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "messages",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t015_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3023"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "module_catalog",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t033_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3408"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "module_catalog",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t033_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3401"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "organizations",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t001_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2736"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "organizations",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t001_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2729"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "practice_transient_media_jobs",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t140_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:5655"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "practice_transient_media_jobs",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t140_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:5648"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "regions",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t021_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3156"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "regions",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t021_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:3149"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "status_events",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t013_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2988"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "status_events",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t013_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2981"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "supported_locales",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t087_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4542"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "supported_locales",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t087_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:4535"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "users",
+      "event": "DELETE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t002_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2757"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "users",
+      "event": "UPDATE",
+      "semantics_review": false,
+      "triggers": [
+        "bs_guard_t002_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2750"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    }
+  ],
+  "status_events_candidates": [
+    {
+      "table": "status_events",
+      "event": "DELETE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t013_bd"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2988"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    },
+    {
+      "table": "status_events",
+      "event": "UPDATE",
+      "semantics_review": true,
+      "triggers": [
+        "bs_guard_t013_bu"
+      ],
+      "source_references": [
+        "024_integrity_self_check.sql:2981"
+      ],
+      "classification": "OPEN_POLICY_OR_POTENTIAL_INTEGRITY_GAP"
+    }
+  ],
+  "definers": {
+    "root@localhost": 846
+  },
+  "interpretation": {
+    "duplicates": "No exact duplicate action bodies found; this does not prove absence of logical redundancy.",
+    "missing_guards": "Mutable tables are not automatically defects. status_events is a history-semantics review candidate because its documentation calls it Statushistorie.",
+    "contradictions": "No contradiction was confirmed by this pattern analysis; conditional trigger logic requires targeted tests.",
+    "privileged_ddl": "Ordinary triggers do not protect against privileged TRUNCATE/DDL; see separate security probe."
+  }
+}

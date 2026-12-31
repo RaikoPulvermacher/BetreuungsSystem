@@ -1,0 +1,280 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "aggregation": "SEPARATE_RUNS_DO_NOT_ADD",
+  "final_run_ids": [
+    "CURRENT-MAIN-DEEP-FINAL",
+    "actor_binding",
+    "audit_privilege",
+    "definer_identity",
+    "hardware_chain",
+    "privileged_cleanup",
+    "schema_drift",
+    "sql_actor_binding",
+    "sql_concurrency",
+    "sql_dynamic_core"
+  ],
+  "non_final_run_ids": [
+    "actor_binding_sandbox_path",
+    "definer_identity_host_mismatch",
+    "definer_identity_initial",
+    "hardware_chain_sandbox_path",
+    "schema_drift_initial",
+    "schema_drift_pre_table",
+    "sql_dynamic_core_initial",
+    "HISTORICAL-CURRENT-COMMIT-SECURITY-PROBE"
+  ],
+  "runs": [
+    {
+      "run_id": "CURRENT-MAIN-DEEP-FINAL",
+      "path": "tests/current_run",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 61,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 61,
+      "interpretation": "Isolated current-main harness; not a security or production acceptance."
+    },
+    {
+      "run_id": "actor_binding",
+      "path": "results/prototypes/actor_binding",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Final offline in-memory actor/session run; not SQL integration. Overlapping runs are not added."
+    },
+    {
+      "run_id": "actor_binding_sandbox_path",
+      "path": "results/prototypes/actor_binding_sandbox_path",
+      "run_class": "previous_path_run",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Earlier path-specific offline run; retained for audit, not an additional final run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "audit_privilege",
+      "path": "results/prototypes/audit_privilege",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 6,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 6,
+      "interpretation": "Final isolated MySQL least-privilege run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "definer_identity",
+      "path": "results/prototypes/definer_identity",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Final isolated DEFINER/INVOKER semantics run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "definer_identity_host_mismatch",
+      "path": "results/prototypes/definer_identity_host_mismatch",
+      "run_class": "harness_attempt",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 2,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Earlier harness host-comparison failure; not a project result. Overlapping runs are not added."
+    },
+    {
+      "run_id": "definer_identity_initial",
+      "path": "results/prototypes/definer_identity_initial",
+      "run_class": "harness_attempt",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "BLOCKED": 1,
+        "NOT_RUN": 0
+      },
+      "record_count": 2,
+      "interpretation": "Earlier SQL-alias harness failure; not a project result. Overlapping runs are not added."
+    },
+    {
+      "run_id": "hardware_chain",
+      "path": "results/prototypes/hardware_chain",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 9,
+      "interpretation": "Final offline in-memory hardware-release simulation; physical hardware NOT_RUN. Overlapping runs are not added."
+    },
+    {
+      "run_id": "hardware_chain_sandbox_path",
+      "path": "results/prototypes/hardware_chain_sandbox_path",
+      "run_class": "previous_path_run",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 9,
+      "interpretation": "Earlier path-specific offline run; retained for audit, not an additional final run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "privileged_cleanup",
+      "path": "results/prototypes/privileged_cleanup",
+      "run_class": "current_final_security_probe",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 1,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Final destructive disposable-DB probe; security FAIL is a finding, not a passing test. Overlapping runs are not added."
+    },
+    {
+      "run_id": "schema_drift",
+      "path": "results/prototypes/schema_drift",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 58,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 58,
+      "interpretation": "Final reversible schema-drift run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "schema_drift_initial",
+      "path": "results/prototypes/schema_drift_initial",
+      "run_class": "harness_attempt",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 46,
+        "FAIL": 5,
+        "BLOCKED": 2,
+        "NOT_RUN": 0
+      },
+      "record_count": 53,
+      "interpretation": "Earlier drift harness attempt with trigger/detection errors; not a project result. Overlapping runs are not added."
+    },
+    {
+      "run_id": "schema_drift_pre_table",
+      "path": "results/prototypes/schema_drift_pre_table",
+      "run_class": "intermediate_run",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 54,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 54,
+      "interpretation": "Intermediate drift run before the final table case; not an additional final run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "sql_actor_binding",
+      "path": "results/prototypes/sql_actor_binding",
+      "run_class": "current_final_security_probe",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 5,
+        "FAIL": 1,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 6,
+      "interpretation": "Final isolated SQL actor probe; security FAIL is a finding, not a harness error. Overlapping runs are not added."
+    },
+    {
+      "run_id": "sql_concurrency",
+      "path": "results/prototypes/sql_concurrency",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 3,
+      "interpretation": "Final limited concurrency smoke run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "sql_dynamic_core",
+      "path": "results/prototypes/sql_dynamic_core",
+      "run_class": "current_final",
+      "final_evidence": true,
+      "counts": {
+        "PASS": 32,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 32,
+      "interpretation": "Final bounded full-schema dynamic smoke run. Overlapping runs are not added."
+    },
+    {
+      "run_id": "sql_dynamic_core_initial",
+      "path": "results/prototypes/sql_dynamic_core_initial",
+      "run_class": "harness_attempt",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 31,
+        "FAIL": 1,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 32,
+      "interpretation": "Earlier dynamic-harness privilege error; not a project result. Overlapping runs are not added."
+    },
+    {
+      "run_id": "HISTORICAL-CURRENT-COMMIT-SECURITY-PROBE",
+      "path": "test_history/previous_review/tests/current_run/security_probe_results.json",
+      "run_class": "historical",
+      "final_evidence": false,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 2,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "record_count": 4,
+      "interpretation": "Previous isolated DB on same commit; not a new run and not added to current results."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Test- und Fehlerhistorie / Test and failure history
 
-**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+**Historischer Zwischenstand vor PR #5 / Historical snapshot before PR #5 (31.12.2026):** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
 
 Stand der Auswertung / Review snapshot: **23.12.2026**. Erfasster Zeitraum / Recorded period: 22.12.2026. Entwickler / Developer: Destiny Rai-Ko Pulvermacher.
 
@@ -225,3 +225,9 @@ Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow
 | [PR #4 Lab-CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52937644009) | success; 10:13:46 MEZ; `e4cacba` | reine Python-Simulation; keine MySQL-/Hardwareabnahme |
 
 [LAB-20261231-001–006 und Originalnachweise](SICHERHEITSLABOR_20261231.md). Actorbindung, Testisolierung, privilegierte DDL-Grenze und Harness-Portabilität bleiben explizit dokumentiert; keine Fehlerkorrektur durch diesen Dokumentationsnachtrag. Die 30-Tage- und 60-Minuten-QR-Verfahren sind unterschiedliche Anforderungen. Alle PRs Entwürfe; kein Merge. Englisch/English: historical evidence unchanged; completed timestamps CET from GitHub. Simulations and test counts are not production acceptance; new app prototypes require separate test IDs, real integration and negative tests.
+
+## 31.12.2026 – EXT-20261231-002 / Zweite Arena-Tiefenprüfung
+
+**Zweite externe Tiefenprüfung / Second external deep review (31.12.2026):** [EXT-20261231-002](ARENA_TIEFENPRUEFUNG_20261231.md). Arena current-main: 61 PASS; schema drift 58/58; core smoke 32/32; actor and privileged audit DDL findings remain open. Offline countercheck 4/4 + 9/9; archive verified. Phase 2B remains active; no production acceptance. / Phase 2B bleibt offen, keine Produktivfreigabe.
+
+Arena cleanup 13:01:25 MEZ; eigene Offline-Nachtests 16:02:33–16:02:34 MEZ, 4/4 und 9/9 PASS. 378/378 Manifest- und 139/139 Spiegelprüfungen, 34/34 Referenzdateien exakt; früherer BLOCKED Shallow-Preflight im Arena-Nachlauf PASS. Historische und neue Läufe nicht addieren; zwei SQL-Sicherheitsbefunde offen. / Historical and new runs not added; the earlier blocked shallow preflight passed in Arena's rerun; both SQL security findings remain open. No own MySQL rerun.

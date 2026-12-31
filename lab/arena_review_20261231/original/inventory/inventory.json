@@ -1,0 +1,12 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "tracked_file_count": 223,
+  "non_git_file_count": 223,
+  "total_bytes": 5188326,
+  "excluded": [
+    ".git",
+    "__pycache__",
+    ".pytest_cache"
+  ],
+  "note": "Metadata inventory only; no file contents are included by this script."
+}

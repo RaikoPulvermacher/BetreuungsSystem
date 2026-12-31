@@ -1,6 +1,8 @@
 # Roadmap – BetreuungsSystem
 
-**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+**Zweite externe Tiefenprüfung / Second external deep review (31.12.2026):** [EXT-20261231-002](ARENA_TIEFENPRUEFUNG_20261231.md). Arena current-main: 61 PASS; schema drift 58/58; core smoke 32/32; actor and privileged audit DDL findings remain open. Offline countercheck 4/4 + 9/9; archive verified. Phase 2B remains active; no production acceptance. / Phase 2B bleibt offen, keine Produktivfreigabe.
+
+**Historischer Zwischenstand vor PR #5 / Historical snapshot before PR #5 (31.12.2026):** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
 
 **Parallele Prototypen / Parallel prototypes:** APP-P01–06 gemäß [Modulplan](ANWENDUNGSMODULE_20261231.md) dürfen isoliert mit fiktiven Daten vorbereitet werden. Sicherheit des Cores bleibt höchste Priorität, Phase 2B und SEC-Abnahme bleiben verbindlich. / Isolated synthetic prototype UIs are allowed in parallel; core security and all release gates remain mandatory.
 
@@ -564,3 +566,13 @@ Neue Institutionen, Formularfamilien, Module, Sprachen und Adapter möglichst ü
 ## Sicherheitslabor 31.12.2026 – Phase 2B / Security laboratory
 
 **Experimenteller Vorlauf, kein Phasenabschluss / Experimental preparation, not phase completion.** [Separater Laborstand und Gegenprüfung](SICHERHEITSLABOR_20261231.md) — DB-04, DB-06 und DB-07 verfügen über neue Python-Prototypen und 29 unabhängig reproduzierte Offline-Tests; produktive Akteurs-/Sitzungsbindung, SQL-Dienstrechte, Hardware-Schreibfreigabe und Audit-Erweiterung bleiben offen. DB-10 teilweise, DB-11 Quellenprüfung/Feldzuordnung offen. Phase 3/4 vorbereitet, nicht freigegeben. Keine Produktionsfreigabe. / New prototypes for DB-04/06/07, 29 independently reproduced offline tests; real actor/session binding, service grants, hardware approval and audit remain pending. DB-10 partial, DB-11 pending; phases 3/4 prepared but not released.
+
+
+### EXT-20261231-002 – Nachweisbasierte Arbeitspakete / Evidence-based work packages (31.12.2026)
+
+- DB-06/07: ARENA2-20261231-001 kontrolliertes Definer-/Dienstrollen-Deployment; LAB-001 Actor-/Sitzungsbindung, LAB-003 privilegierte Audit-Ebene bleiben offen. / Controlled definer deployment, trusted actor binding and privileged audit retention remain pending.
+- DB-07: ARENA2-20261231-002 fachliche Entscheidung zur Statushistorie; ARENA2-20261231-003 semantische Triggerprüfung; keine pauschalen Fehlerbehauptungen. / Decide status history and complete semantic trigger audit.
+- F4/F18/Phase 8: ARENA2-20261231-004 Browser/PDF/Krypto, physische Hardware, Vollcore-Last, Recovery weiterhin NOT_RUN. / Runtime acceptance remains NOT_RUN.
+- ARENA2-20261231-005: SETUP/Harness-Nachlauf PASS; kein Core-Fix notwendig nach derzeitiger Evidenz. / Harness rerun passed, no proven core fault.
+
+[Originale Nachweise, Prototypen und Gegenprüfung](ARENA_TIEFENPRUEFUNG_20261231.md). Keine Änderung der Abnahmegrenzen.

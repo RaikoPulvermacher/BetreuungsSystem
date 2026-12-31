@@ -1,6 +1,6 @@
 # Entwicklungschronik / Development history
 
-**Aktualisierung / Update 31.12.2026:** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
+**Historischer Zwischenstand vor PR #5 / Historical snapshot before PR #5 (31.12.2026):** [Projektstatus](PROJEKTSTATUS.md) · [Sicherheitslabor](SICHERHEITSLABOR_20261231.md) · [Parallele Anwendungsentwicklung](ANWENDUNGSMODULE_20261231.md). Phase 2B bleibt offen; PR #2/#3/#4 ungemergte Entwürfe. 29/29 Offline-Labortests lokal und in CI bestanden, keine produktive Sicherheitsabnahme. Frühere Zahlen/Datumsstände unten sind historische Nachweise. / Phase 2B pending; unmerged draft PRs #2/#3/#4. Offline lab tests passed, not production security acceptance. Earlier figures below are historical.
 
 [README](../README.md) · [Projektstatus / status](PROJEKTSTATUS.md) · [Test- und Fehlerhistorie / failure history](TESTHISTORIE.md) · [Rechtsdaten-Testprotokoll / legal data test log](../database/LEGAL_XML_TESTLOG.md)
 
@@ -471,3 +471,9 @@ English: timestamps are actual completed workflow updates from GitHub (CET); no 
 ## Nachtrag 31.12.2026 – Physischer Datenträgerschutz / Physical storage protection
 
 **DEC-20261231-DP-001 / F18-DP:** Anforderung Destiny Rai-Ko Pulvermacher, Ausarbeitung ChatGPT; standardisierte Datenträger- und Backupverschlüsselung mit getrennter Server-/Recovery-Schlüsselverwaltung als zusätzliche Schicht. [Roadmap und SEC-19–22](DATENTRAEGERSCHUTZ_20261231.md). Phase 2B Entwurf, Phase 8 verbindliche Abnahme; alle vier neuen Tests NOT_RUN. Keine SQL-/Programmänderung, keine produktive Einrichtung oder neue Hardwareprüfung. / Design addition only; no code or SQL change, deployment or new hardware testing. No phase advancement.
+
+## 31.12.2026 – EXT-20261231-002 / Zweite Arena-Tiefenprüfung
+
+**Zweite externe Tiefenprüfung / Second external deep review (31.12.2026):** [EXT-20261231-002](ARENA_TIEFENPRUEFUNG_20261231.md). Arena current-main: 61 PASS; schema drift 58/58; core smoke 32/32; actor and privileged audit DDL findings remain open. Offline countercheck 4/4 + 9/9; archive verified. Phase 2B remains active; no production acceptance. / Phase 2B bleibt offen, keine Produktivfreigabe.
+
+Arena cleanup 13:01:25 MEZ; eigene Offline-Nachtests 16:02:33–16:02:34 MEZ, 4/4 und 9/9 PASS. 378/378 Manifest- und 139/139 Spiegelprüfungen, 34/34 Referenzdateien exakt; früherer BLOCKED Shallow-Preflight im Arena-Nachlauf PASS. Historische und neue Läufe nicht addieren; zwei SQL-Sicherheitsbefunde offen. / Historical and new runs not added; the earlier blocked shallow preflight passed in Arena's rerun; both SQL security findings remain open. No own MySQL rerun.

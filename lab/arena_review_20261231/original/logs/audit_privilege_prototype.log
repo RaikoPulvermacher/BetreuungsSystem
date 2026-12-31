@@ -1,0 +1,6 @@
+PASS AUDIT-PROTO-INSERT {"statement": "INSERT INTO audit_events(action_code,payload) VALUES ('synthetic.insert',JSON_OBJECT('fictional',1))", "outcome": "allowed"}
+PASS AUDIT-PROTO-UPDATE {"statement": "UPDATE audit_events SET action_code='synthetic.tampered'", "outcome": "blocked", "error_number": 1142}
+PASS AUDIT-PROTO-DELETE {"statement": "DELETE FROM audit_events", "outcome": "blocked", "error_number": 1142}
+PASS AUDIT-PROTO-TRUNCATE {"statement": "TRUNCATE TABLE audit_events", "outcome": "blocked", "error_number": 1142}
+PASS AUDIT-PROTO-ROW-PRESERVED {"rows": 1}
+PASS AUDIT-PROTO-CLEANUP {"database": "arena_audit_privilege_20261231_test", "test_user_removed": true}

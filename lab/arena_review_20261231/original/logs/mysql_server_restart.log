@@ -1,0 +1,13 @@
+2026-12-31T11:52:29.199420Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-31T11:52:29.323254Z 0 [System] [MY-010116] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld (mysqld 8.4.13) starting as process 20130
+2026-12-31T11:52:29.323257Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+2026-12-31T11:52:29.340640Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-31T11:52:29.474861Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-31T11:52:29.624992Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-31T11:52:29.625099Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-31T11:52:29.627021Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/tmp' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-31T11:52:29.638390Z 0 [System] [MY-010931] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: ready for connections. Version: '8.4.13'  socket: '/tmp/bs-arena-mysql.sock'  port: 3308  MySQL Community Server - GPL.
+2026-12-31T11:52:48.112900Z 0 [Warning] [MY-014084] [InnoDB] Threads are unable to reserve space in redo log which can't be reclaimed due to the 'log_checkpointer' consumer still lagging behind at LSN = 58917692. Consider increasing innodb_redo_log_capacity.
+2026-12-31T11:59:26.747841Z 210 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.4.13).
+2026-12-31T11:59:28.269404Z 0 [System] [MY-010910] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+2026-12-31T11:59:28.269669Z 0 [System] [MY-015016] [Server] MySQL Server - end.

@@ -250,6 +250,9 @@ Migrationen 016–023 ergänzen 68 Tabellen, Initiativen, Büro-Posteingang, Arb
 
 F18-DP / DEC-20261231-DP-001: zusätzliche standardisierte Datenträger- und Backupverschlüsselung, getrennte Server-/Recovery-Schlüssel statt persönlicher Betreuer-Dongles; Phase 2B Entwurf, Phase 8 Abnahme SEC-19–22 (alle NOT_RUN). [Detailroadmap](docs/DATENTRAEGERSCHUTZ_20261231.md). Keine Implementierung oder Produktivfreigabe.
 
+**Zweite Arena-Tiefenprüfung (31.12.2026, Phase 2B):** [EXT-20261231-002 – Originalarchiv, Gegenprüfung und Befunde](docs/ARENA_TIEFENPRUEFUNG_20261231.md). Arena: 61 PASS im isolierten MySQL-Harness (inkl. Migrationen), Drift 58/58, Core-Smoke 32/32; Akteur-/privilegierte DDL-Befunde weiterhin FAIL. Eigene Offline-Wiederholung 4/4 + 9/9; 378/378 Archiv- und 139/139 Spiegelprüfsummen bestätigt. Keine Produktivfreigabe; keine neue SQL-Migration.
+
+
 ### Phase 3 – Backend und Datenresolver (experimentell vorbereitet)
 
 FastAPI, zentrale Resolver, API-Verträge, Schreibtransaktionen und autorisierte Modul-Dienste. Keine produktive API. [OpenAPI-Vertrag](api/openapi.json) · [KI-Auskunft als optionales Lesemodul](docs/KI_API.md).
@@ -320,6 +323,7 @@ Pilotentscheid erst nach erfolgreicher technischer, fachlicher, organisatorische
 | 31.12.2026 10:43:58 | Alle drei automatischen Hauptzweig-Nachtests erfolgreich abgeschlossen | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
 | 31.12.2026 10:45:31 | README in aufsteigender Phasenfolge (DE/EN) neu strukturiert, Programmcode unverändert | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
 | 31.12.2026 (Entwurf) | F18-DP: Datenträger-/Backupverschlüsselung als Roadmap-Anforderung ergänzt; SEC-19–22 NOT_RUN | [Entwurf](docs/DATENTRAEGERSCHUTZ_20261231.md) |
+| 31.12.2026 16:02 MEZ | Zweite Arena-Tiefenprüfung, Archivverifikation, Offline-Nachtests 4/4 und 9/9; zwei offene SQL-Befunde | [EXT-20261231-002](docs/ARENA_TIEFENPRUEFUNG_20261231.md) |
 
 **Vollständiges Register:** [Entwicklungschronik mit Commit- und Workflow-Nachweisen](docs/ENTWICKLUNGSHISTORIE.md) · [Test- und Fehlerhistorie](docs/TESTHISTORIE.md). Historischer Zählstand vom 27.12.2026: 217 erreichbare Commits, 119 Workflow-Läufe (106 erfolgreich, 13 fehlgeschlagen, jeweils letzter Versuch); auch ältere Fehlversuche, Korrekturen und Nachtests bleiben dokumentiert. Für jede weitere Erweiterung werden Zeit, Commit, Teststatus, Fehler, Korrektur und Nachtest nachgetragen. Ausführliche Nachweise der aktuellen Meilensteine stehen innerhalb der jeweiligen Phase; die Chronik wird zusätzlich fortgeschrieben.
 
@@ -587,6 +591,9 @@ Migrations 016–023 add 68 tables, initiative links, office intake, workflows, 
 
 F18-DP / DEC-20261231-DP-001: standard storage and backup encryption with server/recovery keys separated from guardian tokens; phase 2B design, phase 8 acceptance SEC-19–22 (all NOT_RUN). [Detailed roadmap](docs/DATENTRAEGERSCHUTZ_20261231.md). Not implemented or production-approved.
 
+**Second Arena deep review (31 December 2026, phase 2B):** [EXT-20261231-002 – original archive, countercheck and findings](docs/ARENA_TIEFENPRUEFUNG_20261231.md). Arena: 61 PASS in isolated MySQL harness (including migrations), drift 58/58, core smoke 32/32; actor/privileged DDL findings remain FAIL. Own offline reruns 4/4 + 9/9; 378/378 archive and 139/139 mirror checks verified. No production acceptance or SQL migration.
+
+
 ### Phase 3 – Backend and data resolver (experimentally prepared)
 
 FastAPI, canonical resolvers, API contracts, write transactions and authorized module services. No production API. [OpenAPI contract](api/openapi.json) · [Optional read-only AI assistant](docs/KI_API.md).
@@ -653,6 +660,7 @@ Pilot decision after actual technical, domain, organizational and privacy accept
 | 31.12.2026 10:43:58 | All three automated main-branch retests passed | [MySQL](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138615) · [Katalog/Catalog](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138490) · [Lab](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52941138512) |
 | 31.12.2026 10:45:31 | README restructured in ascending phase order (DE/EN), source code unchanged | [PR #6](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/6) |
 | 31.12.2026 (design) | F18-DP: physical storage/backup encryption added to roadmap; SEC-19–22 NOT_RUN | [Design](docs/DATENTRAEGERSCHUTZ_20261231.md) |
+| 31.12.2026 16:02 CET | Second Arena deep review, archive verification, offline reruns 4/4 and 9/9; two open SQL findings | [EXT-20261231-002](docs/ARENA_TIEFENPRUEFUNG_20261231.md) |
 
 **Full register:** [Development history with commit and workflow evidence](docs/ENTWICKLUNGSHISTORIE.md) · [Test and failure history](docs/TESTHISTORIE.md). Historical count on 27 December 2026: 217 reachable commits, 119 workflow runs (106 successful and 13 failed, latest attempt each); earlier failures, fixes and retests remain documented. Future extensions record timestamp, commit, test status, errors, fix and retest. Further evidence remains within the corresponding phase; this chronology is also maintained.
 

@@ -1,0 +1,7 @@
+8.4.13	e2b.local	3308
+arena_history_20261231_test
+arena_main_20261231_test
+information_schema
+mysql
+performance_schema
+sys

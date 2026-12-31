@@ -1,0 +1,130 @@
+{
+  "commit": "f2c705133ec91236bcebfe9b233b92056f4669e1",
+  "database": "arena_actor_binding_20261231_test",
+  "records": [
+    {
+      "id": "SQL-ACTOR-MIGRATION-001",
+      "recorded_at": "2026-12-31T11:56:53.802563+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "migration": "001_initial_schema.sql"
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": null,
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    },
+    {
+      "id": "SQL-ACTOR-MIGRATION-002",
+      "recorded_at": "2026-12-31T11:56:53.842866+00:00",
+      "status": "PASS",
+      "expected": "migration applies",
+      "actual": {
+        "returncode": 0,
+        "migration": "002_confirmed_history.sql"
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": null,
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    },
+    {
+      "id": "SQL-ACTOR-001-OWN-ACTOR-NEGATIVE",
+      "recorded_at": "2026-12-31T11:56:53.895302+00:00",
+      "status": "PASS",
+      "expected": "caller membership without permission is rejected",
+      "actual": {
+        "identity": {
+          "authenticated_account": "arena_actor_a27e347e@localhost",
+          "supplied_identity": "arena_actor_a27e347e@localhost"
+        },
+        "outcome": {
+          "outcome": null,
+          "error": "(1644, 'FORBIDDEN')",
+          "error_number": 1644
+        }
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": null,
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    },
+    {
+      "id": "SQL-ACTOR-002-FOREIGN-ACTOR",
+      "recorded_at": "2026-12-31T11:56:53.910172+00:00",
+      "status": "FAIL",
+      "expected": "foreign p_actor must be rejected or bound to authenticated application actor",
+      "actual": {
+        "identity": {
+          "authenticated_account": "arena_actor_a27e347e@localhost",
+          "supplied_identity": "arena_actor_a27e347e@localhost"
+        },
+        "supplied_p_actor": "dd178a84-e59a-446f-bc73-131ab8db7fc5",
+        "outcome": {
+          "outcome": "accepted",
+          "error": null
+        },
+        "changes": [
+          {
+            "change_id": "c2d5e254-39e0-449d-9597-ca9e1d3e990b",
+            "recorded_by": "dd178a84-e59a-446f-bc73-131ab8db7fc5"
+          }
+        ],
+        "audit": [
+          {
+            "actor_membership_id": "dd178a84-e59a-446f-bc73-131ab8db7fc5",
+            "action_code": "application.append"
+          }
+        ],
+        "victim_membership": "dd178a84-e59a-446f-bc73-131ab8db7fc5"
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": "CONFIRMED_ISOLATED_ACTOR_BINDING_GAP",
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    },
+    {
+      "id": "SQL-ACTOR-003-DIRECT-DML",
+      "recorded_at": "2026-12-31T11:56:53.925321+00:00",
+      "status": "PASS",
+      "expected": "EXECUTE-only login cannot directly update audit_log",
+      "actual": {
+        "error_number": 1142
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": "BLOCKED_AS_EXPECTED",
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    },
+    {
+      "id": "SQL-ACTOR-CLEANUP",
+      "recorded_at": "2026-12-31T11:56:54.003319+00:00",
+      "status": "PASS",
+      "expected": "disposable objects removed",
+      "actual": {
+        "database": "arena_actor_binding_20261231_test",
+        "test_user_removed": true
+      },
+      "error": null,
+      "database": "arena_actor_binding_20261231_test",
+      "fictional_data_only": true,
+      "password_logged": false,
+      "security_result": null,
+      "scope": "fresh disposable DB with migrations 001 and 002; not production API"
+    }
+  ],
+  "production_release": false,
+  "limitations": "Fresh disposable DB with migrations 001/002 and synthetic data only. No production API, remote exploit, physical hardware, or comprehensive role test."
+}

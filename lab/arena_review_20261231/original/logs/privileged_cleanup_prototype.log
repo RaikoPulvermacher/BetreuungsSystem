@@ -1,0 +1,4 @@
+FAIL CURRENT-PRIVILEGED-TRUNCATE {"database": "arena_main_20261231_test", "rows_before": 44, "rows_after": 0, "error": null}
+PASS CURRENT-TEST-INVENTORY-BEFORE-CLEANUP {"databases": ["arena_history_20261231_test", "arena_main_20261231_test", "information_schema", "mysql", "performance_schema", "sys"], "leftover_test_account_count": 0}
+PASS CURRENT-CLEANUP {"dropped_test_databases": true, "test_accounts_removed": true}
+PASS CURRENT-CLEANUP-VERIFY {"remaining_databases": ["information_schema", "mysql", "performance_schema", "sys"], "remaining_test_accounts": 0}

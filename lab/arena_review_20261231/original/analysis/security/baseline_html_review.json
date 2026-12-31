@@ -1,0 +1,71 @@
+{
+  "method": "static source review only",
+  "html": "/home/user/BetreuungsSystem_Arena_TestCheckout_20261231/baseline/sozialhilfe-assistent-2.0/Sozialhilfe_Assistent_2.0.html",
+  "candidate_count": 7,
+  "results": [
+    {
+      "id": "BASE-HTML-001",
+      "type": "external_ai_link",
+      "source": "Sozialhilfe_Assistent_2.0.html:259",
+      "static_evidence_verified": true,
+      "status": "CONFIRMED_EXTERNAL_DATA_FLOW_OPEN_PRIVACY_DECISION",
+      "note": "Lines 248/253/258 show disclosed user query -> prompt -> external URL; line 248 is a counter-evidence disclosure.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-002",
+      "type": "object_url",
+      "source": "Sozialhilfe_Assistent_2.0.html:436",
+      "static_evidence_verified": true,
+      "status": "NO_CONFIRMED_VULNERABILITY_RENDERING_NOT_RUN",
+      "note": "Local blob download with revoke after 120 seconds; browser PDF test not run.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-003",
+      "type": "object_url",
+      "source": "Sozialhilfe_Assistent_2.0.html:641",
+      "static_evidence_verified": true,
+      "status": "OPEN_RENDERING_REVIEW_NO_CONFIRMED_XSS",
+      "note": "Blob iframe and innerHTML modal; call sites 642/663 use locally generated PDFs; browser active-content test not run.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-004",
+      "type": "script_tag",
+      "source": "Sozialhilfe_Assistent_2.0.html:14",
+      "static_evidence_verified": true,
+      "status": "CONFIRMED_STATIC_HARDENING_ARCHITECTURE_POINT",
+      "note": "Inline application script; inline presence alone is not an XSS finding.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-005",
+      "type": "insecure_http_url",
+      "source": "Sozialhilfe_Assistent_2.0.html:715",
+      "static_evidence_verified": true,
+      "status": "CONFIRMED_PLAINTEXT_LICENSE_URL_LOW_RISK",
+      "note": "License URL only; license text is embedded and no application data flow was found.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-006",
+      "type": "csp_meta",
+      "source": "Sozialhilfe_Assistent_2.0.html:1",
+      "static_evidence_verified": true,
+      "status": "CONFIRMED_STATIC_CSP_HARDENING_GAP",
+      "note": "CSP also has default-src none/connect-src none/base-uri none/form-action none; no XSS confirmed.",
+      "browser_or_runtime_test": "NOT_RUN"
+    },
+    {
+      "id": "BASE-HTML-007",
+      "type": "password_input",
+      "source": "Sozialhilfe_Assistent_2.0.html:445",
+      "static_evidence_verified": true,
+      "status": "POSITIVE_CONTROLS_CRYPTO_REVIEW_OPEN",
+      "note": "Lines 448-452 use PBKDF2-SHA-256 600000, random salt/IV and AES-GCM-256; no production crypto acceptance.",
+      "browser_or_runtime_test": "NOT_RUN"
+    }
+  ],
+  "limitations": "No browser, renderer, external network, crypto certification or production security test."
+}

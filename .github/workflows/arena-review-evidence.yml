@@ -1,0 +1,20 @@
+name: Arena review evidence / Archivprüfung
+on:
+  pull_request:
+    paths:
+      - 'lab/arena_review_20261231/**'
+      - '.github/workflows/arena-review-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lab/arena_review_20261231/**'
+      - '.github/workflows/arena-review-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original ZIP, mirrors and raw result counts (read-only)
+        run: python3 lab/arena_review_20261231/verify_archive.py lab/arena_review_20261231/BetreuungsSystem_Arena_Review_20261231.zip lab/arena_review_20261231/original

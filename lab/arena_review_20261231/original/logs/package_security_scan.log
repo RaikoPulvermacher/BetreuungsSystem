@@ -1,0 +1,19 @@
+package security scan
+root=/home/user/BetreuungsSystem_Arena_Review_20261231
+files=375
+bytes=18788315
+text_files_scanned=375
+binary_or_excluded_files_skipped=0
+status=PASS_NO_UNREVIEWED_SECRET_PATTERNS
+findings=0
+reviewed_generated_runtime_expressions=9
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "prototypes/audit_privilege_prototype.py", "line": 30}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "prototypes/definer_identity_prototype.py", "line": 29}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "prototypes/sql_actor_binding_prototype.py", "line": 33}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "simulations/historical_scripts/sql_load_stage.py", "line": 56}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "simulations/historical_scripts/sql_security_probe.py", "line": 64}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "simulations/historical_scripts/sql_security_probe.py", "line": 65}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "test_history/historical_lab/scripts/sql_load_stage.py", "line": 56}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "test_history/historical_lab/scripts/sql_security_probe.py", "line": 64}
+REVIEWED_GENERATED_EXPRESSION {"type": "GENERATED_RUNTIME_PASSWORD_EXPRESSION", "path": "test_history/historical_lab/scripts/sql_security_probe.py", "line": 65}
+Bounded filename/content pattern scan only; not a complete forensic or secrets audit. Binary/archive contents and external services are not covered. No external services contacted.

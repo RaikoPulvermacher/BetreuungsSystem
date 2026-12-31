@@ -1,0 +1,13 @@
+2026-12-31T11:46:38.005903Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-31T11:46:38.122733Z 0 [System] [MY-010116] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld (mysqld 8.4.13) starting as process 11611
+2026-12-31T11:46:38.122735Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.1'
+2026-12-31T11:46:38.133641Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-31T11:46:38.252886Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-31T11:46:38.422004Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-31T11:46:38.422294Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-31T11:46:38.423362Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/tmp' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-31T11:46:38.436771Z 0 [System] [MY-010931] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: ready for connections. Version: '8.4.13'  socket: '/tmp/bs-arena-mysql.sock'  port: 3308  MySQL Community Server - GPL.
+2026-12-31T11:50:18.029549Z 0 [Warning] [MY-014089] [InnoDB] Redo log writer is waiting for a new redo log file. Consider increasing innodb_redo_log_capacity. The current log capacity is 16777216 bytes. The log capacity used is 16777216 bytes.
+2026-12-31T11:52:24.591372Z 982 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.4.13).
+2026-12-31T11:52:26.048057Z 0 [System] [MY-010910] [Server] /home/user/.cache/review-mysql/mysql-8.4.13.1-linux-glibc2.28-x86_64-minimal/bin/mysqld: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+2026-12-31T11:52:26.048371Z 0 [System] [MY-015016] [Server] MySQL Server - end.

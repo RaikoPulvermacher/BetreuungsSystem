@@ -1,0 +1,6 @@
+PASS SQL-ACTOR-MIGRATION-001 {"returncode": 0, "migration": "001_initial_schema.sql"}
+PASS SQL-ACTOR-MIGRATION-002 {"returncode": 0, "migration": "002_confirmed_history.sql"}
+PASS SQL-ACTOR-001-OWN-ACTOR-NEGATIVE {"identity": {"authenticated_account": "arena_actor_a27e347e@localhost", "supplied_identity": "arena_actor_a27e347e@localhost"}, "outcome": {"outcome": null, "error": "(1644, 'FORBIDDEN')", "error_number": 1644}}
+FAIL SQL-ACTOR-002-FOREIGN-ACTOR {"identity": {"authenticated_account": "arena_actor_a27e347e@localhost", "supplied_identity": "arena_actor_a27e347e@localhost"}, "supplied_p_actor": "dd178a84-e59a-446f-bc73-131ab8db7fc5", "outcome": {"outcome": "accepted", "error": null}, "changes": [{"change_id": "c2d5e254-39e0-449d-9597-ca9e1d3e990b", "recorded_by": "dd178a84-e59a-446f-bc73-131ab8db7fc5"}], "audit": [{"actor_membership_id": "dd178a84-e59a-446f-bc73-131ab8db7fc5", "action_code": "application.append"}], "victim_membership": "dd178a84-e59a-446f-bc73-131ab8db7fc5"}
+PASS SQL-ACTOR-003-DIRECT-DML {"error_number": 1142}
+PASS SQL-ACTOR-CLEANUP {"database": "arena_actor_binding_20261231_test", "test_user_removed": true}
