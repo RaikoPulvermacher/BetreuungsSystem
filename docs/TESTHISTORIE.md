@@ -233,3 +233,17 @@ Der Live-Netzwerkprobe-Schritt wurde planmäßig übersprungen (nur bei workflow
 Arena cleanup 13:01:25 MEZ; eigene Offline-Nachtests 16:02:33–16:02:34 MEZ, 4/4 und 9/9 PASS. 378/378 Manifest- und 139/139 Spiegelprüfungen, 34/34 Referenzdateien exakt; früherer BLOCKED Shallow-Preflight im Arena-Nachlauf PASS. Historische und neue Läufe nicht addieren; zwei SQL-Sicherheitsbefunde offen. / Historical and new runs not added; the earlier blocked shallow preflight passed in Arena's rerun; both SQL security findings remain open. No own MySQL rerun.
 
 **Integrations-/CI-Nachtrag 31.12.2026, 16:10:10 MEZ / Integration and CI update 16:10:10 CET:** [PR #9](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/9) · [Vormerge-CI / Pre-merge CI](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987827826) · [Hauptzweig-Nachtest / Main retest](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/52987944584). Vormerge-Commit `fd4168ba96e55c2fd704d448191ad72bfcb02d6f` (16:09:23 MEZ fünf Prüfgruppen PASS); Merge `22fe7a4d9fc9d3fbe766eb21037c778fe7b501bc`; Hauptzweig-Nachtest 16:10:07 MEZ fünf Prüfgruppen PASS, abgeschlossen 16:10:10 MEZ. 128/128 geschützte Git-Blobs (Migrationen, Baseline, bisheriges Labor), 139/139 Spiegel und ZIP unverändert. / Both CI runs passed all five read-only evidence groups; merged tree matches PR tree exactly, protected blobs and original archive unchanged. No new SQL, hardware or production acceptance.
+
+
+## 31.12.2026 – APP-TPL-20261231 / Application template
+
+**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
+
+**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
+
+Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freigabe; reale Provider und Hardware NOT_RUN. / SQL adapter with actor binding and atomic release; live providers and physical hardware NOT_RUN.
+
+
+### CI-Nachtrag / CI follow-up (31.12.2026)
+
+[Actions 53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071), Commit `33c5095291c8e0b9ecd917977bdc7c6a9dedadaf`: **SUCCESS**. Job template: Abhängigkeiten installiert, 12 neue Tests, lokaler Demoaufruf und beide Archiv-SHA-256-Prüfungen erfolgreich (Schritte 4–7). 128 geschützte Git-Blobs unverändert. / Dependency setup, 12 tests, demo and both archive hash checks successful; 128 protected Git blobs unchanged. Documentation-only follow-up; no new SQL, hardware, provider or production test, draft PR #12 remains unmerged.

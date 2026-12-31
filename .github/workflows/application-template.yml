@@ -1,0 +1,28 @@
+name: Application template (synthetic)
+on:
+  pull_request:
+    paths:
+      - 'lab/application_template_20261231/**'
+      - 'lab/arena_security_20261231/**'
+      - '.github/workflows/application-template.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r lab/application_template_20261231/requirements.txt
+      - run: python -m unittest discover -s lab/application_template_20261231/tests -v
+      - run: python lab/application_template_20261231/run.py demo
+      - run: |
+          cd lab/application_template_20261231/original
+          echo '043605628f963d587e01749047fff6ea7c40516d81a3b3179a6a24ebd5f9a3c7  BetreuungsSystem_App_Prototypes_20261231.zip' | sha256sum -c
+          echo 'b077da36b0238e26402b7855752564302a051f1f5ce9f4404b361015a6be197b  BetreuungsSystem_App_Prototypes_API_20261231.zip' | sha256sum -c

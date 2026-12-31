@@ -582,3 +582,12 @@ Neue Institutionen, Formularfamilien, Module, Sprachen und Adapter möglichst ü
 - ARENA2-20261231-005: SETUP/Harness-Nachlauf PASS; kein Core-Fix notwendig nach derzeitiger Evidenz. / Harness rerun passed, no proven core fault.
 
 [Originale Nachweise, Prototypen und Gegenprüfung](ARENA_TIEFENPRUEFUNG_20261231.md). Keine Änderung der Abnahmegrenzen.
+
+
+## 31.12.2026 – APP-TPL-20261231 / Application template
+
+**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
+
+**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
+
+Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freigabe; reale Provider und Hardware NOT_RUN. / SQL adapter with actor binding and atomic release; live providers and physical hardware NOT_RUN.

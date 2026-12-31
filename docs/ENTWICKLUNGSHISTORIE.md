@@ -483,3 +483,17 @@ Arena cleanup 13:01:25 MEZ; eigene Offline-Nachtests 16:02:33–16:02:34 MEZ, 4/
 ## 31.12.2026 – RES-20261231-001 / Ressourcen- und Realisierungsgrenze
 
 Entscheidung der Projektleitung Destiny Rai-Ko Pulvermacher; dokumentarische Umsetzung ChatGPT. Kein verfügbares Projektbudget für eigene physische Test-/Produktionsinfrastruktur. Trennung von bestehender technischer Implementierung, überprüfter Simulation, offenem Fehler, ausstehender Realisierung und Abnahme in README, Roadmap und Projektstatus verbindlich präzisiert. Finanzierungsabhängigkeit ist kein Architekturfehlernachweis und hebt keine Anforderung auf. Keine Änderung von SQL, Tests, historischen Originalen oder Produktivstatus; kein neuer Testlauf aufgrund dieser reinen Dokumentationsänderung. / Project owner decision, documented by ChatGPT: no available budget for dedicated physical test/production infrastructure. Explicitly distinguish existing implementation, verified simulation, open defects, pending implementation and acceptance. Resource constraints do not establish an architectural defect or waive requirements. Documentation only; no new test execution or production approval. [Roadmap](ROADMAP.md).
+
+
+## 31.12.2026 – APP-TPL-20261231 / Application template
+
+**31.12.2026 – APP-TPL-20261231:** Ausführbare gemeinsame [Anwendungsschablone](ANWENDUNGSSCHABLONE_20261231.md): lokaler Aufruf ohne HTTP oder Loopback-HTTP; KI aus, Offline-Regeln, lokales Modell oder optional OpenAI. 12/12 neue Tests und 29/29 Original-Labortests bestanden; keine SQL-, Hardware- oder Produktivabnahme. Beide Arena-App-Archive unverändert erhalten.
+
+**31 Dec 2026 – APP-TPL-20261231:** Executable common [application template](ANWENDUNGSSCHABLONE_20261231.md): direct local calls or loopback HTTP; AI off, offline rules, local model or optional OpenAI. 12/12 new and 29/29 original lab tests passed; no SQL, hardware or production acceptance. Both original Arena app archives preserved.
+
+Nächster Schritt / Next step: SQL-Adapter mit Actor-Bindung und atomarer Freigabe; reale Provider und Hardware NOT_RUN. / SQL adapter with actor binding and atomic release; live providers and physical hardware NOT_RUN.
+
+
+### CI-Nachtrag / CI follow-up (31.12.2026)
+
+[Actions 53000016071](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53000016071), Commit `33c5095291c8e0b9ecd917977bdc7c6a9dedadaf`: **SUCCESS**. Job template: Abhängigkeiten installiert, 12 neue Tests, lokaler Demoaufruf und beide Archiv-SHA-256-Prüfungen erfolgreich (Schritte 4–7). 128 geschützte Git-Blobs unverändert. / Dependency setup, 12 tests, demo and both archive hash checks successful; 128 protected Git blobs unchanged. Documentation-only follow-up; no new SQL, hardware, provider or production test, draft PR #12 remains unmerged.

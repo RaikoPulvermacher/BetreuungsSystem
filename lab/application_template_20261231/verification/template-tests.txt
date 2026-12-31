@@ -1,0 +1,17 @@
+test_assistant_no_case_payload (test_template.TemplateTests.test_assistant_no_case_payload) ... ok
+test_drafts_isolated (test_template.TemplateTests.test_drafts_isolated) ... ok
+test_expired_release_denied (test_template.TemplateTests.test_expired_release_denied) ... ok
+test_http_complete_flow (test_template.TemplateTests.test_http_complete_flow) ... ok
+test_key_loss_cannot_reactivate (test_template.TemplateTests.test_key_loss_cannot_reactivate) ... ok
+test_lab_code (test_template.TemplateTests.test_lab_code) ... ok
+test_local_ai_contract_fake (test_template.TemplateTests.test_local_ai_contract_fake) ... ok
+test_local_complete_flow (test_template.TemplateTests.test_local_complete_flow) ... ok
+test_no_ai (test_template.TemplateTests.test_no_ai) ... ok
+test_openai_contract_fake (test_template.TemplateTests.test_openai_contract_fake) ... ok
+test_provider_failure_no_fallback (test_template.TemplateTests.test_provider_failure_no_fallback) ... ok
+test_provider_opt_in (test_template.TemplateTests.test_provider_opt_in) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.115s
+
+OK
