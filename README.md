@@ -2,6 +2,8 @@
 
 [Deutsch](#deutsch) · [English](#english)
 
+[Verhaltenskodex / Code of Conduct](CODE_OF_CONDUCT.md) · [Beiträge / Contributing](CONTRIBUTING.md) · [Sicherheit melden / Security Policy](SECURITY.md)
+
 ## Deutsch
 
 **31.12.2026 – APP-V2-20261231:** Phase 2B läuft; Phasen 3 und 4 sowie erste Teile von Phase 5 werden parallel experimentell umgesetzt. [Eigenständige Übergabe](docs/UEBERGABE_20261231.md) mit Startanleitung, Schnittstellenvertrag, Modulstatus und Abnahmekriterien. Arena v2 byteidentisch archiviert; QR-Lesefreigabe, Büro-/Finanz-/Formularmetadaten in gemeinsamer Schablone integriert. 19/19 Schablonentests PASS. SQL-Spiegel bewusst nicht aktiviert; echte SQL-Atomarität, Hardware und QR-Geräteabnahme offen. In `main` integriert ([PR #13](https://github.com/RaikoPulvermacher/BetreuungsSystem/pull/13), [Main-CI PASS](https://github.com/RaikoPulvermacher/BetreuungsSystem/actions/runs/53007379509)).
